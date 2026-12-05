@@ -232,8 +232,6 @@ function loadAdSense() {
     }
 }
 
-// 1. RUN IMMEDIATELY FOR EVERYONE (unless it's the dashboard)
-loadAdSense();
 
 
 
@@ -241,23 +239,22 @@ loadAdSense();
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 
-if (!localStorage.getItem("cookieConsent")) {
+const consentStatus = localStorage.getItem("cookieConsent");
 
-
+if (consentStatus === "granted") {
+    gtag('consent', 'default', {
+        'ad_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted',
+        'analytics_storage': 'granted'
+    });
+    loadAdSense();
+} else {
     gtag('consent', 'default', {
         'ad_storage': 'denied',
         'ad_user_data': 'denied',
         'ad_personalization': 'denied',
-        'analytics_storage': 'denied' // Matches your policy: Denied by default
-    });
-
-
-} else {
-    gtag('consent', 'default', {
-        'ad_storage': 'granted',
-        'ad_user_data': 'granted',      // New for v2
-        'ad_personalization': 'granted',// New for v2
-        'analytics_storage': 'granted'
+        'analytics_storage': 'denied'
     });
 }
 
