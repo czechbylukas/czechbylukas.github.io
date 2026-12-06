@@ -7,6 +7,7 @@
   <script>window.B1_LESSON = {"topic": "Osobní život a rodina", "number": 2, "title": "Osobní život a rodina", "icon": "fa-users", "notesKey": "cz_b1_l1_notes", "tabs": {"exC": "Rodokmen a příběh"}};</script>
   <script>window.B1_LESSON.review = true;</script>
   <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -34,11 +35,8 @@
 
     <!-- TAB 1: B1 VOCABULARY HUB & EXPANDED READING TEXT -->
     <section id="tab-vocab" class="tab-content block space-y-6">
-      <div class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5">
-        <h2 class="text-lg font-bold text-sky-200">Stručně ke gramatice: minulý čas</h2>
-        <p class="mt-2 text-sm leading-6 text-slate-300">V minulém čase se příčestí shoduje s podmětem v rodě a čísle: <em>psal, psala, psalo; psali, psaly</em>. V 1. a 2. osobě přidáme pomocné sloveso <em>být</em> (<em>já jsem psal/a, ty jsi psal/a, my jsme psali</em>); ve 3. osobě se běžně nepoužívá (<em>on psal, oni psali</em>). Zápor tvoříme předponou <em>ne-</em>: <em>nepsal/a</em>.</p>
-        <button type="button" disabled class="mt-3 cursor-not-allowed rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-400" aria-disabled="true">Podrobné vysvětlení – work in progress</button>
-      </div>
+      <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
+      <script>B1Grammar.mount("b1Grammar", "past");</script>
       <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
         <div>
           <h2 class="text-xl font-bold text-white flex items-center gap-2">
@@ -462,7 +460,7 @@
             <li>Napište krátkou esej (120–150 slov) na téma <strong>„Moje rodina a její historie“</strong>.</li>
             <li>Použijte slovíčka z naší B1 slovní zásoby (např. <em>bratranec, tchýně, snacha, zeť, rozvedený...</em>).</li>
             <li>Použijte alespoň 5 sloves v minulém čase (např. <em>narodil se, přestěhovali se, vystudoval...</em>).</li>
-            <li>Po dokončení odešlete text e-mailem na <strong class="text-sky-300">lukas@hackczech.com</strong>. Nebo jej nahrajte do svého google docu.</li>
+            <li>Po dokončení odešlete text učiteli e-mailem. Nebo jej nahrajte do svého google docu.</li>
           </ul>
         </div>
 
@@ -470,8 +468,7 @@
           <h3 class="font-bold text-white text-sm flex items-center gap-2">
             <i class="fa-solid fa-envelope text-emerald-400"></i> Odeslání úkolu učiteli
           </h3>
-          <p class="text-xs text-slate-300">Úkol napište přímo do pole níže. Můžete jej odeslat tlačítkem, nebo zkopírovat připravený e-mail do své e-mailové aplikace.</p>
-          <p class="text-xs text-slate-400">Příjemce: <strong class="text-sky-300">lukas@hackczech.com</strong></p>
+          <p class="text-xs text-slate-300">Úkol napište přímo do pole níže. Můžete jej odeslat tlačítkem, nebo zkopírovat text do své e-mailové aplikace.</p>
         </div>
       </div>
 
@@ -481,7 +478,7 @@
           <label for="homeworkTextarea" class="text-xs font-bold text-slate-300 uppercase tracking-wider">Napište svůj úkol</label>
           <div class="flex items-center gap-3">
             <span id="homeworkWordCount" class="text-xs text-slate-400" aria-live="polite">0 slov (doporučeno 120–150)</span>
-            <button onclick="copyHomeworkToClipboard()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2"><i class="fa-solid fa-copy"></i> Zkopírovat e-mail</button>
+            <button onclick="copyHomeworkToClipboard()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2"><i class="fa-solid fa-copy"></i> Zkopírovat text</button>
           </div>
         </div>
 
@@ -1288,10 +1285,15 @@
     async function copyHomeworkToClipboard() {
       const text = document.getElementById('homeworkTextarea').value.trim();
       if (!text) { alert('Nejdříve napište svůj úkol.'); return; }
-      const email = `Komu: lukas@hackczech.com\nPředmět: Assign task - Lekce 2\n\n${text}`;
-      try { await navigator.clipboard.writeText(email); }
-      catch (error) { const textarea = document.getElementById('homeworkTextarea'); textarea.value = email; textarea.select(); document.execCommand('copy'); textarea.value = text; updateHomeworkEmail(); }
-      alert('E-mail s úkolem byl zkopírován. Vložte ho do své e-mailové aplikace.');
+      try { await navigator.clipboard.writeText(text); }
+      catch (error) {
+        const textarea = document.getElementById('homeworkTextarea');
+        textarea.focus();
+        textarea.select();
+        alert('Automatické kopírování se nezdařilo. Zkopírujte označený text ručně.');
+        return;
+      }
+      alert('Text úkolu byl zkopírován. Vložte ho do své e-mailové aplikace.');
     }
 
     /* INITIALIZATION ON LOAD */

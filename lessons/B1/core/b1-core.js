@@ -313,9 +313,7 @@ window.B1Gender = (() => {
     app.innerHTML = `
       <section id="tab-vocab" class="tab-panel space-y-6">
         <article ${reviewAttr("grammar")} class="glass-card rounded-2xl p-5">
-          <h2 class="text-xl font-bold text-sky-200">${esc(data.grammarTitle || "Gramatika")}</h2>
-          <p class="mt-2 leading-7 text-slate-300">${esc(data.grammar)}</p>
-          ${data.grammarOverviewPending ? `<button type="button" disabled aria-disabled="true" class="mt-3 cursor-not-allowed rounded-lg border border-red-500/60 bg-red-950/50 px-3 py-2 text-sm font-semibold text-red-200"><i class="fa-solid fa-book-open mr-2" aria-hidden="true"></i>Přehled gramatiky – work in progress</button>` : ""}
+          ${B1Grammar.markup("accusative")}
         </article>
         <article class="glass-card space-y-4 rounded-2xl p-5">
           <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
@@ -387,7 +385,7 @@ window.B1Gender = (() => {
           : `<textarea id="structuredHomeworkText" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.homework.placeholder || "Napiš svůj text…")}"></textarea>`}
           <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="mailStructuredHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat učiteli e-mailem</button><button type="button" id="copyStructuredHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
-          <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s hotovým textem pro ${esc(HOMEWORK_EMAIL)}. </p>
+          <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s připravenou zprávou.</p>
         </article>
       </section>`;
 
@@ -1150,7 +1148,7 @@ window.B1LessonReview = (() => {
     const root = typeof rootId === "string" ? document.getElementById(rootId) : rootId;
     const draftKey = options.draftKey || `b1:food:${window.B1_LESSON.number}:review-draft`;
     const groups = options.groups || [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", [data.grammarTitle, data.grammar, data.grammarOverviewPending]]] },
+      { label: "Gramatika", tab: "vocab", entries: [["grammar", B1Grammar.content("accusative")]] },
       { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${item[0]}`, [item, data.categories.find(category => category.id === item[5])]]) },
       { label: "Modelový text", tab: "vocab", entries: [["model", [data.modelTitle, data.modelInstructions, data.model, data.marked, data.markLabel]]] },
       { label: "Otázky k textu", tab: "vocab", entries: data.quiz.map((item, index) => [`quiz-${index + 1}`, [data.model, item]]) },
@@ -1369,7 +1367,7 @@ window.B1LessonReview = (() => {
     [[grammar, "grammar"], [model, "model"], [practice, "practice"], [homework, "homework"]]
       .forEach(([element, key]) => { element.dataset.reviewKey = key; });
     const groups = [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", staticContent(grammar)]] },
+      { label: "Gramatika", tab: "vocab", entries: [["grammar", B1Grammar.content("past")]] },
       { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${item.cz}`, item]) },
       { label: "Modelový text", tab: "vocab", entries: [["model", [data.model, staticContent(model)]]] },
       { label: "Otázky k textu", tab: "vocab", entries: data.quiz.map((item, index) => [`quiz-${index + 1}`, [data.model, item]]) },
@@ -1391,7 +1389,8 @@ window.B1LessonReview = (() => {
   };
   const mountTravel = data => {
     const root = document.querySelector("main");
-    const grammar = document.getElementById("vocabGrid").nextElementSibling;
+    const grammar = document.getElementById("b1Grammar");
+    const grammarDetails = document.getElementById("vocabGrid").nextElementSibling;
     const model = document.getElementById(data.modelId).closest(".glass-card");
     const practice = document.getElementById(`tab-${data.practiceTab}`);
     const homework = document.querySelector("#tab-homework > .glass-card");
@@ -1399,7 +1398,7 @@ window.B1LessonReview = (() => {
       .forEach(([element, key]) => { element.dataset.reviewKey = key; });
     const modelContent = [data.model, data.modelLogic, staticContent(model)];
     const groups = [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", staticContent(grammar)]] },
+      { label: "Gramatika", tab: "vocab", entries: [["grammar", [B1Grammar.content("genitive"), staticContent(grammarDetails)]]] },
       { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${encodeURIComponent(item.cz)}`, item]) },
       { label: "Modelový text", tab: "vocab", entries: [["model", modelContent]] },
       { label: "Otázky k textu", tab: "vocab", entries: data.quiz.map((item, index) => [`quiz-${index + 1}`, [modelContent, item]]) },
@@ -1437,7 +1436,7 @@ window.B1LessonReview = (() => {
     });
     const modelContent = [data.model, staticContent(model.querySelector("div"))];
     const groups = [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", staticContent(grammar)]] },
+      { label: "Gramatika", tab: "vocab", entries: [["grammar", B1Grammar.content("past")]] },
       { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${encodeURIComponent(item.cz)}`, item]) },
       { label: "Modelový text", tab: "vocab", entries: [["model", modelContent]] },
       { label: "Otázky k textu", tab: "vocab", entries: questions.map((item, index) => [`quiz-${index + 1}`, [modelContent, item]]) },

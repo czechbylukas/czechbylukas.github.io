@@ -7,6 +7,7 @@
   <script>window.B1_LESSON = {"topic": "Osobní život a rodina", "number": 6, "title": "Popis osoby: vzhled a povaha", "icon": "fa-users"};</script>
   <script>window.B1_LESSON.review = true;</script>
   <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -19,11 +20,8 @@
 
   <main class="lesson-main mx-auto max-w-7xl">
     <section id="tab-vocab" class="tab-panel space-y-6">
-      <div class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5">
-        <h2 class="text-lg font-bold text-sky-200">Stručně ke gramatice: minulý čas</h2>
-        <p class="mt-2 text-sm leading-6 text-slate-300">V minulém čase se příčestí shoduje s podmětem v rodě a čísle: <em>psal, psala, psalo; psali, psaly</em>. V 1. a 2. osobě přidáme pomocné sloveso <em>být</em> (<em>já jsem psal/a, ty jsi psal/a, my jsme psali</em>); ve 3. osobě se běžně nepoužívá (<em>on psal, oni psali</em>). Zápor tvoříme předponou <em>ne-</em>: <em>nepsal/a</em>.</p>
-        <button type="button" disabled class="mt-3 cursor-not-allowed rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-400" aria-disabled="true">Podrobné vysvětlení – work in progress</button>
-      </div>
+      <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
+      <script>B1Grammar.mount("b1Grammar", "past");</script>
       <div class="glass-card rounded-2xl p-5">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div><h2 class="text-xl font-bold"><i class="fa-solid fa-book-open mr-2 text-sky-400"></i>Slovní zásoba: 21 výrazů</h2><p class="mt-1 text-sm text-slate-400">Přečti, označ minulý čas a odpověz na otázky.</p></div>
@@ -95,7 +93,7 @@ Na sobě má…
 Působí jako…
 Je …, protože…</p></div>
         </div>
-        <div class="rounded-xl border border-amber-700/40 bg-amber-950/30 p-4 text-sm"><p><strong>Rozsah:</strong> 120–150 slov.</p><p class="mt-2"><strong>Odevzdání:</strong> Až text dokončíš, přidej ho jako komentář k zadání, označ lukas@hackczech.com a zaškrtni „Assign task“.</p></div>
+        <div class="rounded-xl border border-amber-700/40 bg-amber-950/30 p-4 text-sm"><p><strong>Rozsah:</strong> 120–150 slov.</p><p class="mt-2"><strong>Odevzdání:</strong> Až text dokončíš, odešli ho učiteli e-mailem.</p></div>
         <label for="homeworkDraft" class="block text-sm font-bold">Pracovní koncept (ukládá se v tomto prohlížeči)</label>
         <textarea id="homeworkDraft" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm leading-6 focus:border-sky-500 focus:outline-none" placeholder="Začni psát koncept domácího úkolu…"></textarea>
         <div class="flex flex-wrap items-center gap-3"><span id="homeworkCount" class="text-sm text-slate-400">0 slov</span><span id="homeworkStatus" class="text-sm text-slate-400" aria-live="polite"></span><button id="clearHomework" class="rounded-lg bg-slate-800 px-3 py-2 text-sm">Vymazat koncept</button></div>

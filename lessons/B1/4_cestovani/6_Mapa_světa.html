@@ -6,6 +6,7 @@
   <title>Czech B1 Mastery: Lekce 6 – 2. pád: Země, města a národnosti</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 6, "title": "Země, města a národnosti", "icon": "fa-earth-europe", "notesKey": "cz_b1_l6_notes", "tabs": {"world": "Mapa světa"}};</script>
   <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -43,6 +44,8 @@
 
     <!-- TAB 1: VOCABULARY HUB & NATIONALITIES -->
     <section id="tab-vocab" class="tab-content block space-y-8">
+      <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
+      <script>B1Grammar.mount("b1Grammar", "genitive");</script>
       
       <!-- Vocabulary Header -->
       <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
@@ -77,7 +80,6 @@
         <h3 class="text-base font-bold text-amber-300 flex items-center gap-2 border-b border-slate-800 pb-3">
           <i class="fa-solid fa-book-bookmark"></i> Gramatické pravidlo: 2. pád (genitiv) u zemí a měst
         </h3>
-        <button type="button" disabled class="rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-400 cursor-not-allowed" aria-disabled="true">Podrobné vysvětlení – work in progress</button>
         <p class="text-sm leading-6 text-slate-300">Nejdřív se podívejte na rod názvu: pomůže vám vytvořit 2. pád. Potom rozlište otázky <em>kde?</em>, <em>kam?</em> a <em>odkud?</em> U měst a většiny zemí je základní předložka pro místo <em>v/ve</em>.</p>
         <div class="space-y-3">
           <div>
@@ -925,14 +927,14 @@ Kam? Pojedu na Slovensko. (4. pád)`;
     const reviewGrammar = (() => {
       const grammar = document.querySelector("#vocabGrid + .glass-card").cloneNode(true);
       grammar.querySelector("#readingText").closest(".glass-card").remove();
-      return grammar.innerHTML;
+      return [B1Grammar.content("genitive"), grammar.innerHTML];
     })();
     const reviewPractice = document.getElementById("tab-world").innerHTML;
     window.onload = () => {
       renderVocab();
       renderExerciseA();
       renderExerciseB();
-      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuiz", items: READING_QUIZ }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#vocabGrid + .glass-card", grammarSource: reviewGrammar, practiceTab: "world", practice: [reviewPractice, REAL_MAP_DATA, renderCountryCard.toString()], resetVocabFilter: () => setVocabFilter("all") });
+      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuiz", items: READING_QUIZ }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#b1Grammar", grammarSource: reviewGrammar, practiceTab: "world", practice: [reviewPractice, REAL_MAP_DATA, renderCountryCard.toString()], resetVocabFilter: () => setVocabFilter("all") });
       renderReadingQuiz();
       B1Marking.setup('readingText', 'genitiveMarkCount', ['z Česka', 'z Austrálie', 'ze Slovenska', 'do USA', 'z USA', 'do Evropy', 'během letu']);
       B1Gender.onChange(() => { renderReadingQuiz(); });

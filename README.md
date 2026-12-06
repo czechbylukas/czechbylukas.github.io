@@ -30,7 +30,19 @@ localhost.
 Homework email buttons open the student's email application with the teacher's
 address. They do not send automatically or store submissions on the server.
 Long texts must be pasted into the message; if automatic copying fails, copy
-the text manually.
+the text manually. Change the homework recipient once using `HOMEWORK_EMAIL` in
+`lessons/B1/core/b1-core.js`. This setting is separate from the teacher account
+used for review access.
+
+## B1 grammar summaries
+
+The shared summaries are in `lessons/B1/core/b1-grammar.js`, one for each
+grammar topic. Edit the appropriate summary there to update every lesson that
+uses it. Each topic's `url` is currently `null`, so the detailed-grammar link is
+disabled. Set it to a path relative to `b1-grammar.js` when the corresponding
+grammar page is ready. Changing a summary or link makes the affected grammar
+review approvals pending again; lesson-specific grammar details remain in their
+lessons.
 
 ## Exercise images
 

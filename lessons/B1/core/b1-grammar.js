@@ -1,0 +1,40 @@
+window.B1Grammar = (() => {
+  const baseUrl = document.currentScript.src;
+  const topics = {
+    past: {
+      title: "Stručně ke gramatice: minulý čas",
+      summary: "V minulém čase se příčestí shoduje s podmětem v rodě a čísle: psal, psala, psalo; psali, psaly. V 1. a 2. osobě přidáme pomocné sloveso být (já jsem psal, ty jsi psala, my jsme psali); ve 3. osobě se běžně nepoužívá (on psal, oni psali). Zápor tvoříme předponou ne-: nepsal, nepsala.",
+      url: null
+    },
+    genitive: {
+      title: "Stručně ke gramatice: 2. pád (genitiv)",
+      summary: "Genitiv odpovídá na otázku koho, čeho? Používáme ho například po předložkách do, z/ze, bez, během a ve spojeních vyjadřujících množství. V sousloví se do genitivu mění podstatné jméno i jeho přídavné jméno: do nového města, bez platného pasu. Koncovky závisejí na rodě, čísle a typu skloňování.",
+      url: null
+    },
+    accusative: {
+      title: "Stručně ke gramatice: 4. pád (akuzativ)",
+      summary: "Čtvrtým pádem vyjadřujeme přímý předmět: koho, co? U mužských životných podstatných jmen se často mění zakončení (krocan → krocana), u ženských jmen na -a obvykle -a → -u (polévka → polévku) a u středních jmen zůstává tvar stejný (maso → maso). Ve 4. pádě se mění také přídavná jména a zájmena: dobrou polévku, vidím ji, znám tě. Číslovky se řídí rodem a číslem podstatného jména (jednu porci, dva knedlíky, dvě jablka). Po číslovkách pět a více a po výrazech množství bývá počítané jméno v 2. pádě: pět knedlíků, kilo rajčat.",
+      url: null
+    }
+  };
+  const escape = value => String(value).replace(/[&<>"']/g, char =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  const content = topic => {
+    if (!Object.prototype.hasOwnProperty.call(topics, topic)) throw new Error(`Neznámé téma gramatiky: ${topic}`);
+    return topics[topic];
+  };
+  const markup = topic => {
+    const grammar = content(topic);
+    const linkClass = "mt-3 inline-block rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-300";
+    const link = grammar.url
+      ? `<a class="${linkClass}" href="${escape(new URL(grammar.url, baseUrl).href)}">Podrobné vysvětlení</a>`
+      : `<button type="button" disabled aria-disabled="true" class="${linkClass} cursor-not-allowed text-slate-400">Podrobné vysvětlení – připravujeme</button>`;
+    return `<h2 class="text-lg font-bold text-sky-200">${escape(grammar.title)}</h2><p class="mt-2 text-sm leading-6 text-slate-300">${escape(grammar.summary)}</p>${link}`;
+  };
+  const mount = (id, topic) => {
+    const element = document.getElementById(id);
+    if (!element) throw new Error(`Chybí blok gramatiky: ${id}`);
+    element.innerHTML = markup(topic);
+  };
+  return { content, markup, mount };
+})();

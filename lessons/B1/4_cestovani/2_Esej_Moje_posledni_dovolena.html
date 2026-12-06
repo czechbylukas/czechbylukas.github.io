@@ -6,6 +6,7 @@
   <title>Czech B1 Mastery: Lesson 2 - Moje poslední cesta / dovolená & 2. pád</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 2, "title": "Moje poslední cesta / dovolená", "icon": "fa-compass", "notesKey": "czech_b1_lesson2_notes", "tabs": {"exC": "Pomocník pro esej"}};</script>
   <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -23,11 +24,8 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-64">
 
     <section id="tab-vocab" class="tab-content block space-y-6">
-      <div class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5">
-        <h2 class="text-lg font-bold text-sky-200">Stručně ke gramatice: 2. pád (genitiv)</h2>
-        <p class="mt-2 text-sm leading-6 text-slate-300">Genitiv odpovídá na otázku <em>koho, čeho?</em> Používáme ho například po předložkách <em>do, z/ze, bez, během</em> a ve spojeních vyjadřujících množství. V sousloví se do genitivu mění podstatné jméno i jeho přídavné jméno: <em>do nového města, bez platného pasu</em>. Koncovky závisejí na rodě, čísle a typu skloňování.</p>
-        <button type="button" disabled class="mt-3 cursor-not-allowed rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-400" aria-disabled="true">Podrobné vysvětlení – work in progress</button>
-      </div>
+      <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
+      <script>B1Grammar.mount("b1Grammar", "genitive");</script>
       <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
         <div>
           <h2 class="text-xl font-bold text-white flex items-center gap-2">
@@ -886,7 +884,6 @@
       const notes = document.getElementById('teacherNotes').value.trim();
 
       const formatted = `[TASK SUBMISSION: LESSON 2 B1 ESSAY]
-Recipient: lukas@hackczech.com
 Topic: Moje poslední cesta / dovolená
 Word Count: ${wordCount} words (Target: 150-180 words)
 
@@ -936,7 +933,6 @@ ${notes ? notes : "- Excellent work today! Keep practicing 2. pád endings after
 2. ESSAY SUBMISSION STATUS
 ==================================================
 Current Draft Word Count: ${wordCount} words (Target: 150–180 words)
-Recipient Teacher: lukas@hackczech.com
 
 Draft Preview:
 ${essay ? (essay.substring(0, 200) + '...') : "(Draft pending completion)"}
@@ -953,7 +949,7 @@ Make sure your essay covers all 4 structure points:
 
 Double check all 2. pád prepositions (z, do, od, u, bez, během, místo)!
 
-Submit your complete text before our next lesson to lukas@hackczech.com. Na shledanou!`;
+Send your complete text to your teacher before our next lesson. Na shledanou!`;
 
       document.getElementById('homeworkTextarea').value = text;
     }

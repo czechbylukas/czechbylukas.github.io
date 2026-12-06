@@ -6,6 +6,7 @@
   <title>Czech B1 Mastery: Lesson 5 – Esej: Srovnání dopravních prostředků</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 5, "title": "Srovnání dopravních prostředků", "icon": "fa-bus-simple", "notesKey": "cz_b1_l5_notes", "tabs": {"editor": "Editor eseje"}};</script>
   <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -28,11 +29,8 @@
     <section id="tab-vocab" class="tab-content block space-y-8">
       
       <!-- Vocabulary Header -->
-      <div class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5">
-        <h2 class="text-lg font-bold text-sky-200">Stručně ke gramatice: 2. pád (genitiv)</h2>
-        <p class="mt-2 text-sm leading-6 text-slate-300">Genitiv odpovídá na otázku <em>koho, čeho?</em> Používáme ho například po předložkách <em>do, z/ze, bez, během</em> a ve spojeních vyjadřujících posesivní a partitivní vztah, nebo množství větší než 5. V sousloví se do genitivu mění podstatné jméno i jeho přídavné jméno: <em>do nového města, bez platného pasu</em>. Koncovky závisejí na rodě, čísle a typu skloňování.</p>
-        <button type="button" disabled class="mt-3 cursor-not-allowed rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-400" aria-disabled="true">Podrobné vysvětlení – work in progress</button>
-      </div>
+      <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
+      <script>B1Grammar.mount("b1Grammar", "genitive");</script>
       <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
         <div>
           <h2 class="text-xl font-bold text-white flex items-center gap-2">
@@ -855,7 +853,7 @@ Osnova:
 4. Závěr: Shrnutí a přání do budoucna.
 
 Pokyny pro odevzdání:
-Hotový text odešli učiteli e-mailem na lukas@hackczech.com.
+Hotový text odešli učiteli e-mailem.
 
 ==================================================
 2. POZNÁMKY A OPRAVY Z HODINY (TEACHER LIVE NOTES):
