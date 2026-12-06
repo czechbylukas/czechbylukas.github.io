@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 6 – Nákup na trhu</title>
-  <script>window.B1_LESSON = { topic: "Stravování", number: 6, title: "Nákup na trhu", icon: "fa-basket-shopping", notesKey: "czechB1.food.lesson6.notes", homeworkKey: "b1:food:6:homework", tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Stravování", number: 6, title: "Nákup na trhu", icon: "fa-basket-shopping", notesKey: "czechB1.food.lesson6.notes", homeworkKey: "b1:food:6:homework", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -14,7 +15,573 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
   <script>B1Lesson.mount();</script>
   <main id="foodLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
-  <script src="b1-stravovani-data.js"></script>
-  <script>B1Lesson.mountStructured(window.B1_STRAVOVANI_DATA[window.B1_LESSON.number], "foodLessonApp");</script>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Nákup na trhu",
+  "grammarTitle": "Stručně ke gramatice: 4. pád (akuzativ)",
+  "grammarOverviewPending": true,
+  "modelTitle": "Modelový text: Nákup na slavnostní večeři",
+  "grammar": "Čtvrtý pád používáme pro předmět po slovesech koupit, vzít, přinést nebo nakrájet: koupím okurku, vezmu láhev. Číslovka a měrné slovo se chovají jako celek: koupím dvě kila rajčat, tři stroužky česneku, půl litru smetany. Ve spojení dvě kila rajčat je „dvě kila“ ve 4. pádě, ale počítaná surovina „rajčat“ je po výrazu množství v 2. pádě. U přímých počítaných předmětů skloňujeme podle rodu: jednu okurku, dva citrony, dvě vejce. U pěti a více bývá počítané jméno obvykle v 2. pádě.",
+  "categories": [
+    {
+      "id": "food",
+      "label": "Trh a potraviny"
+    },
+    {
+      "id": "drink",
+      "label": "Množství a nádoby"
+    },
+    {
+      "id": "phrase",
+      "label": "Nakupování"
+    }
+  ],
+  "vocab": [
+    [
+      "prodavač",
+      "podstatné jméno (m, živ.)",
+      "shop assistant",
+      "prodavače",
+      "Prodavače se zeptám na cenu.",
+      "phrase"
+    ],
+    [
+      "farmářský trh",
+      "podstatné jméno (m)",
+      "farmers' market",
+      "farmářský trh",
+      "V sobotu navštívíme farmářský trh.",
+      "phrase"
+    ],
+    [
+      "pěstitel",
+      "podstatné jméno (m, živ.)",
+      "grower",
+      "pěstitele",
+      "Na trhu potkám místního pěstitele.",
+      "phrase"
+    ],
+    [
+      "nákupní seznam",
+      "podstatné jméno (m)",
+      "shopping list",
+      "nákupní seznam",
+      "Před nákupem si připravím nákupní seznam.",
+      "phrase"
+    ],
+    [
+      "surovina",
+      "podstatné jméno (ž)",
+      "ingredient",
+      "surovinu",
+      "Na trhu hledám kvalitní surovinu.",
+      "food"
+    ],
+    [
+      "množství",
+      "podstatné jméno (stř)",
+      "quantity",
+      "množství",
+      "Zákazník upřesní množství.",
+      "phrase"
+    ],
+    [
+      "vážit",
+      "sloveso",
+      "to weigh",
+      "vážit",
+      "Prodavač může zvážit brambory.",
+      "phrase"
+    ],
+    [
+      "kilogram",
+      "podstatné jméno (m)",
+      "kilogram",
+      "kilogram",
+      "Prosím jeden kilogram.",
+      "drink"
+    ],
+    [
+      "gram",
+      "podstatné jméno (m)",
+      "gram",
+      "gram",
+      "Do směsi přidám jeden gram soli.",
+      "drink"
+    ],
+    [
+      "litr",
+      "podstatné jméno (m)",
+      "litre",
+      "litr",
+      "Koupíme jeden litr mléka.",
+      "drink"
+    ],
+    [
+      "stroužek",
+      "podstatné jméno (m)",
+      "clove",
+      "stroužek",
+      "Do polévky přidám jeden stroužek česneku.",
+      "food"
+    ],
+    [
+      "láhev",
+      "podstatné jméno (ž)",
+      "bottle",
+      "láhev",
+      "Na večeři otevřeme láhev vína.",
+      "drink"
+    ],
+    [
+      "balení",
+      "podstatné jméno (stř)",
+      "package",
+      "balení",
+      "Do košíku dám jedno balení kávy.",
+      "food"
+    ],
+    [
+      "kus",
+      "podstatné jméno (m)",
+      "piece",
+      "kus",
+      "Prosím jeden kus sýra.",
+      "food"
+    ],
+    [
+      "zralý",
+      "přídavné jméno",
+      "ripe",
+      "zralý / zralou",
+      "Vyberu zralou hrušku.",
+      "food"
+    ],
+    [
+      "místní",
+      "přídavné jméno",
+      "local",
+      "místní",
+      "Kupujeme místní med.",
+      "food"
+    ],
+    [
+      "původ",
+      "podstatné jméno (m)",
+      "origin",
+      "původ",
+      "Zajímá mě původ masa.",
+      "phrase"
+    ],
+    [
+      "hotovost",
+      "podstatné jméno (ž)",
+      "cash",
+      "hotovost",
+      "Na nákup si připravím hotovost.",
+      "phrase"
+    ],
+    [
+      "taška",
+      "podstatné jméno (ž)",
+      "bag",
+      "tašku",
+      "Prodavač nabídne papírovou tašku.",
+      "phrase"
+    ],
+    [
+      "sleva",
+      "podstatné jméno (ž)",
+      "discount",
+      "slevu",
+      "Dostanu slevu při větším nákupu.",
+      "phrase"
+    ],
+    [
+      "váha",
+      "podstatné jméno (ž)",
+      "scale",
+      "váhu",
+      "Prodavač položí ovoce na váhu.",
+      "phrase"
+    ]
+  ],
+  "model": "V sobotu jsme navštívili **farmářský trh**, protože jsme chystali slavnostní večeři pro přátele. Nejdříve jsme si prohlédli **čerstvou zeleninu** a zeptali se na její původ. Koupili jsme **dvě kila ~rajčat**, **jednu okurku** a **tři stroužky ~česneku** na salát a polévku. Prodavač nám zvážil **jeden kilogram ~brambor** a přidal **dvě mrkve**. Potom jsme vybrali **půl kila ~hovězího masa** a **půl litru ~smetany**. U dalšího stánku jsme koupili **deset houskových knedlíků**, **jedno vejce**, **250 gramů ~mouky** a **láhev bílého vína**. Na dezert jsme si vzali **půl kila ~čerstvého ovoce**. Prodavač nám nabídl **papírovou tašku** a vysvětlil cenu jednotlivých surovin. Ještě jsme si ověřili **celkovou cenu** a zaplatili hotově. Doma jsme uložili nákup do kuchyně a rozdělili si práci. Večer jsme z nakoupených surovin připravili večeři pro všechny. U stánku s ovocem jsme se zastavili ještě jednou. Vybrali jsme **tři zralé hrušky** a **dvě červená jablka**. Prodavač nám doporučil **místní sýr**, a tak jsme si vzali také **jeden kus** sýra. Před zaplacením jsme si zkontrolovali **nákupní seznam** a požádali o **papírovou tašku**. Na večeři jsme použili **čerstvé suroviny** a zbytek jsme uložili do lednice.",
+  "marked": [
+    "farmářský trh",
+    "čerstvou zeleninu",
+    "dvě kila ~rajčat",
+    "jednu okurku",
+    "tři stroužky ~česneku",
+    "jeden kilogram ~brambor",
+    "dvě mrkve",
+    "půl kila ~hovězího masa",
+    "půl litru ~smetany",
+    "deset houskových knedlíků",
+    "jedno vejce",
+    "250 gramů ~mouky",
+    "láhev bílého vína",
+    "půl kila ~čerstvého ovoce",
+    "papírovou tašku",
+    "celkovou cenu",
+    "nákup",
+    "práci",
+    "večeři",
+    "tři zralé hrušky",
+    "dvě červená jablka",
+    "místní sýr",
+    "jeden kus",
+    "nákupní seznam",
+    "čerstvé suroviny",
+    "zbytek"
+  ],
+  "quiz": [
+    {
+      "question": "Kolik rajčat rodina koupila?",
+      "options": [
+        "Dvě kila.",
+        "Jeden kilogram.",
+        "Půl kila.",
+        "Tři kusy."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Kolik mrkví přidal prodavač?",
+      "options": [
+        "Dvě.",
+        "Tři.",
+        "Jednu.",
+        "Čtyři."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Jak rodina zaplatila?",
+      "options": [
+        "Hotově.",
+        "Kartou.",
+        "Převodem.",
+        "Dárkovým poukazem."
+      ],
+      "answer": 0
+    }
+  ],
+  "exA": [
+    [
+      "Na salát koupím ___ (kilo rajčat - 2).",
+      "dvě kila rajčat"
+    ],
+    [
+      "Do košíku dám ___ (salátová okurka - 1).",
+      "jednu salátovou okurku"
+    ],
+    [
+      "Do polévky přidám ___ (stroužek česneku - pl., 3).",
+      "tři stroužky česneku"
+    ],
+    [
+      "Na večeři koupíme ___ (kilogram brambor - 1).",
+      "jeden kilogram brambor"
+    ],
+    [
+      "Do zeleninové směsi nakrájím ___ (mrkev - pl., 2).",
+      "dvě mrkve"
+    ],
+    [
+      "Na hlavní jídlo vyberu ___ (kilo hovězího masa - 1/2).",
+      "půl kila hovězího masa"
+    ],
+    [
+      "Do omáčky naliji ___ (litr smetany - 1/2).",
+      "půl litru smetany"
+    ],
+    [
+      "K večeři přinesu ___ (houskový knedlík - pl., 10).",
+      "deset houskových knedlíků"
+    ],
+    [
+      "Na těsto potřebuji ___ (vejce - 1).",
+      "jedno vejce"
+    ],
+    [
+      "V obchodě koupím ___ (litr mléka - 1).",
+      "jeden litr mléka"
+    ],
+    [
+      "Na koláč odvážím ___ (gram mouky - 250).",
+      "250 gramů mouky"
+    ],
+    [
+      "Na slavnostní stůl vezmu ___ (láhev bílého vína - 1).",
+      "jednu láhev bílého vína"
+    ],
+    [
+      "K nákupu přidám ___ (láhev minerální vody - pl., 2).",
+      "dvě lahve minerální vody"
+    ],
+    [
+      "Do skříňky uložím ___ (balení kávy - 1).",
+      "jedno balení kávy"
+    ],
+    [
+      "Prodavač zváží ___ (čerstvá brambora - pl.).",
+      "čerstvé brambory"
+    ],
+    [
+      "Na trhu koupím ___ (zralá hruška - pl., 3).",
+      "tři zralé hrušky"
+    ],
+    [
+      "Do tašky vložím ___ (místní sýr).",
+      "místní sýr"
+    ],
+    [
+      "Před nákupem si připravím ___ (nákupní seznam).",
+      "nákupní seznam"
+    ],
+    [
+      "Zákazník upřesní ___ (potřebné množství).",
+      "potřebné množství"
+    ],
+    [
+      "Prodavač položí ovoce na ___ (přesná váha).",
+      "přesnou váhu"
+    ],
+    [
+      "Za velký nákup dostaneme ___ (sleva).",
+      "slevu"
+    ],
+    [
+      "Na trhu si vezmu ___ (papírová taška).",
+      "papírovou tašku"
+    ],
+    [
+      "Na slavnostní večeři připravím ___ (čerstvý salát).",
+      "čerstvý salát"
+    ],
+    [
+      "Na trhu potkáme ___ (místní pěstitel).",
+      "místního pěstitele"
+    ],
+    [
+      "Zákazník koupí čerstvé jablko a odnese ___ domů (ono, 4. pád).",
+      "ho"
+    ]
+  ],
+  "exB": [
+    {
+      "start": "Koupím rajčata.",
+      "changes": [
+        "Doplň množství: dvě kila.",
+        "Popiš rajčata jako zralá.",
+        "Uveď místo: na trhu.",
+        "Doplň čas: v sobotu.",
+        "Vysvětli pomocí „protože“, že připravuješ omáčku."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "V sobotu na trhu koupím dvě kila zralých rajčat, protože připravuji omáčku."
+    },
+    {
+      "start": "Dám do košíku okurku.",
+      "changes": [
+        "Změň „dám do košíku“ na „koupím“.",
+        "Doplň množství: jednu.",
+        "Popiš okurku jako čerstvou.",
+        "Uveď místo: na trhu.",
+        "Řekni, že ji koupíš do salátu, který připravuješ k večeři."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Na trhu koupím jednu čerstvou okurku do salátu, který připravuji k večeři."
+    },
+    {
+      "start": "Přidám česnek.",
+      "changes": [
+        "Upřesni množství: tři stroužky.",
+        "Popiš česnek jako čerstvý.",
+        "Doplň, kam ho přidáš: do polévky.",
+        "Řekni, že ho přidáš nakonec.",
+        "Vysvětli pomocí „protože“, že máš rád/a jeho chuť."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Do polévky nakonec přidám tři stroužky čerstvého česneku, protože mám rád{{|a}} jeho chuť."
+    },
+    {
+      "start": "Koupím brambory.",
+      "changes": [
+        "Doplň množství: jeden kilogram.",
+        "Popiš brambory jako české.",
+        "Uveď místo: na trhu.",
+        "Řekni, že jsou na večeři.",
+        "Přidej větu s „kterou“: večeři připravujete pro přátele."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Na trhu koupím jeden kilogram českých brambor na večeři, kterou připravujeme pro přátele."
+    },
+    {
+      "start": "Přinesu mrkev.",
+      "changes": [
+        "Změň množství na dvě mrkve.",
+        "Popiš je jako čerstvé.",
+        "Doplň, odkud je přineseš: z trhu.",
+        "Uveď čas: dnes.",
+        "Přidej větu s „které“: použijete je do zeleninové polévky."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Dnes z trhu přinesu dvě čerstvé mrkve, které použijeme do zeleninové polévky."
+    },
+    {
+      "start": "Naliji smetanu.",
+      "changes": [
+        "Doplň množství: půl litru.",
+        "Popiš smetanu jako čerstvou.",
+        "Řekni, kam ji naliješ: do omáčky.",
+        "Doplň, že ji naliješ pomalu.",
+        "Vysvětli pomocí „aby“, že omáčka má být jemnější."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Do omáčky pomalu naliji půl litru čerstvé smetany, aby byla jemnější."
+    },
+    {
+      "start": "Koupím knedlíky.",
+      "changes": [
+        "Upřesni množství: deset knedlíků.",
+        "Popiš je jako houskové.",
+        "Řekni, že jsou na oběd.",
+        "Upřesni, že jde o nedělní oběd.",
+        "Vysvětli pomocí „protože“, že přijde celá rodina."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Na nedělní oběd koupím deset houskových knedlíků, protože přijde celá rodina."
+    },
+    {
+      "start": "Vezmu víno.",
+      "changes": [
+        "Změň množství na jednu láhev vína.",
+        "Popiš víno jako bílé.",
+        "Doplň příležitost: k večeři.",
+        "Přidej větu s „které“.",
+        "Řekni, že vám ho doporučil prodavač."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "K večeři vezmu jednu láhev bílého vína, které nám doporučil prodavač."
+    },
+    {
+      "start": "Koupím kávu.",
+      "changes": [
+        "Změň množství na jedno balení kávy.",
+        "Popiš kávu jako mletou.",
+        "Doplň čas: ráno.",
+        "Řekni, pro koho ji koupíš: pro návštěvu.",
+        "Přidej větu s „která“: návštěva přijde odpoledne."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Ráno koupím jedno balení mleté kávy pro návštěvu, která přijde odpoledne."
+    },
+    {
+      "start": "Prodavač zváží ovoce.",
+      "changes": [
+        "Místo ovoce použij tři hrušky.",
+        "Popiš hrušky jako zralé.",
+        "Doplň, komu je zváží: nám.",
+        "Uveď místo: u stánku.",
+        "Přidej větu s „které“: vezmete si je na svačinu."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Prodavač nám u stánku zváží tři zralé hrušky, které si vezmeme na svačinu."
+    }
+  ],
+  "practice": {
+    "title": "Aktivita 4: Nákup na trhu",
+    "instructions": "Ve dvojici si zahrajte dialog při nákupu surovin na slavnostní večeři. Jeden student je prodavač a vymýšlí ceny, druhý je zákazník a nakupuje podle seznamu. Potom si role vyměňte.",
+    "sections": [
+      {
+        "title": "Slavnostní večeře",
+        "items": [
+          "Předkrm: rajčatový salát",
+          "Polévka: česnečka",
+          "Hlavní jídlo: svíčková s houskovými knedlíky",
+          "Dezert: ovocný dort",
+          "Nápoje: bílé víno, minerálka, káva"
+        ]
+      },
+      {
+        "title": "Nákupní seznam",
+        "items": [
+          "2 kila rajčat",
+          "1 okurka",
+          "3 stroužky česneku",
+          "1 kilo brambor",
+          "2 mrkve",
+          "1 cibule",
+          "½ kila hovězího masa",
+          "½ litru smetany",
+          "10 houskových knedlíků",
+          "250 g mouky",
+          "1 vejce",
+          "1 litr mléka",
+          "½ kila ovoce (jablka, hrušky, jahody)",
+          "1 láhev bílého vína",
+          "2 lahve minerálky",
+          "1 balení kávy"
+        ]
+      },
+      {
+        "title": "Ukázkový dialog",
+        "items": [
+          "Zákazník: Dobrý den, máte čerstvá rajčata?",
+          "Prodavač: Ano, máme. Kolik si přejete?",
+          "Zákazník: Prosím 2 kila rajčat.",
+          "Prodavač: Samozřejmě, 80 korun.",
+          "Zákazník: Dám si ještě půl kila hovězího masa. A máte čerstvý česnek?",
+          "Prodavač: Ano, tady je. Kolik stroužků chcete?",
+          "Zákazník: Tři, prosím."
+        ]
+      },
+      {
+        "title": "Závěr",
+        "items": [
+          "Představte, co jste na slavnostní večeři koupili.",
+          "Učitel se může zeptat: Kolik jste koupili rajčat? Co jste koupili na dezert? Jaké nápoje jste vybrali?"
+        ]
+      }
+    ],
+    "phrases": [
+      "Dobrý den, prosím půl kila rajčat.",
+      "Máte čerstvou zeleninu?",
+      "Kolik stojí kilo brambor?",
+      "Chtěl/a bych dva litry mléka a tři housky.",
+      "Máte ještě nějaké ovoce?",
+      "Mohu zaplatit kartou, nebo jen hotově?",
+      "Dohromady to bude 250 korun.",
+      "Přejete si tašku?"
+    ]
+  },
+  "homework": {
+    "title": "Dialog: Nákup na trhu",
+    "prompt": "Napiš krátký dialog mezi prodavačem a zákazníkem. Zákazník nakupuje suroviny podle seznamu slavnostní večeře: 2 kila rajčat, 1 okurku, 3 stroužky česneku, 1 kilo brambor, 2 mrkve, 1 cibuli, ½ kila hovězího masa, ½ litru smetany, 10 houskových knedlíků, 250 g mouky, 1 vejce, 1 litr mléka, ½ kila ovoce, 1 láhev bílého vína, 2 lahve minerálky a 1 balení kávy.",
+    "outline": [
+      "Přivítání",
+      "Dotaz na čerstvost a cenu",
+      "Nákup podle seznamu a upřesnění množství",
+      "Výpočet ceny a placení"
+    ],
+    "phrases": [
+      "Dobrý den, prosím půl kila rajčat.",
+      "Máte čerstvou zeleninu?",
+      "Kolik stojí kilo brambor?",
+      "Chtěl/a bych dva litry mléka a tři housky.",
+      "Máte ještě nějaké ovoce?",
+      "Mohu zaplatit kartou, nebo jen hotově?",
+      "Dohromady to bude 250 korun.",
+      "Přejete si tašku?"
+    ],
+    "wordCount": "12–16 replik"
+  },
+  "exBInstructions": "V každém úkolu postupně proveď všech pět změn. Napiš jen výslednou větu – musí obsahovat všechny změny. Tlačítko Zkontrolovat porovná větu s uloženými odpověďmi; jiná správná formulace je také možná."
+};
+</script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "foodLessonApp", window.B1_LESSON_REVIEW);</script>
 </body>
 </html>

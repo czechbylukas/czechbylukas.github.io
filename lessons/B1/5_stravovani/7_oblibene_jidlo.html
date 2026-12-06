@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 7 – Postup přípravy oblíbeného jídla</title>
-  <script>window.B1_LESSON = { topic: "Stravování", number: 7, title: "Postup přípravy oblíbeného jídla", icon: "fa-kitchen-set", notesKey: "czechB1.food.lesson7.notes", homeworkKey: "b1:food:7:homework", tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Stravování", number: 7, title: "Postup přípravy oblíbeného jídla", icon: "fa-kitchen-set", notesKey: "czechB1.food.lesson7.notes", homeworkKey: "b1:food:7:homework", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -14,7 +15,578 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
   <script>B1Lesson.mount();</script>
   <main id="foodLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
-  <script src="b1-stravovani-data.js"></script>
-  <script>B1Lesson.mountStructured(window.B1_STRAVOVANI_DATA[window.B1_LESSON.number], "foodLessonApp");</script>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Postup přípravy oblíbeného jídla",
+  "grammarTitle": "Stručně ke gramatice: 4. pád (akuzativ)",
+  "grammarOverviewPending": true,
+  "modelTitle": "Modelový text: Zeleninové rizoto",
+  "grammar": "Čtvrtý pád používáme pro suroviny a věci, které jsou předmětem slovesa: nakrájím cibuli, přidám rýži, připravím omáčku. Přídavná jména se shodují s podstatným jménem (čerstvou zeleninu, hovězí maso) a zájmena mají vlastní tvary (přidám ji, promíchám je). U číslovek rozlišujeme rod: jednu cibuli, dva stroužky česneku, dvě vejce. U množství jako půl kila brambor se měrné slovo chová jako předmět ve 4. pádě, ale surovina po něm stojí v 2. pádě. Krokové výrazy nejdříve, potom, mezitím a nakonec pomáhají uspořádat recept.",
+  "categories": [
+    {
+      "id": "food",
+      "label": "Suroviny a příprava"
+    },
+    {
+      "id": "drink",
+      "label": "Množství"
+    },
+    {
+      "id": "phrase",
+      "label": "Postup a spojky"
+    }
+  ],
+  "vocab": [
+    [
+      "poklička",
+      "podstatné jméno (ž)",
+      "lid",
+      "pokličku",
+      "Na hrnec položím pokličku.",
+      "food"
+    ],
+    [
+      "ingredience",
+      "podstatné jméno (ž, mn. č.)",
+      "ingredients",
+      "ingredience",
+      "Před vařením zkontroluji všechny ingredience.",
+      "food"
+    ],
+    [
+      "pracovní postup",
+      "podstatné jméno (m)",
+      "method / procedure",
+      "pracovní postup",
+      "Recept popisuje pracovní postup.",
+      "phrase"
+    ],
+    [
+      "prolisovat",
+      "sloveso",
+      "to press / crush",
+      "prolisovat",
+      "Do omáčky prolisuji česnek.",
+      "phrase"
+    ],
+    [
+      "vyšlehat",
+      "sloveso",
+      "to whip",
+      "vyšlehat",
+      "Na dezert vyšlehám smetanu.",
+      "phrase"
+    ],
+    [
+      "oloupat",
+      "sloveso",
+      "to peel",
+      "oloupat",
+      "Před vařením oloupu brambory.",
+      "phrase"
+    ],
+    [
+      "nastrouhat",
+      "sloveso",
+      "to grate",
+      "nastrouhat",
+      "Na koláč nastrouhám jablka.",
+      "phrase"
+    ],
+    [
+      "odměřit",
+      "sloveso",
+      "to measure out",
+      "odměřit",
+      "Nejdřív odměřím hrnek rýže.",
+      "drink"
+    ],
+    [
+      "promíchat",
+      "sloveso",
+      "to mix",
+      "promíchat",
+      "Omáčku musím dobře promíchat.",
+      "phrase"
+    ],
+    [
+      "povařit",
+      "sloveso",
+      "to simmer briefly",
+      "povařit",
+      "Zeleninu nechám chvíli povařit.",
+      "phrase"
+    ],
+    [
+      "podusit",
+      "sloveso",
+      "to stew briefly",
+      "podusit",
+      "Pod pokličkou krátce podusím zeleninu.",
+      "phrase"
+    ],
+    [
+      "předehřát",
+      "sloveso",
+      "to preheat",
+      "předehřát",
+      "Před pečením předehřeji troubu.",
+      "phrase"
+    ],
+    [
+      "opéct",
+      "sloveso",
+      "to toast / brown",
+      "opéct",
+      "Na pánvi opeču chléb.",
+      "phrase"
+    ],
+    [
+      "dochutit",
+      "sloveso",
+      "to season to taste",
+      "dochutit",
+      "Nakonec jídlo dochutím.",
+      "phrase"
+    ],
+    [
+      "osolit",
+      "sloveso",
+      "to salt",
+      "osolit",
+      "Polévku stačí lehce osolit.",
+      "phrase"
+    ],
+    [
+      "okořenit",
+      "sloveso",
+      "to season with spices",
+      "okořenit",
+      "Maso můžeme okořenit pepřem.",
+      "phrase"
+    ],
+    [
+      "přikrýt",
+      "sloveso",
+      "to cover",
+      "přikrýt",
+      "Hrnec přikryji pokličkou.",
+      "phrase"
+    ],
+    [
+      "zahřát",
+      "sloveso",
+      "to heat",
+      "zahřát",
+      "Nejdříve zahřeji troubu.",
+      "phrase"
+    ],
+    [
+      "postupně",
+      "příslovce",
+      "gradually",
+      "postupně",
+      "Ingredience přidávám postupně.",
+      "phrase"
+    ],
+    [
+      "mezitím",
+      "příslovce",
+      "meanwhile",
+      "mezitím",
+      "Mezitím připravím zeleninu.",
+      "phrase"
+    ],
+    [
+      "podle chuti",
+      "příslovečné spojení",
+      "to taste",
+      "podle chuti",
+      "Koření přidám podle chuti.",
+      "phrase"
+    ]
+  ],
+  "model": "Nejdříve si připravím **všechny potřebné suroviny**, umyji **sezónní zeleninu** a odložím si čistou pokličku. Nakrájím **jednu velkou cibuli** a oloupu **dvě čerstvé mrkve**. V hrnci zahřeji **slunečnicový olej** a osmahnu **cibuli**. Když změkne, přidám **mrkev** a ostatní **zeleninu**. Mezitím odměřím **hrnek rýže** a připravím **teplý zeleninový vývar**. Do hrnce nasypu **rýži**, přidám část vývaru a směs pomalu vařím. Během vaření **ji** několikrát promíchám a postupně dolévám zbytek vývaru. Když je rýže měkká, přidám **nastrouhaný sýr**, **čerstvou petržel** a trochu másla. Nakonec ochutnám **hotové rizoto** a podle potřeby přidám **sůl** nebo **pepř**. Hrnec přikryji pokličkou a nechám **jídlo** dvě minuty odpočinout. Potom připravím **malé porce**, podávám je s čerstvým salátem a případně přidám **pečená rajčata**. Pokud vařím pro více lidí, zvětším **množství** surovin a nabídnu také **čerstvý chléb**. Zbylé **jídlo** uložím do čisté **nádoby**, aby zůstalo čerstvé. Druhý den **ho** ohřeji na pánvi a přidám trochu sýra. K hotovému rizotu podávám **zelený salát** nebo **opečený chléb**. Každý si může vybrat **přílohu** podle své chuti. Recept můžu snadno upravit podle sezóny.",
+  "marked": [
+    "všechny potřebné suroviny",
+    "sezónní zeleninu",
+    "jednu velkou cibuli",
+    "dvě čerstvé mrkve",
+    "slunečnicový olej",
+    "cibuli",
+    "mrkev",
+    "zeleninu",
+    "hrnek rýže",
+    "teplý zeleninový vývar",
+    "rýži",
+    "ji",
+    "nastrouhaný sýr",
+    "čerstvou petržel",
+    "hotové rizoto",
+    "sůl",
+    "pepř",
+    "hrnec",
+    "jídlo",
+    "malé porce",
+    "~podávám je",
+    "pečená rajčata",
+    "množství",
+    "čerstvý chléb",
+    "ho",
+    "zelený salát",
+    "opečený chléb",
+    "přílohu"
+  ],
+  "quiz": [
+    {
+      "question": "Co člověk nejdříve nakrájí?",
+      "options": [
+        "Jednu cibuli.",
+        "Dvě mrkve.",
+        "Rýži.",
+        "Petržel."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co přidá do hrnce postupně?",
+      "options": [
+        "Zeleninový vývar.",
+        "Olej.",
+        "Sýr.",
+        "Petržel."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "V jaké podobě přidá sýr do rizota?",
+      "options": [
+        "Nastrouhaný.",
+        "Nakrájený na kostky.",
+        "Rozpuštěný.",
+        "Nakrájený na plátky."
+      ],
+      "answer": 0
+    }
+  ],
+  "exA": [
+    [
+      "Nejdříve nakrájím ___ (malá cibule).",
+      "malou cibuli"
+    ],
+    [
+      "Potom oloupu ___ (čerstvá mrkev - pl., 2).",
+      "dvě čerstvé mrkve"
+    ],
+    [
+      "Na koláč nastrouhám ___ (červené jablko - pl.).",
+      "červená jablka"
+    ],
+    [
+      "Do hrnce přidám ___ (suchá rýže).",
+      "suchou rýži"
+    ],
+    [
+      "Dobře promíchám ___ (hustá omáčka).",
+      "hustou omáčku"
+    ],
+    [
+      "Krátce povařím ___ (zelenina).",
+      "zeleninu"
+    ],
+    [
+      "Pod pokličkou dusíme ___ (kvalitní hovězí maso).",
+      "kvalitní hovězí maso"
+    ],
+    [
+      "Čtyřicet minut peču ___ (jablečný dort).",
+      "jablečný dort"
+    ],
+    [
+      "Na pánvi smažím ___ (červená cibule).",
+      "červenou cibuli"
+    ],
+    [
+      "Nakonec dochutím ___ (hotové jídlo).",
+      "hotové jídlo"
+    ],
+    [
+      "Polévku lehce osolím a přidám ___ (čerstvá petržel).",
+      "čerstvou petržel"
+    ],
+    [
+      "Do omáčky přidám ___ (mletý pepř).",
+      "mletý pepř"
+    ],
+    [
+      "Přikryji ___ (velký hrnec).",
+      "velký hrnec"
+    ],
+    [
+      "Před pečením předehřeji ___ (elektrická trouba).",
+      "elektrickou troubu"
+    ],
+    [
+      "Do směsi přidám ___ (čerstvá zelenina).",
+      "čerstvou zeleninu"
+    ],
+    [
+      "Na talíř položím ___ (pečené kuře).",
+      "pečené kuře"
+    ],
+    [
+      "Do omáčky prolisuji ___ (čerstvý česnek).",
+      "čerstvý česnek"
+    ],
+    [
+      "K večeři připravím ___ (malá cibule - 1).",
+      "jednu malou cibuli"
+    ],
+    [
+      "Do salátu nakrájím ___ (čerstvá okurka - pl., 2).",
+      "dvě čerstvé okurky"
+    ],
+    [
+      "Na plech dám ___ (nová brambora - pl., 4).",
+      "čtyři nové brambory"
+    ],
+    [
+      "Do těsta přidám ___ (čerstvé vejce - pl., 2).",
+      "dvě čerstvá vejce"
+    ],
+    [
+      "Na pánvi rozehřeji ___ (slunečnicový olej).",
+      "slunečnicový olej"
+    ],
+    [
+      "K hotovému jídlu přidám čerstvou mrkev a nakrájím ___ (ona, 4. pád).",
+      "ji"
+    ],
+    [
+      "Podle chuti přidám ___ (mletý pepř).",
+      "mletý pepř"
+    ],
+    [
+      "Před podáváním připravím ___ (malá porce - pl.).",
+      "malé porce"
+    ]
+  ],
+  "exB": [
+    {
+      "start": "Nakrájím cibuli.",
+      "changes": [
+        "Doplň množství: jednu cibuli.",
+        "Popiš cibuli jako malou.",
+        "Doplň místo: na prkénku.",
+        "Uveď pořadí: nejdřív.",
+        "Přidej větu s „kterou“: potom ji osmahneš na oleji."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Nejdřív na prkénku nakrájím jednu malou cibuli, kterou potom osmahnu na oleji."
+    },
+    {
+      "start": "Oloupu mrkev.",
+      "changes": [
+        "Změň množství na dvě mrkve.",
+        "Popiš je jako čerstvé.",
+        "Uveď čas: před vařením.",
+        "Přidej větu s „které“.",
+        "Řekni, že mrkve nakrájíš do polévky."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Před vařením oloupu dvě čerstvé mrkve, které nakrájím do polévky."
+    },
+    {
+      "start": "Přidám sýr.",
+      "changes": [
+        "Popiš sýr jako nastrouhaný.",
+        "Doplň, kam ho přidáš: do rizota.",
+        "Popiš rizoto jako hotové.",
+        "Uveď pořadí: nakonec.",
+        "Vysvětli pomocí „protože“, že sýr dodá rizotu výraznou chuť."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Nakonec do hotového rizota přidám nastrouhaný sýr, protože mu dodá výraznou chuť."
+    },
+    {
+      "start": "Připravím zeleninu.",
+      "changes": [
+        "Popiš zeleninu jako čerstvou.",
+        "Uveď pořadí: na začátku.",
+        "Řekni, že zelenina je na rizoto.",
+        "Přidej, že ji umyješ.",
+        "Doplň, že ji umyješ důkladně."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Na začátku připravím čerstvou zeleninu na rizoto a důkladně ji umyji."
+    },
+    {
+      "start": "Do hrnce dám rýži.",
+      "changes": [
+        "Popiš hrnec jako velký.",
+        "Změň sloveso „dám“ na „nasypu“.",
+        "Doplň pořadí: nejdřív.",
+        "Přidej, že přidáš zeleninový vývar.",
+        "Popiš vývar jako teplý."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Do velkého hrnce nejdřív nasypu rýži a přidám teplý zeleninový vývar."
+    },
+    {
+      "start": "Peču koláč.",
+      "changes": [
+        "Popiš koláč jako jablečný.",
+        "Přidej, že je domácí.",
+        "Uveď čas: v neděli.",
+        "Řekni, pro koho ho pečeš: pro rodinu.",
+        "Vysvětli pomocí „protože“, že všem chutná."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "V neděli peču domácí jablečný koláč pro rodinu, protože všem chutná."
+    },
+    {
+      "start": "Dochutím polévku.",
+      "changes": [
+        "Popiš polévku jako zeleninovou.",
+        "Přidej, že je teplá.",
+        "Uveď pořadí: nakonec.",
+        "Řekni, že ji dochutíš solí a pepřem.",
+        "Vysvětli pomocí „aby“, že nemá být příliš nevýrazná."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Nakonec dochutím teplou zeleninovou polévku solí a pepřem, aby nebyla příliš nevýrazná."
+    },
+    {
+      "start": "Přidám vejce.",
+      "changes": [
+        "Změň množství na dvě vejce.",
+        "Popiš vejce jako čerstvá.",
+        "Řekni, kam je přidáš: do těsta.",
+        "Doplň, že je přidáš postupně.",
+        "Přidej, že potom směs dobře promícháš."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Do těsta postupně přidám dvě čerstvá vejce a potom směs dobře promíchám."
+    },
+    {
+      "start": "Na pánvi smažím cibuli.",
+      "changes": [
+        "Popiš pánev jako velkou.",
+        "Popiš cibuli jako nakrájenou.",
+        "Přidej, že smažíš také česnek.",
+        "Řekni, že smažíš pomalu.",
+        "Přidej větu s „dokud“: cibule změkne."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Na velké pánvi pomalu smažím nakrájenou cibuli a česnek, dokud cibule nezměkne."
+    },
+    {
+      "start": "Připravím porci.",
+      "changes": [
+        "Změň množství na tři porce.",
+        "Popiš porce jako malé.",
+        "Řekni, že jde o porce rizota.",
+        "Uveď pořadí: nakonec.",
+        "Přidej větu s „které“: podáváš je s čerstvým salátem."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Nakonec připravím tři malé porce rizota, které podávám s čerstvým salátem."
+    }
+  ],
+  "practice": {
+    "title": "Receptář: ingredience a postup",
+    "instructions": "Použij editor k seřazení ingrediencí a krátkých kroků přípravy. Nahlas si přečti svůj postup a zkontroluj předměty ve 4. pádě.",
+    "sections": [
+      {
+        "title": "Spojovací výrazy – postup a čas",
+        "items": [
+          "Nejdříve, napřed",
+          "Potom, pak, poté",
+          "Následně, nato",
+          "Mezitím, během toho",
+          "Nakonec, na závěr"
+        ]
+      },
+      {
+        "title": "Přidávání a vysvětlení",
+        "items": [
+          "A, také, i, kromě toho",
+          "Navíc, dokonce",
+          "Nejen … ale i …",
+          "Protože, jelikož, poněvadž",
+          "Neboť, vzhledem k tomu, že",
+          "Díky tomu, proto"
+        ]
+      },
+      {
+        "title": "Podmínka a kontrast",
+        "items": [
+          "Jestli, pokud, když",
+          "V případě, že",
+          "Za předpokladu, že",
+          "Ale, avšak, však",
+          "Zatímco, kdežto",
+          "I když, přestože"
+        ]
+      },
+      {
+        "title": "Cíl a příklady",
+        "items": [
+          "Aby, proto, kvůli tomu",
+          "Za účelem, pro to",
+          "Například, třeba",
+          "Jako, stejně jako"
+        ]
+      },
+      {
+        "title": "Vzorové věty",
+        "items": [
+          "Nejdříve nakrájím cibuli, potom přidám maso.",
+          "Mezitím si připravím omáčku, nakonec všechno smíchám dohromady.",
+          "Používám rajčata, protože dodají jídlu lepší chuť.",
+          "Můžete přidat smetanu, pokud chcete jemnější omáčku.",
+          "Mám rád/a ostrá jídla, ale moje sestra je nemá ráda."
+        ]
+      }
+    ],
+    "phrases": [
+      "Nakrájím zeleninu.",
+      "Přidám koření.",
+      "Osolím jídlo.",
+      "Všechno promíchám dohromady.",
+      "Ingredience přidávám postupně.",
+      "Dochutím jídlo podle chuti."
+    ]
+  },
+  "homework": {
+    "title": "Postup přípravy mého oblíbeného jídla",
+    "prompt": "Napiš souvislý text ve formě receptu v rozsahu přibližně 120–150 slov. Popiš krok za krokem, jak připravuješ své oblíbené jídlo. Použij slovesa jako sníst, napít se, připravit, krájet a míchat; správně doplň 4. pád u surovin a ingrediencí a použij spojovací výrazy. Můžeš si vybrat jídlo, které dobře znáš.",
+    "outline": [
+      "Úvod: jaké jídlo připravuješ a proč.",
+      "Ingredience: vyjmenuj suroviny ve 4. pádě.",
+      "Postup přípravy: seřaď kroky pomocí spojek.",
+      "Závěr: popiš výsledek nebo způsob podávání."
+    ],
+    "phrases": [
+      "Nejdříve, potom, pak, poté, následně, nakonec",
+      "Mezitím, během toho, současně",
+      "Podle chuti, pokud chceš, aby…",
+      "Nejdříve nakrájím cibuli, potom přidám maso.",
+      "Můžete přidat smetanu, pokud chcete jemnější omáčku."
+    ],
+    "links": [
+      {
+        "label": "Ukázkový recept: Svíčková na smetaně – Toprecepty",
+        "url": "https://www.toprecepty.cz/recept/2856-svickova-na-smetane/"
+      }
+    ],
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem.",
+    "wordCount": "120–150"
+  },
+  "exBInstructions": "V každém úkolu postupně proveď všech pět změn. Napiš jen výslednou větu – musí obsahovat všechny změny. Tlačítko Zkontrolovat porovná větu s uloženými odpověďmi; jiná správná formulace je také možná."
+};
+</script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "foodLessonApp", window.B1_LESSON_REVIEW);</script>
 </body>
 </html>

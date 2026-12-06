@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 5 – Dialog v restauraci</title>
-  <script>window.B1_LESSON = { topic: "Stravování", number: 5, title: "Dialog v restauraci", icon: "fa-comments", notesKey: "czechB1.food.lesson5.notes", homeworkKey: "b1:food:5:homework", tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Stravování", number: 5, title: "Dialog v restauraci", icon: "fa-comments", notesKey: "czechB1.food.lesson5.notes", homeworkKey: "b1:food:5:homework", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -14,7 +15,548 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
   <script>B1Lesson.mount();</script>
   <main id="foodLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
-  <script src="b1-stravovani-data.js"></script>
-  <script>B1Lesson.mountStructured(window.B1_STRAVOVANI_DATA[window.B1_LESSON.number], "foodLessonApp");</script>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Dialog v restauraci",
+  "grammarTitle": "Stručně ke gramatice: 4. pád (akuzativ)",
+  "grammarOverviewPending": true,
+  "modelTitle": "Modelový dialog: Host a obsluha",
+  "grammar": "Čtvrtý pád používáme pro přímý předmět po slovesech jako dát si, objednat si, přinést, doporučit nebo obsahovat: dám si polévku, objednám si kávu, doporučuji guláš. Skloňujeme také přídavná jména (malou porci, grilovaného lososa) a zájmena (přinesete mi ho?). U číslovek vybíráme správný rod a číslo (jeden nápoj, dvě limonády). Výrazy platit kartou, hotově, dohromady nebo zvlášť nejsou příklady 4. pádu; označuj jen skutečné předměty ve 4. pádě.",
+  "categories": [
+    {
+      "id": "food",
+      "label": "Restaurace a jídlo"
+    },
+    {
+      "id": "drink",
+      "label": "Placení"
+    },
+    {
+      "id": "phrase",
+      "label": "Komunikace"
+    }
+  ],
+  "vocab": [
+    [
+      "rezervace",
+      "podstatné jméno (ž)",
+      "reservation",
+      "rezervaci",
+      "Na večer si uděláme rezervaci.",
+      "phrase"
+    ],
+    [
+      "obsazenost",
+      "podstatné jméno (ž)",
+      "occupancy",
+      "obsazenost",
+      "Obsluha zkontroluje obsazenost restaurace.",
+      "phrase"
+    ],
+    [
+      "objednávka",
+      "podstatné jméno (ž)",
+      "order",
+      "objednávku",
+      "Číšník zapíše naši objednávku.",
+      "phrase"
+    ],
+    [
+      "volný stůl",
+      "podstatné jméno (m)",
+      "available table",
+      "volný stůl",
+      "Na večer si rezervujeme volný stůl.",
+      "phrase"
+    ],
+    [
+      "rezervovat",
+      "sloveso",
+      "to reserve",
+      "rezervovat",
+      "Chci rezervovat stůl pro čtyři osoby.",
+      "phrase"
+    ],
+    [
+      "účtenka",
+      "podstatné jméno (ž)",
+      "receipt",
+      "účtenku",
+      "Po zaplacení si vezmu účtenku.",
+      "phrase"
+    ],
+    [
+      "účet",
+      "podstatné jméno (m)",
+      "bill",
+      "účet",
+      "Na konci požádáme o účet.",
+      "phrase"
+    ],
+    [
+      "bezkontaktní platba",
+      "podstatné jméno (ž)",
+      "contactless payment",
+      "bezkontaktní platbu",
+      "Restaurace přijímá bezkontaktní platbu.",
+      "drink"
+    ],
+    [
+      "platební terminál",
+      "podstatné jméno (m)",
+      "card payment terminal",
+      "platební terminál",
+      "Obsluha přinese platební terminál.",
+      "drink"
+    ],
+    [
+      "ubrousek",
+      "podstatné jméno (m)",
+      "napkin",
+      "ubrousek",
+      "Položím si ubrousek na klín.",
+      "phrase"
+    ],
+    [
+      "bezlepková varianta",
+      "podstatné jméno (ž)",
+      "gluten-free option",
+      "bezlepkovou variantu",
+      "Můžete mi nabídnout bezlepkovou variantu?",
+      "food"
+    ],
+    [
+      "potravinová nesnášenlivost",
+      "podstatné jméno (ž)",
+      "food intolerance",
+      "potravinovou nesnášenlivost",
+      "Před objednáním uvedu potravinovou nesnášenlivost.",
+      "phrase"
+    ],
+    [
+      "přísada",
+      "podstatné jméno (ž)",
+      "ingredient",
+      "přísadu",
+      "Neznámou přísadu si ověřím u obsluhy.",
+      "food"
+    ],
+    [
+      "složení",
+      "podstatné jméno (stř)",
+      "ingredients / composition",
+      "složení",
+      "Chci znát složení tohoto jídla.",
+      "food"
+    ],
+    [
+      "potravinová alergie",
+      "podstatné jméno (ž)",
+      "food allergy",
+      "potravinovou alergii",
+      "Nahlásím potravinovou alergii.",
+      "phrase"
+    ],
+    [
+      "reklamace",
+      "podstatné jméno (ž)",
+      "complaint about a faulty service or product",
+      "reklamaci",
+      "Host podá reklamaci kvůli chybě na účtu.",
+      "phrase"
+    ],
+    [
+      "zabalit s sebou",
+      "slovesné spojení",
+      "to pack to take away",
+      "zabalit s sebou",
+      "Můžete mi zabalit zbytek jídla s sebou?",
+      "phrase"
+    ],
+    [
+      "vrátit jídlo",
+      "slovesné spojení",
+      "to send food back",
+      "vrátit jídlo",
+      "Studené jídlo mohu vrátit obsluze.",
+      "phrase"
+    ],
+    [
+      "doplatek",
+      "podstatné jméno (m)",
+      "additional charge",
+      "doplatek",
+      "Za přílohu zaplatím doplatek.",
+      "drink"
+    ],
+    [
+      "obsazený",
+      "přídavné jméno",
+      "occupied / taken",
+      "obsazený / obsazenou",
+      "Vidím obsazený stůl.",
+      "phrase"
+    ],
+    [
+      "pohostit",
+      "sloveso",
+      "to treat someone to food or drink",
+      "pohostit",
+      "Dnes chci pohostit kamarádku.",
+      "phrase"
+    ]
+  ],
+  "model": "Host: Dobrý den, můžeme dostat **jídelní lístek** a **nápojový lístek**? Číšník: Jistě, hned vám je přinesu. Dnes doporučuji **grilovaného lososa s pečenou zeleninou**. Host: Děkuji, lososa nejím. Máte také **bezmasou variantu**? Číšník: Nabízíme **zeleninovou polévku** a **smažený sýr s bramborovou kaší**. Host: Dám si **zeleninovou polévku** a potom **smažený sýr**. Obsahuje polévka smetanu nebo jiné mléčné výrobky? Číšník: Ano, polévka obsahuje smetanu, ale mohu vám přinést **jinou polévku**. Host: To by bylo skvělé. Přineste nám také **dvě minerální vody** a **malý zeleninový salát**. Číšník: Přejete si ještě **čokoládový dezert** nebo **silnou kávu**? Host: Zatím ne. Kolik stojí hlavní jídlo? Číšník: Sýr stojí 189 korun a polévka 45 korun. Host: Prosím **celý účet**. Zaplatíme zvlášť, kartou. Číšník: Tady je účet. Host: Tady máte **malé spropitné**. Děkujeme a na shledanou. Host: Mohu dostat **sklenici vody**? Číšník: Samozřejmě, hned vám přinesu **studenou vodu**. Host: Děkuji. A mohl byste mi zabalit **zbytek** jídla s sebou? Číšník: Jistě, přinesu vám **krabičku**. Host: Ještě prosím **účtenku**, rád/a bych zkontroloval/a **celkovou cenu**. Číšník: Tady je. Host: Všechno bylo výborné, zvlášť polévka. Určitě navštívíme **vaši restauraci** znovu.",
+  "marked": [
+    "jídelní lístek",
+    "nápojový lístek",
+    "~vám je přinesu",
+    "grilovaného lososa",
+    "lososa",
+    "bezmasou variantu",
+    "zeleninovou polévku",
+    "smažený sýr",
+    "smetanu",
+    "jiné mléčné výrobky",
+    "jinou polévku",
+    "dvě minerální vody",
+    "malý zeleninový salát",
+    "čokoládový dezert",
+    "silnou kávu",
+    "celý účet",
+    "malé spropitné",
+    "sklenici",
+    "studenou vodu",
+    "zbytek",
+    "krabičku",
+    "účtenku",
+    "celkovou cenu",
+    "vaši restauraci"
+  ],
+  "quiz": [
+    {
+      "question": "Co číšník doporučuje?",
+      "options": [
+        "Grilovaného lososa.",
+        "Pečené kuře.",
+        "Zeleninovou polévku.",
+        "Jablečný závin."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Na co se host ptá u polévky?",
+      "options": [
+        "Zda obsahuje smetanu.",
+        "Kolik stojí.",
+        "Zda je pálivá.",
+        "Kdo ji připravil."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Jak chce host zaplatit?",
+      "options": [
+        "Zvlášť.",
+        "Dohromady.",
+        "Hotově.",
+        "Kartou."
+      ],
+      "answer": 0
+    }
+  ],
+  "exA": [
+    [
+      "Na večer si uděláme ___ (včasná rezervace).",
+      "včasnou rezervaci"
+    ],
+    [
+      "Prosím o ___ (stůl pro dva).",
+      "stůl pro dva"
+    ],
+    [
+      "Číšník zapíše ___ (důležitá objednávka).",
+      "důležitou objednávku"
+    ],
+    [
+      "Na večer si rezervujeme ___ (volný stůl).",
+      "volný stůl"
+    ],
+    [
+      "Obsluha přinese ___ (platební terminál).",
+      "platební terminál"
+    ],
+    [
+      "Vezmu si účtenku a uložím ___ do peněženky (ona, 4. pád).",
+      "ji"
+    ],
+    [
+      "Na konci požádáme o ___ (podrobný účet).",
+      "podrobný účet"
+    ],
+    [
+      "Necháme ___ (malé spropitné).",
+      "malé spropitné"
+    ],
+    [
+      "Poprosím o ___ (čistý příbor).",
+      "čistý příbor"
+    ],
+    [
+      "Položím ___ (bílý ubrousek) na stůl.",
+      "bílý ubrousek"
+    ],
+    [
+      "Můžete mi nabídnout ___ (bezlepková varianta)?",
+      "bezlepkovou variantu"
+    ],
+    [
+      "Restaurace přijímá ___ (bezkontaktní platba).",
+      "bezkontaktní platbu"
+    ],
+    [
+      "Host upozorní na ___ (neznámá přísada).",
+      "neznámou přísadu"
+    ],
+    [
+      "Chci znát ___ (úplné složení) tohoto jídla.",
+      "úplné složení"
+    ],
+    [
+      "Před objednávkou nahlásím ___ (potravinová alergie).",
+      "potravinovou alergii"
+    ],
+    [
+      "Před objednáním uvedu ___ (potravinová nesnášenlivost).",
+      "potravinovou nesnášenlivost"
+    ],
+    [
+      "Host podá ___ (reklamace) kvůli chybě na účtu.",
+      "reklamaci"
+    ],
+    [
+      "Dám si ještě ___ (silná káva - pl., 2).",
+      "dvě silné kávy"
+    ],
+    [
+      "Zaplatím ___ (celý účet) kartou.",
+      "celý účet"
+    ],
+    [
+      "Objednáme ___ (minerální voda - pl., 2).",
+      "dvě minerální vody"
+    ],
+    [
+      "Děti si dají ___ (malá porce hranolků - pl.).",
+      "malé porce hranolků"
+    ],
+    [
+      "Číšník nám doporučil ___ (grilovaný losos).",
+      "grilovaného lososa"
+    ],
+    [
+      "Host si objednal ___ (zeleninová polévka).",
+      "zeleninovou polévku"
+    ],
+    [
+      "Servírka přinese ___ (jiná omáčka).",
+      "jinou omáčku"
+    ],
+    [
+      "Na závěr si vybereme ___ (čokoládový dort).",
+      "čokoládový dort"
+    ]
+  ],
+  "exB": [
+    {
+      "start": "Dám si polévku.",
+      "changes": [
+        "Změň „dám si“ na „objednám si“.",
+        "Popiš polévku jako zeleninovou.",
+        "Přidej, že je teplá.",
+        "Doplň čas a příležitost: dnes k obědu.",
+        "Vysvětli pomocí „protože“, že máš chuť na něco lehkého."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Dnes si k obědu objednám teplou zeleninovou polévku, protože mám chuť na něco lehkého."
+    },
+    {
+      "start": "Objednám si lososa.",
+      "changes": [
+        "Popiš lososa jako grilovaného.",
+        "Doplň přílohu: s pečenou zeleninou.",
+        "Řekni, že jde o večeři.",
+        "Připoj důvod pomocí „protože“.",
+        "Řekni, že máš rád/a ryby."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "K večeři si objednám grilovaného lososa s pečenou zeleninou, protože mám rád{{|a}} ryby."
+    },
+    {
+      "start": "Přinesete omáčku?",
+      "changes": [
+        "Popiš omáčku jako jinou.",
+        "Doplň, že ji chcete bez smetany.",
+        "Řekni, komu ji mají přinést: mně.",
+        "Přidej zdvořilé „prosím“.",
+        "Vysvětli pomocí „protože“, že máš alergii na mléko."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Přinesete mi prosím jinou omáčku bez smetany, protože mám alergii na mléko?"
+    },
+    {
+      "start": "Dám si kuře.",
+      "changes": [
+        "Popiš kuře jako pečené.",
+        "Doplň přílohu: s bramborami.",
+        "Řekni, že jde o oběd.",
+        "Přidej větu s „které“.",
+        "Řekni, že ti jídlo doporučil číšník."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "K obědu si dám pečené kuře s bramborami, které mi doporučil číšník."
+    },
+    {
+      "start": "Přinesete lístek?",
+      "changes": [
+        "Upřesni druh lístku: jídelní.",
+        "Doplň, komu ho mají přinést: nám.",
+        "Přidej zdvořilé „prosím“.",
+        "Připoj účel pomocí „aby“.",
+        "Řekni, že si chcete vybrat hlavní jídlo."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Přinesete nám prosím jídelní lístek, abychom si mohli vybrat hlavní jídlo?"
+    },
+    {
+      "start": "Objednám si vodu.",
+      "changes": [
+        "Změň množství na dvě vody.",
+        "Popiš vody jako minerální.",
+        "Řekni, že jsou ke společnému obědu.",
+        "Přidej větu s „které“: mají je přinést.",
+        "Zdvořile požádej, aby byly bez ledu."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Ke společnému obědu objednám dvě minerální vody, které prosím přineste bez ledu."
+    },
+    {
+      "start": "Chci znát složení.",
+      "changes": [
+        "Popiš složení jako úplné.",
+        "Upřesni, že jde o složení jídla.",
+        "Změň přání na zdvořilé „chtěl/a bych“.",
+        "Doplň čas: před objednáním.",
+        "Vysvětli pomocí „protože“, že máš potravinovou alergii."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Před objednáním bych chtěl{{|a}} znát úplné složení jídla, protože mám potravinovou alergii."
+    },
+    {
+      "start": "Host nahlásí alergii.",
+      "changes": [
+        "Popiš alergii jako potravinovou.",
+        "Doplň, komu ji host nahlásí: obsluze.",
+        "Uveď čas: před objednáním.",
+        "Přidej účel pomocí „aby“.",
+        "Řekni, že obsluha může doporučit vhodné jídlo."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Před objednáním host nahlásí obsluze potravinovou alergii, aby mu mohla doporučit vhodné jídlo."
+    },
+    {
+      "start": "Požádám servírku.",
+      "changes": [
+        "Popiš servírku jako milou.",
+        "Doplň, o co požádáš: o celý účet.",
+        "Uveď čas: po večeři.",
+        "Připoj důvod pomocí „protože“.",
+        "Řekni, že chcete zaplatit kartou."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Po večeři požádám milou servírku o celý účet, protože chceme zaplatit kartou."
+    },
+    {
+      "start": "Necháme spropitné.",
+      "changes": [
+        "Popiš spropitné jako malé.",
+        "Doplň, komu ho necháte: obsluze.",
+        "Uveď čas: po večeři.",
+        "Popiš večeři jako dobrou.",
+        "Vysvětli pomocí „protože“, že jste byli spokojeni."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Po dobré večeři necháme obsluze malé spropitné, protože jsme byli spokojeni."
+    }
+  ],
+  "practice": {
+    "title": "Aktivita 5: Dialog v restauraci",
+    "instructions": "Ve dvojici si zahrajte scénku hosta a číšníka nebo servírky. Jeden student je host, druhý obsluha; potom si role vyměňte. Editor můžete využít k přípravě a zaznamenání vlastních replik.",
+    "sections": [
+      {
+        "title": "Úkol obsluhy",
+        "items": [
+          "Přines jídelní lístek, nabídni jídlo a pití a doporuč specialitu dne.",
+          "Zeptej se, zda si host přeje dezert nebo kávu.",
+          "Na závěr přines účet."
+        ]
+      },
+      {
+        "title": "Úkol hosta",
+        "items": [
+          "Objednej předkrm, polévku, hlavní chod, přílohu, dezert a nápoj.",
+          "Zeptej se na doporučení, složení jídla a cenu.",
+          "Rozhodni se, zda zaplatíš dohromady nebo zvlášť, hotově nebo kartou."
+        ]
+      },
+      {
+        "title": "Struktura dialogu",
+        "items": [
+          "Přivítání; jídelní a nápojový lístek; objednávka předkrmu nebo polévky; hlavní jídlo a příloha; dezert a nápoj; placení."
+        ]
+      }
+    ],
+    "phrases": [
+      "Mám hlad a žízeň.",
+      "Dám si… / Objednám si…",
+      "Prosím, doporučte mi hlavní jídlo.",
+      "Přinesete mi ještě jeden nápoj?",
+      "Co si dáte k pití?",
+      "Doporučuji vám guláš s houskovým knedlíkem.",
+      "Přejete si polévku nebo předkrm?",
+      "Chcete k tomu i přílohu?",
+      "Přejete si zaplatit dohromady, nebo zvlášť?"
+    ]
+  },
+  "homework": {
+    "title": "Dialog mezi hostem a obsluhou",
+    "prompt": "Napiš krátký dialog mezi hostem a číšníkem nebo číšnicí. Použij slovní zásobu a fráze z lekce. V dialogu se musí objevit přivítání a žádost o jídelní lístek, doporučení jídla a reakce hosta, objednávka pití, předkrmu, polévky a hlavního jídla, otázka na složení a výběr masové nebo vegetariánské varianty, dotaz na dezert, cena, placení hotově nebo kartou a dohromady nebo zvlášť, spropitné a rozloučení.",
+    "outline": [
+      "Přivítání a jídelní lístek",
+      "Doporučení a objednávka",
+      "Otázky na složení a cenu",
+      "Dezert a placení",
+      "Rozloučení"
+    ],
+    "phrases": [
+      "Dobrý den, co si dáte?",
+      "Můžete mi něco doporučit?",
+      "Dám si… / Objednám si…",
+      "Máte něco jiného?",
+      "Co to obsahuje?",
+      "Jaké máte příchutě?",
+      "Kolik to bude stát?",
+      "Můžu zaplatit kartou?",
+      "Účet, prosím.",
+      "Nechte to na…",
+      "Děkuji, na shledanou."
+    ],
+    "wordCount": "12–16 replik"
+  },
+  "exBInstructions": "V každém úkolu postupně proveď všech pět změn. Napiš jen výslednou větu – musí obsahovat všechny změny. Tlačítko Zkontrolovat porovná větu s uloženými odpověďmi; jiná správná formulace je také možná."
+};
+</script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "foodLessonApp", window.B1_LESSON_REVIEW);</script>
 </body>
 </html>

@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 4 – Zdravé vs. nezdravé jídlo</title>
-  <script>window.B1_LESSON = { topic: "Stravování", number: 4, title: "Zdravé vs. nezdravé jídlo", icon: "fa-heart-pulse", notesKey: "czechB1.food.lesson4.notes", homeworkKey: "b1:food:4:homework", tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Stravování", number: 4, title: "Zdravé vs. nezdravé jídlo", icon: "fa-heart-pulse", notesKey: "czechB1.food.lesson4.notes", homeworkKey: "b1:food:4:homework", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -14,7 +15,529 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
   <script>B1Lesson.mount();</script>
   <main id="foodLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
-  <script src="b1-stravovani-data.js"></script>
-  <script>B1Lesson.mountStructured(window.B1_STRAVOVANI_DATA[window.B1_LESSON.number], "foodLessonApp");</script>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Zdravé vs. nezdravé jídlo",
+  "grammarTitle": "Stručně ke gramatice: 4. pád (akuzativ)",
+  "grammarOverviewPending": true,
+  "modelTitle": "Modelový text: Jak jím během týdne",
+  "grammar": "Čtvrtý pád odpovídá na otázky koho, co? Po slovesech jíst, kupovat, obsahovat nebo omezit používáme přímý předmět: jím ovoce, kupuji zdravé potraviny, omezuji sladké nápoje. Přídavná jména se shodují s podstatným jménem (čerstvou zeleninu, smažená jídla) a zájmena mají vlastní tvary (mám je rád/a, kupuji ji). Číslovky se shodují podle rodu a čísla: jednu porci, dva jogurty, dvě jablka. Po pěti a více bývá počítané jméno obvykle v 2. pádě (pět jablek); celý výraz však může být předmětem ve 4. pádě.",
+  "categories": [
+    {
+      "id": "food",
+      "label": "Výživa a jídlo"
+    },
+    {
+      "id": "drink",
+      "label": "Nápoje"
+    },
+    {
+      "id": "phrase",
+      "label": "Pojmy"
+    }
+  ],
+  "vocab": [
+    [
+      "výživová hodnota",
+      "podstatné jméno (ž)",
+      "nutritional value",
+      "výživovou hodnotu",
+      "Při nákupu sleduji výživovou hodnotu.",
+      "phrase"
+    ],
+    [
+      "živina",
+      "podstatné jméno (ž)",
+      "nutrient",
+      "živinu",
+      "Tělo potřebuje každou důležitou živinu.",
+      "phrase"
+    ],
+    [
+      "vláknina",
+      "podstatné jméno (ž)",
+      "fibre",
+      "vlákninu",
+      "Luštěniny obsahují vlákninu.",
+      "food"
+    ],
+    [
+      "bílkovina",
+      "podstatné jméno (ž)",
+      "protein",
+      "bílkovinu",
+      "Luštěniny obsahují rostlinné bílkoviny.",
+      "food"
+    ],
+    [
+      "vitamin",
+      "podstatné jméno (m)",
+      "vitamin",
+      "vitamin",
+      "Citrusové plody obsahují vitamin C.",
+      "food"
+    ],
+    [
+      "minerál",
+      "podstatné jméno (m)",
+      "mineral",
+      "minerál",
+      "Vyvážená strava dodává tělu minerály.",
+      "food"
+    ],
+    [
+      "obsah cukru",
+      "podstatné jméno (m)",
+      "sugar content",
+      "obsah cukru",
+      "Na obalu kontroluji obsah cukru.",
+      "phrase"
+    ],
+    [
+      "tuk",
+      "podstatné jméno (m)",
+      "fat",
+      "tuk",
+      "Při vaření omezuji tuk.",
+      "food"
+    ],
+    [
+      "etiketa",
+      "podstatné jméno (ž)",
+      "food label",
+      "etiketu",
+      "Před nákupem si přečtu etiketu.",
+      "phrase"
+    ],
+    [
+      "smažené jídlo",
+      "podstatné jméno (stř)",
+      "fried food",
+      "smažené jídlo",
+      "Smažené jídlo jím jen občas.",
+      "food"
+    ],
+    [
+      "luštěnina",
+      "podstatné jméno (ž)",
+      "pulse / legume",
+      "luštěninu",
+      "Do salátu přidám vařenou luštěninu.",
+      "food"
+    ],
+    [
+      "syrová strava",
+      "podstatné jméno (ž)",
+      "raw food diet",
+      "syrovou stravu",
+      "Někteří lidé vyzkoušejí syrovou stravu.",
+      "food"
+    ],
+    [
+      "průmyslově zpracovaná potravina",
+      "podstatné jméno (ž)",
+      "industrially processed food",
+      "průmyslově zpracovanou potravinu",
+      "Někdy koupím průmyslově zpracovanou potravinu.",
+      "food"
+    ],
+    [
+      "energetický nápoj",
+      "podstatné jméno (m)",
+      "energy drink",
+      "energetický nápoj",
+      "Večer nepiju energetický nápoj.",
+      "drink"
+    ],
+    [
+      "pravidelný jídelníček",
+      "podstatné jméno (m)",
+      "regular meal plan",
+      "pravidelný jídelníček",
+      "Sestavuji si pravidelný jídelníček.",
+      "phrase"
+    ],
+    [
+      "přejídání",
+      "podstatné jméno (stř)",
+      "overeating",
+      "přejídání",
+      "Snažím se omezit večerní přejídání.",
+      "phrase"
+    ],
+    [
+      "obezita",
+      "podstatné jméno (ž)",
+      "obesity",
+      "obezitu",
+      "Lékař léčí obezitu.",
+      "phrase"
+    ],
+    [
+      "prevence",
+      "podstatné jméno (ž)",
+      "prevention",
+      "prevenci",
+      "Škola podporuje prevenci nemocí.",
+      "phrase"
+    ],
+    [
+      "alergická reakce",
+      "podstatné jméno (ž)",
+      "allergic reaction",
+      "alergickou reakci",
+      "Lékař léčí alergickou reakci.",
+      "phrase"
+    ],
+    [
+      "vyvážený jídelníček",
+      "podstatné jméno (m)",
+      "balanced diet",
+      "vyvážený jídelníček",
+      "Každý týden plánuji vyvážený jídelníček.",
+      "phrase"
+    ],
+    [
+      "zdravotní riziko",
+      "podstatné jméno (stř)",
+      "health risk",
+      "zdravotní riziko",
+      "Nadměrná konzumace cukru může představovat zdravotní riziko.",
+      "phrase"
+    ]
+  ],
+  "model": "Během týdne jím **čerstvé ovoce** a **zeleninové saláty**, protože mi chutnají a snadno je připravím. K snídani si často dělám **ovesnou kaši** s **nakrájeným jablkem** nebo jogurtem. Do práce si beru **domácí sendvič** a **malou láhev vody**. K obědu si vybírám **bezmasé jídlo**, například **zeleninové rizoto** nebo **luštěninovou polévku**. Ta jídla obsahují **důležité živiny** a zasytí mě na dlouhou dobu. Snažím se omezovat **sladké nápoje** a **smažená jídla**, i když si někdy dám hranolky. Po sportu si koupím **bílý jogurt** a **čerstvý banán**. V obchodě čtu **etikety** a hledám **potraviny s vlákninou**. O víkendu si dopřeji **malý dezert**, ale vybírám si menší porci. Každý den piju dostatek vody a někdy si připravím **domácí limonádu**. Snažím se jíst pravidelně, ale svůj jídelníček příliš přísně neomezuji. Na obalu kontroluji **obsah cukru** a vybírám **potraviny** s menším množstvím soli. Někdy si připravím **domácí svačinu**, protože přesně vím, co obsahuje. Když mám chuť na sladké, rozdělím si **dezert** s kamarádkou. Není nutné zakazovat **všechna oblíbená jídla**, ale je dobré plánovat **vyvážený jídelníček** a pravidelně se hýbat.",
+  "marked": [
+    "čerstvé ovoce",
+    "zeleninové saláty",
+    "ovesnou kaši",
+    "domácí sendvič",
+    "malou láhev vody",
+    "bezmasé jídlo",
+    "zeleninové rizoto",
+    "luštěninovou polévku",
+    "důležité živiny",
+    "sladké nápoje",
+    "smažená jídla",
+    "hranolky",
+    "bílý jogurt",
+    "čerstvý banán",
+    "etikety",
+    "potraviny s vlákninou",
+    "malý dezert",
+    "menší porci",
+    "dostatek vody",
+    "domácí limonádu",
+    "obsah cukru",
+    "potraviny",
+    "domácí svačinu",
+    "dezert",
+    "všechna oblíbená jídla",
+    "vyvážený jídelníček"
+  ],
+  "quiz": [
+    {
+      "question": "Co si člověk často připravuje k snídani?",
+      "options": [
+        "Ovesnou kaši.",
+        "Smažená jídla.",
+        "Sladké nápoje.",
+        "Energetický nápoj."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co si člověk po sportu někdy dá?",
+      "options": [
+        "Bílý jogurt.",
+        "Smažená jídla.",
+        "Sladké nápoje.",
+        "Luštěninovou polévku."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co čte v obchodě?",
+      "options": [
+        "Etikety.",
+        "Recepty.",
+        "Jídelní lístek.",
+        "Noviny."
+      ],
+      "answer": 0
+    }
+  ],
+  "exA": [
+    [
+      "Každý den jím ___ (čerstvé ovoce).",
+      "čerstvé ovoce"
+    ],
+    [
+      "K večeři připravím ___ (zeleninový salát - pl.).",
+      "zeleninové saláty"
+    ],
+    [
+      "V troubě upeču ___ (barevná zelenina).",
+      "barevnou zeleninu"
+    ],
+    [
+      "Maminka uvaří ___ (luštěninová polévka).",
+      "luštěninovou polévku"
+    ],
+    [
+      "Snažím se omezovat ___ (sladký nápoj - pl.).",
+      "sladké nápoje"
+    ],
+    [
+      "Někteří lidé často jedí ___ (smažené jídlo - pl.).",
+      "smažená jídla"
+    ],
+    [
+      "Po tréninku si dám ___ (bílý jogurt).",
+      "bílý jogurt"
+    ],
+    [
+      "V obchodě hledám ___ (potravina s vlákninou - pl.).",
+      "potraviny s vlákninou"
+    ],
+    [
+      "O víkendu si dopřeji ___ (malý dezert).",
+      "malý dezert"
+    ],
+    [
+      "Při vaření používám ___ (kvalitní olej).",
+      "kvalitní olej"
+    ],
+    [
+      "Do kaše přidám ___ (čerstvá borůvka - pl.).",
+      "čerstvé borůvky"
+    ],
+    [
+      "Při nákupu sleduji ___ (výživová hodnota).",
+      "výživovou hodnotu"
+    ],
+    [
+      "Tělo potřebuje ___ (důležitá živina).",
+      "důležitou živinu"
+    ],
+    [
+      "Luštěniny obsahují ___ (rostlinná bílkovina).",
+      "rostlinnou bílkovinu"
+    ],
+    [
+      "Citrusové plody obsahují ___ (vitamin C).",
+      "vitamin C"
+    ],
+    [
+      "Vyvážená strava dodá tělu ___ (důležitý minerál - pl., 3).",
+      "tři důležité minerály"
+    ],
+    [
+      "Zdravé potraviny vybírám a kupuji ___ (ony, 4. pád).",
+      "je"
+    ],
+    [
+      "Při přípravě omáčky omezuji ___ (živočišný tuk).",
+      "živočišný tuk"
+    ],
+    [
+      "Do polévky přidám ___ (mořská sůl).",
+      "mořskou sůl"
+    ],
+    [
+      "Do salátu přidám ___ (vařená luštěnina).",
+      "vařenou luštěninu"
+    ],
+    [
+      "Někteří lidé vyzkoušejí ___ (syrová strava).",
+      "syrovou stravu"
+    ],
+    [
+      "Omezuji ___ (průmyslově zpracovaná potravina - pl.).",
+      "průmyslově zpracované potraviny"
+    ],
+    [
+      "Večer nepiju ___ (energetický nápoj).",
+      "energetický nápoj"
+    ],
+    [
+      "Snažím se omezit ___ (večerní přejídání).",
+      "večerní přejídání"
+    ],
+    [
+      "Lékař léčí ___ (alergická reakce).",
+      "alergickou reakci"
+    ]
+  ],
+  "exB": [
+    {
+      "start": "Jím ovoce.",
+      "changes": [
+        "Popiš ovoce jako čerstvé.",
+        "Doplň příležitost: ke snídani.",
+        "Řekni, že ho jíš často.",
+        "Připoj důvod pomocí „protože“: chutná ti.",
+        "Přidej, že ho snadno připravíš."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Ke snídani často jím čerstvé ovoce, protože mi chutná a snadno ho připravím."
+    },
+    {
+      "start": "Omezuji nápoje.",
+      "changes": [
+        "Popiš nápoje jako sladké.",
+        "Doplň čas: během týdne.",
+        "Řekni, že je omezuješ postupně.",
+        "Připoj důvod pomocí „protože“.",
+        "Řekni, že obsahují hodně cukru."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Během týdne postupně omezuji sladké nápoje, protože obsahují hodně cukru."
+    },
+    {
+      "start": "Připravím zeleninu.",
+      "changes": [
+        "Popiš zeleninu jako pečenou.",
+        "Doplň čas: dnes večer.",
+        "Řekni, že je k večeři.",
+        "Přidej větu s „kterou“.",
+        "Řekni, že budete večeři jíst společně."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Dnes večer připravím pečenou zeleninu k večeři, kterou budeme jíst společně."
+    },
+    {
+      "start": "Tělo potřebuje živiny.",
+      "changes": [
+        "Řekni, že jde o naše tělo.",
+        "Popiš živiny jako důležité.",
+        "Doplň, že pocházejí ze stravy.",
+        "Popiš stravu jako pestrou.",
+        "Přidej účel pomocí „aby“: tělo správně funguje."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Naše tělo potřebuje důležité živiny z pestré stravy, aby správně fungovalo."
+    },
+    {
+      "start": "Jím jídla.",
+      "changes": [
+        "Popiš jídla jako smažená.",
+        "Doplň čas: o víkendu.",
+        "Řekni, že je jíš občas.",
+        "Přidej protiklad pomocí „ale“.",
+        "Řekni, že během týdne vybíráš lehčí obědy."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "O víkendu občas jím smažená jídla, ale během týdne si vybírám lehčí obědy."
+    },
+    {
+      "start": "Dám si jogurt.",
+      "changes": [
+        "Popiš jogurt jako bílý.",
+        "Doplň čas: po sportu.",
+        "Přidej, že jogurt bude s banánem.",
+        "Popiš banán jako čerstvý.",
+        "Vysvětli pomocí „protože“, že máš hlad."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Po sportu si dám bílý jogurt s čerstvým banánem, protože mám hlad."
+    },
+    {
+      "start": "Čtu etikety.",
+      "changes": [
+        "Doplň, že etikety jsou na potravinách.",
+        "Uveď místo: v obchodě.",
+        "Řekni, že je čteš pečlivě.",
+        "Přidej účel pomocí „aby“: chceš vědět složení.",
+        "Upřesni, že tě zajímá množství cukru."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "V obchodě si pečlivě čtu etikety na potravinách, abych věděl{{|a}}, kolik obsahují cukru."
+    },
+    {
+      "start": "Kupujeme ovoce.",
+      "changes": [
+        "Místo obecného ovoce použij borůvky.",
+        "Popiš je jako čerstvé.",
+        "Doplň místo nákupu: na trhu.",
+        "Řekni, že jsou na domácí svačinu.",
+        "Vysvětli pomocí „protože“, že vám chutnají."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Na trhu kupujeme čerstvé borůvky na domácí svačinu, protože nám chutnají."
+    },
+    {
+      "start": "Připravím svačinu.",
+      "changes": [
+        "Popiš svačinu jako domácí.",
+        "Doplň, že je malá.",
+        "Uveď čas: ráno.",
+        "Řekni, že je do práce.",
+        "Vysvětli pomocí „aby“, že nechceš mít odpoledne hlad."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Ráno si do práce připravím malou domácí svačinu, abych neměl{{|a}} odpoledne hlad."
+    },
+    {
+      "start": "Plánujeme jídelníček.",
+      "changes": [
+        "Popiš jídelníček jako pestrý.",
+        "Uveď dobu: na celý týden.",
+        "Přidej větu s „který“.",
+        "Řekni, že obsahuje zeleninu.",
+        "Doplň, že obsahuje také luštěniny."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Na celý týden plánujeme pestrý jídelníček, který obsahuje zeleninu i luštěniny."
+    }
+  ],
+  "practice": {
+    "title": "Diskuze: Zdravé vs. nezdravé jídlo",
+    "instructions": "Ve dvojici diskutujte o jídle, jeho složení a vlastních návycích. Rozvíjejte odpovědi a použijte konkrétní příklady ve 4. pádě.",
+    "sections": [
+      {
+        "title": "Diskuzní otázky",
+        "items": [
+          "Jaká jídla máš rád/a?",
+          "Která jídla jsou podle tebe zdravá a co obsahují?",
+          "Která jídla lidé jedí, i když nejsou zdravá?",
+          "Proč lidé kupují nezdravá jídla?",
+          "Jaká zdravá jídla bys chtěl/a jíst častěji?",
+          "Co si myslíš o fast foodu – jsou lepší rychlá jídla, nebo domácí jídla?",
+          "Kdy si obvykle dáváme sladká jídla?"
+        ]
+      }
+    ],
+    "phrases": [
+      "Jím často ovoce a zeleninu.",
+      "Zdravá jídla obsahují vitamíny a minerály.",
+      "Nezdravá jídla chutnají dobře, ale obsahují hodně tuku a cukru.",
+      "Fast foody prodávají smažená jídla.",
+      "Do budoucna bych chtěl/a jíst více salátů a čerstvých jídel."
+    ]
+  },
+  "homework": {
+    "title": "Esej: Zdravé vs. nezdravé jídlo",
+    "prompt": "Napiš esej v rozsahu přibližně 150–180 slov. Porovnej zdravá a nezdravá jídla, jejich výhody a nevýhody a napiš, která jídla preferuješ. Přidej příklady ze svého života – co jíš nejčastěji, co si dáváš v restauraci nebo doma. Zaměř se také na 4. pád množného čísla.",
+    "outline": [
+      "Úvod: proč je důležité mluvit o jídle; která jídla považujeme za zdravá a nezdravá.",
+      "Stať: výhody a nevýhody zdravých i nezdravých jídel; vlastní příklady.",
+      "Závěr: shrnutí a návrh, co bys chtěl/a změnit ve svém stravování."
+    ],
+    "phrases": [
+      "Zdravá jídla jsou důležitá pro naše zdraví.",
+      "Nezdravá jídla jíme často, protože jsou rychlá a levná.",
+      "Zdravá jídla obsahují vitamíny a minerály.",
+      "Nezdravá jídla chutnají dobře, ale obsahují hodně tuku a cukru.",
+      "Myslím, že zdravá jídla jsou lepší, protože…",
+      "Nemůžeme jíst hranolky a hamburgery každý den."
+    ],
+    "wordCount": "150–180"
+  },
+  "exBInstructions": "V každém úkolu postupně proveď všech pět změn. Napiš jen výslednou větu – musí obsahovat všechny změny. Tlačítko Zkontrolovat porovná větu s uloženými odpověďmi; jiná správná formulace je také možná."
+};
+</script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "foodLessonApp", window.B1_LESSON_REVIEW);</script>
 </body>
 </html>

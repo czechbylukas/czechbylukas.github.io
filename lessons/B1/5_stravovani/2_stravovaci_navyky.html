@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 2 – Stravovací návyky</title>
-  <script>window.B1_LESSON = { topic: "Stravování", number: 2, title: "Stravovací návyky", icon: "fa-carrot", notesKey: "czechB1.food.lesson2.notes", homeworkKey: "b1:food:2:homework", tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Stravování", number: 2, title: "Stravovací návyky", icon: "fa-carrot", notesKey: "czechB1.food.lesson2.notes", homeworkKey: "b1:food:2:homework", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -14,7 +15,541 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
   <script>B1Lesson.mount();</script>
   <main id="foodLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
-  <script src="b1-stravovani-data.js"></script>
-  <script>B1Lesson.mountStructured(window.B1_STRAVOVANI_DATA[window.B1_LESSON.number], "foodLessonApp");</script>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Stravovací návyky",
+  "grammarTitle": "Stručně ke gramatice: 4. pád (akuzativ)",
+  "grammarOverviewPending": true,
+  "modelTitle": "Modelový text: Můj běžný den",
+  "grammar": "Čtvrtý pád odpovídá na otázky koho, co? Používáme ho po slovesech jako jíst, pít, snídat, objednat si nebo mít rád/a: jím zeleninu, piju vodu, mám rád/a českou kuchyni. U ženských jmen na -a bývá koncovka -u (zelenina → zeleninu), u mužských životných jmen se tvar často mění jako ve 2. pádě (kuchař → kuchaře, krocan → krocana) a u středních jmen tvar obvykle zůstává stejný (jím ovoce). Ve 4. pádě se shoduje také přídavné jméno a zájmeno (čerstvé ovoce, mám ho rád/a). Číslovky se řídí rodem; po číslovkách pět a více se počítané jméno obvykle pojí s 2. pádem.",
+  "categories": [
+    {
+      "id": "food",
+      "label": "Jídlo a návyky"
+    },
+    {
+      "id": "drink",
+      "label": "Nápoje"
+    },
+    {
+      "id": "phrase",
+      "label": "Výrazy a slovesa"
+    }
+  ],
+  "vocab": [
+    [
+      "stravovací návyk",
+      "podstatné jméno (m)",
+      "eating habit",
+      "stravovací návyk",
+      "Chci změnit jeden stravovací návyk.",
+      "phrase"
+    ],
+    [
+      "ovesná kaše",
+      "podstatné jméno (ž)",
+      "porridge / oatmeal",
+      "ovesnou kaši",
+      "Ve všední dny snídám ovesnou kaši.",
+      "food"
+    ],
+    [
+      "jídelníček",
+      "podstatné jméno (m)",
+      "meal plan / diet",
+      "jídelníček",
+      "Na týden si sestavím jídelníček.",
+      "phrase"
+    ],
+    [
+      "strava",
+      "podstatné jméno (ž)",
+      "diet / food intake",
+      "stravu",
+      "Snažím se mít pestrou stravu.",
+      "food"
+    ],
+    [
+      "zasytit",
+      "sloveso",
+      "to fill someone up",
+      "zasytit",
+      "Ovesná kaše mě zasytí na dlouhou dobu.",
+      "phrase"
+    ],
+    [
+      "porce",
+      "podstatné jméno (ž)",
+      "portion",
+      "porci",
+      "K obědu si dávám menší porci.",
+      "food"
+    ],
+    [
+      "omezovat",
+      "sloveso",
+      "to limit / cut down on",
+      "omezovat",
+      "Snažím se omezovat sladké nápoje.",
+      "phrase"
+    ],
+    [
+      "dopřát si",
+      "sloveso",
+      "to treat oneself to",
+      "dopřát si",
+      "O víkendu si dopřeji domácí dezert.",
+      "phrase"
+    ],
+    [
+      "domácí kuchyně",
+      "podstatné jméno (ž)",
+      "home cooking",
+      "domácí kuchyni",
+      "Mám rád/a domácí kuchyni.",
+      "food"
+    ],
+    [
+      "vynechat jídlo",
+      "slovesné spojení",
+      "to skip a meal",
+      "vynechat jídlo",
+      "Když spěchám, někdy vynechám jídlo.",
+      "phrase"
+    ],
+    [
+      "sladkost",
+      "podstatné jméno (ž)",
+      "sweet / candy",
+      "sladkost",
+      "Po obědě si někdy dám sladkost.",
+      "food"
+    ],
+    [
+      "mít chuť na",
+      "slovesné spojení",
+      "to feel like / crave",
+      "mít chuť na + 4. pád",
+      "Odpoledne mám chuť na sladkost.",
+      "phrase"
+    ],
+    [
+      "pitný režim",
+      "podstatné jméno (m)",
+      "drinking routine",
+      "pitný režim",
+      "Během dne dodržuji pitný režim.",
+      "phrase"
+    ],
+    [
+      "slazený nápoj",
+      "podstatné jméno (m)",
+      "sweetened drink",
+      "slazený nápoj",
+      "Piji slazený nápoj jen občas.",
+      "drink"
+    ],
+    [
+      "bylinkový čaj",
+      "podstatné jméno (m)",
+      "herbal tea",
+      "bylinkový čaj",
+      "Večer si připravím bylinkový čaj.",
+      "drink"
+    ],
+    [
+      "kofein",
+      "podstatné jméno (m)",
+      "caffeine",
+      "kofein",
+      "Večer omezuji kofein.",
+      "drink"
+    ],
+    [
+      "neslazený čaj",
+      "podstatné jméno (m)",
+      "unsweetened tea",
+      "neslazený čaj",
+      "Ráno piju neslazený čaj.",
+      "drink"
+    ],
+    [
+      "celozrnné pečivo",
+      "podstatné jméno (stř)",
+      "whole-grain bread",
+      "celozrnné pečivo",
+      "Ke snídani si kupuji celozrnné pečivo.",
+      "food"
+    ],
+    [
+      "tučný pokrm",
+      "podstatné jméno (m)",
+      "fatty dish",
+      "tučný pokrm",
+      "Večer nejím těžký tučný pokrm.",
+      "food"
+    ],
+    [
+      "piknik",
+      "podstatné jméno (m)",
+      "picnic",
+      "piknik",
+      "Na výletě uspořádáme piknik.",
+      "phrase"
+    ],
+    [
+      "chuť k jídlu",
+      "podstatné jméno (ž)",
+      "appetite",
+      "chuť k jídlu",
+      "Po dlouhé procházce mám velkou chuť k jídlu.",
+      "phrase"
+    ]
+  ],
+  "model": "Ve všední den snídám **ovesnou kaši** s ovocem, protože mi rychle dodá energii. K snídani si obvykle připravím **neslazený čaj** nebo **sklenici vody**. Do práce si beru **čerstvé ovoce** a **malý jogurt**. K obědu vybírám **bezmasé jídlo**, například **zeleninové rizoto**, ale dvakrát týdně si dám také **rybu**. Když mám málo času, koupím si **hotový pokrm**. **Rychlé občerstvení** jím jen zřídka. Odpoledne někdy dostanu chuť na sladkost, ale místo zákusku si dám **jablko**. Večer připravím **lehký salát** nebo **polévku** a vypiju **minerální vodu**. O víkendu máme s přáteli piknik. Přineseme **domácí sendviče**, **nakrájenou zeleninu** a **ovocný džus**. Mám rád/a **pestrou stravu** a snažím se vybírat **rozmanité potraviny**. Každý den si hlídám **pitný režim** a během jídla nespěchám. Když jím s rodinou, společně připravíme **večeři** a vyzkoušíme **nový recept**. V lednici mám vždy několik jablek, **mrkev** a **jogurty**, abych si mohl/a rychle připravit **svačinu**. Když jdu do restaurace, vybírám si **menší porci** a nejdřív si přečtu **jídelní lístek**. Nepiji **slazené nápoje** každý den, ale o narozeninách si dám **kousek dortu**. Při nákupu se snažím plánovat **jídelníček** na celý týden.",
+  "marked": [
+    "ovesnou kaši",
+    "energii",
+    "neslazený čaj",
+    "sklenici vody",
+    "čerstvé ovoce",
+    "malý jogurt",
+    "bezmasé jídlo",
+    "zeleninové rizoto",
+    "rybu",
+    "hotový pokrm",
+    "rychlé občerstvení",
+    "na sladkost",
+    "jablko",
+    "lehký salát",
+    "polévku",
+    "minerální vodu",
+    "piknik",
+    "domácí sendviče",
+    "nakrájenou zeleninu",
+    "ovocný džus",
+    "pestrou stravu",
+    "rozmanité potraviny",
+    "pitný režim",
+    "večeři",
+    "nový recept",
+    "mrkev",
+    "jogurty",
+    "svačinu",
+    "menší porci",
+    "jídelní lístek",
+    "slazené nápoje",
+    "kousek dortu",
+    "jídelníček"
+  ],
+  "quiz": [
+    {
+      "question": "Co člověk snídá ve všední den?",
+      "options": [
+        "Ovesnou kaši.",
+        "Celozrnné pečivo.",
+        "Ovocný salát.",
+        "Jogurt."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co si vybírá k obědu?",
+      "options": [
+        "Bezmasé jídlo.",
+        "Rychlé občerstvení.",
+        "Dezert.",
+        "Tučný pokrm."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co dělá o víkendu s přáteli?",
+      "options": [
+        "Má piknik.",
+        "Vaří večeři.",
+        "Jde do restaurace.",
+        "Nakupuje potraviny."
+      ],
+      "answer": 0
+    }
+  ],
+  "exA": [
+    [
+      "Každé ráno si připravím ___ (ovesná kaše).",
+      "ovesnou kaši"
+    ],
+    [
+      "V poledne si objednám ___ (teplý pokrm).",
+      "teplý pokrm"
+    ],
+    [
+      "Večer si dám ___ (lehký salát).",
+      "lehký salát"
+    ],
+    [
+      "Každý den jím ___ (čerstvá zelenina).",
+      "čerstvou zeleninu"
+    ],
+    [
+      "Na svačinu si beru jablko a sním ___ (ono, 4. pád).",
+      "ho"
+    ],
+    [
+      "Někdy si koupím ___ (rychlé občerstvení).",
+      "rychlé občerstvení"
+    ],
+    [
+      "Dnes si objednám ___ (bezmasé jídlo).",
+      "bezmasé jídlo"
+    ],
+    [
+      "Mám rád/a ___ (domácí kuchyně).",
+      "domácí kuchyni"
+    ],
+    [
+      "Do práce si občas přinesu ___ (hotový pokrm).",
+      "hotový pokrm"
+    ],
+    [
+      "Po obědě si dám ___ (malá sladkost).",
+      "malou sladkost"
+    ],
+    [
+      "Na týden si sestavím ___ (pestrý jídelníček).",
+      "pestrý jídelníček"
+    ],
+    [
+      "Během dne dodržuji ___ (pitný režim).",
+      "pitný režim"
+    ],
+    [
+      "Večer omezuji ___ (kofein).",
+      "kofein"
+    ],
+    [
+      "Večer si připravím ___ (bylinkový čaj).",
+      "bylinkový čaj"
+    ],
+    [
+      "Omezuji ___ (slazený nápoj - pl.).",
+      "slazené nápoje"
+    ],
+    [
+      "Ráno připravím ___ (neslazený čaj).",
+      "neslazený čaj"
+    ],
+    [
+      "Ke snídani kupuji ___ (celozrnné pečivo).",
+      "celozrnné pečivo"
+    ],
+    [
+      "Večer nejím ___ (tučný pokrm).",
+      "tučný pokrm"
+    ],
+    [
+      "V neděli pořádáme ___ (piknik).",
+      "piknik"
+    ],
+    [
+      "Po procházce mám ___ (velká chuť k jídlu).",
+      "velkou chuť k jídlu"
+    ],
+    [
+      "Do jogurtu přidám ___ (čerstvé ovoce).",
+      "čerstvé ovoce"
+    ],
+    [
+      "Na talíř si dám ___ (zeleninový salát).",
+      "zeleninový salát"
+    ],
+    [
+      "V obchodě vybírám ___ (zralá hruška - pl., 3).",
+      "tři zralé hrušky"
+    ],
+    [
+      "K večeři připravím ___ (pečená zelenina).",
+      "pečenou zeleninu"
+    ],
+    [
+      "Na výlet si koupíme ___ (láhev minerální vody - pl., 2).",
+      "dvě láhve minerální vody"
+    ]
+  ],
+  "exBInstructions": "V každém úkolu postupně proveď všech pět změn. Napiš jen výslednou větu – musí obsahovat všechny změny. Tlačítko Zkontrolovat porovná větu s uloženými odpověďmi; jiná správná formulace je také možná.",
+  "exB": [
+    {
+      "start": "Jím zeleninu.",
+      "changes": [
+        "Změň sloveso „jíst“ na „kupovat“ ve stejné osobě.",
+        "Přidej k zelenině přídavné jméno „čerstvý“.",
+        "Na začátek věty přidej „každý pátek“.",
+        "Doplň místo „na trhu“.",
+        "Připoj důvod „protože je zdravá“."
+      ],
+      "hint": "Zelenina a přídavné jméno jsou ve 4. pádě ženského rodu.",
+      "model": "Každý pátek kupuji na trhu čerstvou zeleninu, protože je zdravá."
+    },
+    {
+      "start": "Piju čaj.",
+      "changes": [
+        "Změň sloveso „pít“ na „uvařit“ ve stejné osobě.",
+        "Přidej k čaji přídavné jméno „bylinkový“.",
+        "Na začátek věty přidej „každý večer“.",
+        "Doplň místo „doma“.",
+        "Připoj důvod „protože mi chutná“."
+      ],
+      "hint": "Čaj je mužského neživotného rodu a zůstává ve 4. pádě stejný.",
+      "model": "Každý večer uvařím doma bylinkový čaj, protože mi chutná."
+    },
+    {
+      "start": "Mám rád/a kuchyni.",
+      "changes": [
+        "Přidej ke kuchyni přídavné jméno „domácí“.",
+        "Změň „mám rád/a“ na sloveso „vyhledávat“ ve stejné osobě.",
+        "Na začátek věty přidej „na cestách“.",
+        "Doplň příslovce „často“.",
+        "Připoj důvod „protože rád/a ochutnávám místní jídla“."
+      ],
+      "hint": "Po slovesu „vyhledávat“ použij přímý předmět ve 4. pádě.",
+      "model": "Na cestách často vyhledávám domácí kuchyni, protože {{rád|ráda}} ochutnávám místní jídla."
+    },
+    {
+      "start": "Na svačinu si beru jablko.",
+      "changes": [
+        "Místo jednoho jablka použij „dvě jablka“.",
+        "Přidej k jablkům přídavné jméno „červený“.",
+        "Změň „beru si“ na „balím si“ ve stejné osobě.",
+        "Doplň čas „každé ráno“.",
+        "Připoj důvod „protože mám dlouhý den“."
+      ],
+      "hint": "Jablko je středního rodu; po úvodním „na svačinu“ stojí „si“ na druhém místě.",
+      "model": "Na svačinu si každé ráno balím dvě červená jablka, protože mám dlouhý den."
+    },
+    {
+      "start": "Objednám si vodu.",
+      "changes": [
+        "Přidej k vodě přídavné jméno „minerální“.",
+        "Změň sloveso „objednat si“ na „koupit si“ ve stejné osobě.",
+        "Na začátek věty přidej „na výlet“.",
+        "Doplň místo „v obchodě“.",
+        "Připoj důvod „protože bude horko“."
+      ],
+      "hint": "Voda je ženského rodu; v přímém předmětu použij správný tvar.",
+      "model": "Na výlet si v obchodě koupím minerální vodu, protože bude horko."
+    },
+    {
+      "start": "Večer jím pokrm.",
+      "changes": [
+        "Přidej k pokrmu přídavné jméno „lehký“.",
+        "Změň sloveso „jíst“ na „připravovat“ ve stejné osobě.",
+        "Doplň příslovce „obvykle“.",
+        "Přidej místo „doma“.",
+        "Připoj důvod „protože nechci jíst těžké jídlo“."
+      ],
+      "hint": "Pokrm je mužského neživotného rodu.",
+      "model": "Večer obvykle připravuji doma lehký pokrm, protože nechci jíst těžké jídlo."
+    },
+    {
+      "start": "Kupujeme sladkost.",
+      "changes": [
+        "Změň jednu sladkost na „tři sladkosti“.",
+        "Přidej ke sladkostem přídavné jméno „malý“.",
+        "Změň sloveso „kupovat“ na „vybrat“ ve stejné osobě.",
+        "Doplň místo „v obchodě“.",
+        "Připoj účel „abychom je dali dětem“."
+      ],
+      "hint": "Po číslovce tři použij množné číslo; účelová věta začíná slovem „abychom“.",
+      "model": "V obchodě vybereme tři malé sladkosti, abychom je dali dětem."
+    },
+    {
+      "start": "Připravím salát.",
+      "changes": [
+        "Přidej k salátu přídavné jméno „zeleninový“.",
+        "Změň sloveso „připravit“ na „udělat“ ve stejné osobě.",
+        "Na začátek věty přidej „k večeři“.",
+        "Doplň příslovce „rychle“.",
+        "Připoj důvod „protože nemám moc času“."
+      ],
+      "hint": "Salát je mužského neživotného rodu; přívlastek se s ním shoduje.",
+      "model": "K večeři rychle udělám zeleninový salát, protože nemám moc času."
+    },
+    {
+      "start": "O víkendu máme piknik.",
+      "changes": [
+        "Přidej k pikniku přídavné jméno „společný“.",
+        "Změň sloveso „mít“ na „plánovat“ ve stejné osobě.",
+        "Doplň místo „v parku“.",
+        "Přidej „s přáteli“.",
+        "Připoj podmínku „pokud bude hezky“."
+      ],
+      "hint": "Piknik je mužského neživotného rodu; podmínkovou větu odděl čárkou.",
+      "model": "O víkendu plánujeme společný piknik s přáteli v parku, pokud bude hezky."
+    },
+    {
+      "start": "Děti pijí džus.",
+      "changes": [
+        "Přidej k džusu přídavné jméno „ovocný“.",
+        "Změň sloveso „pít“ na „dát si“ ve stejné osobě.",
+        "Na začátek věty přidej „k snídani“.",
+        "Doplň příslovce „občas“.",
+        "Připoj důvod „protože jim chutná“."
+      ],
+      "hint": "„Děti“ jsou ve 3. osobě množného čísla; „si“ stojí za úvodním výrazem.",
+      "model": "K snídani si děti občas dají ovocný džus, protože jim chutná."
+    }
+  ],
+  "practice": {
+    "title": "Diskuze: Stravovací návyky",
+    "instructions": "Povídejte si ve dvojici. Odpovídejte celou větou a všímejte si předmětu ve 4. pádě.",
+    "sections": [
+      {
+        "title": "Otázky k diskuzi",
+        "items": [
+          "Jak často jíš zeleninu nebo ovoce?",
+          "Jak často jíš ve fast foodu?",
+          "Co obvykle snídáš, obědváš nebo večeříš?",
+          "Co je tvoje oblíbené české jídlo?",
+          "Co obvykle vaří tvoje maminka?",
+          "Dáváš si v restauraci raději maso, nebo bezmasé jídlo?",
+          "Piješ raději vodu, džus, nebo limonádu?",
+          "Kdy obvykle piješ kávu nebo čaj?",
+          "Kupuješ si někdy hotová jídla? Jaká?",
+          "Jíš často sladké jídlo nebo dezerty?",
+          "Máš rád/a českou kuchyni, nebo raději jíš cizí jídla, například italská či asijská?",
+          "Jaké jídlo si obvykle objednáváš v restauraci?",
+          "Co podle tebe znamená zdravé jídlo?",
+          "Co si vezmeš s sebou na piknik nebo na výlet?",
+          "Co bys nikdy nesnědl/a a proč?",
+          "Kolik peněz obvykle utratíš za jídlo v restauraci?",
+          "Jaký je tvůj nejoblíbenější nápoj a kdy ho piješ?",
+          "Máš raději snídani doma, nebo v kavárně?",
+          "Které jídlo vaříš nejčastěji?",
+          "Máš rád/a, když jíš společně s rodinou nebo přáteli, nebo raději jíš sám/sama?"
+        ]
+      }
+    ],
+    "editorLabel": "Napiš si klíčová slova a odpovědi"
+  },
+  "homework": {
+    "title": "Moje stravovací návyky",
+    "prompt": "Vyber si alespoň pět otázek z dnešní diskuze a napiš souvislý text o svých stravovacích návycích. Použij nejméně 10 vět a alespoň šest různých předmětů ve 4. pádě.",
+    "outline": [
+      "Co obvykle jíš a piješ během dne?",
+      "Co máš rád/a a co si dáváš jen občas?",
+      "Co bys chtěl/a změnit ve svém jídelníčku?"
+    ],
+    "phrases": [
+      "Obvykle snídám…",
+      "K obědu si dávám…",
+      "Mám rád/a…, ale nejím… často.",
+      "Do budoucna bych chtěl/a…"
+    ],
+    "wordCount": "10 vět"
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "foodLessonApp", window.B1_LESSON_REVIEW);</script>
 </body>
 </html>

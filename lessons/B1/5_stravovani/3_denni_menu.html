@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 3 – Denní menu</title>
-  <script>window.B1_LESSON = { topic: "Stravování", number: 3, title: "Denní menu", icon: "fa-clipboard-list", notesKey: "czechB1.food.lesson3.notes", homeworkKey: "b1:food:3:homework", tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Stravování", number: 3, title: "Denní menu", icon: "fa-clipboard-list", notesKey: "czechB1.food.lesson3.notes", homeworkKey: "b1:food:3:homework", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -14,7 +15,546 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
   <script>B1Lesson.mount();</script>
   <main id="foodLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
-  <script src="b1-stravovani-data.js"></script>
-  <script>B1Lesson.mountStructured(window.B1_STRAVOVANI_DATA[window.B1_LESSON.number], "foodLessonApp");</script>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Denní menu",
+  "grammarTitle": "Stručně ke gramatice: 4. pád (akuzativ)",
+  "grammarOverviewPending": true,
+  "modelTitle": "Modelový text: Nabídka restaurace",
+  "grammar": "Čtvrtý pád používáme pro věci a osoby, které jsou přímým předmětem slovesa: nabízíme co? šopský salát; doporučujeme co? hovězí vývar; host si vybere co? vegetariánskou variantu. Přídavné jméno se shoduje s podstatným jménem v rodě, čísle a pádu (smažený sýr, domácí závin, červené víno). U zájmen používáme například ho, ji, je: Host si ho objedná; vegetarián si ji vybere. U číslovek dáváme pozor na rod: jeden nápoj, dvě polévky, tři porce; po číslovkách pět a více bývá počítané jméno v 2. pádě.",
+  "categories": [
+    {
+      "id": "food",
+      "label": "Menu a jídla"
+    },
+    {
+      "id": "drink",
+      "label": "Nápoje"
+    },
+    {
+      "id": "phrase",
+      "label": "Prezentace"
+    }
+  ],
+  "vocab": [
+    [
+      "degustace",
+      "podstatné jméno (ž)",
+      "tasting",
+      "degustaci",
+      "Restaurace pořádá degustaci místních jídel.",
+      "phrase"
+    ],
+    [
+      "polední menu",
+      "podstatné jméno (stř)",
+      "lunch menu",
+      "polední menu",
+      "Restaurace nabízí výhodné polední menu.",
+      "food"
+    ],
+    [
+      "chod",
+      "podstatné jméno (m)",
+      "course",
+      "chod",
+      "Na hlavní chod si vyberu maso.",
+      "food"
+    ],
+    [
+      "specialita podniku",
+      "podstatné jméno (ž)",
+      "house speciality",
+      "specialitu podniku",
+      "Číšník doporučí specialitu podniku.",
+      "food"
+    ],
+    [
+      "masové jídlo",
+      "podstatné jméno (stř)",
+      "meat dish",
+      "masové jídlo",
+      "Nabízíme jedno masové jídlo.",
+      "food"
+    ],
+    [
+      "vegetariánská varianta",
+      "podstatné jméno (ž)",
+      "vegetarian option",
+      "vegetariánskou variantu",
+      "Host si může vybrat vegetariánskou variantu.",
+      "food"
+    ],
+    [
+      "nealkoholický koktejl",
+      "podstatné jméno (m)",
+      "non-alcoholic cocktail",
+      "nealkoholický koktejl",
+      "K jídlu nabízíme nealkoholický koktejl.",
+      "drink"
+    ],
+    [
+      "doporučení",
+      "podstatné jméno (stř)",
+      "recommendation",
+      "doporučení",
+      "Požádám obsluhu o doporučení.",
+      "phrase"
+    ],
+    [
+      "šéfkuchař",
+      "podstatné jméno (m, živ.)",
+      "head chef",
+      "šéfkuchaře",
+      "Hosté znají šéfkuchaře restaurace.",
+      "phrase"
+    ],
+    [
+      "alergen",
+      "podstatné jméno (m)",
+      "allergen",
+      "alergen",
+      "Restaurace uvádí alergen u každého jídla.",
+      "food"
+    ],
+    [
+      "servírovat",
+      "sloveso",
+      "to serve",
+      "servírovat",
+      "Restaurace začne servírovat oběd v poledne.",
+      "phrase"
+    ],
+    [
+      "nabídnout",
+      "sloveso",
+      "to offer",
+      "nabídnout",
+      "Číšník může nabídnout domácí dezert.",
+      "phrase"
+    ],
+    [
+      "vybrat si",
+      "sloveso",
+      "to choose",
+      "vybrat si",
+      "Hosté si chtějí vybrat hlavní jídlo.",
+      "phrase"
+    ],
+    [
+      "ochutnat",
+      "sloveso",
+      "to taste",
+      "ochutnat",
+      "Rádi ochutnáme novou specialitu.",
+      "phrase"
+    ],
+    [
+      "šlehačka",
+      "podstatné jméno (ž)",
+      "whipped cream",
+      "šlehačku",
+      "K zákusku přidáme šlehačku.",
+      "food"
+    ],
+    [
+      "bezlepkový",
+      "přídavné jméno",
+      "gluten-free",
+      "bezlepkový / bezlepkovou",
+      "Na přání připravíme bezlepkovou polévku.",
+      "food"
+    ],
+    [
+      "sladká tečka",
+      "podstatné jméno (ž)",
+      "sweet finish",
+      "sladkou tečku",
+      "Na závěr si hosté dopřejí sladkou tečku.",
+      "food"
+    ],
+    [
+      "slavnostní menu",
+      "podstatné jméno (stř)",
+      "festive menu",
+      "slavnostní menu",
+      "Na svatbu připravíme slavnostní menu.",
+      "food"
+    ],
+    [
+      "sezónní surovina",
+      "podstatné jméno (ž)",
+      "seasonal ingredient",
+      "sezónní surovinu",
+      "Kuchař používá sezónní surovinu.",
+      "food"
+    ],
+    [
+      "doporučení šéfkuchaře",
+      "podstatné jméno (stř)",
+      "chef's recommendation",
+      "doporučení šéfkuchaře",
+      "Host si vybere doporučení šéfkuchaře.",
+      "food"
+    ],
+    [
+      "degustační menu",
+      "podstatné jméno (stř)",
+      "tasting menu",
+      "degustační menu",
+      "Restaurace připravuje degustační menu.",
+      "food"
+    ]
+  ],
+  "model": "V naší restauraci dnes nabízíme **pestré denní menu**. Jako předkrm doporučujeme **šopský salát s balkánským sýrem** a k obědu podáváme **hovězí vývar s nudlemi**. Na hlavní chod si hosté mohou vybrat **pečenou kachnu s červeným zelím**, nebo **vegetariánskou variantu**: smažený sýr s bramborovou kaší. Ke každému jídlu nabízíme také **malý zeleninový salát**. Jako sladkou tečku doporučujeme **domácí jablečný závin se šlehačkou**. K pití si můžete objednat **perlivou vodu**, **Kofolu** nebo **červené víno**. Kuchař používá **čerstvé sezónní suroviny** a každý den připravuje také **specialitu podniku**. Obsluha vám ráda vysvětlí, co jídla obsahují, a doporučí vhodný nápoj. Pokud nevíte, co si vybrat, zeptejte se nás na **dnešní nabídku**. Doufáme, že si užijete **příjemný oběd** a najdete **oblíbené jídlo**. Na tabuli každý den měníme **nabídku** a u každého jídla uvádíme **alergeny**. Hosté si mohou objednat **dětskou porci** nebo **větší salát**. Kuchař připraví na přání také **bezlepkové jídlo** a pro malé děti ohřeje **polévku**. Pokud si vyberete **hlavní chod**, můžete si zvolit **dvě přílohy**. Obsluha vám přinese **účet** až po jídle.",
+  "marked": [
+    "pestré denní menu",
+    "šopský salát",
+    "hovězí vývar",
+    "pečenou kachnu",
+    "vegetariánskou variantu",
+    "smažený sýr",
+    "malý zeleninový salát",
+    "sladkou tečku",
+    "domácí jablečný závin",
+    "perlivou vodu",
+    "Kofolu",
+    "červené víno",
+    "čerstvé sezónní suroviny",
+    "specialitu podniku",
+    "vhodný nápoj",
+    "dnešní nabídku",
+    "příjemný oběd",
+    "oblíbené jídlo",
+    "nabídku",
+    "alergeny",
+    "dětskou porci",
+    "větší salát",
+    "bezlepkové jídlo",
+    "polévku",
+    "hlavní chod",
+    "dvě přílohy",
+    "účet"
+  ],
+  "quiz": [
+    {
+      "question": "Co restaurace doporučuje jako předkrm?",
+      "options": [
+        "Šopský salát.",
+        "Hovězí vývar.",
+        "Jablečný závin.",
+        "Pečenou kachnu."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Kterou bezmasou variantu nabízí?",
+      "options": [
+        "Vegetariánskou variantu.",
+        "Pečenou kachnu.",
+        "Hovězí vývar.",
+        "Červené víno."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Který nápoj je v nabídce?",
+      "options": [
+        "Kofola.",
+        "Mléčný koktejl.",
+        "Espresso.",
+        "Jablečný mošt."
+      ],
+      "answer": 0
+    }
+  ],
+  "exA": [
+    [
+      "Host požádá o ___ (jídelní lístek).",
+      "jídelní lístek"
+    ],
+    [
+      "Číšník představí ___ (denní nabídka).",
+      "denní nabídku"
+    ],
+    [
+      "Na hlavní chod si vyberu ___ (masové jídlo).",
+      "masové jídlo"
+    ],
+    [
+      "Restaurace doporučí ___ (specialita podniku).",
+      "specialitu podniku"
+    ],
+    [
+      "Host si objednal ___ (vegetariánská varianta).",
+      "vegetariánskou variantu"
+    ],
+    [
+      "K jídlu nabízíme ___ (nealkoholický koktejl).",
+      "nealkoholický koktejl"
+    ],
+    [
+      "Požádáme obsluhu o ___ (doporučení).",
+      "doporučení"
+    ],
+    [
+      "Hosté zavolají ___ (milá obsluha).",
+      "milou obsluhu"
+    ],
+    [
+      "Znám ___ (nový šéfkuchař).",
+      "nového šéfkuchaře"
+    ],
+    [
+      "Restaurace bude servírovat ___ (oběd).",
+      "oběd"
+    ],
+    [
+      "Číšník může nabídnout ___ (domácí závin).",
+      "domácí závin"
+    ],
+    [
+      "Hosté si chtějí vybrat ___ (hlavní jídlo).",
+      "hlavní jídlo"
+    ],
+    [
+      "Rádi ochutnáme ___ (dnešní specialita).",
+      "dnešní specialitu"
+    ],
+    [
+      "Jako ___ (lehký předkrm) si dám salát.",
+      "lehký předkrm"
+    ],
+    [
+      "Na ___ (hlavní chod) nabízíme rybu.",
+      "hlavní chod"
+    ],
+    [
+      "Na závěr si objednáme ___ (sladká tečka).",
+      "sladkou tečku"
+    ],
+    [
+      "Na oslavu připravíme ___ (slavnostní menu).",
+      "slavnostní menu"
+    ],
+    [
+      "Kuchař používá ___ (sezónní surovina).",
+      "sezónní surovinu"
+    ],
+    [
+      "Na přání připravíme ___ (bezlepková polévka).",
+      "bezlepkovou polévku"
+    ],
+    [
+      "Hosté si prohlédnou ___ (nový jídelní lístek).",
+      "nový jídelní lístek"
+    ],
+    [
+      "Číšník nám doporučí ___ (červené víno).",
+      "červené víno"
+    ],
+    [
+      "Na tabuli napíšeme ___ (dnešní polévka).",
+      "dnešní polévku"
+    ],
+    [
+      "Pro děti připravíme ___ (malá porce - pl., 2).",
+      "dvě malé porce"
+    ],
+    [
+      "Host si objedná dvě kávy a vypije ___ (ony, 4. pád).",
+      "je"
+    ],
+    [
+      "Na závěr ochutnáme ___ (domácí jablečný závin).",
+      "domácí jablečný závin"
+    ]
+  ],
+  "exB": [
+    {
+      "start": "Nabízíme salát.",
+      "changes": [
+        "Upřesni druh salátu: šopský.",
+        "Popiš salát jako čerstvý.",
+        "Doplň čas: dnes.",
+        "Řekni, že salát nabízíte k obědu.",
+        "Přidej větu s „který“: připravujete ho každé ráno."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Dnes k obědu nabízíme čerstvý šopský salát, který připravujeme každé ráno."
+    },
+    {
+      "start": "Host si vybere jídlo.",
+      "changes": [
+        "Místo jídla použij vegetariánskou variantu.",
+        "Popiš variantu jako lehkou.",
+        "Doplň čas: dnes.",
+        "Řekni, že jde o oběd.",
+        "Vysvětli pomocí „protože“, že host nejí maso."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Dnes si host k obědu vybere lehkou vegetariánskou variantu, protože nejí maso."
+    },
+    {
+      "start": "Číšník přinese lístek.",
+      "changes": [
+        "Upřesni druh lístku: nápojový.",
+        "Popiš číšníka jako milého.",
+        "Doplň, komu lístek přinese: nám.",
+        "Řekni, že ho přinese hned.",
+        "Vysvětli pomocí „aby“, že si chcete vybrat pití."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Milý číšník nám hned přinese nápojový lístek, abychom si mohli vybrat pití."
+    },
+    {
+      "start": "Doporučujeme chod.",
+      "changes": [
+        "Místo slova „chod“ doporuč kachnu.",
+        "Popiš kachnu jako pečenou.",
+        "Řekni, že ji doporučujete jako hlavní chod.",
+        "Doplň čas: dnes.",
+        "Přidej větu s „kterou“: podáváte ji s červeným zelím."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Jako hlavní chod dnes doporučujeme pečenou kachnu, kterou podáváme s červeným zelím."
+    },
+    {
+      "start": "Objednám si vodu.",
+      "changes": [
+        "Popiš vodu jako perlivou.",
+        "Doplň, že má být velká.",
+        "Řekni, že si ji objednáš k obědu.",
+        "Připoj důvod pomocí „protože“: máš žízeň.",
+        "Upřesni, že máš žízeň po cestě."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "K obědu si objednám velkou perlivou vodu, protože mám po cestě žízeň."
+    },
+    {
+      "start": "Kuchař připraví menu.",
+      "changes": [
+        "Popiš menu jako slavnostní.",
+        "Doplň čas: dnes.",
+        "Řekni, pro koho menu připraví: pro hosty.",
+        "Přidej větu s „kteří“.",
+        "Řekni, že hosté přijdou na večeři."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Kuchař dnes připraví slavnostní menu pro hosty, kteří přijdou na večeři."
+    },
+    {
+      "start": "Host žádá obsluhu.",
+      "changes": [
+        "Změň sloveso „žádat“ na „požádat“.",
+        "Doplň, o co host požádá: o jídelní lístek.",
+        "Popiš lístek jako čistý.",
+        "Připoj důvod pomocí „protože“.",
+        "Řekni, že původní lístek je špinavý."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Host požádá obsluhu o čistý jídelní lístek, protože původní lístek je špinavý."
+    },
+    {
+      "start": "Dáme si závin.",
+      "changes": [
+        "Popiš závin jako jablečný.",
+        "Přidej také přídavné jméno „domácí“.",
+        "Doplň čas: po obědě.",
+        "Řekni, že závin bude se šlehačkou.",
+        "Vysvětli pomocí „protože“, že máte chuť na sladké."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Po obědě si dáme domácí jablečný závin se šlehačkou, protože máme chuť na sladké."
+    },
+    {
+      "start": "Číšník nabídne víno.",
+      "changes": [
+        "Popiš víno jako červené.",
+        "Řekni, komu ho nabídne: hostům.",
+        "Doplň čas: večer.",
+        "Přidej větu s „které“.",
+        "Řekni, že víno se hodí k pečenému masu."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Večer číšník nabídne hostům červené víno, které se hodí k pečenému masu."
+    },
+    {
+      "start": "Připravíme prezentaci.",
+      "changes": [
+        "Popiš prezentaci jako krátkou.",
+        "Doplň, že jde o prezentaci denního menu.",
+        "Uveď termín: na zítřek.",
+        "Přidej účel pomocí „aby“.",
+        "Řekni, že hosté mají vědět, co nabízíte."
+      ],
+      "hint": "Zkontroluj tvar přímého předmětu ve 4. pádě a pořadí slov.",
+      "model": "Na zítřek připravíme krátkou prezentaci denního menu, aby hosté věděli, co nabízíme."
+    }
+  ],
+  "practice": {
+    "title": "Aktivita 3: Denní menu",
+    "instructions": "Ve skupině vymyslete jídelní lístek restaurace. Zvolte název restaurace, napište názvy jídel s krátkým popisem a připravte krátkou prezentaci. Při prezentaci používejte předměty ve 4. pádě.",
+    "sections": [
+      {
+        "title": "Jídelní lístek musí obsahovat",
+        "items": [
+          "Předkrm",
+          "Polévku",
+          "Hlavní jídlo masové",
+          "Hlavní jídlo bezmasé",
+          "Dezert",
+          "Nápoje alkoholické i nealkoholické"
+        ]
+      },
+      {
+        "title": "Příklad denního menu – čtvrtek 11. 9.",
+        "items": [
+          "Předkrm: šopský salát s balkánským sýrem",
+          "Polévka: hovězí vývar s nudlemi a zeleninou",
+          "Hlavní jídlo masové: svíčková na smetaně s houskovými knedlíky",
+          "Hlavní jídlo bezmasé: smažený sýr s bramborovou kaší a tatarskou omáčkou",
+          "Dezert: domácí jablečný závin se šlehačkou",
+          "Nápoje: perlivá nebo neperlivá voda, Kofola, bílé a červené víno, pivo Pilsner"
+        ]
+      }
+    ],
+    "phrases": [
+      "V naší restauraci U Zlatého Knedlíku dnes nabízíme pestré menu.",
+      "Za hlavní chod si můžete vybrat ze dvou možností – masové jídlo, nebo vegetariánské menu.",
+      "Pro milovníky české klasiky máme připravenou naši vyhlášenou svíčkovou.",
+      "Ani vegetariáni nezůstanou o hladu – nabízíme smažený sýr, špenátové knedlíky nebo zeleninový salát.",
+      "Jako předkrm si můžete dát obložené chlebíčky nebo nakládaný hermelín.",
+      "K obědu doporučujeme česnečku, gulášovou polévku nebo bramboračku.",
+      "Na hlavní chod nabízíme pečenou kachnu s knedlíkem a zelím.",
+      "Kdo má rád lehčí jídlo, může si dát grilovaného lososa se zeleninou.",
+      "Nezapomeňte si nechat místo na dezert – nabízíme domácí palačinky, jablečný závin a čokoládový dort.",
+      "Vše můžete zapít domácí malinovou limonádou.",
+      "Doufáme, že si vyberete podle své chuti."
+    ]
+  },
+  "homework": {
+    "title": "Jídelní lístek naší restaurace",
+    "prompt": "Vymysli jídelní lístek pro vlastní restauraci. Zahrň všechny požadované části menu a napiš krátkou prezentaci nabídky. Použij alespoň šest předmětů ve 4. pádě.",
+    "outline": [
+      "Název restaurace",
+      "Předkrm a polévka",
+      "Masový a bezmasý hlavní chod",
+      "Dezert a nápoje",
+      "Krátká prezentace nabídky"
+    ],
+    "phrases": [
+      "V naší restauraci nabízíme…",
+      "Jako předkrm si můžete dát…",
+      "Na hlavní chod doporučujeme…",
+      "K pití nabízíme…"
+    ],
+    "wordCount": "8–10 vět"
+  },
+  "exBInstructions": "V každém úkolu postupně proveď všech pět změn. Napiš jen výslednou větu – musí obsahovat všechny změny. Tlačítko Zkontrolovat porovná větu s uloženými odpověďmi; jiná správná formulace je také možná."
+};
+</script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "foodLessonApp", window.B1_LESSON_REVIEW);</script>
 </body>
 </html>

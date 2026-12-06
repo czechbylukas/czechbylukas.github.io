@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 1 – Co dnes jíme?</title>
-  <script>window.B1_LESSON = { topic: "Stravování", number: 1, title: "Co dnes jíme?", icon: "fa-utensils", notesKey: "czechB1.food.lesson1.notes", homeworkKey: "b1:food:1:homework", tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Stravování", number: 1, title: "Co dnes jíme?", icon: "fa-utensils", notesKey: "czechB1.food.lesson1.notes", homeworkKey: "b1:food:1:homework", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -14,7 +15,818 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
   <script>B1Lesson.mount();</script>
   <main id="foodLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
-  <script src="b1-stravovani-data.js"></script>
-  <script>B1Lesson.mountStructured(window.B1_STRAVOVANI_DATA[window.B1_LESSON.number], "foodLessonApp");</script>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Co dnes jíme?",
+  "grammarTitle": "Stručně ke gramatice: 4. pád (akuzativ)",
+  "grammarOverviewPending": true,
+  "modelTitle": "Modelový text: Rodinný oběd",
+  "grammar": "Čtvrtým pádem vyjadřujeme přímý předmět: koho, co? U mužských životných podstatných jmen se často mění zakončení (krocan → krocana), u ženských jmen na -a obvykle -a → -u (polévka → polévku) a u středních jmen zůstává tvar stejný (maso → maso). Ve 4. pádě se mění také přídavná jména a zájmena: dobrou polévku, vidím ji, znám tě. Číslovky se řídí rodem a číslem podstatného jména (jednu porci, dva knedlíky, dvě jablka). Po číslovkách pět a více a po výrazech množství bývá počítané jméno v 2. pádě: pět knedlíků, kilo rajčat.",
+  "categories": [
+    {
+      "id": "food",
+      "label": "Jídla"
+    },
+    {
+      "id": "drink",
+      "label": "Nápoje"
+    }
+  ],
+  "vocab": [
+    [
+      "česnečka",
+      "podstatné jméno (ž)",
+      "garlic soup",
+      "česnečku",
+      "K obědu si objednám česnečku.",
+      "food"
+    ],
+    [
+      "bramboračka",
+      "podstatné jméno (ž)",
+      "potato soup",
+      "bramboračku",
+      "Dědeček vaří bramboračku.",
+      "food"
+    ],
+    [
+      "hovězí vývar",
+      "podstatné jméno (m)",
+      "beef broth",
+      "hovězí vývar",
+      "V restauraci podávají hovězí vývar.",
+      "food"
+    ],
+    [
+      "zelňačka",
+      "podstatné jméno (ž)",
+      "cabbage soup",
+      "zelňačku",
+      "Maminka má ráda zelňačku.",
+      "food"
+    ],
+    [
+      "šopský salát",
+      "podstatné jméno (m)",
+      "Shopska salad",
+      "šopský salát",
+      "Na začátek si dám šopský salát.",
+      "food"
+    ],
+    [
+      "vlašský salát",
+      "podstatné jméno (m)",
+      "Czech-style potato salad",
+      "vlašský salát",
+      "Hosté ochutnali vlašský salát.",
+      "food"
+    ],
+    [
+      "pomazánka",
+      "podstatné jméno (ž)",
+      "spread",
+      "pomazánku",
+      "Na chleba namažu pomazánku.",
+      "food"
+    ],
+    [
+      "chlebíček",
+      "podstatné jméno (m)",
+      "open-faced sandwich",
+      "chlebíček",
+      "Na oslavu připravíme jeden chlebíček.",
+      "food"
+    ],
+    [
+      "křenová omáčka",
+      "podstatné jméno (ž)",
+      "horseradish sauce",
+      "křenovou omáčku",
+      "Babička připravila křenovou omáčku.",
+      "food"
+    ],
+    [
+      "sekaná",
+      "podstatné jméno (ž)",
+      "meatloaf",
+      "sekanou",
+      "K obědu upečeme sekanou.",
+      "food"
+    ],
+    [
+      "karbanátek",
+      "podstatné jméno (m)",
+      "meat patty",
+      "karbanátek",
+      "Děti si daly karbanátek s bramborami.",
+      "food"
+    ],
+    [
+      "kachní stehno",
+      "podstatné jméno (stř)",
+      "duck leg",
+      "kachní stehno",
+      "K obědu si objednám kachní stehno.",
+      "food"
+    ],
+    [
+      "krocan",
+      "podstatné jméno (m, živ.)",
+      "turkey",
+      "krocana",
+      "Na slavnostní večeři upečou krocana.",
+      "food"
+    ],
+    [
+      "vepřová pečeně",
+      "podstatné jméno (ž)",
+      "roast pork",
+      "vepřovou pečeni",
+      "Na neděli připravíme vepřovou pečeni.",
+      "food"
+    ],
+    [
+      "klobása",
+      "podstatné jméno (ž)",
+      "sausage",
+      "klobásu",
+      "Na grilu opečeme klobásu.",
+      "food"
+    ],
+    [
+      "kroketa",
+      "podstatné jméno (ž)",
+      "croquette",
+      "kroketu",
+      "K obědu ochutnám bramborovou kroketu.",
+      "food"
+    ],
+    [
+      "buchta",
+      "podstatné jméno (ž)",
+      "sweet bun",
+      "buchtu",
+      "Ke kávě si dám domácí buchtu.",
+      "food"
+    ],
+    [
+      "ovocný kompot",
+      "podstatné jméno (m)",
+      "fruit compote",
+      "ovocný kompot",
+      "Babička připravila ovocný kompot.",
+      "food"
+    ],
+    [
+      "závin",
+      "podstatné jméno (m)",
+      "strudel",
+      "závin",
+      "Babička upeče jablečný závin.",
+      "food"
+    ],
+    [
+      "mošt",
+      "podstatné jméno (m)",
+      "pressed fruit juice",
+      "mošt",
+      "K obědu si dáme jablečný mošt.",
+      "drink"
+    ],
+    [
+      "konzervovaná potravina",
+      "podstatné jméno (ž)",
+      "canned food",
+      "konzervovanou potravinu",
+      "Na výlet si vezmeme konzervovanou potravinu.",
+      "food"
+    ]
+  ],
+  "model": "V sobotu jsme pozvali prarodiče na slavnostní oběd. Maminka uvařila **bramboračku** a připravila **šopský salát**. K salátu nakrájela **čerstvou zeleninu**. Já jsem {{koupil|koupila}} **čerstvou housku** a dědeček přinesl **domácí paštiku**. Nejdříve jsme jim nabídli také **malé sýrové chlebíčky**. Dědeček si pochvaloval **horkou polévku** a babička se ptala na recept. Já jsem pomáhal/a prostírat stůl a rozdělovat porce. Potom jsme podávali **pečenou kachnu**, **červené zelí** a **houskové knedlíky**. Každý si mohl vybrat **oblíbenou přílohu** a přidat si omáčku. Maminka se zeptala, jestli si někdo přeje ještě něco. Děti si vzaly **malý zákusek** a dospělí ochutnali **ovocný kompot**, **jablečný džus** i **aperitiv**. Po obědě jsme uklidili nádobí, připravili **silnou kávu** a ukázali prarodičům **nové rodinné fotografie**. Poté jsme společně připravili **ovocný čaj** a nakrájeli **jablka** na další den. Dědeček nám ukázal **staré fotografie** a děti mu vyprávěly **své novinky**. Maminka rozdělila **poslední porci** dortu a nabídla hostům **čerstvý chléb**. Před odchodem jsme zabalili **zbytky jídla** do krabiček a uklidili **kuchyň**. Oběd jsme si všichni užili.",
+  "marked": [
+    "prarodiče",
+    "na slavnostní oběd",
+    "bramboračku",
+    "šopský salát",
+    "čerstvou zeleninu",
+    "čerstvou housku",
+    "domácí paštiku",
+    "malé sýrové chlebíčky",
+    "horkou polévku",
+    "na recept",
+    "stůl",
+    "porce",
+    "pečenou kachnu",
+    "červené zelí",
+    "houskové knedlíky",
+    "oblíbenou přílohu",
+    "omáčku",
+    "něco",
+    "malý zákusek",
+    "ovocný kompot",
+    "jablečný džus",
+    "aperitiv",
+    "nádobí",
+    "silnou kávu",
+    "nové rodinné fotografie",
+    "ovocný čaj",
+    "jablka",
+    "na další den",
+    "staré fotografie",
+    "své novinky",
+    "poslední porci",
+    "čerstvý chléb",
+    "zbytky",
+    "kuchyň",
+    "oběd"
+  ],
+  "quiz": [
+    {
+      "question": "Koho rodina pozvala na oběd?",
+      "options": [
+        "Prarodiče.",
+        "Sousedy.",
+        "Kolegy.",
+        "Kamarády."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co uvařila maminka?",
+      "options": [
+        "Bramboračku.",
+        "Guláš.",
+        "Svíčkovou.",
+        "Zelňačku."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co si vybraly děti?",
+      "options": [
+        "Zákusek.",
+        "Ovocný kompot.",
+        "Paštiku.",
+        "Šopský salát."
+      ],
+      "answer": 0
+    }
+  ],
+  "exA": [
+    [
+      "K obědu si objednám ___ (česnečka).",
+      "česnečku"
+    ],
+    [
+      "Dědeček dnes vaří ___ (bramboračka).",
+      "bramboračku"
+    ],
+    [
+      "V restauraci podávají ___ (hovězí vývar).",
+      "hovězí vývar"
+    ],
+    [
+      "Moje sestra má ráda ___ (zelňačka).",
+      "zelňačku"
+    ],
+    [
+      "Jako předkrm si vybereme ___ (šopský salát).",
+      "šopský salát"
+    ],
+    [
+      "Hosté ochutnali ___ (vlašský salát).",
+      "vlašský salát"
+    ],
+    [
+      "Na jednohubky namažu ___ (pomazánka).",
+      "pomazánku"
+    ],
+    [
+      "Na oslavu připravím ___ (sýrový chlebíček - pl.).",
+      "sýrové chlebíčky"
+    ],
+    [
+      "K masu podáváme ___ (křenová omáčka).",
+      "křenovou omáčku"
+    ],
+    [
+      "Kuchař dnes nabízí ___ (sekaná).",
+      "sekanou"
+    ],
+    [
+      "Děti si objednaly ___ (karbanátek).",
+      "karbanátek"
+    ],
+    [
+      "Na rodinnou oslavu upečeme ___ (kachní stehno).",
+      "kachní stehno"
+    ],
+    [
+      "Na Vánoce připraví ___ (krocan).",
+      "krocana"
+    ],
+    [
+      "V nové restauraci ochutnáme ___ (vepřová pečeně).",
+      "vepřovou pečeni"
+    ],
+    [
+      "Na grilu opečeme ___ (klobása).",
+      "klobásu"
+    ],
+    [
+      "K masu si objednám ___ (bramborová kroketa - pl.).",
+      "bramborové krokety"
+    ],
+    [
+      "Po obědě si dám ___ (buchta).",
+      "buchtu"
+    ],
+    [
+      "Babička připravila ___ (ovocný kompot).",
+      "ovocný kompot"
+    ],
+    [
+      "Babička upeče ___ (závin).",
+      "závin"
+    ],
+    [
+      "Hostitel nabídne ___ (jablečný mošt).",
+      "jablečný mošt"
+    ],
+    [
+      "Na cestu si vezmeme ___ (konzervovaná potravina).",
+      "konzervovanou potravinu"
+    ],
+    [
+      "Na zahradní slavnosti grilujeme ___ (vepřová klobása - pl.).",
+      "vepřové klobásy"
+    ],
+    [
+      "K večeři si objednáme ___ (bramborový salát).",
+      "bramborový salát"
+    ],
+    [
+      "Děti ochutnají ___ (jahodová zmrzlina).",
+      "jahodovou zmrzlinu"
+    ],
+    [
+      "Na stůl položím ___ (malý chlebíček - pl.).",
+      "malé chlebíčky"
+    ]
+  ],
+  "exBInstructions": "V každém úkolu postupně proveď všech pět změn. Napiš jen výslednou větu – musí obsahovat všechny změny. Tlačítko Zkontrolovat porovná větu s uloženými odpověďmi; jiná správná formulace je také možná.",
+  "exB": [
+    {
+      "start": "Dám si polévku.",
+      "changes": [
+        "Místo slovesa „dát si“ použij „objednat si“ ve stejné osobě.",
+        "Místo polévky použij slovo „česnečka“.",
+        "Přidej k česnečce přídavné jméno „horký“.",
+        "Na začátek věty přidej „k večeři“.",
+        "Vysvětli proč: připoj vedlejší větu „protože mám hlad“."
+      ],
+      "hint": "Česnečka i přídavné jméno jsou ve 4. pádě ženského rodu. Po úvodním „k večeři“ stojí „si“ na druhém místě.",
+      "model": "K večeři si objednám horkou česnečku, protože mám hlad."
+    },
+    {
+      "start": "K obědu máme maso.",
+      "changes": [
+        "Místo „máme“ použij sloveso „připravit“ ve stejné osobě.",
+        "Místo masa použij „kachní stehno“.",
+        "Přidej ke stehnu přídavné jméno „pečený“.",
+        "Přidej časové příslovce „dnes“.",
+        "Připoj vedlejší větu „protože přijde babička“."
+      ],
+      "hint": "„Stehno“ je středního rodu. Přídavné jméno musí mít stejný rod a pád.",
+      "model": "K obědu dnes připravíme pečené kachní stehno, protože přijde babička.",
+      "accept": [
+        "Dnes k obědu připravíme pečené kachní stehno, protože přijde babička.",
+        "K obědu připravíme dnes pečené kachní stehno, protože přijde babička."
+      ]
+    },
+    {
+      "start": "Babička vaří polévku.",
+      "changes": [
+        "Místo babičky bude vařit „maminka“.",
+        "Místo „vaří“ použij „uvaří“.",
+        "Místo polévky použij slovo „bramboračka“.",
+        "Přidej k bramboračce přídavné jméno „domácí“.",
+        "Připoj vedlejší větu „až přijdou hosté“."
+      ],
+      "hint": "Po slovese „uvařit“ použij 4. pád. Před „až“ napiš čárku.",
+      "model": "Maminka uvaří domácí bramboračku, až přijdou hosté."
+    },
+    {
+      "start": "Hosté si objednají salát.",
+      "changes": [
+        "Místo hostů použij „turisté“.",
+        "Místo „si objednají“ použij „ochutnají“.",
+        "Místo salátu použij „vlašský salát“.",
+        "Přidej k salátu přídavné jméno „čerstvý“.",
+        "Připoj vedlejší větu „protože mají hlad“."
+      ],
+      "hint": "„Salát“ je mužského neživotného rodu; v jednotném čísle má ve 4. pádě stejný tvar jako v 1. pádě.",
+      "model": "Turisté ochutnají čerstvý vlašský salát, protože mají hlad."
+    },
+    {
+      "start": "Na oslavě podáváme kachnu.",
+      "changes": [
+        "Místo „podáváme“ použij sloveso „připravit“ ve stejné osobě.",
+        "Místo kachny použij slovo „krocan“.",
+        "Přidej ke krocanovi přídavné jméno „pečený“.",
+        "Přidej časové příslovce „dnes“.",
+        "Připoj informaci o krocanovi: „kterého má dědeček rád“."
+      ],
+      "hint": "„Krocan“ je mužského životného rodu. Ve 4. pádě se mění podstatné i přídavné jméno.",
+      "model": "Na oslavě dnes připravíme pečeného krocana, kterého má dědeček rád.",
+      "accept": [
+        "Dnes na oslavě připravíme pečeného krocana, kterého má dědeček rád.",
+        "Na oslavě připravíme dnes pečeného krocana, kterého má dědeček rád."
+      ]
+    },
+    {
+      "start": "Děti chtějí dezert.",
+      "changes": [
+        "Místo dětí použij „kamarádi“.",
+        "Místo „chtějí“ použij sloveso „ochutnat“ ve stejné osobě.",
+        "Místo dezertu použij slovo „zmrzlina“.",
+        "Přidej ke zmrzlině přídavné jméno „jahodový“.",
+        "Připoj vedlejší větu „protože je horko“."
+      ],
+      "hint": "„Zmrzlina“ je ženského rodu; ve 4. pádě se změní zakončení obou slov.",
+      "model": "Kamarádi ochutnají jahodovou zmrzlinu, protože je horko."
+    },
+    {
+      "start": "Připravíme chlebíček.",
+      "changes": [
+        "Místo „připravíme“ použij sloveso „koupit“ ve stejné osobě.",
+        "Místo chlebíčku použij slovo „houska“.",
+        "Změň housku na množné číslo.",
+        "Přidej k houskám přídavné jméno „čerstvý“.",
+        "Připoj vedlejší větu „až půjdeme na nákup“."
+      ],
+      "hint": "Použij množné číslo ženského rodu ve 4. pádě: jak se změní „houska“ a „čerstvý“?",
+      "model": "Koupíme čerstvé housky, až půjdeme na nákup."
+    },
+    {
+      "start": "Koupím jednu housku.",
+      "changes": [
+        "Místo slovesa „koupit“ použij „vzít si“ ve stejné osobě.",
+        "Místo housky použij slovo „klobása“.",
+        "Přidej ke klobáse přídavné jméno „grilovaný“.",
+        "Na začátek věty přidej „na trhu“.",
+        "Připoj vedlejší větu „protože mám hlad“."
+      ],
+      "hint": "Po „na trhu“ stojí „si“ na druhém místě. Přídavné i podstatné jméno dej do 4. pádu.",
+      "model": "Na trhu si vezmu jednu grilovanou klobásu, protože mám hlad."
+    },
+    {
+      "start": "Vaříme guláš.",
+      "changes": [
+        "Místo „vaříme“ použij sloveso „mít“ ve stejné osobě.",
+        "Místo guláše použij „vepřová pečeně“.",
+        "Přidej k pečeni přídavné jméno „voňavý“.",
+        "Přidej časové příslovce „dnes“.",
+        "Připoj informaci o pečeni: „kterou připravila babička“."
+      ],
+      "hint": "„Pečeně“ je ženského rodu. Před vedlejší větou se píše čárka.",
+      "model": "Dnes máme voňavou vepřovou pečeni, kterou připravila babička.",
+      "accept": [
+        "Máme dnes voňavou vepřovou pečeni, kterou připravila babička."
+      ]
+    },
+    {
+      "start": "Dám si kompot.",
+      "changes": [
+        "Místo slovesa „dát si“ použij „objednat si“ ve stejné osobě.",
+        "Místo kompotu použij slovo „mošt“.",
+        "Přidej k moštu přídavné jméno „jablečný“.",
+        "Na začátek věty přidej „k obědu“.",
+        "Připoj vedlejší větu „protože mám žízeň“."
+      ],
+      "hint": "„Mošt“ je mužského neživotného rodu. Po úvodním „k obědu“ stojí „si“ na druhém místě.",
+      "model": "K obědu si objednám jablečný mošt, protože mám žízeň."
+    }
+  ],
+  "practice": {
+    "title": "Aktivita 1: Roztřiď jídla do kategorií",
+    "instructions": "Roztřiď bubliny s jídly a nápoji do kategorií. Některá jídla patří do více kategorií – stačí vybrat jednu z nich. Pak si vyber několik slov a vytvoř věty s přímým předmětem ve 4. pádě. Řekni je nahlas nebo je napiš níže.",
+    "sort": {
+      "title": "Roztřiď bubliny",
+      "categories": [
+        {
+          "id": "soup",
+          "label": "Polévky"
+        },
+        {
+          "id": "salad",
+          "label": "Saláty"
+        },
+        {
+          "id": "starter",
+          "label": "Předkrmy"
+        },
+        {
+          "id": "main",
+          "label": "Hlavní a slavnostní jídla"
+        },
+        {
+          "id": "meat",
+          "label": "Maso a ryby"
+        },
+        {
+          "id": "smoked",
+          "label": "Uzeniny"
+        },
+        {
+          "id": "side",
+          "label": "Přílohy"
+        },
+        {
+          "id": "sweet",
+          "label": "Sladkosti a dezerty"
+        },
+        {
+          "id": "bakery",
+          "label": "Pečivo"
+        },
+        {
+          "id": "drink",
+          "label": "Nápoje a aperitivy"
+        },
+        {
+          "id": "canned",
+          "label": "Jídlo v konzervě"
+        }
+      ],
+      "items": [
+        [
+          "česnečka",
+          "soup"
+        ],
+        [
+          "bramboračka",
+          "soup"
+        ],
+        [
+          "hovězí vývar",
+          "soup"
+        ],
+        [
+          "zelňačka",
+          "soup"
+        ],
+        [
+          "šopský salát",
+          "salad"
+        ],
+        [
+          "vlašský salát",
+          "salad"
+        ],
+        [
+          "okurkový salát",
+          "salad"
+        ],
+        [
+          "rajčatový salát",
+          "salad"
+        ],
+        [
+          "sýrové chlebíčky",
+          "starter"
+        ],
+        [
+          "šunka s křenem",
+          [
+            "starter",
+            "smoked"
+          ]
+        ],
+        [
+          "paštika v konzervě",
+          [
+            "canned",
+            "starter"
+          ]
+        ],
+        [
+          "pomazánka",
+          "starter"
+        ],
+        [
+          "svíčková",
+          "main"
+        ],
+        [
+          "guláš",
+          [
+            "main",
+            "canned"
+          ]
+        ],
+        [
+          "smažený řízek",
+          [
+            "main",
+            "meat"
+          ]
+        ],
+        [
+          "pečená kachna",
+          [
+            "main",
+            "meat"
+          ]
+        ],
+        [
+          "krocan",
+          [
+            "main",
+            "meat"
+          ]
+        ],
+        [
+          "kuřecí maso",
+          "meat"
+        ],
+        [
+          "vepřové maso",
+          "meat"
+        ],
+        [
+          "hovězí maso",
+          "meat"
+        ],
+        [
+          "telecí maso",
+          "meat"
+        ],
+        [
+          "ryba",
+          [
+            "meat",
+            "main"
+          ]
+        ],
+        [
+          "párek",
+          "smoked"
+        ],
+        [
+          "klobása",
+          "smoked"
+        ],
+        [
+          "salám",
+          "smoked"
+        ],
+        [
+          "šunka",
+          [
+            "smoked",
+            "starter"
+          ]
+        ],
+        [
+          "knedlíky",
+          "side"
+        ],
+        [
+          "rýže",
+          "side"
+        ],
+        [
+          "brambory",
+          "side"
+        ],
+        [
+          "hranolky",
+          "side"
+        ],
+        [
+          "těstoviny",
+          "side"
+        ],
+        [
+          "kroketa",
+          "side"
+        ],
+        [
+          "dort",
+          "sweet"
+        ],
+        [
+          "palačinka",
+          "sweet"
+        ],
+        [
+          "zákusek",
+          "sweet"
+        ],
+        [
+          "zmrzlina",
+          "sweet"
+        ],
+        [
+          "ovocný kompot",
+          "sweet"
+        ],
+        [
+          "rohlík",
+          "bakery"
+        ],
+        [
+          "houska",
+          "bakery"
+        ],
+        [
+          "chléb",
+          "bakery"
+        ],
+        [
+          "koláč",
+          [
+            "bakery",
+            "sweet"
+          ]
+        ],
+        [
+          "becherovka",
+          "drink"
+        ],
+        [
+          "rum",
+          "drink"
+        ],
+        [
+          "pivo",
+          "drink"
+        ],
+        [
+          "sekt",
+          "drink"
+        ],
+        [
+          "jablečný mošt",
+          "drink"
+        ],
+        [
+          "fazole v konzervě",
+          [
+            "canned",
+            "side"
+          ]
+        ],
+        [
+          "tuňák v konzervě",
+          [
+            "canned",
+            "meat"
+          ]
+        ],
+        [
+          "konzervovaná potravina",
+          "canned"
+        ]
+      ]
+    },
+    "phrases": [
+      "Dám si… / Objednám si…",
+      "Mám rád/a… / Nemám rád/a…",
+      "Dnes vařím… / Koupím…",
+      "Ochutnal/a jsem…"
+    ],
+    "editorLabel": "Moje věty se 4. pádem (např. 5 vět)",
+    "placeholder": "Např.: Dám si horkou česnečku. K obědu si objednám vepřovou pečeni…"
+  },
+  "homework": {
+    "title": "Česká kuchyně",
+    "prompt": "Napiš 15 vět o české kuchyni. Používej 4. pád, například: mám rád / ochutnal jsem / v restauraci si dávám / často vařím + jídlo nebo pití.",
+    "outline": [],
+    "sentenceCount": 15,
+    "placeholder": "Napiš jednu větu…",
+    "phrases": [
+      "Mám rád/a…",
+      "Ochutnal/a jsem…",
+      "V restauraci si dávám…",
+      "Často vařím…"
+    ],
+    "links": [
+      {
+        "label": "Česká kuchyně – Wikipedie",
+        "url": "https://cs.wikipedia.org/wiki/%C4%8Cesk%C3%A1_kuchyn%C4%9B"
+      },
+      {
+        "label": "Česká kuchyně – Toprecepty",
+        "url": "https://www.toprecepty.cz/typ-kuchyne/ceska/"
+      }
+    ],
+    "wordCount": "15 vět"
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "foodLessonApp", window.B1_LESSON_REVIEW);</script>
 </body>
 </html>
