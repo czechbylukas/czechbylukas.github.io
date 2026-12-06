@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 2 – Osobní život a rodina (Minulý čas & Rodokmen)</title>
   <script>window.B1_LESSON = {"topic": "Osobní život a rodina", "number": 2, "title": "Osobní život a rodina", "icon": "fa-users", "notesKey": "cz_b1_l1_notes", "tabs": {"exC": "Rodokmen a příběh"}};</script>
+  <script>window.B1_LESSON.review = true;</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -94,7 +96,7 @@
           <h4 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
             <i class="fa-solid fa-circle-question"></i> Krátký test porozumění textu
           </h4>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div id="familyQuiz" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <!-- Q1 -->
             <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
               <p class="font-bold text-slate-200">1. Proč se minulou sobotu sešla celá rodina?</p>
@@ -192,10 +194,10 @@
         <div class="lg:col-span-2 space-y-6">
           <div class="glass-card rounded-2xl p-5 border border-slate-800">
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cvičení B: Rozšiřte věty z A2 na B1
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cvičení B: Tvoř věty (10 úkolů)
             </h2>
             <p class="text-sm text-slate-400 mt-1">
-              Spojte informace do vět B1. Opřete se o strukturu a slovní zásobu; u podmětu použijte přivlastňovací zájmeno s podstatným jménem, například „moji rodiče“.
+              U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.
             </p>
           </div>
 
@@ -460,7 +462,7 @@
             <li>Napište krátkou esej (120–150 slov) na téma <strong>„Moje rodina a její historie“</strong>.</li>
             <li>Použijte slovíčka z naší B1 slovní zásoby (např. <em>bratranec, tchýně, snacha, zeť, rozvedený...</em>).</li>
             <li>Použijte alespoň 5 sloves v minulém čase (např. <em>narodil se, přestěhovali se, vystudoval...</em>).</li>
-            <li>Po dokončení odešlete text na email: <strong class="text-sky-300">lukas@hackczech.com</strong> s předmětem <em>Assign task - Lekce 2</em>. Nebo nahrajte do svého google docu.</li>
+            <li>Po dokončení odešlete text e-mailem na <strong class="text-sky-300">lukas@hackczech.com</strong>. Nebo jej nahrajte do svého google docu.</li>
           </ul>
         </div>
 
@@ -468,8 +470,8 @@
           <h3 class="font-bold text-white text-sm flex items-center gap-2">
             <i class="fa-solid fa-envelope text-emerald-400"></i> Odeslání úkolu učiteli
           </h3>
-          <p class="text-xs text-slate-300">Úkol napište přímo do pole níže. Potom můžete zkopírovat připravený e-mail a vložit ho do své e-mailové aplikace.</p>
-          <p class="text-xs text-slate-400">Příjemce: <strong class="text-sky-300">lukas@hackczech.com</strong> · Předmět: <strong>Assign task - Lekce 2</strong></p>
+          <p class="text-xs text-slate-300">Úkol napište přímo do pole níže. Můžete jej odeslat tlačítkem, nebo zkopírovat připravený e-mail do své e-mailové aplikace.</p>
+          <p class="text-xs text-slate-400">Příjemce: <strong class="text-sky-300">lukas@hackczech.com</strong></p>
         </div>
       </div>
 
@@ -550,13 +552,18 @@
       { prompt: "Otec mé manželky je můj ____.", ans: "tchán", hint: "příbuzenský vztah" }
     ];
 
-    /* EXERCISE B SCENARIOS (INFINITIVE VERBS IN HINTS, ONLY PAST TENSE IN MODEL) */
+    /* EXERCISE B: SENTENCE BUILDING */
     const SCENARIOS_EX_B = [
-      { q: "1. Svatba a stěhování rodičů", a2: "Moji rodiče jsou manželé. Bydlí v Praze.", blocks: "můj / rodič / vzít se / před / třicet let / Morava / potom / přestěhovat se / do / Praha", structure: "Přivlastňovací zájmeno + podstatné jméno + se + sloveso v minulém čase + kdy + kde; potom + se + sloveso v minulém čase + kam?", b1: "Moji rodiče se před třiceti lety vzali na Moravě a potom se přestěhovali do Prahy." },
-      { q: "2. Sestřino manželství a její manžel", a2: "Moje sestra má manžela. Je hodný.", blocks: "můj / sestra / vdát se / minulý rok / její / manžel / být / hodný / pracovitý / nejen / ale i", structure: "Přivlastňovací zájmeno + podstatné jméno + kdy + minulý čas; a přivlastňovací zájmeno + podstatné jméno + sloveso být + dvě vlastnosti", b1: "Moje sestra se minulý rok vdala a její manžel je nejen hodný, ale i pracovitý." },
-      { q: "3. Dědeček a babička", a2: "Můj dědeček nežije. Babička měla narozeniny.", blocks: "můj / dědeček / zemřít / před / pět let / ale / moje / babička / nedávno / oslavit / osmdesátý / narozeniny", structure: "Přivlastňovací zájmeno + podstatné jméno + minulý čas + kdy; ale + přivlastňovací zájmeno + podstatné jméno + minulý čas + co?", b1: "Můj dědeček zemřel před pěti lety, ale moje babička nedávno oslavila osmdesáté narozeniny." },
-      { q: "4. Bratranec a sestřenice", a2: "Můj bratranec a moje sestřenice bydlí v Brně. Máme společné zájmy.", blocks: "můj / bratranec / sestřenice / bydlet / Brno / mít / společný zájem / a / proto / vycházet spolu / dobře", structure: "Přivlastňovací zájmeno + podstatné jméno + a + přivlastňovací zájmeno + podstatné jméno + minulý čas + kde; a + sloveso + adjektivum + předmět + důvod nebo následek", b1: "Můj bratranec i moje sestřenice bydleli v Brně a měli jsme společné zájmy, proto jsme spolu dobře vycházeli." },
-      { q: "5. Strýc po rozvodu", a2: "Můj strýc je rozvedený. Žije sám.", blocks: "můj / strýc / rozvést se / před / dva roky / proto / teď / žít / sám", structure: "Přivlastňovací zájmeno + podstatné jméno + kdy + minulý čas; proto + kdy (současnost) + sloveso + jak?", b1: "Můj strýc se před dvěma lety rozvedl, a proto teď žije sám." }
+      { start: "Rodiče se vzali.", changes: ["Řekni, čí rodiče to byli.", "Doplň, že to bylo před třiceti lety.", "Doplň místo: na Moravě.", "Přidej, že se potom přestěhovali.", "Řekni, kam se přestěhovali: do Prahy."], model: "Moji rodiče se před třiceti lety vzali na Moravě a potom se přestěhovali do Prahy." },
+      { start: "Sestra se vdala.", changes: ["Řekni, čí sestra to byla.", "Doplň čas: minulý rok.", "Přidej, že měla svatbu.", "Popiš svatbu jako malou.", "Doplň místo: na zahradě."], model: "Moje sestra se minulý rok vdala a měla malou svatbu na zahradě." },
+      { start: "Babička oslavila narozeniny.", changes: ["Řekni, čí babička to byla.", "Doplň čas: nedávno.", "Upřesni, že narozeniny byly osmdesáté.", "Přidej, že přišla rodina.", "Řekni, že se sešla celá rodina."], model: "Moje babička nedávno oslavila osmdesáté narozeniny a sešla se celá rodina." },
+      { start: "Bratranec přijel.", changes: ["Řekni, čí bratranec to byl.", "Doplň čas: v sobotu.", "Řekni, odkud přijel: z Brna.", "Přidej, že přijela i sestřenice.", "Řekni, že sestřenice byla moje."], model: "Můj bratranec přijel v sobotu z Brna a moje sestřenice přijela také." },
+      { start: "Strýc se rozvedl.", changes: ["Řekni, čí strýc to byl.", "Doplň, že to bylo před dvěma lety.", "Přidej, že se přestěhoval.", "Řekni, kam: do bytu.", "Popiš byt jako nový."], model: "Můj strýc se před dvěma lety rozvedl a přestěhoval se do nového bytu." },
+      { start: "Teta vystudovala medicínu.", changes: ["Řekni, čí teta to byla.", "Doplň místo studia: v Praze.", "Doplň čas: před deseti lety.", "Přidej, že potom pracovala.", "Řekni, kde pracovala: v nemocnici."], model: "Moje teta vystudovala před deseti lety medicínu v Praze a potom pracovala v nemocnici." },
+      { start: "Synovec dostal kolo.", changes: ["Řekni, čí synovec to byl.", "Popiš kolo jako nové.", "Doplň příležitost: k narozeninám.", "Přidej, že měl radost.", "Zdůrazni, že radost byla velká."], model: "Můj synovec dostal k narozeninám nové kolo a měl velkou radost." },
+      { start: "Švagrová upekla koláč.", changes: ["Řekni, čí švagrová to byla.", "Doplň čas: v neděli.", "Popiš koláč jako výborný.", "Přidej, že přijeli hosté.", "Vysvětli pomocí „protože“, proč koláč upekla: přijeli hosté."], model: "Moje švagrová v neděli upekla výborný koláč, protože přijeli hosté." },
+      { start: "{{Vyrůstal|Vyrůstala}} jsem na venkově.", changes: ["Změň místo: v malé vesnici.", "Doplň, že jsi {{vyrůstal|vyrůstala}} s bratrem.", "Popiš bratra jako staršího.", "Přidej, že jste spolu hráli fotbal.", "Řekni, že jste hráli často."], model: "{{Vyrůstal|Vyrůstala}} jsem v malé vesnici se starším bratrem a často jsme spolu hráli fotbal." },
+      { start: "{{Navštívil|Navštívila}} jsem tchána.", changes: ["Místo návštěvy řekni, že jsi tchána {{pozval|pozvala}}.", "Řekni, že tchán byl tvůj.", "Doplň čas: minulý víkend.", "Přidej, že jsi {{pozval|pozvala}} i tchýni.", "Doplň, že to bylo na oběd."], model: "Minulý víkend jsem {{pozval|pozvala}} svého tchána a tchýni na oběd." }
     ];
 
     /* VISUAL FAMILY TREE NODE DATA (INITIALIZED WITH EMPTY/NEUTRAL STUDENT NODE) */
@@ -718,7 +725,7 @@
       }
 
       grid.innerHTML = filtered.map(item => `
-        <div class="glass-card glass-card-hover rounded-2xl p-4 border border-slate-800 transition flex flex-col justify-between space-y-3">
+        <div data-review-key="vocab-${encodeURIComponent(item.cz)}" class="glass-card glass-card-hover rounded-2xl p-4 border border-slate-800 transition flex flex-col justify-between space-y-3">
           <div>
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -751,7 +758,7 @@
         const dynamicWidth = Math.max(140, Math.max(...item.ans.split('|').map(answer => answer.length)) * 11);
 
         return `
-          <div class="glass-card rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div data-review-key="exA-${idx + 1}" class="glass-card rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="text-sm sm:text-base text-slate-100 leading-relaxed flex-1">
               <span class="font-bold text-sky-400 mr-2 text-base sm:text-lg">${idx + 1}.</span>
               ${parts[0]}
@@ -810,51 +817,7 @@
 
     /* EXERCISE B SCENARIOS RENDER */
     function renderExerciseB() {
-      const grid = document.getElementById('exBGrid');
-      grid.innerHTML = SCENARIOS_EX_B.map((item, idx) => `
-        <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-bold text-white text-lg sm:text-xl leading-snug">${item.q}</h3>
-            <button onclick="speakText('${item.b1.replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center flex-shrink-0" title="Přehrát B1 větu">
-              <i class="fa-solid fa-volume-high text-base"></i>
-            </button>
-          </div>
-
-          <div class="text-base text-rose-300/90 bg-rose-950/40 p-3.5 rounded-xl border border-rose-900/40">
-            <strong>A2 Základ:</strong> "${item.a2}"
-          </div>
-
-          <div class="text-sm sm:text-base text-sky-300/90 font-mono bg-sky-950/30 p-3 rounded-xl border border-sky-900/40">
-            <i class="fa-solid fa-sitemap mr-1.5"></i> <strong>Gramatická struktura B1 věty:</strong> ${item.structure}
-          </div>
-
-          <button onclick="toggleExBBlocks(${idx})" class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-lightbulb"></i> Ukázat / skrýt slovní zásobu (základní, neskloňované tvary; pořadí je volné)
-          </button>
-
-          <div id="exB_blocks_${idx}" class="hidden text-sm sm:text-base text-amber-300/90 font-medium bg-amber-950/40 p-3.5 rounded-xl border border-amber-900/40">
-            <i class="fa-solid fa-cubes mr-1.5"></i> <strong>Základní tvary slov:</strong> ${item.blocks}
-          </div>
-
-          <textarea id="exB_user_${idx}" rows="3" placeholder="Napište vylepšenou B1 větu podle struktury..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-base text-slate-100 focus:outline-none focus:border-sky-500 font-mono leading-relaxed shadow-inner"></textarea>
-
-          <button onclick="toggleExBModel(${idx})" class="text-sm font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-eye"></i> Ukázat modelovou B1 větu
-          </button>
-
-          <div id="exB_model_${idx}" class="hidden text-base text-emerald-300 bg-emerald-950/50 p-4 rounded-xl border border-emerald-800/50 font-mono leading-relaxed">
-            <strong>Vzorová B1 věta:</strong> "${item.b1}"
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleExBBlocks(idx) {
-      document.getElementById(`exB_blocks_${idx}`).classList.toggle('hidden');
-    }
-
-    function toggleExBModel(idx) {
-      document.getElementById(`exB_model_${idx}`).classList.toggle('hidden');
+      B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
     }
 
     /* TAB 4: VISUAL FAMILY TREE CANVAS LOGIC WITH INDIVIDUAL QUESTIONS & GENERATIONS */
@@ -1332,6 +1295,7 @@
     }
 
     /* INITIALIZATION ON LOAD */
+    const reviewPracticeSource = document.getElementById("tab-exC").innerHTML;
     renderVocab();
     window.onload = () => {
       shuffleQuizChoices();
@@ -1350,6 +1314,7 @@
         });
       }
       updateHomeworkPack();
+      B1LessonReview.mountStandaloneFamily({ vocab: VOCAB_DATA, model: renderModelStory.toString(), exercises: DRILLS_EX_A, upgrades: SCENARIOS_EX_B, practice: [reviewPracticeSource, updateStudentNode.toString(), addFamilyNode.toString(), renderFamilyCanvas.toString(), generateNarrativeStory.toString()], resetVocabFilter: () => setVocabFilter("all") });
     };
   </script>
   
