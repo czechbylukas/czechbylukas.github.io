@@ -1,6 +1,37 @@
 # main
 main page
 
+## B1 lesson review
+
+Sign in as the site teacher to see the review checkboxes and teacher overview in
+the food, family, and travel lessons. Each lesson keeps its own content
+in its HTML file, and the review logic is in the shared B1 core.
+Review individual vocabulary
+entries, quiz questions and exercises, or the grammar, model text, practice
+activity and homework as sections. Pending items appear first in teacher mode;
+the overview can reorder them again during class.
+
+The checkboxes save a separate draft for each lesson in this browser only. To publish approvals, copy the
+generated script from the teacher overview, replace the existing
+`window.B1_LESSON_REVIEW` script in the lesson HTML, and publish the site.
+Students see the published state, not the local draft. The overview can also
+discard the local draft. No student answers or review approvals are sent to a
+database.
+
+Approvals contain SHA-256 fingerprints of the reviewed lesson data. Changed
+items return to pending; changing the model text also invalidates its quiz
+questions. Exercise and question numbers identify their entries, so reordering
+them can require review again. If shared rendering or instructions in
+`lessons/B1/core/b1-core.js` change what is being reviewed, increment
+`FORMAT_VERSION` in `lessons/B1/core/b1-core.js` to invalidate
+all lesson approvals. Fingerprinting requires a secure context such as HTTPS or
+localhost.
+
+Homework email buttons open the student's email application with the teacher's
+address. They do not send automatically or store submissions on the server.
+Long texts must be pasted into the message; if automatic copying fails, copy
+the text manually.
+
 ## Exercise images
 
 In the animal, past-tense, and question-word exercise databases, image values
