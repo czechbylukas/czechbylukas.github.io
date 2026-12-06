@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 8 – Dopis kamarádovi: Společná dovolená</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 8, "title": "Dopis kamarádovi: společná dovolená", "icon": "fa-envelope-open-text", "notesKey": "czechB1.lesson8.teacherNotes", "tabs": {"planner": "Plánovač dopisu"}};</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -91,8 +92,8 @@
 
     <section id="tab-exB" class="tab-content hidden space-y-5" hidden>
       <div class="glass-card rounded-2xl p-5">
-        <h2 class="text-xl font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-2 text-amber-400"></i>Cvičení B: Vyprávějte o cestě a použijte genitiv (10 úkolů)</h2>
-        <p class="mt-1 text-sm text-slate-400">Spojte jednoduché informace do přirozených vět v minulém čase, které se hodí do dopisu kamarádovi.</p>
+        <h2 class="text-xl font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-2 text-amber-400"></i>Cvičení B: Tvoř věty (10 úkolů)</h2>
+        <p class="mt-1 text-sm text-slate-400">U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.</p>
       </div>
       <div id="upgradeList" class="space-y-4"></div>
     </section>
@@ -141,7 +142,7 @@
             <p><strong class="text-slate-100">Náklady:</strong> „Celá cesta nás vyšla asi na…“ · „Cena vstupného byla…“</p>
             <p><strong class="text-slate-100">Závěr:</strong> „Co bys chtěl příště navštívit?“ · „Těším se na tvoji odpověď.“</p>
           </div>
-          <p class="mt-4 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-sm leading-6 text-amber-100">Až dopis dokončíš, přidej komentář <strong>@ucitellukas@gmail.com</strong> a zaškrtni <strong>Assign task</strong>.</p>
+          <p class="mt-4 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-sm leading-6 text-amber-100">Až dopis dokončíš, odešli ho učiteli e-mailem pomocí tlačítka pod textovým polem.</p>
         </div>
         <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
           <label for="studentSubmission" class="block text-sm font-bold text-white">Zde napiš svůj dopis</label>
@@ -227,16 +228,116 @@
     ];
 
     const UPGRADES = [
-      { simple: "Vrátili jsme se z Barcelony. Letěli jsme z Prahy.", structure: "Spojte věty do vzpomínky na cestu; použijte minulý čas a z + genitiv.", words: ["do Barcelony", "z Prahy"], target: "Barcelony / Prahy", model: "Do Barcelony jsme odletěli z Prahy na konci září a po dvou týdnech jsme se vrátili domů." },
-      { simple: "Vystoupali jsme na věž. Z vrcholu jsme viděli přístav.", structure: "Spojte věty pomocí „z vrcholu + genitiv“.", words: ["z vrcholu věže"], target: "věže", model: "Z vrcholu vyhlídkové věže jsme viděli střechy města i přístav." },
-      { simple: "Průvodkyně vyprávěla o městě. Prohlídka byla zajímavá.", structure: "Použijte „během + genitiv“ a vyprávějte v minulém čase.", words: ["během komentované prohlídky"], target: "prohlídky", model: "Během komentované prohlídky nám průvodkyně vyprávěla mnoho zajímavostí o městě." },
-      { simple: "Prošli jsme starou čtvrtí. Potom jsme šli k moři.", structure: "Použijte vazbu „po návštěvě + genitiv“.", words: ["po návštěvě přístavní čtvrti"], target: "čtvrti", model: "Po návštěvě přístavní čtvrti jsme pokračovali pěšky k moři." },
-      { simple: "Čekali jsme na trajekt. Z lodi jsme pozorovali pobřeží.", structure: "Spojte děj s výrazem „bez + genitiv“ a použijte minulý čas.", words: ["bez trajektu"], target: "trajektu", model: "Bez trajektu bychom si neužili pohled na pobřeží z moře, proto jsme chvíli čekali ve frontě." },
-      { simple: "Na trhu jsme koupili ovoce. Vůně byla příjemná.", structure: "Použijte vazbu „vůně + genitiv“.", words: ["vůně městské tržnice"], target: "tržnice", model: "Vůně městské tržnice nás přilákala ke stánku s čerstvým ovocem." },
-      { simple: "Koupili jsme dárky pro rodinu. Bylo jich několik.", structure: "Vyjádřete množství pomocí několik + genitiv množného čísla.", words: ["několik suvenýrů"], target: "suvenýrů", model: "Z cesty jsme přivezli několik suvenýrů pro naši rodinu." },
-      { simple: "Večer jsme seděli na balkoně. Slunce zapadalo.", structure: "Použijte spojení „barvy + genitiv“ a minulý čas.", words: ["barvy západu slunce"], target: "slunce", model: "Z balkonu jsme sledovali barvy západu slunce nad přístavem." },
-      { simple: "Navštívili jsme akvárium. Vstupenka zahrnovala cenu vstupu.", structure: "Použijte genitivní vazbu cena čeho.", words: ["cena vstupného"], target: "vstupného", model: "Cena vstupného do městského akvária byla zahrnuta v rodinné vstupence." },
-      { simple: "Poslali jsme kamarádovi pohlednici. Na ní byla Barcelona.", structure: "Spojte věty pomocí „pohlednice z + genitiv“.", words: ["pohlednice z Barcelony"], target: "Barcelony", model: "Kamarádovi jsme poslali pohlednici z Barcelony ještě před odjezdem." }
+      {
+        "start": "Přijeli jsme domů.",
+        "changes": [
+          "Nahraď „přijet“ slovesem „vrátit se“.",
+          "Doplň, odkud: z Barcelony.",
+          "Uveď, že to bylo po dvou týdnech.",
+          "Přidej, že jste byli plní zážitků.",
+          "Vysvětli pomocí „protože“, že jste navštívili mnoho krásných míst."
+        ],
+        "model": "Po dvou týdnech jsme se vrátili z Barcelony domů plní zážitků, protože jsme tam navštívili mnoho krásných míst."
+      },
+      {
+        "start": "Letěli jsme do Španělska.",
+        "changes": [
+          "Doplň, odkud jste letěli: z Prahy.",
+          "Uveď, že to bylo na konci září.",
+          "Přidej, že jste letěli bez přestupu.",
+          "Doplň, že odlet byl brzy ráno.",
+          "Vysvětli pomocí „protože“, že jste chtěli ušetřit čas."
+        ],
+        "model": "Na konci září jsme letěli brzy ráno z Prahy do Španělska bez přestupu, protože jsme chtěli ušetřit čas."
+      },
+      {
+        "start": "Navštívili jsme kostel.",
+        "changes": [
+          "Místo kostela uveď baziliku Sagrada Família.",
+          "Doplň, že návštěva byla během pobytu.",
+          "Přidej, že byla bez průvodce.",
+          "Uveď, že jste tam šli první den.",
+          "Vysvětli pomocí „protože“, že vás zajímala její architektura."
+        ],
+        "model": "Během pobytu jsme první den navštívili baziliku Sagrada Família bez průvodce, protože nás zajímala její architektura."
+      },
+      {
+        "start": "Dívali jsme se na město.",
+        "changes": [
+          "Nahraď „dívat se na“ slovesem „fotografovat“.",
+          "Doplň, že jste fotografovali z věže.",
+          "Uveď, že bylo slunečné počasí.",
+          "Přidej, že jste fotografovali dlouho.",
+          "Vysvětli pomocí „protože“, že odtud byl nádherný výhled."
+        ],
+        "model": "Za slunečného počasí jsme z věže dlouho fotografovali město, protože odtud byl nádherný výhled."
+      },
+      {
+        "start": "Koupili jsme dárek.",
+        "changes": [
+          "Místo dárku kup několik suvenýrů.",
+          "Přidej místo: na trhu.",
+          "Doplň, že jsou pro vaše přátele.",
+          "Uveď, že jste je koupili poslední den.",
+          "Přidej vedlejší větu: suvenýry vám připomínají dovolenou."
+        ],
+        "model": "Poslední den jsme na trhu pro naše přátele koupili několik suvenýrů, které nám připomínají dovolenou."
+      },
+      {
+        "start": "Jedli jsme večeři.",
+        "changes": [
+          "Nahraď „jíst večeři“ výrazem „ochutnat místní jídlo“.",
+          "Doplň, že jste byli v malé restauraci.",
+          "Uveď, že restaurace byla nedaleko centra.",
+          "Přidej, že to bylo poslední večer.",
+          "Připoj další činnost: povídali jste si o svých zážitcích."
+        ],
+        "model": "Poslední večer jsme v malé restauraci nedaleko centra ochutnali místní jídlo a povídali jsme si o svých zážitcích."
+      },
+      {
+        "start": "Zaplatili jsme vstupné.",
+        "changes": [
+          "Přeformuluj větu tak, aby jejím podmětem byla cena vstupného.",
+          "Upřesni, že šlo o vstupné do muzea.",
+          "Použij druhý stupeň přídavného jména „nízká“.",
+          "Porovnej cenu s tím, co jste čekali.",
+          "Přidej důsledek pomocí „takže“: zbylo vám víc peněz na večeři."
+        ],
+        "model": "Cena vstupného do muzea byla nižší, než jsme čekali, takže nám zbylo víc peněz na večeři."
+      },
+      {
+        "start": "Sledovali jsme západ slunce.",
+        "changes": [
+          "Doplň místo pozorování: z balkonu.",
+          "Přidej čas: na konci dne.",
+          "Uveď, že slunce zapadalo nad mořem.",
+          "Přidej, že jste ho sledovali společně.",
+          "Přidej vedlejší větu: na ten západ slunce nikdy nezapomenete."
+        ],
+        "model": "Na konci dne jsme společně z balkonu sledovali západ slunce nad mořem, na který nikdy nezapomeneme."
+      },
+      {
+        "start": "{{Koupil|Koupila}} jsem fotografii.",
+        "changes": [
+          "Nahraď sloveso „koupit“ slovesem „poslat“.",
+          "Místo jedné fotografie pošli několik fotografií.",
+          "Uveď, že jsou z dovolené.",
+          "Doplň, že jsi je poslal/a kamarádce.",
+          "Přidej, že to bylo po návratu."
+        ],
+        "model": "Po návratu jsem kamarádce {{poslal|poslala}} několik fotografií z dovolené."
+      },
+      {
+        "start": "Mám vzpomínku.",
+        "changes": [
+          "Popiš vzpomínku jako krásnou.",
+          "Doplň, že je to vzpomínka na společnou cestu.",
+          "Uveď cíl cesty: do Barcelony.",
+          "Přidej, že vzpomínku máš dodnes.",
+          "Vysvětli pomocí „protože“, že jste během pobytu zažili mnoho zajímavého."
+        ],
+        "model": "Dodnes mám krásnou vzpomínku na společnou cestu do Barcelony, protože jsme během pobytu zažili mnoho zajímavého."
+      }
     ];
 
     let friendGender = "M";
@@ -250,7 +351,7 @@
       const category = document.getElementById("vocabCategory").value;
       const items = VOCAB.filter(item => (category === "all" || item.category === category) && `${item.cz} ${item.en} ${item.gen} ${item.pattern} ${item.ex}`.toLocaleLowerCase("cs").includes(query));
       document.getElementById("vocabGrid").innerHTML = items.map(item => `
-        <article class="glass-card rounded-xl p-4">
+        <article data-review-key="vocab-${encodeURIComponent(item.cz)}" class="glass-card rounded-xl p-4">
           <div class="flex items-start justify-between gap-2"><h3 class="font-bold text-sky-300">${item.cz}</h3><button type="button" onclick="speakText(${JSON.stringify(item.cz)})" aria-label="Přehrát ${item.cz}" class="shrink-0 rounded-lg bg-slate-800 px-2 py-1 text-sky-300 hover:bg-slate-700"><i class="fa-solid fa-volume-high"></i></button></div>
           <p class="mt-1 text-xs text-slate-400">${item.pos} · ${item.en}</p><p class="mt-3 text-xs text-amber-200"><span class="font-bold">Genitiv:</span> ${item.gen}</p><p class="mt-1 text-xs text-sky-200"><span class="font-bold">Vazba:</span> ${item.pattern}</p><p class="mt-2 text-sm leading-5 text-slate-200">${item.ex}</p>
         </article>`).join("") || '<p class="text-sm text-slate-400">Žádný výraz neodpovídá hledání.</p>';
@@ -276,7 +377,7 @@
           const j = Math.floor(Math.random() * (i + 1));
           [options[i], options[j]] = [options[j], options[i]];
         }
-        return `<fieldset class="rounded-xl border border-slate-700 p-4"><legend class="px-1 font-semibold text-white">${qi + 1}. ${item.question}</legend><div class="mt-2 grid gap-2 sm:grid-cols-2">${options.map((option, oi) => `<button type="button" data-correct="${option.correct}" onclick="checkQuiz(this)" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-left text-sm hover:border-sky-500"><span class="mr-2 font-bold text-sky-300">${String.fromCharCode(65 + oi)})</span>${option.text}</button>`).join("")}</div></fieldset>`;
+        return `<fieldset data-review-key="quiz-${qi + 1}" class="rounded-xl border border-slate-700 p-4"><legend class="px-1 font-semibold text-white">${qi + 1}. ${item.question}</legend><div class="mt-2 grid gap-2 sm:grid-cols-2">${options.map((option, oi) => `<button type="button" data-correct="${option.correct}" onclick="checkQuiz(this)" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-left text-sm hover:border-sky-500"><span class="mr-2 font-bold text-sky-300">${String.fromCharCode(65 + oi)})</span>${option.text}</button>`).join("")}</div></fieldset>`;
       }).join("");
     }
 
@@ -288,7 +389,7 @@
     }
 
     function renderDrills() {
-      document.getElementById("drillList").innerHTML = DRILLS.map((item, index) => `<div class="glass-card flex flex-wrap items-center gap-2 rounded-xl p-4">
+      document.getElementById("drillList").innerHTML = DRILLS.map((item, index) => `<div data-review-key="exA-${index + 1}" class="glass-card flex flex-wrap items-center gap-2 rounded-xl p-4">
         <span class="text-xs font-bold text-slate-500">${index + 1}.</span><p class="flex flex-wrap items-center gap-1 text-sm text-slate-200">${item.before}<input id="drill${index}" type="text" autocomplete="off" style="--answer-length:${item.answer.length}" class="drill-input rounded-md border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sm text-white focus:border-sky-500 focus:outline-none" aria-label="Odpověď ${index + 1}">${item.after}<button type="button" onclick="speakDrill(${index})" aria-label="Přehrát větu ${index + 1}" class="rounded-lg bg-slate-800 px-2 py-1 text-sky-300 hover:bg-slate-700"><i class="fa-solid fa-volume-high"></i></button></p><span id="drillResult${index}" class="text-xs font-bold" aria-live="polite"></span>
       </div>`).join("");
     }
@@ -337,14 +438,7 @@
     }
 
     function renderUpgrades() {
-      document.getElementById("upgradeList").innerHTML = UPGRADES.map((item, index) => `<article class="glass-card rounded-xl p-4 sm:p-5">
-        <h3 class="font-bold text-white">${index + 1}. ${item.simple}</h3>
-        <p class="mt-3 text-sm text-sky-200"><strong>Strukturální nápověda:</strong> ${item.structure}</p>
-        <details class="mt-3 rounded-lg bg-slate-900/70 p-3"><summary class="cursor-pointer text-sm font-semibold text-amber-200">Rozbalit slovní zásobu</summary><p class="mt-2 text-sm text-slate-300">${item.words.join(" · ")}</p></details>
-        <p class="mt-3 text-xs text-amber-200"><strong>Použijte genitiv:</strong> ${item.target}</p>
-        <label class="mt-3 block text-xs font-semibold text-slate-400" for="upgrade${index}">Vaše věta B1</label><textarea id="upgrade${index}" rows="2" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-white focus:border-sky-500 focus:outline-none" placeholder="Napište rozvinutou větu…"></textarea>
-        <button type="button" onclick="document.getElementById('model${index}').classList.toggle('hidden')" class="mt-2 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700">Ukázat vzorovou větu</button><p id="model${index}" class="mt-2 hidden rounded-lg border border-emerald-500/20 bg-emerald-950/30 p-3 text-sm text-emerald-200">${item.model}</p>
-      </article>`).join("");
+      B1Lesson.mountSentenceBuilding(UPGRADES, "upgradeList");
     }
 
     function setGender(role, gender) {
@@ -480,6 +574,7 @@
     restoreText("studentSubmission", "studentSubmissionStatus");
     document.getElementById("homeworkWordCount").textContent = `${countWords(document.getElementById("studentSubmission").value)} / 120–150 slov`;
     restoreText("teacherNotes", "notesStatus");
+    B1LessonReview.mountTravel({ vocab: VOCAB, model: LETTER, modelId: "modelLetter", modelLogic: [getLetterParts.toString(), renderLetter.toString()], quiz: QUIZ, exercises: DRILLS, upgrades: UPGRADES, practiceTab: "planner", practice: null, renderVocab });
   </script>
   
 </body>

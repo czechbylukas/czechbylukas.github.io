@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lesson 1 - Travel Habits & 2. pád</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 1, "title": "Zvyky při cestování", "icon": "fa-plane-departure", "notesKey": "czech_b1_teacher_notes", "tabs": {"exC": "Rozhovor"}};</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -136,11 +137,11 @@
     <section id="tab-exB" class="tab-content hidden space-y-6">
       <div class="glass-card rounded-2xl p-5 border border-slate-800">
         <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Exercise B: A2 $\rightarrow$ B1 Sentence Upgrade (10 scenarios)
-        </h2>
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cvičení B: Tvoř věty (10 úkolů)
+            </h2>
         <p class="text-xs text-slate-400 mt-1">
-          Train the student to upgrade basic short answers into rich B1 structures using targets and 2. pád prepositions.
-        </p>
+              U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.
+            </p>
       </div>
 
       <div id="exBGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -371,16 +372,116 @@
     ];
 
     const SCENARIOS_EX_B = [
-      { id: 1, q: "1. Čím nejčastěji cestuješ do práce?", a2: "Jedu autem.", targets: "záviset na / zácpa / místo + 2. pád", b1: "Záleží na provozu. Když je dopravní zácpa, jedu raději metrem místo auta." },
-      { id: 2, q: "2. Měl/a jsi někdy zpoždění vlaku?", a2: "Ano, měl.", targets: "mít zpoždění / stihnout / nádraží (2. pád)", b1: "Ano, vlak měl dvě hodiny zpoždění, takže jsem nestihl přípoj z nádraží." },
-      { id: 3, q: "3. Jaká je tvoje ideální dovolená?", a2: "Mám rád moře.", targets: "předem / domov (2. pád) / bez + 2. pád", b1: "Moje ideální dovolená je u moře, ale všechno si rezervuji předem z domova a cestuji bez stresu." },
-      { id: 4, q: "4. Používáš při cestování navigaci?", a2: "Ano, používám.", targets: "ztratit se / cizina (2. pád)", b1: "Ano, bez navigace bych se v cizině hned ztratil." },
-      { id: 5, q: "5. Máš zkušenost s půjčovnou aut?", a2: "Ano, půjčil jsem si auto.", targets: "půjčit si z / půjčovna (2. pád) / dálnice (2. pád)", b1: "Ano, půjčil jsem si auto přímo z půjčovny na letišti a jel jsem po dálnici." },
-      { id: 6, q: "6. Co si balíš do kufru?", a2: "Balím oblečení.", targets: "balit si do / kufr (2. pád) / záviset na", b1: "Záleží na počasí, ale do kufru si vždycky balím jen to nejnutnější." },
-      { id: 7, q: "7. Jak často používáš MHD?", a2: "Jezdím metrem každý den.", targets: "spolehlivý / zastávka (2. pád)", b1: "MHD používám denně, protože je spolehlivá a mám zastávku jen dvě minuty od domu." },
-      { id: 8, q: "8. Kdy jsi naposledy letěl/a letadlem?", a2: "Letěl jsem minulý rok.", targets: "odlet / letiště (2. pád) / zážitek", b1: "Letěl jsem minulý rok z letiště v Praze a byl to skvělý zážitek bez jakéhokoli zpoždění." },
-      { id: 9, q: "9. Jezdíš raději autem nebo vlakem?", a2: "Mám raději vlak.", targets: "pohodlný / místo + 2. pád", b1: "Vlak je pro mě pohodlnější, takže jím jezdím raději místo auta." },
-      { id: 10, q: "10. Navštívil/a jsi naposledy nějaké památky?", a2: "Byli jsme v muzeu.", targets: "prohlídka / památky (2. pád) / předem", b1: "Ano, byli jsme na prohlídce starých památek a lístky jsme si koupili předem." }
+      {
+        "start": "Jedu autem.",
+        "changes": [
+          "Změň dopravu na metro.",
+          "Doplň, že jedeš místo auta.",
+          "Uveď cíl: do práce.",
+          "Doplň čas: ráno.",
+          "Vysvětli pomocí „protože“, že se chceš vyhnout zácpě."
+        ],
+        "model": "Ráno jezdím do práce metrem místo auta, protože se chci vyhnout zácpě."
+      },
+      {
+        "start": "Vlak odjíždí.",
+        "changes": [
+          "Doplň, že jde o ranní vlak.",
+          "Uveď, odkud odjíždí: z Brna.",
+          "Doplň čas: dnes.",
+          "Řekni, že odjíždí bez zpoždění.",
+          "Přidej důsledek pomocí „takže“: stihneš přípoj."
+        ],
+        "model": "Ranní vlak z Brna dnes odjíždí bez zpoždění, takže stihnu přípoj."
+      },
+      {
+        "start": "Balím oblečení.",
+        "changes": [
+          "Doplň, že si věci balíš do kufru.",
+          "Popiš kufr jako malý.",
+          "Popiš oblečení jako teplé.",
+          "Uveď příležitost: na týdenní dovolenou.",
+          "Vysvětli pomocí „protože“, že má být chladno."
+        ],
+        "model": "Na týdenní dovolenou si do malého kufru balím teplé oblečení, protože má být chladno."
+      },
+      {
+        "start": "Kupuji jízdenku.",
+        "changes": [
+          "Změň jízdenku na zpáteční.",
+          "Doplň cíl: do Prahy.",
+          "Uveď, že ji koupíš z domova.",
+          "Doplň čas: večer a předem.",
+          "Přidej účel: nechceš ráno čekat u pokladny."
+        ],
+        "model": "Večer si z domova koupím zpáteční jízdenku do Prahy předem, abych ráno nemusel{{|a}} čekat u pokladny."
+      },
+      {
+        "start": "Cestuji do ciziny.",
+        "changes": [
+          "Změň větu na zápornou.",
+          "Doplň „nikdy“.",
+          "Přidej „bez cestovního pojištění“.",
+          "Vysvětli pomocí „protože“, že tě pojištění chrání.",
+          "Upřesni, že tě chrání při nemoci."
+        ],
+        "model": "Do ciziny nikdy necestuji bez cestovního pojištění, protože mě chrání při nemoci."
+      },
+      {
+        "start": "Čekáme na autobus.",
+        "changes": [
+          "Doplň místo: u zastávky.",
+          "Upřesni, že zastávka je poblíž nádraží.",
+          "Řekni, že čekáte dlouho.",
+          "Přidej důvod pomocí „protože“: autobus má zpoždění.",
+          "Upřesni délku zpoždění: půl hodiny."
+        ],
+        "model": "U zastávky poblíž nádraží dlouho čekáme na autobus, protože má půl hodiny zpoždění."
+      },
+      {
+        "start": "Půjčíme si auto.",
+        "changes": [
+          "Popiš auto jako malé.",
+          "Doplň místo: v půjčovně u letiště.",
+          "Uveď čas: po příletu.",
+          "Řekni, že auto budete mít na tři dny.",
+          "Přidej účel pomocí „aby“: chcete poznat okolí."
+        ],
+        "model": "Po příletu si v půjčovně u letiště půjčíme malé auto na tři dny, abychom poznali okolí."
+      },
+      {
+        "start": "Prohlížíme si památky.",
+        "changes": [
+          "Popiš památky jako známé.",
+          "Doplň čas: během prohlídky města.",
+          "Popiš město jako staré.",
+          "Řekni, že jste bez průvodce.",
+          "Vysvětli pomocí „protože“, že máte vlastní mapu."
+        ],
+        "model": "Během prohlídky starého města si prohlížíme známé památky bez průvodce, protože máme vlastní mapu."
+      },
+      {
+        "start": "Autobus stojí.",
+        "changes": [
+          "Doplň cíl: do centra.",
+          "Řekni, že stojí v zácpě.",
+          "Upřesni, že jde o dopravní zácpu.",
+          "Doplň dobu: už dvacet minut.",
+          "Přidej důsledek pomocí „takže“: přijedete pozdě."
+        ],
+        "model": "Autobus do centra stojí už dvacet minut v dopravní zácpě, takže přijedeme pozdě."
+      },
+      {
+        "start": "Vlak je pohodlný.",
+        "changes": [
+          "Vyjádři, že dáváš přednost vlaku.",
+          "Porovnej vlak s autem pomocí „místo“.",
+          "Doplň, že jde o dlouhou cestu.",
+          "Vysvětli pomocí „protože“, že je vlak pohodlnější.",
+          "Přidej, že si můžeš číst."
+        ],
+        "model": "Na dlouhé cestě dávám přednost vlaku místo auta, protože je pohodlnější a můžu si číst."
+      }
     ];
 
     const INTERVIEW_ROUNDS = [
@@ -723,49 +824,10 @@
        TAB 3: EXERCISE B LOGIC
        ========================================================================== */
     function renderExB() {
-      const grid = document.getElementById('exBGrid');
-      grid.innerHTML = SCENARIOS_EX_B.map(item => `
-        <div class="glass-card rounded-2xl p-4 border border-slate-800 space-y-3 flex flex-col justify-between">
-          <div class="space-y-2">
-            <!-- Question & A2 Answer -->
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="font-bold text-white text-xs sm:text-sm">${B1Gender.t(item.q)}</h3>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">A2 Answer: "${B1Gender.t(item.a2)}"</span>
-            </div>
-
-            <!-- Target Prompts -->
-            <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800 text-xs text-sky-300 flex items-center gap-2">
-              <i class="fa-solid fa-bullseye text-amber-400"></i>
-              <span>Target Vocab: <strong class="text-white">${item.targets}</strong></span>
-            </div>
-
-            <!-- Student Input Area -->
-            <textarea id="exB-userAns-${item.id}" rows="2" placeholder="Student writes upgraded B1 response here..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500 font-sans"></textarea>
-          </div>
-
-          <!-- Model Answer Reveal -->
-          <div class="space-y-2 pt-2 border-t border-slate-800/80">
-            <div class="flex items-center justify-between">
-              <button onclick="toggleExBModel(${item.id})" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1">
-                <i class="fa-solid fa-eye text-xs"></i> Show B1 Model Answer
-              </button>
-              <button onclick="speakText('${item.b1.replace(/'/g, "\\'")}')" class="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1">
-                <i class="fa-solid fa-volume-high"></i> Listen
-              </button>
-            </div>
-
-            <div id="exB-modelBox-${item.id}" class="hidden bg-emerald-950/20 border border-emerald-500/30 p-2.5 rounded-xl text-xs text-emerald-300 italic">
-              <i class="fa-solid fa-star text-amber-400 mr-1"></i> "${B1Gender.t(item.b1)}"
-            </div>
-          </div>
-        </div>
-      `).join('');
+      B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
     }
 
-    function toggleExBModel(id) {
-      const box = document.getElementById(`exB-modelBox-${id}`);
-      box.classList.toggle('hidden');
-    }
+
 
     /* ==========================================================================
        TAB 4: INTERVIEW BOARD LOGIC
@@ -922,13 +984,17 @@ Send your 4 sentences back before our next lesson. Na shledanou!`;
     /* ==========================================================================
        INITIALIZATION ON LOAD
        ========================================================================== */
+    const reviewModels = [{ id: "readingText", source: document.getElementById('readingText').innerHTML }];
+    const reviewGrammar = document.querySelector("#tab-vocab > .glass-card").innerHTML;
+    const reviewPractice = document.getElementById("tab-exC").innerHTML;
     window.onload = function() {
       renderVocab();
       renderReadingQuiz();
       B1Marking.setup('readingText', 'genitiveMarkCount', ['během cesty', 'do ciziny', 'bez cestovního pojištění']);
       renderExA();
       renderExB();
-      B1Gender.onChange(() => { renderReadingQuiz(); renderExB(); renderInterviewQuestions(); });
+      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuizContainer", items: READING_QUIZ_DATA }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, INTERVIEW_ROUNDS], resetVocabFilter: () => setVocabFilter("all") });
+      B1Gender.onChange(() => { renderReadingQuiz(); renderInterviewQuestions(); });
       renderInterviewTabs();
       renderInterviewQuestions();
 

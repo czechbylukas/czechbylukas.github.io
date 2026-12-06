@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lesson 4 – Moje poslední cesta & Ztracený kufr na cestě</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 4, "title": "Zážitek z cesty", "icon": "fa-suitcase-rolling", "notesKey": "cz_b1_l4_notes", "tabs": {"exC": "Role play"}};</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -218,10 +219,10 @@
         <div class="lg:col-span-2 space-y-6">
           <div class="glass-card rounded-2xl p-5 border border-slate-800">
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Exercise B: A2 &rarr; B1 Sentence Upgrade (10 prompts)
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cvičení B: Tvoř věty (10 úkolů)
             </h2>
             <p class="text-sm text-slate-400 mt-1">
-              Převeďte jednoduché A2 vyjádření na plynulé B1 formulace s využitím nových výrazů v 2. pádě.
+              U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.
             </p>
           </div>
 
@@ -449,16 +450,116 @@
        ========================================================================== */
 
     const SCENARIOS_EX_B = [
-      { q: "1. Nahlásit ztracený kufr na letišti", a2: "Jít na informace, že jsem  Ztratil kufr.", blocks: "jít / na oddělení / ztráty a nálezy / a nahlásit / ztráta / můj kufr", structure: "Sloveso + na oddělení + čeho + a + sloveso + předmět?", b1: "Šel jsem na oddělení ztrát a nálezů nahlásit ztrátu mého kufru." },
-      { q: "2. Zeptat se na vyzvednutí bez lístku", a2: "Nemám lístek na kufr.", blocks: "moct / sloveso / co / i / bez čeho / kde", structure: "Sloveso + předmět + bez čeho + u čeho?", b1: "Mohu si vyzvednout zavazadlo i bez zavazadlového lístku u přepážky?" },
-      { q: "3. Ověřit si doklady před odletem", a2: "Mám platný pas?", blocks: "potřebovat / zkontrolovat / platnost / pas / a / elektronická letenka / v mobilu", structure: "Sloveso + předmět + čeho + a + předmět + kde?", b1: "Potřebuji si zkontrolovat platnost pasu a elektronickou letenku v mobilu." },
-      { q: "4. Zeptat se na cestu na kole podél řeky", a2: "Kde je cyklostezka?", blocks: "půjčit si / kolo / z půjčovna kol / a jet / podél / cyklostezka / u / řeka", structure: "Sloveso + předmět + odkud + a + sloveso + podél čeho?", b1: "Půjčili jsme si kolo z půjčovny kol a jeli podél cyklostezky u řeky." },
-      { q: "5. Zeptat se na odjezd náhradního autobusu", a2: "Kdy jede náhradní autobus?", blocks: "kdy / odjíždět / náhradní autobus / z / letiště / z důvodu / zpoždění", structure: "Kdy + sloveso + subjekt + odkud + z důvodu čeho?", b1: "Kdy odjíždí náhradní autobus z letiště z důvodu zpoždění letu?" },
-      { q: "6. Vyřešit chybějící hygienické potřeby", a2: "Nemám kartáček.", blocks: "nemít u sebe / kartáček na zuby / ani / mapa / město / po příletu", structure: "Neměl/a jsem u sebe + předmět + ani + předmět + kdy?", b1: "Neměl/a jsem u sebe ani kartáček na zuby, ani mapu města po příletu." },
-      { q: "7. Informovat se o prohlídce památek", a2: "Chci vidět památky.", blocks: "vydat se / na / prohlídka / památky / do / okolí / město", structure: "Sloveso + na co + kam?", b1: "Další den jsem se vydal/a na prohlídku památek do okolí města." },
-      { q: "8. Zeptat se na stav kola před cestou", a2: "Kolo je v pořádku?", blocks: "zkontrolovat / stav / pneumatiky / před / začátek / cesta", structure: "Sloveso + předmět + čeho + před čím?", b1: "Před výletem jsem raději zkontroloval stav pneumatik svého kola." },
-      { q: "9. Zeptat se na cenu jízdy taxíkem", a2: "Kolik stojí taxi?", blocks: "zeptat se / cena / cesta taxíkem / z letiště / do hotelu", structure: "Zdvořilá otázka + cena čeho + odkud + kam?", b1: "Mohl/a bych se zeptat na cenu cesty taxíkem z letiště do hotelu?" },
-      { q: "10. Zjistit předpokládanou dobu návratu kufru", a2: "Kdy dostanu kufr?", blocks: "můžete mi sdělit / předpokládaná doba / návrat kufru", structure: "Zdvořilá otázka + doba čeho?", b1: "Můžete mi sdělit předpokládanou dobu návratu kufru?" }
+      {
+        "start": "Ztratil se kufr.",
+        "changes": [
+          "Popiš kufr jako velký.",
+          "Řekni, že patřil tvému bratrovi.",
+          "Uveď čas: po příletu.",
+          "Doplň, odkud jste přiletěli: z Prahy.",
+          "Přidej důsledek: šli jste na informace."
+        ],
+        "model": "Po příletu z Prahy se ztratil velký kufr mého bratra, takže jsme šli na informace."
+      },
+      {
+        "start": "Hledáme zavazadlo.",
+        "changes": [
+          "Uveď místo: na letišti.",
+          "Upřesni místo: na oddělení ztrát a nálezů.",
+          "Připoj důvod pomocí „protože“.",
+          "Řekni, že zavazadlo nepřiletělo.",
+          "Uveď, odkud mělo přiletět: z Prahy."
+        ],
+        "model": "Na letišti hledáme zavazadlo na oddělení ztrát a nálezů, protože nepřiletělo z Prahy."
+      },
+      {
+        "start": "Kontroluji pas.",
+        "changes": [
+          "Změň předmět na platnost pasu.",
+          "Upřesni, že jde o cestovní pas.",
+          "Doplň čas: před odletem.",
+          "Přidej slovo „raději“.",
+          "Vysvětli, že nechceš problémy při odbavení."
+        ],
+        "model": "Před odletem si raději kontroluji platnost cestovního pasu, abych neměl{{|a}} problémy při odbavení."
+      },
+      {
+        "start": "Čekáme na autobus.",
+        "changes": [
+          "Změň předmět na odjezd autobusu.",
+          "Upřesni, že autobus je náhradní.",
+          "Doplň místo: u letiště.",
+          "Uveď cíl autobusu: do centra.",
+          "Doplň důvod: kvůli zpoždění letu."
+        ],
+        "model": "Kvůli zpoždění letu čekáme u letiště na odjezd náhradního autobusu do centra."
+      },
+      {
+        "start": "Půjčili jsme si kolo.",
+        "changes": [
+          "Doplň místo: v půjčovně kol.",
+          "Uveď čas: během pobytu.",
+          "Řekni, že jste kolo měli na jeden den.",
+          "Přidej, že jste jeli.",
+          "Doplň trasu: podél řeky."
+        ],
+        "model": "Během pobytu jsme si v půjčovně kol půjčili kolo na jeden den a jeli podél řeky."
+      },
+      {
+        "start": "Kufr se našel.",
+        "changes": [
+          "Doplň čas: po dvou hodinách čekání.",
+          "Uveď místo: vedle letadla.",
+          "Přidej důsledek pomocí „takže“.",
+          "Řekni, že jste mohli pokračovat.",
+          "Doplň cíl: do hotelu."
+        ],
+        "model": "Po dvou hodinách čekání se kufr našel vedle letadla, takže jsme mohli pokračovat do hotelu."
+      },
+      {
+        "start": "Prohlížíme si město.",
+        "changes": [
+          "Doplň čas: během prohlídky centra.",
+          "Popiš centrum jako historické.",
+          "Řekni, že jste bez průvodce.",
+          "Doplň, že postupujete podle mapy.",
+          "Upřesni, že jde o mapu města."
+        ],
+        "model": "Během prohlídky historického centra si prohlížíme město bez průvodce podle mapy města."
+      },
+      {
+        "start": "Potřebuji kartáček.",
+        "changes": [
+          "Doplň, že si ho potřebuješ koupit.",
+          "Popiš kartáček jako nový.",
+          "Upřesni: kartáček na zuby.",
+          "Uveď čas: po příletu.",
+          "Vysvětli pomocí „protože“, že ho nemáš v příručním zavazadle."
+        ],
+        "model": "Po příletu si potřebuji koupit nový kartáček na zuby, protože ho nemám v příručním zavazadle."
+      },
+      {
+        "start": "Jak dlouho pojedeme?",
+        "changes": [
+          "Ptej se na délku cesty.",
+          "Uveď dopravu: taxíkem.",
+          "Doplň začátek: z letiště.",
+          "Doplň cíl: do hotelu.",
+          "Přidej otázku na přibližnou cenu."
+        ],
+        "model": "Jak dlouho trvá cesta taxíkem z letiště do hotelu a kolik přibližně stojí?"
+      },
+      {
+        "start": "Zkontrolujeme kolo.",
+        "changes": [
+          "Změň předmět na stav pneumatik kola.",
+          "Řekni, že kolo je vaše.",
+          "Uveď čas: před začátkem výletu.",
+          "Přidej slovo „raději“.",
+          "Vysvětli pomocí „aby“, že chcete předejít problémům."
+        ],
+        "model": "Před začátkem výletu raději zkontrolujeme stav pneumatik našeho kola, abychom předešli problémům."
+      }
     ];
 
     /* ==========================================================================
@@ -886,52 +987,11 @@
 
     /* EXERCISE B SCENARIOS */
     function renderExerciseB() {
-      const grid = document.getElementById('exBGrid');
-      grid.innerHTML = SCENARIOS_EX_B.map(raw => ({ ...raw, a2: B1Gender.t(raw.a2), structure: B1Gender.t(raw.structure), blocks: B1Gender.t(raw.blocks), b1: B1Gender.t(raw.b1) })).map((item, idx) => `
-        <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-bold text-white text-lg sm:text-xl leading-snug">${item.q}</h3>
-            <button onclick="speakText('${item.b1.replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center flex-shrink-0">
-              <i class="fa-solid fa-volume-high text-base"></i>
-            </button>
-          </div>
-
-          <div class="text-sm text-rose-300/90 bg-rose-950/40 p-3 rounded-xl border border-rose-900/40">
-            <strong>A2 Základ:</strong> "${item.a2}"
-          </div>
-
-          <div class="text-xs sm:text-sm text-sky-300/90 font-mono bg-sky-950/30 p-3 rounded-xl border border-sky-900/40">
-            <i class="fa-solid fa-sitemap mr-1.5"></i> <strong>Struktura věty:</strong> ${item.structure}
-          </div>
-
-          <button onclick="toggleExBBlocks(${idx})" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-lightbulb"></i> 💡 Ukázat / skrýt nápovědu (Slovíčka v základním tvaru)
-          </button>
-
-          <div id="exB_blocks_${idx}" class="hidden text-xs text-amber-300/90 font-medium bg-amber-950/40 p-3 rounded-xl border border-amber-900/40">
-            <i class="fa-solid fa-cubes mr-1.5"></i> <strong>Slovní zásoba:</strong> ${item.blocks}
-          </div>
-
-          <textarea id="exB_user_${idx}" rows="2" placeholder="Napište B1 větu..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-slate-100 focus:outline-none focus:border-sky-500 font-mono"></textarea>
-
-          <button onclick="toggleExBModel(${idx})" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-eye"></i> Ukázat vzorovou B1 větu
-          </button>
-
-          <div id="exB_model_${idx}" class="hidden text-sm text-emerald-300 bg-emerald-950/50 p-3 rounded-xl border border-emerald-800/50 font-mono">
-            <strong>Vzorová B1 věta:</strong> "${item.b1}"
-          </div>
-        </div>
-      `).join('');
+      B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
     }
 
-    function toggleExBBlocks(idx) {
-      document.getElementById(`exB_blocks_${idx}`).classList.toggle('hidden');
-    }
 
-    function toggleExBModel(idx) {
-      document.getElementById(`exB_model_${idx}`).classList.toggle('hidden');
-    }
+
 
     /* DYNAMIC ROLEPLAY SIMULATOR */
     function startRolePlaySession() {
@@ -1146,14 +1206,18 @@ ${notes}
     }
 
     /* INIT */
+    const reviewModels = [{ id: "story1Container", source: renderStory1.toString() }, { id: "story2Container", source: renderStory2.toString() }];
+    const reviewGrammar = document.querySelector("#tab-vocab > .glass-card").innerHTML;
+    const reviewPractice = document.getElementById("tab-exC").innerHTML;
     window.onload = () => {
       renderVocab();
       renderStory1();
       renderStory2();
-      B1Gender.onChange(() => { renderStory1(); renderStory2(); renderQuizzes(); renderExerciseB(); });
+      B1Gender.onChange(() => { renderStory1(); renderStory2(); renderQuizzes(); });
       renderQuizzes();
       renderExerciseA();
       renderExerciseB();
+      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "quiz1Container", items: QUIZ1_DATA }, { id: "quiz2Container", items: QUIZ2_DATA }], exercises: [{ id: "exAList1", items: DRILLS_TEXT_1 }, { id: "exAList2", items: DRILLS_TEXT_2 }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, startRolePlaySession.toString(), renderStepByStepDialogue.toString()], resetVocabFilter: () => setVocabFilter("all") });
 
       const savedNotes = localStorage.getItem('cz_b1_l4_notes');
       if (savedNotes) {

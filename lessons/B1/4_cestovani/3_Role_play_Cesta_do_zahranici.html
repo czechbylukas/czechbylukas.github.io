@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lesson 3 – Cesta do zahraničí (Kompletní 2. pád)</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 3, "title": "Cesta do zahraničí", "icon": "fa-plane-departure", "notesKey": "cz_b1_l3_notes", "tabs": {"exC": "Role play"}};</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -166,10 +167,10 @@
         <div class="lg:col-span-2 space-y-6">
           <div class="glass-card rounded-2xl p-5 border border-slate-800">
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Exercise B: A2 &rarr; B1 Pokročilé konverzace (10 prompts)
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cvičení B: Tvoř věty (10 úkolů)
             </h2>
             <p class="text-sm text-slate-400 mt-1">
-              Převeďte jednoduché A2 věty do plynulých B1 formulací s využitím správných předložek a tvarů 2. pádu.
+              U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.
             </p>
           </div>
 
@@ -464,17 +465,117 @@
   ];
 
     const SCENARIOS_EX_B = [
-  { q: "1. Zeptat se na odjezd vlaku podle řádu", a2: "Kdy jede vlak do Vídně?", blocks: "přímý vlak / do (2. pád) / Vídeň / přesně / podle (2. pád) / jízdní řád / v 10:00", structure: "Pozdrav + sloveso + subjekt + kam + přesně + podle čeho + čas?", b1: "Dobrý den, odjíždí přímý vlak do Vídně přesně podle jízdního řádu v 10:00?" },
-  { q: "2. Zeptat se na umístění přepážky v hale", a2: "Kde je přepážka?", blocks: "nacházet se / odbavovací přepážka / hned / uprostřed (2. pád) / hlavní hala", structure: "Omluva + sloveso + subjekt + hned + uprostřed čeho?", b1: "Promiňte, nachází se odbavovací přepážka hned uprostřed hlavní haly?" },
-  { q: "3. Koupit jízdenky pro skupinu 5 lidí", a2: "Chci 5 lístků do Berlína.", blocks: "chtít / koupit / zpáteční jízdenka / pro (akuzativ) / skupina / 5 (genitiv pl.) / pasažér / do (2. pád) / Berlín", structure: "Sloveso (přání) + předmět + pro koho + kolik pasažérů + kam?", b1: "Chtěl/a bych koupit zpáteční jízdenky pro skupinu pěti pasažérů do Berlína." },
-  { q: "4. Zeptat se na úschovnu u metra", a2: "Kde je úschovna?", blocks: "kde přesně / moct / vyzvednout / kufr / z (2. pád) / úschovna zavazadel / blízko (2. pád) / stanice metra", structure: "Kde přesně + sloveso + předmět + z čeho + blízko čeho?", b1: "Kde přesně si mohu vyzvednout kufr z úschovny zavazadel blízko stanice metra?" },
-  { q: "5. Koupit pití v množství 2 litry na cestu", a2: "Chci vodu na cestu.", blocks: "koupit si / 2 litry (partitiv 2. pád) / čistá voda / na (akuzativ) / dlouhá cesta / do (2. pád) / Německo", structure: "Sloveso + kolik čisté vody + na co + kam?", b1: "Koupil/a jsem si dva litry čisté vody na dlouhou cestu do Německa." },
-  { q: "6. Zeptat se na cestu bez přestupování", a2: "Je to přímý vlak?", blocks: "být / přímý spoj / bez (2. pád) / přestupování / a / jet / dnes / bez (2. pád) / zpoždění", structure: "Je to + subjekt + bez čeho + a + sloveso + dnes + bez čeho?", b1: "Je to přímý spoj bez přestupování a jede dnes bez zpoždění?" },
-  { q: "7. Vysvětlit odjezd autobusu z centra města", a2: "Jedu z centra.", blocks: "náš autobus / odjíždět / přímo / z (2. pád) / centrum města / směrem do (2. pád) / Rakousko", structure: "Subjekt + sloveso + přímo + odkud + směrem kam?", b1: "Náš autobus odjíždí přímo z centra města směrem do Rakouska." },
-  { q: "8. Zeptat se na zpoždění kvůli počasí", a2: "Proč má vlak zpoždění?", blocks: "mít / náš vlak / zpoždění / z důvodu (2. pád) / špatné počasí / na trati", structure: "Sloveso + subjekt + předmět + z důvodu čeho + kde?", b1: "Má náš vlak zpoždění z důvodu špatného počasí na trati?" },
-  { q: "9. Požádat o místenku u okna", a2: "Chci sedadlo u okna.", blocks: "moct / dostat / místenka / do (2. pád) / rychlík / na (akuzativ) / sedadlo / blízko (2. pád) / okno", structure: "Sloveso (prosba) + předmět + do čeho + na co + blízko čeho?", b1: "Mohl/a bych dostat místenku do rychlíku na sedadlo blízko okna?" },
-  { q: "10. Zeptat se na doklady během cesty", a2: "Co potřebuji v letadle?", blocks: "co všechno / muset / mít u sebe / během (2. pád) / cesta / do (2. pád) / Paříž / kromě (2. pád) / palubní lístek", structure: "Co všechno + sloveso + mít u sebe + během čeho + kromě čeho?", b1: "Co všechno musím mít u sebe během cesty do Paříže kromě palubního lístku?" }
-];
+      {
+        "start": "Potřebuji jízdenku.",
+        "changes": [
+          "Změň jízdenku na zpáteční.",
+          "Doplň začátek: z Prahy.",
+          "Doplň cíl: do Brna.",
+          "Uveď termín: na zítřejší ráno.",
+          "Požádej pokud možno o cestu bez přestupu."
+        ],
+        "model": "Potřebuji zpáteční jízdenku z Prahy do Brna na zítřejší ráno, pokud možno bez přestupu."
+      },
+      {
+        "start": "Kde je přepážka?",
+        "changes": [
+          "Upřesni, že jde o odbavovací přepážku.",
+          "Doplň, že je pro náš let.",
+          "Uveď cíl letu: do Paříže.",
+          "Přidej druhou otázku pomocí „a“.",
+          "Zeptej se, kdy se přepážka otevírá."
+        ],
+        "model": "Kde je odbavovací přepážka našeho letu do Paříže a kdy se otevírá?"
+      },
+      {
+        "start": "Vlak má zpoždění.",
+        "changes": [
+          "Nahraď vlak rychlíkem.",
+          "Uveď, odkud jede: z Brna.",
+          "Doplň čas: dnes.",
+          "Upřesni zpoždění: půl hodiny.",
+          "Přidej důsledek: nestihnete přípoj do Prahy."
+        ],
+        "model": "Rychlík z Brna má dnes půl hodiny zpoždění, takže nestihneme přípoj do Prahy."
+      },
+      {
+        "start": "Hledám zastávku.",
+        "changes": [
+          "Upřesni, že jde o zastávku náhradního autobusu.",
+          "Doplň polohu: u vchodu.",
+          "Popiš vchod jako hlavní.",
+          "Připoj důvod pomocí „protože“.",
+          "Řekni, že váš vlak nepojede."
+        ],
+        "model": "Hledám zastávku náhradního autobusu u hlavního vchodu, protože náš vlak nepojede."
+      },
+      {
+        "start": "Nemám pas.",
+        "changes": [
+          "Změň větu tak, aby začínala „bez“.",
+          "Popiš pas jako platný.",
+          "Řekni, že nemůžeš odletět do ciziny.",
+          "Přidej důsledek pomocí „proto“.",
+          "Řekni, že se musíš vrátit domů."
+        ],
+        "model": "Bez platného pasu nemohu odletět do ciziny, proto se musím vrátit domů."
+      },
+      {
+        "start": "Jdeme na letiště.",
+        "changes": [
+          "Změň chůzi na jízdu náhradním autobusem.",
+          "Doplň, odkud jedete: z nádraží.",
+          "Řekni, že jedete místo vlaku.",
+          "Přidej důvod pomocí „protože“.",
+          "Řekni, že je výluka."
+        ],
+        "model": "Z nádraží jedeme na letiště náhradním autobusem místo vlaku, protože je výluka."
+      },
+      {
+        "start": "Koupím vodu.",
+        "changes": [
+          "Upřesni množství: půl litru vody.",
+          "Doplň místo: u stánku.",
+          "Popiš stánek jako malý.",
+          "Uveď, že je vedle odbavovací přepážky.",
+          "Vysvětli pomocí „protože“, že máš žízeň."
+        ],
+        "model": "U malého stánku vedle odbavovací přepážky si koupím půl litru vody, protože mám žízeň."
+      },
+      {
+        "start": "Hledáme zavazadlo.",
+        "changes": [
+          "Popiš zavazadlo jako velké.",
+          "Řekni, že patří vašemu kamarádovi.",
+          "Uveď čas: po příletu.",
+          "Doplň místo: poblíž pásu.",
+          "Vysvětli pomocí „protože“, že se neobjevilo."
+        ],
+        "model": "Po příletu hledáme velké zavazadlo našeho kamaráda poblíž pásu, protože se neobjevilo."
+      },
+      {
+        "start": "Kontrola začíná.",
+        "changes": [
+          "Upřesni, že jde o bezpečnostní kontrolu.",
+          "Doplň, že je pro váš let.",
+          "Uveď místo: uprostřed haly.",
+          "Popiš halu jako odletovou.",
+          "Doplň čas: v deset hodin."
+        ],
+        "model": "Bezpečnostní kontrola našeho letu začíná uprostřed odletové haly v deset hodin."
+      },
+      {
+        "start": "Ptám se na odjezd.",
+        "changes": [
+          "Doplň, že se ptáš u informací.",
+          "Upřesni, že se ptáš na čas odjezdu.",
+          "Řekni, že jde o poslední autobus.",
+          "Doplň cíl: do centra.",
+          "Vysvětli, že chceš stihnout přípoj."
+        ],
+        "model": "U informací se ptám na čas odjezdu posledního autobusu do centra, abych stihl{{|a}} přípoj."
+      }
+    ];
 
     /* STATE & INIT */
     let currentVocabCategory = 'all';
@@ -643,61 +744,11 @@
 
     /* EXERCISE B SCENARIOS */
     function renderExerciseB() {
-      const grid = document.getElementById('exBGrid');
-      grid.innerHTML = SCENARIOS_EX_B.map((item, idx) => `
-        <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-          <!-- Nadpis & Zvuk -->
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-bold text-white text-lg sm:text-xl leading-snug">${B1Gender.t(item.q)}</h3>
-            <button onclick="speakText('${item.b1.replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center flex-shrink-0" title="Přehrát B1 větu">
-              <i class="fa-solid fa-volume-high text-base"></i>
-            </button>
-          </div>
-
-          <!-- A2 Základ -->
-          <div class="text-base text-rose-300/90 bg-rose-950/40 p-3.5 rounded-xl border border-rose-900/40">
-            <strong>A2 Základ:</strong> "${B1Gender.t(item.a2)}"
-          </div>
-
-          <!-- Struktura věty (viditelná) -->
-          <div class="text-sm sm:text-base text-sky-300/90 font-mono bg-sky-950/30 p-3 rounded-xl border border-sky-900/40">
-            <i class="fa-solid fa-sitemap mr-1.5"></i> <strong>Struktura věty:</strong> ${B1Gender.t(item.structure)}
-          </div>
-
-          <!-- Tlačítko pro skrytí / odkrytí slovíček -->
-          <button onclick="toggleExBBlocks(${idx})" class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-lightbulb"></i> 💡 Ukázat / skrýt nápovědu (Slovíčka)
-          </button>
-
-          <!-- Skrytá slovní zásoba (původní tvary) -->
-          <div id="exB_blocks_${idx}" class="hidden text-sm sm:text-base text-amber-300/90 font-medium bg-amber-950/40 p-3.5 rounded-xl border border-amber-900/40">
-            <i class="fa-solid fa-cubes mr-1.5"></i> <strong>Slovní zásoba (základní tvary):</strong> ${B1Gender.t(item.blocks)}
-          </div>
-
-          <!-- Textarea pro odpověď -->
-          <textarea id="exB_user_${idx}" rows="3" placeholder="Napište větu podle struktury..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 text-base text-slate-100 focus:outline-none focus:border-sky-500 font-mono leading-relaxed shadow-inner"></textarea>
-
-          <!-- Tlačítko pro vzorovou větu -->
-          <button onclick="toggleExBModel(${idx})" class="text-sm font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-eye"></i> Ukázat modelovou B1 větu
-          </button>
-
-          <!-- Modelová B1 věta -->
-          <div id="exB_model_${idx}" class="hidden text-base text-emerald-300 bg-emerald-950/50 p-4 rounded-xl border border-emerald-800/50 font-mono leading-relaxed">
-            <strong>Vzorová B1 věta:</strong> "${B1Gender.t(item.b1)}"
-          </div>
-        </div>
-      `).join('');
+      B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
     }
 
-    // Pomocná funkce pro zapnutí/vypnutí slovíček
-    function toggleExBBlocks(idx) {
-      document.getElementById(`exB_blocks_${idx}`).classList.toggle('hidden');
-    }
 
-    function toggleExBModel(idx) {
-      document.getElementById(`exB_model_${idx}`).classList.toggle('hidden');
-    }
+
 
     /* DYNAMIC ROLEPLAY GENERATOR */
     function startRolePlaySession() {
@@ -1005,6 +1056,9 @@
     }
 
     /* INIT */
+    const reviewModels = [{ id: "storyContainer", source: document.getElementById('storyContainer').innerHTML }];
+    const reviewGrammar = document.querySelector("#tab-vocab > .glass-card").innerHTML;
+    const reviewPractice = document.getElementById("tab-exC").innerHTML;
     window.onload = () => {
       renderVocab();
       renderReadingQuiz();
@@ -1018,7 +1072,8 @@
       ]);
       renderExerciseA();
       renderExerciseB();
-      B1Gender.onChange(() => { renderReadingQuiz(); renderExerciseB(); });
+      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuizContainer", items: READING_QUIZ_DATA }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, generateRolePlay.toString(), renderStepByStepDialogue.toString()], resetVocabFilter: () => setVocabFilter("all") });
+      B1Gender.onChange(() => { renderReadingQuiz(); });
 
       // Pre-load saved notes into all live note textareas across all tabs
       const savedNotes = localStorage.getItem('cz_b1_l3_notes');

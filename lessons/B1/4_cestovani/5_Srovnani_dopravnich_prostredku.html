@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lesson 5 – Esej: Srovnání dopravních prostředků</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 5, "title": "Srovnání dopravních prostředků", "icon": "fa-bus-simple", "notesKey": "cz_b1_l5_notes", "tabs": {"editor": "Editor eseje"}};</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -157,10 +158,10 @@
         <div class="lg:col-span-2 space-y-6">
           <div class="glass-card rounded-2xl p-5 border border-slate-800">
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Exercise B: A2 &rarr; B1 Sentence Upgrade (10 úkolů)
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cvičení B: Tvoř věty (10 úkolů)
             </h2>
             <p class="text-sm text-slate-400 mt-1">
-              Převeďte jednoduché A2 vyjádření na plynulé B1 věty určené pro esej.
+              U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.
             </p>
           </div>
 
@@ -289,7 +290,7 @@
             <i class="fa-solid fa-triangle-exclamation"></i> Pokyny pro odevzdání pro studenty:
           </p>
           <p class="text-slate-300 text-xs leading-relaxed">
-            Zde napiš svou esej (v záložce 4. Student Essay Editor). Až budeš mít hotovo, přidej komentář ve sdíleném dokumentu. Do komentáře napiš: <code class="bg-slate-900 px-1.5 py-0.5 rounded text-amber-400 font-mono">@ucitellukas@gmail.com</code> a zaškrtni <strong>assign task</strong>.
+            Napiš svou esej do pole níže. Hotový text odešli učiteli e-mailem pomocí tlačítka pod polem.
           </p>
         </div>
       </div>
@@ -376,16 +377,116 @@ const VOCAB_DATA = [
        ========================================================================== */
 
     const SCENARIOS_EX_B = [
-      { q: "1. Porovnat auto a autobus", a2: "Auto je drahé. Autobus je levný.", blocks: "vysoké náklady / provoz automobilu / cena benzínu / autobus / levnější", structure: "Náklady na co + jaké + kvůli čemu + ale + druhý prostředek + srovnání.", b1: "Cestování autem je drahé kvůli vysoké ceně benzínu, zatímco autobus bývá výrazně levnější." },
-      { q: "2. Vyjádřit ekologii vlaku", a2: "Vlak je dobrý pro přírodu.", blocks: "vlak / představovat / ekologický způsob / doprava / a / neznečišťovat / příroda", structure: "Subjekt + představovat + jaký způsob + čeho?", b1: "Vlak představuje ekologický způsob dopravy, který šetří životní prostředí." },
-      { q: "3. Popsat preference při cestování do práce", a2: "Jezdím raději vlakem.", blocks: "dávat / přednost / cestování / vlak / protože / moct / pracovat / cesta", structure: "Dávám přednost + čemu + protože + moct + sloveso + během čeho?", b1: "Dávám přednost cestování vlakem, protože mohu během cesty pracovat." },
-      { q: "4. Shrnutí výhod a nevýhod v závěru", a2: "Všechno má plus i mínus.", blocks: "Shrnutí / každý / dopravní prostředek / mít / své / výhody / i / nevýhody / ale důležitá je / cena provozu", structure: "Na závěr lze říct, že / subjekt + mít + předmět + ale důležitá je i + co.", b1: "Závěrem lze říct, že každý dopravní prostředek má své výhody i nevýhody, ale důležitá je také cena jeho provozu." },
-      { q: "5. Porovnat náklady na auto a vlak", a2: "Auto stojí hodně peněz. Vlak je levnější.", blocks: "celkové náklady / provoz automobilu / cena zpáteční jízdenky / vlak", structure: "Porovnejte náklady na co s cenou čeho.", b1: "Celkové náklady na provoz automobilu bývají vyšší než cena zpáteční jízdenky na vlak." },
-      { q: "6. Popsat výhodu jízdy na kole ve městě", a2: "Na kole se dobře jezdí. Snadno zaparkuji.", blocks: "jedna z výhod / jízda na kole / hledání parkovacího místa / ušetřit čas", structure: "Jednou z výhod čeho je + podstatné jméno v genitivu.", b1: "Jednou z výhod jízdy na kole je úspora času při hledání parkovacího místa." },
-      { q: "7. Upozornit na nedostatek spojů večer", a2: "Večer jezdí málo autobusů.", blocks: "večer / nevýhoda / cestování autobusem / nedostatek pravidelných spojů", structure: "Nevýhodou čeho je nedostatek čeho.", b1: "Večer může být nevýhodou cestování autobusem nedostatek pravidelných spojů." },
-      { q: "8. Zvážit pohodlí a délku cesty", a2: "Vlak je pohodlný. Autobusem jedu dlouho.", blocks: "pohodlí nočního vlaku / délka cesty autobusem / porovnat", structure: "Při výběru porovnejte pohodlí čeho a délku čeho.", b1: "Při výběru dopravy je potřeba zvážit pohodlí nočního vlaku i délku cesty autobusem." },
-      { q: "9. Popsat přínos veřejné dopravy pro město", a2: "Ve městě je méně aut. Vzduch je čistší.", blocks: "výhoda veřejné dopravy / snížení množství emisí", structure: "Jednou z výhod čeho je snížení čeho.", b1: "Ve městech může být jednou z výhod veřejné dopravy snížení množství emisí." },
-      { q: "10. Shrnutí vlastní preference", a2: "Raději jezdím vlakem než autem.", blocks: "cena benzínu / nedostatek parkovacích míst / dávat přednost / cestování vlakem", structure: "Kvůli čemu dávám přednost čemu.", b1: "Kvůli ceně benzínu a nedostatku parkovacích míst dávám přednost cestování vlakem." }
+      {
+        "start": "Jedu do práce.",
+        "changes": [
+          "Doplň dopravu: vlakem.",
+          "Řekni, že jedeš místo auta.",
+          "Uveď čas: ráno.",
+          "Připoj důvod pomocí „protože“.",
+          "Řekni, že cesta bez dopravní zácpy je pohodlnější."
+        ],
+        "model": "Ráno jezdím do práce vlakem místo auta, protože je cesta bez dopravní zácpy pohodlnější."
+      },
+      {
+        "start": "Autobus je levný.",
+        "changes": [
+          "Změň podmět na cenu autobusové jízdenky.",
+          "Doplň cíl: do Brna.",
+          "Porovnej cenu s cenou letenky: je nižší.",
+          "Přidej důsledek pomocí „takže“.",
+          "Řekni, že ušetříte peníze."
+        ],
+        "model": "Cena autobusové jízdenky do Brna je nižší než cena letenky, takže ušetříme peníze."
+      },
+      {
+        "start": "Vlak je pohodlný.",
+        "changes": [
+          "Doplň čas: během cesty vlakem.",
+          "Popiš cestu jako dlouhou.",
+          "Řekni, že můžeš pracovat.",
+          "Přidej „bez řízení auta“.",
+          "Přidej větu s „což“: je to pro tebe pohodlné."
+        ],
+        "model": "Během dlouhé cesty vlakem můžu pracovat bez řízení auta, což je pro mě pohodlné."
+      },
+      {
+        "start": "Letadlo letí do Paříže.",
+        "changes": [
+          "Doplň, odkud letí: z Prahy.",
+          "Přeformuluj větu tak, aby jejím podmětem byl přímý let.",
+          "Řekni, že let je bez přestupu.",
+          "Přidej informaci o délce cesty pomocí „a“.",
+          "Řekni, že cesta trvá jen dvě hodiny."
+        ],
+        "model": "Přímý let z Prahy do Paříže je bez přestupu a cesta trvá jen dvě hodiny."
+      },
+      {
+        "start": "Jezdím na kole.",
+        "changes": [
+          "Doplň cíl: do školy.",
+          "Řekni, že jedeš místo autobusu.",
+          "Připoj důvod pomocí „protože“.",
+          "Řekni, že bydlíš blízko školy.",
+          "Přidej druhý důvod: pohyb je zdravý."
+        ],
+        "model": "Do školy jezdím na kole místo autobusu, protože bydlím blízko školy a pohyb je zdravý."
+      },
+      {
+        "start": "Auto je drahé.",
+        "changes": [
+          "Změň podmět na provoz auta.",
+          "Doplň důvod: kvůli ceně benzínu.",
+          "Přidej i cenu parkování.",
+          "Připoj důsledek pomocí „proto“.",
+          "Řekni, že raději používáte vlak."
+        ],
+        "model": "Provoz auta je kvůli ceně benzínu a parkování drahý, proto raději používáme vlak."
+      },
+      {
+        "start": "Čekáme na vlak.",
+        "changes": [
+          "Změň předmět na odjezd vlaku.",
+          "Popiš vlak jako večerní.",
+          "Doplň, odkud odjíždí: z Prahy.",
+          "Uveď zdroj informace: podle jízdního řádu.",
+          "Přidej větu s „který“: vlak má deset minut zpoždění."
+        ],
+        "model": "Podle jízdního řádu čekáme na odjezd večerního vlaku z Prahy, který má deset minut zpoždění."
+      },
+      {
+        "start": "Cesta autobusem trvá hodinu.",
+        "changes": [
+          "Doplň začátek: z nádraží.",
+          "Doplň cíl: do centra.",
+          "Změň dobu na dvě hodiny místo jedné hodiny.",
+          "Připoj důvod pomocí „protože“.",
+          "Řekni, že je zácpa."
+        ],
+        "model": "Cesta autobusem z nádraží do centra trvá místo hodiny dvě hodiny, protože je zácpa."
+      },
+      {
+        "start": "Potřebujeme spojení.",
+        "changes": [
+          "Upřesni, že jde o dopravní spojení.",
+          "Popiš spojení jako přímé.",
+          "Doplň začátek: z Brna.",
+          "Doplň cíl: do Prahy.",
+          "Řekni, že před cestou potřebujete zjistit cenu."
+        ],
+        "model": "Před cestou potřebujeme zjistit cenu přímého dopravního spojení z Brna do Prahy."
+      },
+      {
+        "start": "Porovnáváme dopravu.",
+        "changes": [
+          "Změň předmět na výhody vlaku a autobusu.",
+          "Uveď čas: před dovolenou.",
+          "Připoj účel pomocí „aby“.",
+          "Řekni, že chcete vybrat způsob cesty.",
+          "Upřesni, že hledáte levnější způsob."
+        ],
+        "model": "Před dovolenou porovnáváme výhody vlaku a autobusu, abychom vybrali levnější způsob cesty."
+      }
     ];
 
     /* ==========================================================================
@@ -678,52 +779,11 @@ const VOCAB_DATA = [
 
     /* EXERCISE B SCENARIOS */
     function renderExerciseB() {
-      const grid = document.getElementById('exBGrid');
-      grid.innerHTML = SCENARIOS_EX_B.map((item, idx) => `
-        <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-bold text-white text-lg sm:text-xl leading-snug">${B1Gender.t(item.q)}</h3>
-            <button onclick="speakText('${item.b1.replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center flex-shrink-0">
-              <i class="fa-solid fa-volume-high text-base"></i>
-            </button>
-          </div>
-
-          <div class="text-sm text-rose-300/90 bg-rose-950/40 p-3 rounded-xl border border-rose-900/40">
-            <strong>A2 Základ:</strong> "${B1Gender.t(item.a2)}"
-          </div>
-
-          <div class="text-xs sm:text-sm text-sky-300/90 font-mono bg-sky-950/30 p-3 rounded-xl border border-sky-900/40">
-            <i class="fa-solid fa-sitemap mr-1.5"></i> <strong>Struktura věty:</strong> ${B1Gender.t(item.structure)}
-          </div>
-
-          <button onclick="toggleExBBlocks(${idx})" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-lightbulb"></i> 💡 Ukázat / skrýt nápovědu (Slovíčka)
-          </button>
-
-          <div id="exB_blocks_${idx}" class="hidden text-xs text-amber-300/90 font-medium bg-amber-950/40 p-3 rounded-xl border border-amber-900/40">
-            <i class="fa-solid fa-cubes mr-1.5"></i> <strong>Slovní zásoba:</strong> ${B1Gender.t(item.blocks)}
-          </div>
-
-          <textarea id="exB_user_${idx}" rows="2" placeholder="Napište B1 větu..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-slate-100 focus:outline-none focus:border-sky-500 font-mono"></textarea>
-
-          <button onclick="toggleExBModel(${idx})" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 py-1">
-            <i class="fa-solid fa-eye"></i> Ukázat vzorovou B1 větu
-          </button>
-
-          <div id="exB_model_${idx}" class="hidden text-sm text-emerald-300 bg-emerald-950/50 p-3 rounded-xl border border-emerald-800/50 font-mono">
-            <strong>Vzorová B1 věta:</strong> "${B1Gender.t(item.b1)}"
-          </div>
-        </div>
-      `).join('');
+      B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
     }
 
-    function toggleExBBlocks(idx) {
-      document.getElementById(`exB_blocks_${idx}`).classList.toggle('hidden');
-    }
 
-    function toggleExBModel(idx) {
-      document.getElementById(`exB_model_${idx}`).classList.toggle('hidden');
-    }
+
 
     /* STUDENT EDITOR LOGIC */
     function handleEssayInput() {
@@ -795,7 +855,7 @@ Osnova:
 4. Závěr: Shrnutí a přání do budoucna.
 
 Pokyny pro odevzdání:
-Do komentáře ve sdíleném dokumentu napiš: @ucitellukas@gmail.com a zaškrtni assign task.
+Hotový text odešli učiteli e-mailem na lukas@hackczech.com.
 
 ==================================================
 2. POZNÁMKY A OPRAVY Z HODINY (TEACHER LIVE NOTES):
@@ -843,6 +903,9 @@ ${essay}`;
     }
 
     /* INIT */
+    const reviewModels = [{ id: "modelEssayContainer", source: renderModelEssay.toString() }];
+    const reviewGrammar = document.querySelector("#tab-vocab > .glass-card").innerHTML;
+    const reviewPractice = document.getElementById("tab-editor").innerHTML;
     document.addEventListener('DOMContentLoaded', () => {
       renderVocab();
       renderModelEssay();
@@ -850,7 +913,8 @@ ${essay}`;
       renderQuiz();
       renderExerciseA();
       renderExerciseB();
-      B1Gender.onChange(() => { renderQuiz(); renderExerciseB(); });
+      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "quizContainer", items: QUIZ_DATA }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "editor", practice: [reviewPractice, handleEssayInput.toString()], resetVocabFilter: () => setVocabFilter("all") });
+      B1Gender.onChange(() => { renderQuiz(); });
 
       const savedNotes = localStorage.getItem('cz_b1_l5_notes');
       if (savedNotes) {

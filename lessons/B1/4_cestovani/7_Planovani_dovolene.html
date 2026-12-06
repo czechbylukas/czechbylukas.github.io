@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 7 – Plánujeme dovolenou</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 7, "title": "Plánujeme dovolenou", "icon": "fa-suitcase-rolling", "notesKey": "czechB1.lesson7.teacherNotes", "tabs": {"roleplay": "Mluvení ve dvojici"}};</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -107,8 +108,8 @@
 
     <section id="tab-exB" class="tab-content hidden space-y-5" hidden>
       <div class="glass-card rounded-2xl p-5">
-        <h2 class="text-xl font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-2 text-amber-400"></i>Cvičení B: Rozšiřte věty a použijte genitiv (10 vět)</h2>
-        <p class="mt-1 text-sm text-slate-400">Spojte jednoduché myšlenky do přirozených vět B1. Každá odpověď má obsahovat vyznačenou vazbu s genitivem.</p>
+        <h2 class="text-xl font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-2 text-amber-400"></i>Cvičení B: Tvoř věty (10 úkolů)</h2>
+        <p class="mt-1 text-sm text-slate-400">U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.</p>
       </div>
       <div id="upgradeList" class="space-y-4"></div>
     </section>
@@ -149,8 +150,7 @@
             <li>Doprava a cena letenky / ubytování.</li><li>Program během pobytu a návštěva památek.</li>
             <li>Odhad výdajů a závěrečné rozhodnutí.</li>
           </ol>
-          <p class="mt-3 text-xs text-slate-400">Hotový text pošlete učiteli na <a href="mailto:lukashackczech@gmail.com" class="text-sky-300 underline">lukashackczech@gmail.com</a> s předmětem „Lekce 7 – Plánujeme dovolenou“.</p>
-          <a href="mailto:lukashackczech@gmail.com?subject=Lekce%207%20-%20Planov%C3%A1n%C3%AD%20dovolen%C3%A9" class="mt-3 inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"><i class="fa-solid fa-paper-plane"></i>Zadat úkol e-mailem</a>
+          <p class="mt-3 text-xs text-slate-400">Hotový text odešli učiteli e-mailem pomocí tlačítka pod textovým polem.</p>
         </div>
         <label for="studentSubmission" class="mt-5 block text-sm font-bold text-white">Váš text</label>
         <textarea id="studentSubmission" rows="9" oninput="saveText('studentSubmission','studentSubmissionStatus')" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm leading-6 text-slate-100 focus:border-sky-500 focus:outline-none" placeholder="Napište svůj dialog nebo plán dovolené…"></textarea>
@@ -259,16 +259,116 @@
     ];
 
     const UPGRADES = [
-      { simple: "Chceme jet do Španělska. Zatím jsme nevybrali město.", structure: "Spojte věty pomocí „výběr + 2. pád“ a „do + 2. pád“.", words: ["výběr destinace", "cíl cesty"], target: "destinace / cesty", model: "Při výběru destinace jsme jako cíl cesty zvolili Španělsko." },
-      { simple: "Pojedeme na dva týdny. Odjezd plánujeme na konec září.", structure: "Použijte vazby „termín + 2. pád“ a „délka + 2. pád“.", words: ["termín odjezdu", "délka pobytu"], target: "odjezdu / pobytu", model: "Termín odjezdu jsme stanovili na konec září a délka pobytu bude dva týdny." },
-      { simple: "Letenka stojí tři tisíce. Chceme letět přímo.", structure: "Vyjádřete cenu podstatným jménem a použijte „bez + 2. pád“.", words: ["cena zpáteční letenky", "bez přestupu"], target: "zpáteční letenky / přestupu", model: "Cena zpáteční letenky z Prahy je přibližně tři tisíce korun a raději poletíme bez přestupu." },
-      { simple: "Chceme navštívit památky. Také pojedeme do hor.", structure: "Použijte „během + 2. pád“, „většina + 2. pád“ a „do + 2. pád“.", words: ["během pobytu", "většina památek", "výlet do Pyrenejí"], target: "pobytu / památek / Pyrenejí", model: "Během pobytu chceme navštívit většinu hlavních památek a podniknout výlet do Pyrenejí." },
-      { simple: "Dovolená nesmí být příliš drahá. Potřebujeme si připravit rozpočet.", structure: "Uveďte důvod pomocí „z důvodu + 2. pád“ a množství pomocí „dostatek + 2. pád“.", words: ["z důvodu vysokých cen", "výše rozpočtu", "dostatek finančních prostředků"], target: "vysokých cen / rozpočtu / finančních prostředků", model: "Z důvodu vysokých cen si předem stanovíme výši rozpočtu a ověříme, že máme dostatek finančních prostředků." },
-      { simple: "Apartmán je blízko centra. Rezervaci uložíme do telefonu.", structure: "Použijte „poblíž + 2. pád“ a „potvrzení + 2. pád“.", words: ["poblíž historického centra", "potvrzení rezervace"], target: "historického centra / rezervace", model: "Potvrzení rezervace jsme obdrželi předem a apartmán jsme vybrali poblíž historického centra." },
-      { simple: "Ve městě je hodně turistů. Na konci září jich bývá méně.", structure: "Vyjádřete množství pomocí „počet + 2. pád“ a „méně + 2. pád“.", words: ["počet turistů", "méně návštěvníků"], target: "turistů / návštěvníků", model: "Počet turistů bývá na konci září nižší, takže si prohlídku města užijeme klidněji." },
-      { simple: "Cesta trvá dlouho. Nechceme přestupovat.", structure: "Použijte „doba + 2. pád“ a „bez + 2. pád“.", words: ["doba jízdy", "bez přestupu"], target: "cesty / přestupu", model: "Kvůli dlouhé době jízdy zvolíme přímý let bez přestupu." },
-      { simple: "V horách jsou krásné výhledy. Pojedeme tam na výlet.", structure: "Spojte věty pomocí „výlet + do + 2. pád“ a rozviňte důvod.", words: ["výlet do Pyrenejí", "během pobytu"], target: "Pyrenejí / pobytu", model: "Během pobytu si uděláme výlet do Pyrenejí, protože odtud uvidíme nádhernou krajinu." },
-      { simple: "Máme několik volných dnů. Chceme navštívit muzea.", structure: "Použijte „několik + 2. pád množného čísla“ a „návštěva + 2. pád“.", words: ["několik volných dnů", "návštěva muzeí"], target: "volných dnů / muzeí", model: "Necháme si několik volných dnů na návštěvu muzeí a výletů do okolí." }
+      {
+        "start": "Pojedeme do města.",
+        "changes": [
+          "Změň dopravu: poletíme.",
+          "Místo města uveď Barcelonu.",
+          "Přidej, že poletíte v září.",
+          "Doplň, že poletíte přímým letem.",
+          "Vysvětli pomocí „protože“, že jste našli levné letenky."
+        ],
+        "model": "V září poletíme přímým letem do Barcelony, protože jsme našli levné letenky."
+      },
+      {
+        "start": "Cesta stojí pět tisíc korun.",
+        "changes": [
+          "Místo ceny cesty uveď cenu zpáteční letenky.",
+          "Změň částku na tři tisíce korun.",
+          "Doplň, že letenka je z Prahy.",
+          "Vyjádři, že cena je přibližná.",
+          "Přidej podmínku: pokud poletíte na konci září."
+        ],
+        "model": "Cena zpáteční letenky z Prahy je přibližně tři tisíce korun, pokud poletíme na konci září."
+      },
+      {
+        "start": "Rezervujeme hotel.",
+        "changes": [
+          "Místo hotelu rezervuj apartmán.",
+          "Přidej, že je poblíž historického centra.",
+          "Doplň, že rezervaci uděláte předem.",
+          "Uveď, že tam budete dva týdny.",
+          "Vysvětli pomocí „protože“, že se ceny ubytování během léta zvyšují."
+        ],
+        "model": "Předem rezervujeme apartmán poblíž historického centra na dva týdny, protože se ceny ubytování během léta zvyšují."
+      },
+      {
+        "start": "Navštívíme památky.",
+        "changes": [
+          "Upřesni množství: většinu památek.",
+          "Přidej, že jsou to známé památky.",
+          "Uveď, že návštěva bude během pobytu.",
+          "Doplň, že je navštívíte pěšky.",
+          "Vysvětli pomocí „protože“, že jsou blízko hotelu."
+        ],
+        "model": "Během pobytu navštívíme většinu známých památek pěšky, protože jsou blízko hotelu."
+      },
+      {
+        "start": "Pojedeme autem.",
+        "changes": [
+          "Změň dopravu na vlak.",
+          "Doplň cestu z Prahy do Brna.",
+          "Uveď, že pojedete v pátek ráno.",
+          "Přidej, že pojedete bez přestupu.",
+          "Vysvětli pomocí „aby“, že se chcete vyhnout dopravní zácpě."
+        ],
+        "model": "V pátek ráno pojedeme vlakem z Prahy do Brna bez přestupu, abychom se vyhnuli dopravní zácpě."
+      },
+      {
+        "start": "Naplánujeme výlet.",
+        "changes": [
+          "Doplň cíl: do hor.",
+          "Přidej, že výlet bude trvat jeden den.",
+          "Uveď, že se uskuteční během pobytu.",
+          "Popiš výlet jako krátký.",
+          "Vysvětli pomocí „protože“, že chceme poznat okolí města."
+        ],
+        "model": "Během pobytu naplánujeme krátký výlet do hor na jeden den, protože chceme poznat okolí města."
+      },
+      {
+        "start": "Máme peníze.",
+        "changes": [
+          "Vyjádři množství: dostatek peněz.",
+          "Doplň, že peníze jsou na ubytování.",
+          "Uveď, že je máte i po zaplacení letenek.",
+          "Přidej slovo „stále“.",
+          "Vysvětli pomocí „protože“, že jste si předem připravili rozpočet."
+        ],
+        "model": "Po zaplacení letenek máme stále dostatek peněz na ubytování, protože jsme si předem připravili rozpočet."
+      },
+      {
+        "start": "Vybereme termín.",
+        "changes": [
+          "Upřesni, že jde o termín odjezdu.",
+          "Stanov termín na konec září.",
+          "Doplň, že se rozhodnete společně.",
+          "Uveď, že rozhodnutí uděláte dnes večer.",
+          "Vysvětli pomocí „protože“, že v létě nemáte čas."
+        ],
+        "model": "Dnes večer společně vybereme termín odjezdu na konec září, protože v létě nemáme čas."
+      },
+      {
+        "start": "Pronajmeme si auto.",
+        "changes": [
+          "Upřesni, že auto bude menší.",
+          "Doplň, že si ho pronajmete v Barceloně.",
+          "Uveď, že to bude po příjezdu.",
+          "Přidej, že ho budete mít na tři dny.",
+          "Vysvětli pomocí „aby“, že chcete navštívit vesnice v okolí města."
+        ],
+        "model": "Po příjezdu si v Barceloně pronajmeme menší auto na tři dny, abychom mohli navštívit vesnice v okolí města."
+      },
+      {
+        "start": "Vrátíme se domů.",
+        "changes": [
+          "Uveď, že se vrátíte ze Španělska.",
+          "Doplň, že to bude na začátku října.",
+          "Přidej dopravu: letadlem.",
+          "Uveď, že se vrátíte společně.",
+          "Přidej vedlejší větu: až skončí vaše dvoutýdenní dovolená."
+        ],
+        "model": "Na začátku října se společně vrátíme letadlem ze Španělska domů, až skončí naše dvoutýdenní dovolená."
+      }
     ];
 
     const ROLEPLAY = [
@@ -289,7 +389,7 @@
       const category = document.getElementById("vocabCategory").value;
       const items = VOCAB.filter(item => (category === "all" || item.category === category) && `${item.cz} ${item.en} ${item.gen} ${item.pattern} ${item.ex}`.toLocaleLowerCase("cs").includes(query));
       document.getElementById("vocabGrid").innerHTML = items.map(item => `
-        <article class="vocab-card glass-card rounded-xl p-4">
+        <article data-review-key="vocab-${encodeURIComponent(item.cz)}" class="vocab-card glass-card rounded-xl p-4">
           <div class="flex items-start justify-between gap-2"><h3 class="font-bold text-sky-300">${item.cz}</h3><button type="button" onclick="speakText(${JSON.stringify(item.cz)})" aria-label="Přehrát ${item.cz}" class="shrink-0 rounded-lg bg-slate-800 px-2 py-1 text-sky-300 hover:bg-slate-700"><i class="fa-solid fa-volume-high"></i></button></div>
           <p class="mt-1 text-xs text-slate-400">${item.pos} · ${item.en}</p><p class="mt-3 text-xs text-amber-200"><span class="font-bold">Genitiv:</span> ${item.gen}</p><p class="mt-1 text-xs text-sky-200"><span class="font-bold">Vazba:</span> ${item.pattern}</p><p class="mt-2 text-sm leading-5 text-slate-200">${item.ex}</p>
         </article>`).join("") || '<p class="text-sm text-slate-400">Žádný výraz neodpovídá hledání.</p>';
@@ -322,7 +422,7 @@
           const j = Math.floor(Math.random() * (i + 1));
           [options[i], options[j]] = [options[j], options[i]];
         }
-        return `<fieldset class="rounded-xl border border-slate-700 p-4"><legend class="px-1 font-semibold text-white">${qi + 1}. ${item.question}</legend><div class="mt-2 grid gap-2 sm:grid-cols-2">${options.map((option, oi) => `<button type="button" data-correct="${option.correct}" onclick="checkQuiz(this)" class="quiz-option rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-left text-sm hover:border-sky-500"><span class="mr-2 font-bold text-sky-300">${String.fromCharCode(65 + oi)})</span>${option.text}</button>`).join("")}</div></fieldset>`;
+        return `<fieldset data-review-key="quiz-${qi + 1}" class="rounded-xl border border-slate-700 p-4"><legend class="px-1 font-semibold text-white">${qi + 1}. ${item.question}</legend><div class="mt-2 grid gap-2 sm:grid-cols-2">${options.map((option, oi) => `<button type="button" data-correct="${option.correct}" onclick="checkQuiz(this)" class="quiz-option rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-left text-sm hover:border-sky-500"><span class="mr-2 font-bold text-sky-300">${String.fromCharCode(65 + oi)})</span>${option.text}</button>`).join("")}</div></fieldset>`;
       }).join("");
     }
 
@@ -338,7 +438,7 @@
     }
 
     function renderDrills() {
-      document.getElementById("drillList").innerHTML = DRILLS.map((item, index) => `<div class="glass-card flex flex-wrap items-center gap-2 rounded-xl p-4">
+      document.getElementById("drillList").innerHTML = DRILLS.map((item, index) => `<div data-review-key="exA-${index + 1}" class="glass-card flex flex-wrap items-center gap-2 rounded-xl p-4">
         <span class="text-xs font-bold text-slate-500">${index + 1}.</span><p class="flex flex-wrap items-center gap-1 text-sm text-slate-200">${item.before}<input id="drill${index}" type="text" autocomplete="off" data-answer="${item.answer}" style="--answer-length:${item.answer.length}" class="drill-input rounded-md border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sm text-white focus:border-sky-500 focus:outline-none" aria-label="Odpověď ${index + 1}">${item.after}<button type="button" onclick="speakDrill(${index})" aria-label="Přehrát větu ${index + 1}" class="rounded-lg bg-slate-800 px-2 py-1 text-sky-300 hover:bg-slate-700"><i class="fa-solid fa-volume-high"></i></button></p><span id="drillResult${index}" class="text-xs font-bold" aria-live="polite"></span>
       </div>`).join("");
     }
@@ -388,14 +488,7 @@
     }
 
     function renderUpgrades() {
-      document.getElementById("upgradeList").innerHTML = UPGRADES.map((item, index) => `<article class="glass-card rounded-xl p-4 sm:p-5">
-        <h3 class="font-bold text-white">${index + 1}. ${item.simple}</h3>
-        <p class="mt-3 text-sm text-sky-200"><span class="font-bold">Strukturální nápověda:</span> ${item.structure}</p>
-        <details class="mt-3 rounded-lg bg-slate-900/70 p-3"><summary class="cursor-pointer text-sm font-semibold text-amber-200">Rozbalit slovní zásobu</summary><p class="mt-2 text-sm text-slate-300">${item.words.join(" · ")}</p></details>
-        <p class="mt-3 text-xs text-amber-200"><span class="font-bold">Použijte genitiv:</span> ${item.target}</p>
-        <label class="mt-3 block text-xs font-semibold text-slate-400" for="upgrade${index}">Vaše věta B1</label><textarea id="upgrade${index}" rows="2" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-white focus:border-sky-500 focus:outline-none" placeholder="Napište rozvinutou větu…"></textarea>
-        <button type="button" onclick="document.getElementById('model${index}').classList.toggle('hidden')" class="mt-2 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700">Ukázat vzorovou větu</button><p id="model${index}" class="mt-2 hidden rounded-lg border border-emerald-500/20 bg-emerald-950/30 p-3 text-sm text-emerald-200">${item.model}</p>
-      </article>`).join("");
+      B1Lesson.mountSentenceBuilding(UPGRADES, "upgradeList");
     }
 
     function renderRoleplay() {
@@ -546,6 +639,7 @@
     B1Gender.onChange(g => setGender("student", g));
     restoreText("studentSubmission", "studentSubmissionStatus");
     restoreText("teacherNotes", "notesStatus");
+    B1LessonReview.mountTravel({ vocab: VOCAB, model: DIALOG, modelId: "dialogText", modelLogic: [getDialogLineText.toString(), renderDialog.toString()], quiz: QUIZ, exercises: DRILLS, upgrades: UPGRADES, practiceTab: "roleplay", practice: ROLEPLAY, renderVocab });
   </script>
   
 </body>

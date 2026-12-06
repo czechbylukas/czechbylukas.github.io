@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 6 – 2. pád: Země, města a národnosti</title>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 6, "title": "Země, města a národnosti", "icon": "fa-earth-europe", "notesKey": "cz_b1_l6_notes", "tabs": {"world": "Mapa světa"}};</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
@@ -316,15 +317,11 @@
         <div class="lg:col-span-2 space-y-6">
           <div class="glass-card rounded-2xl p-5 border border-slate-800">
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cvičení B: Rozviňte větu (10 úkolů)
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cvičení B: Tvoř věty (10 úkolů)
             </h2>
             <p class="text-sm text-slate-400 mt-1">
-              U každého úkolu napište do pole jednu celou, přirozenou větu. Využijte jednoduchou větu, zadání a nabídnutá slova. Zaměřte se na správný pád; nemusíte opsat vzor doslova. Potom klikněte na „Ukázat vzorovou větu“ a porovnejte své řešení.
+              U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.
             </p>
-            <div class="mt-4 rounded-xl border border-amber-500/20 bg-amber-950/20 p-4 text-sm text-slate-300">
-              <strong class="text-amber-200">Příklad:</strong>
-              <span class="ml-1">A2: „Jsem z Česka.“ Zadání: přidejte, jak se nazývá obyvatel Česka. Napište jednu celou větu, například: „Jsem Čech a pocházím z Česka.“</span>
-            </div>
           </div>
 
           <div id="exBGrid" class="space-y-4"></div>
@@ -455,74 +452,114 @@
 
     const SCENARIOS_EX_B = [
       {
-        q: "1. Představ se a řekni, odkud pocházíš.",
-        a2: "Jsem z Česka.",
-        instruction: "Napiš jednu celou větu. Uveď, jak se nazývá muž nebo žena z Česka, a použij sloveso „pocházet“.",
-        words: "Čech / Češka · pocházet · z Česka",
-        b1: "Jsem Čech a pocházím z Česka. / Jsem Češka a pocházím z Česka."
+        "start": "Pocházím z Česka.",
+        "changes": [
+          "Upřesni, že pocházíš z města.",
+          "Popiš město jako malé.",
+          "Doplň polohu: na severu Česka.",
+          "Přidej protiklad pomocí „ale“.",
+          "Řekni, že teď žiješ v Praze."
+        ],
+        "model": "Pocházím z malého města na severu Česka, ale teď žiju v Praze."
       },
       {
-        q: "2. Řekni, kde žiješ a odkud pocházíš, pokud jsi z Čech.",
-        a2: "Bydlím v Čechách.",
-        instruction: "Napiš jednu celou větu. Spoj místo, kde žiješ, s původem. Pozor: Čechy jsou historická oblast, ne celé Česko.",
-        words: "žít · v Čechách · pocházet · z Čech",
-        b1: "Žiju v Čechách a pocházím z Čech."
+        "start": "Jedeme do Francie.",
+        "changes": [
+          "Doplň, odkud jedete: z Prahy.",
+          "Upřesni, že jedete do jižní Francie.",
+          "Uveď dopravu: vlakem.",
+          "Doplň čas: v létě.",
+          "Vysvětli pomocí „protože“, že chcete navštívit přátele."
+        ],
+        "model": "V létě jedeme z Prahy do jižní Francie vlakem, protože chceme navštívit přátele."
       },
       {
-        q: "3. Popiš pobyt na Slovensku a návrat domů.",
-        a2: "Byl jsem na Slovensku.",
-        instruction: "Napiš jednu celou větu. Přidej, co jsi tam navštívil/a, a odkud ses vrátil/a.",
-        words: "navštívit Bratislavu · na Slovensku · vrátit se · ze Slovenska",
-        b1: "Na Slovensku jsem navštívil Bratislavu a v neděli jsem se vrátil ze Slovenska."
+        "start": "Sestra žije v Austrálii.",
+        "changes": [
+          "Řekni, čí sestra to je.",
+          "Místo života řekni, že v Austrálii studuje.",
+          "Přidej, že se vrací z Austrálie.",
+          "Doplň cíl návratu: do Česka.",
+          "Řekni, že se vrací každý rok."
+        ],
+        "model": "Moje sestra studuje v Austrálii a každý rok se vrací z Austrálie do Česka."
       },
       {
-        q: "4. Navrhni cestu na Maltu a řekni, kdy se vrátíš.",
-        a2: "Pojedu na Maltu.",
-        instruction: "Napiš jednu celou větu. Uveď, kdy pojedeš, a použij spojení „návrat z…“.",
-        words: "na Maltu · v létě · návrat z Malty",
-        b1: "Na Maltu pojedu v létě a po návratu z Malty napíšu kamarádům."
+        "start": "Letíme do USA.",
+        "changes": [
+          "Doplň, odkud letíte: z Prahy.",
+          "Uveď čas: příští týden.",
+          "Řekni, že letíte bez přestupu.",
+          "Připoj účel pomocí „aby“.",
+          "Řekni, že chcete navštívit rodinu."
+        ],
+        "model": "Příští týden letíme z Prahy do USA bez přestupu, abychom navštívili rodinu."
       },
       {
-        q: "5. Popiš návštěvu známých v Austrálii a jejich původ.",
-        a2: "Jedu do Austrálie.",
-        instruction: "Napiš jednu celou větu. Uveď, kde známé navštívíš, a odkud pocházejí.",
-        words: "v Austrálii · navštívit známé · pocházet z Česka",
-        b1: "V Austrálii navštívím známé, kteří pocházejí z Česka."
+        "start": "Kamarádka je z Itálie.",
+        "changes": [
+          "Řekni, čí kamarádka to je.",
+          "Nahraď „je z“ slovesem „pochází“.",
+          "Přidej protiklad pomocí „ale“.",
+          "Řekni, že už pět let žije v Brně.",
+          "Doplň, že mluví česky."
+        ],
+        "model": "Moje kamarádka pochází z Itálie, ale už pět let žije v Brně a mluví česky."
       },
       {
-        q: "6. Vyprávěj o návratu z USA a o cestě.",
-        a2: "Byl jsem v USA.",
-        instruction: "Napiš jednu celou větu. Začni spojením „po návratu“, použij „z USA“ a doplň, o čem jsi vyprávěl/a.",
-        words: "po návratu · z USA · vyprávět o cestě",
-        b1: "Po návratu z USA jsem vyprávěl o cestě do Spojených států amerických."
+        "start": "Vrátili jsme se ze Slovenska.",
+        "changes": [
+          "Doplň cíl: do Prahy.",
+          "Uveď čas: po týdnu.",
+          "Doplň dopravu: vlakem.",
+          "Připoj důvod pomocí „protože“.",
+          "Řekni, že jste nechtěli řídit."
+        ],
+        "model": "Po týdnu jsme se ze Slovenska vrátili do Prahy vlakem, protože jsme nechtěli řídit."
       },
       {
-        q: "7. Porovnej vzdálenost Brna a Vídně.",
-        a2: "Vídeň je blízko Brna.",
-        instruction: "Napiš jednu celou větu pomocí slova „vzdálenost“. Doplň obě města ve správném tvaru.",
-        words: "vzdálenost · Brno · od · Vídeň · poměrně malá",
-        b1: "Vzdálenost Brna od Vídně je poměrně malá."
+        "start": "Jedu do Německa.",
+        "changes": [
+          "Doplň začátek: z Brna.",
+          "Uveď čas: zítra.",
+          "Doplň účel: na pracovní cestu.",
+          "Přidej, že se vrátíš domů.",
+          "Řekni, že návrat bude večer."
+        ],
+        "model": "Zítra jedu z Brna do Německa na pracovní cestu a večer se vrátím domů."
       },
       {
-        q: "8. Řekni, odkud přijeli tvoji přátelé z USA.",
-        a2: "Přijeli z USA.",
-        instruction: "Napiš jednu celou větu a použij celý název Spojených států ve 2. pádě.",
-        words: "přijet · ze Spojených států amerických · zůstat · týden",
-        b1: "Přátelé přijeli ze Spojených států amerických a zůstali týden v Praze."
+        "start": "Prarodiče jsou ze Slovenska.",
+        "changes": [
+          "Řekni, čí prarodiče to jsou.",
+          "Nahraď „jsou z“ slovesem „pocházejí“.",
+          "Přidej protiklad pomocí „ale“.",
+          "Řekni, že mnoho let žijí v Česku.",
+          "Doplň, že žijí poblíž Brna."
+        ],
+        "model": "Naši prarodiče pocházejí ze Slovenska, ale mnoho let žijí v Česku poblíž Brna."
       },
       {
-        q: "9. Popiš návrat z Austrálie.",
-        a2: "Vrátil/a jsem se z Austrálie.",
-        instruction: "Rozviň větu o délku cesty a použij správný tvar názvu Austrálie.",
-        words: "vrátit se · z Austrálie · dlouhá cesta",
-        b1: "Po dlouhé cestě jsem se vrátil/a z Austrálie domů."
+        "start": "Přátelé přijeli z Japonska.",
+        "changes": [
+          "Řekni, čí přátelé to jsou.",
+          "Doplň cíl: do Prahy.",
+          "Uveď čas: minulý měsíc.",
+          "Přidej větu s „kde“.",
+          "Řekni, že navštívili několik muzeí."
+        ],
+        "model": "Minulý měsíc přijeli naši přátelé z Japonska do Prahy, kde navštívili několik muzeí."
       },
       {
-        q: "10. Řekni, odkud pocházíš, pokud žiješ na Slovensku.",
-        a2: "Žiju na Slovensku.",
-        instruction: "Napiš jednu větu o místě, kde žiješ, a místě, odkud pocházíš.",
-        words: "žít · na Slovensku · pocházet · z Brna",
-        b1: "Žiju na Slovensku, ale pocházím z Brna."
+        "start": "Plánujeme cestu.",
+        "changes": [
+          "Doplň začátek: z Česka.",
+          "Doplň cíl: do Norska.",
+          "Uveď čas: na příští rok.",
+          "Připoj důvod pomocí „protože“.",
+          "Řekni, že chcete poznat sever Evropy."
+        ],
+        "model": "Na příští rok plánujeme cestu z Česka do Norska, protože chceme poznat sever Evropy."
       }
     ];
 
@@ -823,37 +860,10 @@
 
     /* EXERCISE B: OPEN-ENDED SENTENCE BUILDING */
     function renderExerciseB() {
-      const grid = document.getElementById('exBGrid');
-      grid.innerHTML = SCENARIOS_EX_B.map((item, idx) => `
-        <article class="glass-card rounded-2xl p-5 sm:p-6 border border-slate-800 space-y-4">
-          <div>
-            <h3 class="font-bold text-white text-lg leading-snug">${B1Gender.t(item.q)}</h3>
-            <p class="mt-2 rounded-lg border border-rose-900/40 bg-rose-950/30 p-3 text-sm text-rose-200"><strong>A2:</strong> ${B1Gender.t(item.a2)}</p>
-          </div>
-          <div class="rounded-xl border border-sky-900/50 bg-sky-950/20 p-4">
-            <p class="text-sm leading-6 text-slate-200">${item.instruction}</p>
-            <p class="mt-3 text-xs"><strong class="text-amber-200">Pomocná slova:</strong> <span class="text-amber-100">${item.words}</span></p>
-            <label class="mt-4 block text-sm font-semibold text-slate-200" for="exB_input_${idx}">Napište vlastní celou větu</label>
-            <textarea id="exB_input_${idx}" rows="2" class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-white focus:border-sky-500 focus:outline-none" placeholder="Napište sem svou větu…"></textarea>
-          </div>
-          <button type="button" onclick="toggleExBModel(${idx})" aria-expanded="false" aria-controls="exB_model_${idx}" class="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-sky-200 hover:bg-slate-700">
-            Ukázat vzorovou větu
-          </button>
-          <div id="exB_model_${idx}" class="hidden rounded-xl border border-emerald-800/50 bg-emerald-950/40 p-4 text-sm leading-6 text-emerald-200">
-            <strong>Možné řešení:</strong> ${B1Gender.t(item.b1)}
-            <button type="button" onclick="speakText(SCENARIOS_EX_B[${idx}].b1)" aria-label="Přehrát vzorovou větu" class="ml-2 rounded-lg bg-emerald-900/70 px-2 py-1 text-emerald-100"><i class="fa-solid fa-volume-high"></i></button>
-          </div>
-        </article>`).join('');
+      B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
     }
 
-    function toggleExBModel(idx) {
-      const model = document.getElementById(`exB_model_${idx}`);
-      const button = model.previousElementSibling;
-      const willShow = model.classList.contains('hidden');
-      model.classList.toggle('hidden', !willShow);
-      button.textContent = willShow ? 'Skrýt vzorovou větu' : 'Ukázat vzorovou větu';
-      button.setAttribute('aria-expanded', String(willShow));
-    }
+
 
     /* TEACHER LIVE NOTES SYNC & HOMEWORK */
     function syncTeacherNotes(sender) {
@@ -911,13 +921,21 @@ Kam? Pojedu na Slovensko. (4. pád)`;
     }
 
     /* INIT */
+    const reviewModels = [{ id: "readingText", source: document.getElementById('readingText').innerHTML }];
+    const reviewGrammar = (() => {
+      const grammar = document.querySelector("#vocabGrid + .glass-card").cloneNode(true);
+      grammar.querySelector("#readingText").closest(".glass-card").remove();
+      return grammar.innerHTML;
+    })();
+    const reviewPractice = document.getElementById("tab-world").innerHTML;
     window.onload = () => {
       renderVocab();
       renderExerciseA();
       renderExerciseB();
+      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuiz", items: READING_QUIZ }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#vocabGrid + .glass-card", grammarSource: reviewGrammar, practiceTab: "world", practice: [reviewPractice, REAL_MAP_DATA, renderCountryCard.toString()], resetVocabFilter: () => setVocabFilter("all") });
       renderReadingQuiz();
       B1Marking.setup('readingText', 'genitiveMarkCount', ['z Česka', 'z Austrálie', 'ze Slovenska', 'do USA', 'z USA', 'do Evropy', 'během letu']);
-      B1Gender.onChange(() => { renderReadingQuiz(); renderExerciseB(); });
+      B1Gender.onChange(() => { renderReadingQuiz(); });
 
       const savedNotes = localStorage.getItem('cz_b1_l6_notes');
       if (savedNotes) {
