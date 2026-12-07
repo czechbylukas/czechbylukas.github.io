@@ -44,6 +44,10 @@
 
         <section id="test-panel" class="test-panel" hidden>
             <button id="back-to-list" class="text-button" type="button">← All exercises</button>
+            <div class="practice-share">
+                <label for="exercise-link">Link to this exercise</label>
+                <input id="exercise-link" type="text" readonly onclick="this.select()">
+            </div>
             <div class="test-heading">
                 <div>
                     <p id="test-category" class="eyebrow"></p>
@@ -63,6 +67,13 @@
             </select>
             <div id="questions"></div>
             <p id="save-status" class="save-status" aria-live="polite">Answers save automatically.</p>
+            <div class="practice-submission">
+                <p>Send your answered questions to your teacher for review. Each submission uses one homework correction credit; unlimited corrections do not use credits.</p>
+                <p id="credit-status" aria-live="polite"></p>
+                <a id="request-credits" href="mailto:lukas@hackczech.com?subject=Homework%20correction%20credits" hidden>Contact your teacher for correction credits</a>
+                <button id="submit-review" type="button" disabled>Send for review</button>
+                <p id="submission-status" role="status" aria-live="polite"></p>
+            </div>
         </section>
     </main>
 </body>

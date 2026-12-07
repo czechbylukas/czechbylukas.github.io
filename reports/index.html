@@ -67,6 +67,15 @@
             </div>
         </header>
 
+        <div class="report-card">
+            <h4>Practice awaiting review</h4>
+            <p id="grammar-queue-status" role="status">Loading pending submissions…</p>
+            <table class="matrix-table">
+                <thead><tr><th>Student</th><th>Exercise</th><th>Submitted</th><th></th></tr></thead>
+                <tbody id="grammar-queue"></tbody>
+            </table>
+        </div>
+
         <div class="controls">
     <input type="text" 
            id="main-search-filter" 
@@ -122,7 +131,7 @@
 
             <div class="report-card" style="margin-top:20px;">
                 <h4>Homework correction credits</h4>
-                <p>Separate from paid status. A credit is used when the student opens a homework email, even if it is not sent.</p>
+                <p>Separate from paid status. These credits are shared by B1 homework and grammar practice. A credit is used when a student submits practice for review or opens a homework email.</p>
                 <div class="controls">
                     <label for="homework-credit-mode">Access</label>
                     <select id="homework-credit-mode" class="filter-select">
@@ -190,6 +199,7 @@
     let grammarPracticeData = null;
     let grammarPracticeLoadId = 0;
     let grammarPracticeDraftTimer = null;
+    let grammarUsersLoaded = false;
     let homeworkCreditStudent = null;
     let homeworkCreditOriginal = null;
     let homeworkCreditReportVersion = 0;
@@ -243,8 +253,64 @@
     function loadData() {
         dbRef.ref('users').on('value', snap => {
             allUsersRaw = snap.val() || {};
+            grammarUsersLoaded = true;
             processUsers();
+            renderGrammarQueue();
+        }, error => {
+            grammarUsersLoaded = false;
+            console.error('Could not load students and pending practice:', error);
+            document.getElementById('grammar-queue-status').textContent = 'Could not load pending submissions.';
         });
+        fetch('/exercise/practicing_forms/data/exercises.json').then(response => {
+            if (!response.ok) throw new Error('Exercise data request failed: ' + response.status);
+            return response.json();
+        }).then(data => {
+            grammarPracticeData = data;
+            renderGrammarQueue();
+        }).catch(error => {
+            console.error('Could not load practice exercise names:', error);
+            document.getElementById('grammar-queue-status').textContent = 'Could not load exercise names. Refresh and try again.';
+        });
+    }
+
+    function renderGrammarQueue() {
+        const body = document.getElementById('grammar-queue');
+        const status = document.getElementById('grammar-queue-status');
+        body.replaceChildren();
+        if (!grammarPracticeData || !grammarUsersLoaded) return;
+        const entries = [];
+        Object.entries(allUsersRaw).forEach(([uid, user]) => {
+            const requests = user && user.grammar_practice && user.grammar_practice.review_requests || {};
+            Object.entries(requests).forEach(([testId, request]) => {
+                if (request && request.id) entries.push({ uid, user, testId, request });
+            });
+        });
+        entries.sort((a, b) => (Number(a.request.submittedAt) || 0) - (Number(b.request.submittedAt) || 0));
+        entries.forEach(entry => {
+            const row = document.createElement('tr');
+            const test = grammarPracticeData.tests.find(item => item.id === entry.testId);
+            const values = [
+                entry.user.name || entry.user.email || entry.uid,
+                test ? getGrammarPracticeTestLabel(test) : entry.testId,
+                Number.isFinite(entry.request.submittedAt)
+                    ? new Date(entry.request.submittedAt).toLocaleString()
+                    : 'Unknown'
+            ];
+            values.forEach(value => {
+                const cell = document.createElement('td');
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+            const cell = document.createElement('td');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = 'Review';
+            button.addEventListener('click', () => showReport(entry.uid, entry.testId));
+            cell.appendChild(button);
+            row.appendChild(cell);
+            body.appendChild(row);
+        });
+        status.textContent = entries.length ? entries.length + ' submission(s) awaiting review.' : 'No submissions awaiting review.';
     }
 
     function setSort(field) {
@@ -371,7 +437,7 @@
         });
     }
 
-    function showReport(uid) {
+    function showReport(uid, practiceTestId) {
         const u = allUsersRaw[uid];
         homeworkCreditStudent = uid;
         const credits = u.homeworkCorrectionCredits;
@@ -388,7 +454,7 @@
         document.getElementById('report-section').style.display = 'block';
         document.getElementById('report-title').innerText = "Progress: " + (u.name || u.email);
         document.getElementById('report-section').scrollIntoView({ behavior: 'smooth' });
-        loadGrammarPractice(uid);
+        loadGrammarPractice(uid, practiceTestId);
 
         // 1. New Detailed Activity Matrix
         const detailed = u.detailed_usage || {};
@@ -492,7 +558,7 @@ if (u.mistakes) {
         return test.title;
     }
 
-    function loadGrammarPractice(uid) {
+    function loadGrammarPractice(uid, selectedTestId) {
         const requestId = ++grammarPracticeLoadId;
         const status = document.getElementById('grammar-practice-status');
         const selector = document.getElementById('grammar-practice-test');
@@ -511,13 +577,15 @@ if (u.mistakes) {
                 }),
             dbRef.ref('users/' + uid + '/grammar_practice/tests').get(),
             dbRef.ref('users/' + uid + '/grammar_practice/teacher_comments').get(),
-            dbRef.ref('users/' + uid + '/grammar_practice/teacher_feedback').get()
-        ]).then(([data, snapshot, commentsSnapshot, feedbackSnapshot]) => {
+            dbRef.ref('users/' + uid + '/grammar_practice/teacher_feedback').get(),
+            dbRef.ref('users/' + uid + '/grammar_practice/review_requests').get()
+        ]).then(([data, snapshot, commentsSnapshot, feedbackSnapshot, requestsSnapshot]) => {
             if (requestId !== grammarPracticeLoadId) return;
             grammarPracticeData = data;
             const savedTests = snapshot.val() || {};
             const legacyComments = commentsSnapshot.val() || {};
             const publishedFeedback = feedbackSnapshot.val() || {};
+            const reviewRequests = requestsSnapshot.val() || {};
             const tests = data.tests;
             selector.replaceChildren(new Option('Select an exercise', ''));
 
@@ -567,13 +635,19 @@ if (u.mistakes) {
                         uid,
                         savedTests,
                         legacyComments,
-                        publishedFeedback
+                        publishedFeedback,
+                        reviewRequests
                     );
                 } else {
                     status.textContent = 'Choose an exercise to review the student’s answers.';
                     answersContainer.replaceChildren();
                 }
             };
+            if (selectedTestId && tests.some(test => test.id === selectedTestId)) {
+                selector.value = selectedTestId;
+                selector.onchange();
+                answersContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }).catch(error => {
             if (requestId !== grammarPracticeLoadId) return;
             console.error('Could not load student grammar practice:', error);
@@ -635,14 +709,15 @@ if (u.mistakes) {
         return String(value || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
     }
 
-    function renderGrammarPracticeAnswers(testId, uid, savedTests, legacyComments, publishedFeedback) {
+    function renderGrammarPracticeAnswers(testId, uid, savedTests, legacyComments, publishedFeedback, reviewRequests) {
         const container = document.getElementById('grammar-practice-answers');
         container.replaceChildren();
         const test = grammarPracticeData.tests.find(item => item.id === testId);
         if (!test) return;
 
+        let reviewRequest = reviewRequests[testId];
         const saved = savedTests[test.id] || {};
-        const answers = saved.answers || {};
+        const answers = reviewRequest ? reviewRequest.answers || {} : saved.answers || {};
         const items = getGrammarPracticeItems(test);
         const comments = getGrammarPracticeDraft(
             uid,
@@ -650,6 +725,21 @@ if (u.mistakes) {
             legacyComments,
             publishedFeedback[testId]
         );
+        const linkLabel = document.createElement('label');
+        linkLabel.textContent = 'Link to this exercise';
+        linkLabel.htmlFor = 'grammar-practice-link';
+        const linkInput = document.createElement('input');
+        linkInput.id = 'grammar-practice-link';
+        linkInput.type = 'text';
+        linkInput.readOnly = true;
+        linkInput.className = 'filter-select';
+        linkInput.style.width = '100%';
+        linkInput.style.boxSizing = 'border-box';
+        const exerciseUrl = new URL('../exercise/practicing_forms/index.html', window.location.href);
+        exerciseUrl.searchParams.set('exercise', testId);
+        linkInput.value = exerciseUrl.href;
+        linkInput.addEventListener('click', () => linkInput.select());
+        container.append(linkLabel, linkInput);
         const answeredItems = items.filter(item => {
             const answer = answers[item.id];
             return answer && String(answer.value || '').trim();
@@ -664,7 +754,8 @@ if (u.mistakes) {
         ).length;
         const summary = document.createElement('p');
         summary.id = 'grammar-practice-summary';
-        summary.textContent = answeredItems.length + ' of ' + items.length + ' answered · ' +
+        summary.textContent = (reviewRequest ? 'Submitted for review · ' : '') +
+            answeredItems.length + ' of ' + items.length + ' answered · ' +
             correctCount + ' correct · ' + incorrectCount + ' incorrect' +
             (test.manualReview ? ' · manual review required' : '');
         container.appendChild(summary);
@@ -795,10 +886,25 @@ if (u.mistakes) {
                 input.disabled = true;
             });
             draftStatus.textContent = 'Sending feedback…';
-            dbRef.ref(
-                'users/' + uid + '/grammar_practice/teacher_feedback/' + testId
-            ).set(feedback).then(() => {
+            const publish = reviewRequest
+                ? dbRef.ref('users/' + uid).once('value').then(() =>
+                    dbRef.ref('users/' + uid).transaction(data => {
+                        const grammar = data && data.grammar_practice;
+                        const current = grammar && grammar.review_requests && grammar.review_requests[testId];
+                        if (!current || current.id !== reviewRequest.id) return;
+                        if (!grammar.teacher_feedback) grammar.teacher_feedback = {};
+                        grammar.teacher_feedback[testId] = feedback;
+                        delete grammar.review_requests[testId];
+                        return data;
+                    }, undefined, false)
+                ).then(result => {
+                    if (!result.committed) throw new Error('The review request changed; reopen the student report.');
+                })
+                : dbRef.ref('users/' + uid + '/grammar_practice/teacher_feedback/' + testId).set(feedback);
+            publish.then(() => {
                 publishedFeedback[testId] = feedback;
+                delete reviewRequests[testId];
+                reviewRequest = null;
                 try {
                     localStorage.removeItem(grammarPracticeDraftKey(uid, testId));
                 } catch (error) {

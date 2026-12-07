@@ -10,11 +10,19 @@
     const saveStatusEl = document.getElementById('save-status');
     const pendingSaves = new Map();
     const saveTimers = new Map();
+    const failedSaves = new Set();
     let exerciseData;
     let currentUser;
     let currentTest;
     let studentTests = {};
     let publishedFeedback = {};
+    let reviewRequests = {};
+    let creditBalance = null;
+    let creditRef;
+    let requestRef;
+    let feedbackRef;
+    let submitting = false;
+    let requestsLoaded = false;
 
     function setMessage(message, isError) {
         statusEl.textContent = message;
@@ -278,7 +286,8 @@
     }
 
     function watchPublishedFeedback(uid) {
-        firebase.database().ref(userRoot + '/' + uid + '/grammar_practice/teacher_feedback').on('value', function (snapshot) {
+        feedbackRef = firebase.database().ref(userRoot + '/' + uid + '/grammar_practice/teacher_feedback');
+        feedbackRef.on('value', function (snapshot) {
             publishedFeedback = snapshot.val() || {};
             syncCurrentTestFeedback();
         }, function (error) {
@@ -321,6 +330,10 @@
 
     function openTest(test) {
         currentTest = test;
+        const url = new URL(window.location.href);
+        url.searchParams.set('exercise', test.id);
+        history.replaceState(null, '', url.href);
+        document.getElementById('exercise-link').value = url.href;
         document.getElementById('test-category').textContent =
             test.group === 'cases'
                 ? test.caseTitle
@@ -332,6 +345,7 @@
         checklistEl.hidden = true;
         testPanelEl.hidden = false;
         renderQuestionPage();
+        renderSubmission();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -354,10 +368,14 @@
             saveTimers.delete(key);
         }
         const trimmedValue = String(value || '').trim();
+        const savedAnswer = getSavedAnswer(testId, item.id);
+        if (!failedSaves.has(key) && savedAnswer && String(savedAnswer.value || '').trim() === trimmedValue) {
+            return pendingSaves.get(key) || Promise.resolve();
+        }
         if (!trimmedValue) {
             const testData = studentTests[testId];
             const existingAnswer = testData && testData.answers && testData.answers[item.id];
-            if (!existingAnswer) return Promise.resolve();
+            if (!existingAnswer && !failedSaves.has(key)) return pendingSaves.get(key) || Promise.resolve();
             if (testData && testData.answers) delete testData.answers[item.id];
             renderChecklist();
             updateTestProgress();
@@ -367,8 +385,10 @@
             const removePromise = previousSave.then(function () {
                 return firebase.database().ref(answerPath).remove();
             }).then(function () {
+                failedSaves.delete(key);
                 saveStatusEl.textContent = 'Blank answer removed.';
             }).catch(function (error) {
+                failedSaves.add(key);
                 console.error('Could not remove blank practice answer:', error);
                 saveStatusEl.textContent = 'Could not remove the blank answer. Check your connection and try again.';
                 setMessage('An answer could not be updated in your account. Your progress may be incomplete until it saves.', true);
@@ -393,10 +413,12 @@
         const savePromise = previousSave.then(function () {
             return firebase.database().ref(path).set(answer);
         }).then(function () {
+            failedSaves.delete(key);
             saveStatusEl.textContent = 'Saved.';
             renderChecklist();
             updateTestProgress();
         }).catch(function (error) {
+            failedSaves.add(key);
             console.error('Could not save practice answer:', error);
             saveStatusEl.textContent = 'Could not save your answer. Check your connection and try again.';
             setMessage('An answer could not be saved to your account. Your progress may be incomplete until it saves.', true);
@@ -424,6 +446,9 @@
     function showChecklist() {
         saveVisibleAnswers().then(function () {
             currentTest = null;
+            const url = new URL(window.location.href);
+            url.searchParams.delete('exercise');
+            history.replaceState(null, '', url.href);
             testPanelEl.hidden = true;
             checklistEl.hidden = false;
             renderChecklist();
@@ -432,9 +457,20 @@
     }
 
     function initializeForUser(user) {
+        if (creditRef) creditRef.off('value');
+        if (requestRef) requestRef.off('value');
+        if (feedbackRef) feedbackRef.off('value');
+        creditBalance = null;
+        reviewRequests = {};
+        requestsLoaded = false;
+        publishedFeedback = {};
+        currentTest = null;
+        testPanelEl.hidden = true;
         currentUser = user;
         if (!user) {
             checklistEl.hidden = true;
+            testPanelEl.hidden = true;
+            currentTest = null;
             setMessage('Please sign in to access and save your practice.', true);
             return;
         }
@@ -444,16 +480,152 @@
         setMessage('Loading your saved progress…', false);
         firebase.database().ref(userRoot + '/' + user.uid + '/grammar_practice/tests').get()
             .then(function (snapshot) {
+                if (!currentUser || currentUser.uid !== user.uid) return;
                 studentTests = snapshot.val() || {};
                 watchPublishedFeedback(user.uid);
+                watchSubmissionState(user.uid);
                 renderChecklist();
                 checklistEl.hidden = false;
                 setMessage('', false);
+                const exerciseId = new URL(window.location.href).searchParams.get('exercise');
+                if (exerciseId) {
+                    const test = exerciseData.tests.find(function (item) { return item.id === exerciseId; });
+                    if (test) openTest(test);
+                    else setMessage('This exercise link is not recognized. Choose an exercise from the list.', true);
+                }
             })
             .catch(function (error) {
                 console.error('Could not load student practice progress:', error);
                 setMessage('Your saved progress could not be loaded. Please refresh or try again later.', true);
             });
+    }
+
+    function renderSubmission() {
+        const button = document.getElementById('submit-review');
+        const status = document.getElementById('credit-status');
+        const pending = currentTest && reviewRequests[currentTest.id];
+        const available = creditBalance === 'unlimited' || (Number.isSafeInteger(creditBalance) && creditBalance > 0);
+        button.disabled = submitting || !currentTest || !requestsLoaded || Boolean(pending) || !available;
+        document.getElementById('request-credits').hidden = creditBalance !== 0;
+        status.textContent = creditBalance === 'unlimited'
+            ? 'Homework corrections: unlimited.'
+            : Number.isSafeInteger(creditBalance)
+                ? 'Homework correction credits remaining: ' + creditBalance + '.'
+                : 'Unable to verify correction credits.';
+        if (pending) status.textContent += ' This exercise is awaiting teacher review.';
+    }
+
+    function watchSubmissionState(uid) {
+        creditRef = firebase.database().ref(userRoot + '/' + uid + '/homeworkCorrectionCredits');
+        creditRef.on('value', function (snapshot) {
+            const value = snapshot.val();
+            creditBalance = value === null ? 0 : value;
+            if (creditBalance !== 'unlimited' && (!Number.isSafeInteger(creditBalance) || creditBalance < 0)) {
+                creditBalance = null;
+                console.error('Invalid homework correction credit balance.');
+            }
+            renderSubmission();
+        }, function (error) {
+            creditBalance = null;
+            console.error('Could not load homework correction credits:', error);
+            renderSubmission();
+        });
+        requestRef = firebase.database().ref(userRoot + '/' + uid + '/grammar_practice/review_requests');
+        requestRef.on('value', function (snapshot) {
+            reviewRequests = snapshot.val() || {};
+            requestsLoaded = true;
+            renderSubmission();
+        }, function (error) {
+            requestsLoaded = false;
+            console.error('Could not load review requests:', error);
+            document.getElementById('submission-status').textContent = 'Could not load review requests. Refresh and try again.';
+            renderSubmission();
+        });
+    }
+
+    async function submitForReview() {
+        if (!currentUser || !currentTest || submitting || reviewRequests[currentTest.id]) return;
+        const user = currentUser;
+        const test = currentTest;
+        const status = document.getElementById('submission-status');
+        const submittedAnswers = {};
+        getTestItems(test).forEach(function (item) {
+            const input = document.getElementById('answer-' + item.id);
+            const value = input && input.value.trim();
+            if (value) submittedAnswers[item.id] = { value: value };
+        });
+        if (!Object.keys(submittedAnswers).length) {
+            status.textContent = 'Please answer at least one question before sending.';
+            return;
+        }
+        submitting = true;
+        document.getElementById('back-to-list').disabled = true;
+        questionsEl.querySelectorAll('.answer-input').forEach(function (input) { input.disabled = true; });
+        renderSubmission();
+        status.textContent = 'Saving answers and sending for review…';
+        try {
+            await saveVisibleAnswers();
+            if (!currentUser || currentUser.uid !== user.uid || currentTest !== test) {
+                status.textContent = 'The account or exercise changed. Please try again.';
+                return;
+            }
+            const userRef = firebase.database().ref(userRoot + '/' + user.uid);
+            await userRef.once('value');
+            if (!firebase.auth().currentUser || firebase.auth().currentUser.uid !== user.uid) {
+                status.textContent = 'The account changed. Please sign in and try again.';
+                return;
+            }
+            const requestId = userRef.child('grammar_practice/review_requests/' + test.id).push().key;
+            let reason = 'The balance, answers, or submission changed. Refresh and try again.';
+            const result = await userRef.transaction(function (data) {
+                if (!data) return;
+                const balance = data.homeworkCorrectionCredits;
+                if (balance !== 'unlimited' && (!Number.isSafeInteger(balance) || balance <= 0)) {
+                    reason = 'No correction credits available. Contact your teacher.';
+                    return;
+                }
+                const grammar = data.grammar_practice || {};
+                if (grammar.review_requests && grammar.review_requests[test.id]) {
+                    reason = 'This exercise is already awaiting review.';
+                    return;
+                }
+                const saved = grammar.tests && grammar.tests[test.id] && grammar.tests[test.id].answers || {};
+                const matches = getTestItems(test).every(function (item) {
+                    const expected = submittedAnswers[item.id];
+                    return String(saved[item.id] && saved[item.id].value || '').trim() ===
+                        (expected ? expected.value : '');
+                });
+                if (!matches) {
+                    reason = 'Your answers could not all be saved. Check your connection and try again.';
+                    return;
+                }
+                if (balance !== 'unlimited') data.homeworkCorrectionCredits = balance - 1;
+                if (!data.grammar_practice) data.grammar_practice = {};
+                if (!data.grammar_practice.review_requests) data.grammar_practice.review_requests = {};
+                data.grammar_practice.review_requests[test.id] = {
+                    id: requestId,
+                    submittedAt: firebase.database.ServerValue.TIMESTAMP,
+                    answers: submittedAnswers
+                };
+                return data;
+            }, undefined, false);
+            if (!result.committed) {
+                status.textContent = reason;
+                return;
+            }
+            const committed = result.snapshot.val();
+            creditBalance = committed.homeworkCorrectionCredits;
+            reviewRequests = committed.grammar_practice.review_requests || {};
+            status.textContent = 'Sent for review. Your teacher will see the answers you submitted.';
+        } catch (error) {
+            console.error('Could not submit grammar practice for review:', error);
+            status.textContent = 'Could not send for review. Please check your connection and try again.';
+        } finally {
+            submitting = false;
+            document.getElementById('back-to-list').disabled = false;
+            questionsEl.querySelectorAll('.answer-input').forEach(function (input) { input.disabled = false; });
+            renderSubmission();
+        }
     }
 
     function startApp() {
@@ -474,6 +646,7 @@
 
     document.getElementById('back-to-list').addEventListener('click', showChecklist);
     document.getElementById('question-filter').addEventListener('change', applyQuestionFilter);
+    document.getElementById('submit-review').addEventListener('click', submitForReview);
     window.addEventListener('beforeunload', function () {
         if (currentTest) saveVisibleAnswers();
     });

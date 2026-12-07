@@ -57,6 +57,26 @@ containing `___` gaps for open-ended practice. Answers are saved locally under
 the lesson's notes key with the `:practice-passages` suffix; they are not
 automatically graded or included in homework emails.
 
+## Grammar practice review
+
+The grammar practice overview remains available at
+`exercise/practicing_forms/index.html`. Opening an exercise displays a link with
+its `exercise` query parameter; the teacher can also copy this link from the
+student report. Students may submit any answered questions for review. Each
+submission, including a later resubmission, uses one of the same homework
+correction credits; `unlimited` does not use a credit.
+
+The teacher console lists pending submissions. Each request stores a snapshot
+of the submitted answers at `users/<uid>/grammar_practice/review_requests/<testId>`,
+so subsequent student edits do not change the work being reviewed. Sending
+feedback publishes the review and removes that request; a new submission is
+then allowed. Credit deduction and request creation happen together in a
+transaction at `users/<uid>`, as do publishing feedback and clearing a request.
+Firebase rules must permit the relevant authenticated users to read and write
+that transaction location. Verify the deployed rules before relying on this
+flow; the repository does not contain those rules. Like B1 credits, this is a
+client-side convenience gate rather than secure payment enforcement.
+
 ## B1 grammar summaries
 
 The shared summaries are in `lessons/B1/core/b1-grammar.js`, one for each

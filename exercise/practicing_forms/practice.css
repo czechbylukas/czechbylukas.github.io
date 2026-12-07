@@ -210,6 +210,48 @@ body {
     cursor: pointer;
 }
 
+.practice-share,
+.practice-submission {
+    margin-top: 20px;
+}
+
+.practice-share label {
+    display: block;
+    color: var(--practice-muted);
+    font-weight: 700;
+}
+
+.practice-share input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid var(--practice-border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.practice-submission {
+    border-top: 1px solid var(--practice-border);
+    padding-top: 14px;
+}
+
+.practice-submission button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    background: var(--practice-blue);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.practice-submission button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .test-heading {
     margin: 22px 0 16px;
 }
