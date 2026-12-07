@@ -309,6 +309,14 @@ window.B1Gender = (() => {
         <h3 class="font-bold text-sky-200">${genderText(section.title)}</h3>
         <ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${section.items.map(item => `<li>${genderText(item)}</li>`).join("")}</ul>
       </section>`).join("");
+    const practicePassages = passages => passages.map((passage, passageIndex) => {
+      const parts = passage.text.split("___");
+      return `<section class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
+        <h3 class="font-bold text-sky-200">${genderText(passage.title)}</h3>
+        <p class="mt-2 leading-9 text-slate-300">${parts.map((part, index) => `${genderText(part)}${index < parts.length - 1
+          ? `<input type="text" class="structured-practice-gap mx-1 inline-block w-32 max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-sky-100" aria-label="${esc(`${passage.title}: mezera ${index + 1}`)}" data-passage-index="${passageIndex}" data-gap-index="${index}">` : ""}`).join("")}</p>
+      </section>`;
+    }).join("");
 
     app.innerHTML = `
       <section id="tab-vocab" class="tab-panel space-y-6">
@@ -365,6 +373,7 @@ window.B1Gender = (() => {
             <div class="mt-4 flex flex-wrap items-center gap-2"><button type="button" id="checkStructuredSort" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat</button><button type="button" id="revealStructuredSort" class="rounded-lg bg-amber-700 px-4 py-2 font-bold">Ukázat řešení</button><button type="button" id="resetStructuredSort" class="rounded-lg bg-slate-800 px-4 py-2">Začít znovu</button><span id="structuredSortFeedback" aria-live="polite"></span></div>
           </div>` : ""}
           ${data.practice.sections ? cardList(data.practice.sections) : ""}
+          ${data.practice.passages ? `${practicePassages(data.practice.passages)}<p id="structuredPassagesStatus" class="text-sm text-slate-400" aria-live="polite">Odpovědi se ukládají jen v tomto prohlížeči.</p>` : ""}
           ${data.practice.phrases ? `<div class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.practice.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           <label for="structuredPracticeText" class="block font-semibold text-slate-100">${esc(data.practice.editorLabel || "Poznámky k aktivitě")}</label>
           <textarea id="structuredPracticeText" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.practice.placeholder || "Zapiš si nápady nebo svou přípravu…")}"></textarea>
@@ -390,6 +399,40 @@ window.B1Gender = (() => {
       </section>`;
 
     const get = id => document.getElementById(id);
+    const passageFields = [...app.querySelectorAll(".structured-practice-gap")];
+    if (passageFields.length) {
+      const passageKey = `${NOTES_KEY}:practice-passages`;
+      const status = get("structuredPassagesStatus");
+      const answers = new Map();
+      const fieldKey = field => `${field.dataset.passageIndex}:${field.dataset.gapIndex}`;
+      let loadFailed = false;
+      try {
+        const saved = localStorage.getItem(passageKey);
+        if (saved !== null) {
+          const parsed = JSON.parse(saved);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !Object.values(parsed).every(answer => typeof answer === "string")) {
+            throw new Error("Neplatný formát odpovědí.");
+          }
+          Object.entries(parsed).forEach(([key, answer]) => answers.set(key, answer));
+          passageFields.forEach(field => { field.value = answers.get(fieldKey(field)) || ""; });
+        }
+      } catch (error) {
+        loadFailed = true;
+        status.textContent = "Uložené odpovědi se nepodařilo načíst. Před zavřením stránky si je zkopíruj.";
+        console.error("Uložené odpovědi se nepodařilo načíst.", error);
+      }
+      passageFields.forEach(field => field.addEventListener("input", () => {
+        if (loadFailed) return;
+        try {
+          answers.set(fieldKey(field), field.value);
+          localStorage.setItem(passageKey, JSON.stringify(Object.fromEntries(answers)));
+          status.textContent = "Odpovědi se automaticky ukládají jen v tomto prohlížeči.";
+        } catch (error) {
+          status.textContent = "Odpovědi se nepodařilo uložit. Před zavřením stránky si je zkopíruj.";
+          console.error("Odpovědi se nepodařilo uložit.", error);
+        }
+      }));
+    }
     const renderVocabulary = () => {
       const query = get("structuredSearch").value.trim().toLocaleLowerCase("cs-CZ");
       const category = get("structuredCategory").value;
@@ -1078,7 +1121,12 @@ window.B1Marking = (() => {
     if (container._b1src === undefined) container._b1src = container.innerHTML;
     if (!container._b1gender) {
       container._b1gender = true;
-      window.B1Gender.onChange(() => setup(containerId, countId, phrasesRaw, label));
+      window.B1Gender.onChange(() => {
+        if (window.B1Gender.t(container._b1src, "M") !== window.B1Gender.t(container._b1src, "F") ||
+            phrasesRaw.some(phrase => window.B1Gender.t(phrase, "M") !== window.B1Gender.t(phrase, "F"))) {
+          setup(containerId, countId, phrasesRaw, label);
+        }
+      });
     }
     container.innerHTML = window.B1Gender.t(container._b1src);
     const phrases = phrasesRaw.map(phrase => window.B1Gender.t(phrase));

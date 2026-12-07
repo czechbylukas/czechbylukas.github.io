@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 3 – Můj poslední nákup</title>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 3, title: "Můj poslední nákup", icon: "fa-bag-shopping", notesKey: "b1:shopping:3:notes", homeworkKey: "b1:shopping:3:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="shoppingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Můj poslední nákup",
+  "vocabFormLabel": "Slovníkový tvar",
+  "categories": [
+    {
+      "id": "places",
+      "label": "Obchody a služby"
+    },
+    {
+      "id": "shopping",
+      "label": "Nakupování a komunikace"
+    }
+  ],
+  "vocab": [
+    [
+      "zákazník",
+      "výraz",
+      "customer",
+      "zákazník",
+      "Zákazník hledá novou bundu.",
+      "shopping"
+    ],
+    [
+      "prodavač",
+      "výraz",
+      "salesperson",
+      "prodavač",
+      "Prodavač mi doporučil jinou velikost.",
+      "shopping"
+    ],
+    [
+      "obsluha",
+      "výraz",
+      "shop staff",
+      "obsluha",
+      "Obsluha byla ochotná.",
+      "shopping"
+    ],
+    [
+      "zboží",
+      "výraz",
+      "goods",
+      "zboží",
+      "Zboží si mohu prohlédnout.",
+      "shopping"
+    ],
+    [
+      "velikost",
+      "výraz",
+      "size",
+      "velikost",
+      "Jakou velikost potřebujete?",
+      "shopping"
+    ],
+    [
+      "barva",
+      "výraz",
+      "colour",
+      "barva",
+      "Máte tuto bundu v jiné barvě?",
+      "shopping"
+    ],
+    [
+      "vyzkoušet si",
+      "výraz",
+      "try on",
+      "vyzkoušet si",
+      "Mohu si ty boty vyzkoušet?",
+      "shopping"
+    ],
+    [
+      "prohlédnout si",
+      "výraz",
+      "look over",
+      "prohlédnout si",
+      "Nejdřív si zboží prohlédnu.",
+      "shopping"
+    ],
+    [
+      "porovnat",
+      "výraz",
+      "compare",
+      "porovnat",
+      "Porovnám dva výrobky.",
+      "shopping"
+    ],
+    [
+      "vybrat si",
+      "výraz",
+      "choose",
+      "vybrat si",
+      "Nakonec si vyberu pohodlné boty.",
+      "shopping"
+    ],
+    [
+      "sleva",
+      "výraz",
+      "discount",
+      "sleva",
+      "Bunda byla ve slevě.",
+      "shopping"
+    ],
+    [
+      "pokladna",
+      "výraz",
+      "checkout",
+      "pokladna",
+      "U pokladny jsem chvíli čekala.",
+      "places"
+    ],
+    [
+      "účtenka",
+      "výraz",
+      "receipt",
+      "účtenka",
+      "Po zaplacení jsem dostal účtenku.",
+      "shopping"
+    ],
+    [
+      "hotovost",
+      "výraz",
+      "cash",
+      "hotovost",
+      "Zaplatím v hotovosti.",
+      "shopping"
+    ],
+    [
+      "platit kartou",
+      "výraz",
+      "pay by card",
+      "platit kartou",
+      "V obchodě mohu platit kartou.",
+      "shopping"
+    ],
+    [
+      "skladem",
+      "výraz",
+      "in stock",
+      "skladem",
+      "Máte tuto velikost skladem?",
+      "shopping"
+    ],
+    [
+      "zásobený",
+      "výraz",
+      "well stocked",
+      "zásobený",
+      "Prodejna byla dobře zásobená.",
+      "places"
+    ],
+    [
+      "ochotný",
+      "výraz",
+      "helpful",
+      "ochotný",
+      "Prodavačka byla ochotná.",
+      "shopping"
+    ],
+    [
+      "zklamaný",
+      "výraz",
+      "disappointed",
+      "zklamaný",
+      "Ze zboží jsem byl zklamaný.",
+      "shopping"
+    ],
+    [
+      "spokojený",
+      "výraz",
+      "satisfied",
+      "spokojený",
+      "S nákupem byla spokojená.",
+      "shopping"
+    ],
+    [
+      "nákupní zážitek",
+      "výraz",
+      "shopping experience",
+      "nákupní zážitek",
+      "Můj nákupní zážitek byl příjemný.",
+      "shopping"
+    ]
+  ],
+  "modelTitle": "Modelový text a otázky",
+  "modelInstructions": "Student čte nahlas. Označ tázací slova v otázkách; potom odpověz na otázky ke čtení.",
+  "model": "Rozhovor s Janou: Kdy jsi byla naposledy nakupovat? V sobotu. Co jsi hledala? Pohodlné boty do práce. Kde jsi je našla? V obchodě blízko domu. Kolik stály? Osm set korun. Jak ti pomohla prodavačka? Přinesla mi jinou velikost. Nakonec jsem zaplatila kartou a byla jsem spokojená.",
+  "marked": [
+    "Kdy",
+    "Co",
+    "Kde",
+    "Kolik",
+    "Jak"
+  ],
+  "markLabel": "tázacích slov",
+  "quiz": [
+    {
+      "question": "Kdy mluvčí nakupovala?",
+      "options": [
+        "V sobotu.",
+        "V pondělí.",
+        "V pátek.",
+        "V neděli."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co hledala?",
+      "options": [
+        "Pohodlné boty do práce.",
+        "Teplý kabát.",
+        "Dárek pro kamarádku.",
+        "Nový telefon."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Jak zaplatila?",
+      "options": [
+        "Kartou.",
+        "Hotově.",
+        "Poukázkou.",
+        "Bankovním převodem."
+      ],
+      "answer": 0
+    }
+  ],
+  "exAInstructions": "Podle odpovědi doplň slovo do otázky. Slovo v závorce použij ve správném tvaru; je-li uveden podmět nebo čas, dodrž ho. Celou otázku si potom přečti nahlas.",
+  "exA": [
+    [
+      "Odpověď: V sobotu. Otázka: Kdy Jana ___ nakupovat? (jít, minulý čas)",
+      "šla"
+    ],
+    [
+      "Odpověď: Pohodlné boty. Otázka: Co Petra ___? (hledat, minulý čas)",
+      "hledala"
+    ],
+    [
+      "Odpověď: Blízko domu. Otázka: Kde ___ obchod? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Osm set korun. Otázka: Kolik boty ___? (stát, minulý čas)",
+      "stály"
+    ],
+    [
+      "Odpověď: Jinou velikost. Otázka: Co jí prodavačka ___? (přinést, minulý čas)",
+      "přinesla"
+    ],
+    [
+      "Odpověď: Kartou. Otázka: Jak Petra ___? (platit)",
+      "platí"
+    ],
+    [
+      "Odpověď: Pro práci. Otázka: Na co Jana boty ___? (potřebovat)",
+      "potřebuje"
+    ],
+    [
+      "Odpověď: Protože byly pohodlné. Otázka: Proč si je Petr ___? (vybrat, minulý čas)",
+      "vybral"
+    ],
+    [
+      "Odpověď: V obchodě s obuví. Otázka: Kde si Anna boty ___? (vyzkoušet, minulý čas)",
+      "vyzkoušela"
+    ],
+    [
+      "Odpověď: Velikost čtyřicet. Otázka: Jakou velikost Petr ___? (mít)",
+      "má"
+    ],
+    [
+      "Odpověď: Černou. Otázka: Jakou barvu bundy Jana ___? (chtít)",
+      "chce"
+    ],
+    [
+      "Odpověď: U pokladny. Otázka: Kde ___ zákazník? (čekat)",
+      "čeká"
+    ],
+    [
+      "Odpověď: Pět minut. Otázka: Jak dlouho Petra ___? (čekat, minulý čas)",
+      "čekala"
+    ],
+    [
+      "Odpověď: Účtenku. Otázka: Co zákazník po zaplacení ___? (dostat, minulý čas)",
+      "dostal"
+    ],
+    [
+      "Odpověď: Prodavačku. Otázka: Koho Petr ___ o radu? (požádat, minulý čas)",
+      "požádal"
+    ],
+    [
+      "Odpověď: Za osm set korun. Otázka: Za jakou cenu Jana bundu ___? (koupit, minulý čas)",
+      "koupila"
+    ],
+    [
+      "Odpověď: S kamarádem. Otázka: S kým Petr ___ do obchodu? (jít, minulý čas)",
+      "šel"
+    ],
+    [
+      "Odpověď: Ano, máme. Otázka: ___ tuto barvu skladem? (mít, vy)",
+      "Máte"
+    ],
+    [
+      "Odpověď: Ne, nemohu. Otázka: ___ platit hotově? (moci, já)",
+      "Mohu"
+    ],
+    [
+      "Odpověď: Na druhém konci ulice. Otázka: Kde ___ druhá prodejna? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Dva modely. Otázka: Kolik modelů Petra ___? (porovnat, minulý čas)",
+      "porovnala"
+    ],
+    [
+      "Odpověď: Byla milá. Otázka: Jaká ___ obsluha? (být, minulý čas)",
+      "byla"
+    ],
+    [
+      "Odpověď: Spokojený. Otázka: Jaký ___ Petr po nákupu? (být, minulý čas)",
+      "byl"
+    ],
+    [
+      "Odpověď: Zítra. Otázka: Kdy si Anna pro boty ___? (přijít)",
+      "přijde"
+    ],
+    [
+      "Odpověď: Ano, určitě. Otázka: ___ by si je Petra znovu? (koupit)",
+      "Koupila"
+    ]
+  ],
+  "exBInstructions": "Postupně proveď všech pět změn a napiš celou otázku. Model je jen jedna z možných správných formulací.",
+  "exB": [
+    {
+      "start": "Jana koupila boty.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kdy",
+        "Přidej k botám „pohodlné“",
+        "Přidej místo „v obchodě“",
+        "Přidej účel „do práce“"
+      ],
+      "hint": "Ptej se na čas.",
+      "model": "Kdy Jana koupila pohodlné boty v obchodě do práce?"
+    },
+    {
+      "start": "Petr hledá bundu.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se co hledá",
+        "Přidej přídavné jméno „zimní“",
+        "Přidej místo „v obchodě“",
+        "Přidej čas „dnes“"
+      ],
+      "hint": "Ptej se na věc.",
+      "model": "Jakou zimní bundu dnes Petr hledá v obchodě?"
+    },
+    {
+      "start": "Boty stojí osm set korun.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na cenu",
+        "Přidej „tyto“ k botám",
+        "Přidej místo „v obchodě“",
+        "Přidej „po slevě“"
+      ],
+      "hint": "Ptej se kolik.",
+      "model": "Kolik stojí tyto boty v obchodě po slevě?"
+    },
+    {
+      "start": "Prodavačka pomohla Janě.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kdo pomohl",
+        "Přidej „s výběrem“",
+        "Přidej místo „v obuvi“",
+        "Přidej čas „včera“"
+      ],
+      "hint": "Ptej se na osobu.",
+      "model": "Kdo včera pomohl Janě s výběrem v obuvi?"
+    },
+    {
+      "start": "Petr platí kartou.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na způsob platby",
+        "Změň Petra na zákaznici",
+        "Přidej čas „dnes“",
+        "Přidej místo „u pokladny“"
+      ],
+      "hint": "Ptej se jak.",
+      "model": "Jak dnes zákaznice platí u pokladny?"
+    },
+    {
+      "start": "Jana si vybrala kabát.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na důvod",
+        "Přidej přídavné jméno „modrý“",
+        "Přidej čas „včera“",
+        "Přidej „v obchodě“"
+      ],
+      "hint": "Ptej se proč.",
+      "model": "Proč si Jana včera vybrala modrý kabát v obchodě?"
+    },
+    {
+      "start": "Petr čeká u pokladny.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na délku čekání",
+        "Změň Petra na Annu",
+        "Přidej čas „dnes“",
+        "Přidej přídavné jméno „hlavní“ k pokladně"
+      ],
+      "hint": "Ptej se jak dlouho.",
+      "model": "Jak dlouho dnes Anna čeká u hlavní pokladny?"
+    },
+    {
+      "start": "Prodavač má bundu.",
+      "changes": [
+        "Změň větu na otázku ano/ne",
+        "Oslov prodavače vykáním",
+        "Přidej „tuto“ k bundě",
+        "Přidej „v jiné barvě“",
+        "Přidej „také“"
+      ],
+      "hint": "Sloveso stojí na začátku.",
+      "model": "Máte také tuto bundu v jiné barvě?"
+    },
+    {
+      "start": "Jana si zkouší boty.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na místo",
+        "Přidej přídavné jméno „nový“",
+        "Přidej čas „dnes“",
+        "Připoj „které si chce koupit“"
+      ],
+      "hint": "Ptej se kde.",
+      "model": "Kde si Jana dnes zkouší nové boty, které si chce koupit?"
+    },
+    {
+      "start": "Petr dostal účtenku.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se co dostal",
+        "Přidej čas „po zaplacení“",
+        "Přidej místo „u pokladny“",
+        "Přidej důvod „aby měl doklad“"
+      ],
+      "hint": "Ptej se na věc.",
+      "model": "Co Petr dostal po zaplacení u pokladny, aby měl doklad?"
+    }
+  ],
+  "practice": {
+    "title": "Jak proběhl nákup?",
+    "instructions": "Vyber svůj skutečný nebo vymyšlený nákup. Odpověz na otázky a potom ke svým odpovědím vytvoř další otázky. Rozhovor si můžeš procvičit s učitelem nebo samostatně.",
+    "sections": [
+      {
+        "title": "Od odpovědi k otázce",
+        "items": [
+          "Ke každé odpovědi napiš vhodnou celou otázku. Může existovat více správných otázek.",
+          "Minulou sobotu.",
+          "V obchodě s obuví.",
+          "Za osm set korun.",
+          "Kartou.",
+          "Protože byly pohodlné."
+        ]
+      },
+      {
+        "title": "Příprava",
+        "items": [
+          "Kdy, kde a proč jsi nakupoval{{|a}}? Co jsi hledal{{|a}}?",
+          "Jak obchod vypadal a kolik tam bylo lidí?"
+        ]
+      },
+      {
+        "title": "Rozhovor a výsledek",
+        "items": [
+          "Na co ses zeptal{{|a}} prodavače? Co ti doporučil?",
+          "Co sis vybral{{|a}}, kolik to stálo a jak jsi platil{{|a}}?",
+          "Byl{{|a}} jsi {{spokojený|spokojená}}? Koupil{{|a}} by sis výrobek znovu?"
+        ]
+      }
+    ],
+    "phrases": [
+      "Máte tento výrobek v jiné velikosti?",
+      "Kde najdu oddělení s…?",
+      "Je to ve slevě?",
+      "Mohu platit kartou?"
+    ],
+    "editorLabel": "Moje odpovědi a poznámky"
+  },
+  "homework": {
+    "title": "Můj poslední nákup",
+    "prompt": "Popiš skutečný nebo vymyšlený poslední nákup v rozsahu 150–180 slov.",
+    "outline": [
+      "Kdy, kde a proč jsi nakupoval{{|a}} a co jsi hledal{{|a}}?",
+      "Jak obchod vypadal a jak nákup probíhal?",
+      "Na co ses ptal{{|a}} prodavače, co ti poradil a co jsi koupil{{|a}}?",
+      "Jak ses cítil{{|a}}, byl{{|a}} jsi {{spokojený|spokojená}} a koupil{{|a}} by sis věc znovu?"
+    ],
+    "phrases": [
+      "Nedávno jsem potřeboval{{|a}} koupit…",
+      "Zeptal{{|a}} jsem se, kde najdu…",
+      "Nakonec jsem si vybral{{|a}}…",
+      "S nákupem jsem byl{{|a}} {{spokojený|spokojená}}, protože…"
+    ],
+    "wordCount": "150–180",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "shoppingLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "shoppingLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:shopping:3:review-draft" });</script>
+</body>
+</html>

@@ -16,6 +16,11 @@ window.B1Grammar = (() => {
       summary: "Sedmý pád odpovídá na otázky kým, čím? Používáme ho například při vyjádření nástroje (píšu perem), doprovodu po předložce s/se (pracuji s kolegou) a po některých slovesech (zabývám se projektem). Po slovese být se používá také pro povolání: je lékařem, je učitelkou. Ve větě „pracuje jako lékař“ je však po jako 1. pád. Koncovky se mění podle rodu, čísla a vzoru.",
       url: null
     },
+    questions: {
+      title: "Stručně ke gramatice: tvoření otázek",
+      summary: "Z odpovědi poznáme, na co se ptát: „V centru.“ → „Kde nakupuješ?“; „Za dvě stě korun.“ → „Kolik to stálo?“ Tázací slovo stojí obvykle na začátku (kdo, co, kde, kam, kdy, jak, proč, kolik, který). Otázka zjišťovací se ptá na ano/ne: „Máte účtenku?“ V minulém čase hlídej tvar a obvyklé druhé místo pomocného slovesa a krátkých slov: „Kde sis koupil boty?“",
+      url: null
+    },
     accusative: {
       title: "Stručně ke gramatice: 4. pád (akuzativ)",
       summary: "Čtvrtým pádem vyjadřujeme přímý předmět: koho, co? U mužských životných podstatných jmen se často mění zakončení (krocan → krocana), u ženských jmen na -a obvykle -a → -u (polévka → polévku) a u středních jmen zůstává tvar stejný (maso → maso). Ve 4. pádě se mění také přídavná jména a zájmena: dobrou polévku, vidím ji, znám tě. Číslovky se řídí rodem a číslem podstatného jména (jednu porci, dva knedlíky, dvě jablka). Po číslovkách pět a více a po výrazech množství bývá počítané jméno v 2. pádě: pět knedlíků, kilo rajčat.",

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 1 – Moje oblíbené obchodní centrum</title>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 1, title: "Moje oblíbené obchodní centrum", icon: "fa-building", notesKey: "b1:shopping:1:notes", homeworkKey: "b1:shopping:1:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="shoppingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Moje oblíbené obchodní centrum",
+  "vocabFormLabel": "Slovníkový tvar",
+  "categories": [
+    {
+      "id": "places",
+      "label": "Obchody a služby"
+    },
+    {
+      "id": "shopping",
+      "label": "Nakupování a komunikace"
+    }
+  ],
+  "vocab": [
+    [
+      "obchodní centrum",
+      "výraz",
+      "shopping centre",
+      "obchodní centrum",
+      "V obchodním centru najdu obchody i služby.",
+      "places"
+    ],
+    [
+      "patro",
+      "výraz",
+      "floor",
+      "patro",
+      "Kino je ve druhém patře.",
+      "places"
+    ],
+    [
+      "přízemí",
+      "výraz",
+      "ground floor",
+      "přízemí",
+      "Drogerie je v přízemí.",
+      "places"
+    ],
+    [
+      "parkoviště",
+      "výraz",
+      "car park",
+      "parkoviště",
+      "Před centrem je velké parkoviště.",
+      "places"
+    ],
+    [
+      "vchod",
+      "výraz",
+      "entrance",
+      "vchod",
+      "Hlavní vchod je vedle zastávky.",
+      "places"
+    ],
+    [
+      "východ",
+      "výraz",
+      "exit",
+      "východ",
+      "Východ najdete vedle kavárny.",
+      "places"
+    ],
+    [
+      "eskalátor",
+      "výraz",
+      "escalator",
+      "eskalátor",
+      "Eskalátor vede do prvního patra.",
+      "places"
+    ],
+    [
+      "výtah",
+      "výraz",
+      "lift",
+      "výtah",
+      "K výtahu půjdete rovně.",
+      "places"
+    ],
+    [
+      "mapa centra",
+      "výraz",
+      "centre map",
+      "mapa centra",
+      "Na mapě centra najdu kino.",
+      "places"
+    ],
+    [
+      "oddělení",
+      "výraz",
+      "department",
+      "oddělení",
+      "Kde najdu oddělení s oblečením?",
+      "places"
+    ],
+    [
+      "prodejna",
+      "výraz",
+      "shop",
+      "prodejna",
+      "Nová prodejna je v přízemí.",
+      "places"
+    ],
+    [
+      "pasáž",
+      "výraz",
+      "shopping arcade",
+      "pasáž",
+      "Pasáž spojuje dvě budovy.",
+      "places"
+    ],
+    [
+      "kavárna",
+      "výraz",
+      "café",
+      "kavárna",
+      "V kavárně si dávám čaj.",
+      "places"
+    ],
+    [
+      "kino",
+      "výraz",
+      "cinema",
+      "kino",
+      "Po nákupu jdeme do kina.",
+      "places"
+    ],
+    [
+      "kadeřnictví",
+      "výraz",
+      "hairdresser's",
+      "kadeřnictví",
+      "Kadeřnictví najdete v prvním patře.",
+      "places"
+    ],
+    [
+      "směnárna",
+      "výraz",
+      "currency exchange",
+      "směnárna",
+      "Směnárna je vedle banky.",
+      "places"
+    ],
+    [
+      "otevírací doba",
+      "výraz",
+      "opening hours",
+      "otevírací doba",
+      "Jaká je otevírací doba centra?",
+      "shopping"
+    ],
+    [
+      "orientovat se",
+      "výraz",
+      "find one's way",
+      "orientovat se",
+      "V centru se snadno orientuji.",
+      "shopping"
+    ],
+    [
+      "výběr obchodů",
+      "výraz",
+      "selection of shops",
+      "výběr obchodů",
+      "Centrum má velký výběr obchodů.",
+      "shopping"
+    ],
+    [
+      "přeplněný",
+      "výraz",
+      "crowded",
+      "přeplněný",
+      "O víkendu bývá centrum přeplněné.",
+      "shopping"
+    ],
+    [
+      "doporučit",
+      "výraz",
+      "recommend",
+      "doporučit",
+      "Toto centrum bych doporučila rodinám.",
+      "shopping"
+    ]
+  ],
+  "modelTitle": "Modelový text a otázky",
+  "modelInstructions": "Student čte nahlas. Označ tázací slova v otázkách; potom odpověz na otázky ke čtení.",
+  "model": "Kam chodíš nakupovat? Do centra Lipa. Kde se nachází? Blízko nádraží. Kolik má pater? Má dvě patra a v přízemí je kavárna. Jak často tam chodíš? Asi jednou týdně. Proč ho máš ráda? Najdu tam knihkupectví i kino a dobře se tam orientuji.",
+  "marked": [
+    "Kam",
+    "Kde",
+    "Kolik",
+    "Jak",
+    "Proč"
+  ],
+  "markLabel": "tázacích slov",
+  "quiz": [
+    {
+      "question": "Kde je centrum Lipa?",
+      "options": [
+        "Blízko nádraží.",
+        "U letiště.",
+        "Na vesnici.",
+        "Vedle školy."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Kolik má pater?",
+      "options": [
+        "Dvě.",
+        "Jedno.",
+        "Tři.",
+        "Pět."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Jak často tam mluvčí chodí?",
+      "options": [
+        "Asi jednou týdně.",
+        "Každý den.",
+        "Jednou za rok.",
+        "Každé ráno."
+      ],
+      "answer": 0
+    }
+  ],
+  "exAInstructions": "Podle odpovědi doplň slovo do otázky. Slovo v závorce použij ve správném tvaru; je-li uveden podmět nebo čas, dodrž ho. Celou otázku si potom přečti nahlas.",
+  "exA": [
+    [
+      "Odpověď: Do centra Lipa. Otázka: Kam ___ nakupovat? (chodit, ty)",
+      "chodíš"
+    ],
+    [
+      "Odpověď: Blízko nádraží. Otázka: Kde se centrum ___? (nacházet)",
+      "nachází"
+    ],
+    [
+      "Odpověď: Dvě patra. Otázka: Kolik pater centrum ___? (mít)",
+      "má"
+    ],
+    [
+      "Odpověď: Jednou týdně. Otázka: Jak často tam ___? (chodit, ty)",
+      "chodíš"
+    ],
+    [
+      "Odpověď: V přízemí. Otázka: Kde ___ kavárna? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: V prvním patře. Otázka: Kde ___ kadeřnictví? (najít, já)",
+      "najdu"
+    ],
+    [
+      "Odpověď: U vchodu. Otázka: Kde ___ mapa centra? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Vedle banky. Otázka: Kde ___ směnárna? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Do druhého patra. Otázka: Kam ___ eskalátor? (vést)",
+      "vede"
+    ],
+    [
+      "Odpověď: Rovně. Otázka: Kudy ___ k výtahu? (jít, já)",
+      "jdu"
+    ],
+    [
+      "Odpověď: V devět hodin. Otázka: Kdy centrum ___? (otevírat)",
+      "otevírá"
+    ],
+    [
+      "Odpověď: Večer v osm. Otázka: Kdy centrum ___? (zavírat)",
+      "zavírá"
+    ],
+    [
+      "Odpověď: O víkendu. Otázka: Kdy ___ nejvíc lidí? (přijít)",
+      "přijde"
+    ],
+    [
+      "Odpověď: S kamarádkou. Otázka: S kým tam Petra ___? (chodit)",
+      "chodí"
+    ],
+    [
+      "Odpověď: Pro knihy. Otázka: Pro co ___ do knihkupectví? (chodit, ty)",
+      "chodíš"
+    ],
+    [
+      "Odpověď: Protože je blízko. Otázka: Proč tam Jana ___? (nakupovat)",
+      "nakupuje"
+    ],
+    [
+      "Odpověď: Velké. Otázka: Jaké ___ parkoviště? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Tři hodiny. Otázka: Jak dlouho tam Petr ___? (zůstat)",
+      "zůstane"
+    ],
+    [
+      "Odpověď: Modrou bundu. Otázka: Co si Jana ___? (vybrat)",
+      "vybere"
+    ],
+    [
+      "Odpověď: Kartou. Otázka: Jak Petra ___? (platit)",
+      "platí"
+    ],
+    [
+      "Odpověď: Čisté a přehledné. Otázka: Jaké ___ prostředí? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: V kině. Otázka: Kde ___ nový film? (promítat se)",
+      "promítá se"
+    ],
+    [
+      "Odpověď: V kavárně. Otázka: Kde si Petr ___ kávu? (dát)",
+      "dá"
+    ],
+    [
+      "Odpověď: Rodinám s dětmi. Otázka: Komu centrum ___? (doporučit, ty)",
+      "doporučíš"
+    ],
+    [
+      "Odpověď: Ano, je otevřené. Otázka: Je parkoviště ___? (otevřený)",
+      "otevřené"
+    ]
+  ],
+  "exBInstructions": "Postupně proveď všech pět změn a napiš celou otázku. Model je jen jedna z možných správných formulací.",
+  "exB": [
+    {
+      "start": "Petra chodí do centra.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kam",
+        "Změň Petru na ty",
+        "Přidej čas „o víkendu“",
+        "Přidej účel návštěvy „nakupovat“"
+      ],
+      "hint": "Ptej se na směr.",
+      "model": "Kam chodíš o víkendu nakupovat?"
+    },
+    {
+      "start": "Centrum je v Brně.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kde",
+        "Místo centra použij „knihkupectví“",
+        "Přidej přídavné jméno „nový“",
+        "Přidej „v tomto centru“"
+      ],
+      "hint": "Ptej se na místo.",
+      "model": "Kde je v tomto centru nové knihkupectví?"
+    },
+    {
+      "start": "Centrum má dvě patra.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na počet pater",
+        "Přidej přídavné jméno „obchodní“ k centru",
+        "Přidej „tvoje oblíbené“",
+        "Přidej čas „teď“"
+      ],
+      "hint": "Počet zjišťuje „kolik“.",
+      "model": "Kolik pater má teď tvoje oblíbené obchodní centrum?"
+    },
+    {
+      "start": "Jana tam chodí.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na frekvenci",
+        "Změň Janu na Petra",
+        "Přidej místo „do centra“",
+        "Přidej účel „na kávu“"
+      ],
+      "hint": "Ptej se jak často.",
+      "model": "Jak často chodí Petr do centra na kávu?"
+    },
+    {
+      "start": "Petr chodí s kamarádkou.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na osobu",
+        "Změň Petra na Annu",
+        "Přidej místo „do kina“",
+        "Přidej čas „v sobotu“"
+      ],
+      "hint": "Ptej se na doprovod.",
+      "model": "S kým chodí Anna v sobotu do kina?"
+    },
+    {
+      "start": "Kavárna otevírá v devět.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na čas",
+        "Přidej přídavné jméno „nový“",
+        "Přidej místo „v centru“",
+        "Přidej den „v neděli“"
+      ],
+      "hint": "Použij otázku na čas.",
+      "model": "Kdy otevírá nová kavárna v centru v neděli?"
+    },
+    {
+      "start": "Knihkupectví je vedle kina.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na místo",
+        "Přidej přídavné jméno „velký“",
+        "Přidej „v tomto centru“",
+        "Připoj „kam chodíš“ ke slovu centrum"
+      ],
+      "hint": "Vedlejší věta rozvíjí centrum.",
+      "model": "Kde je velké knihkupectví v tomto centru, kam chodíš?"
+    },
+    {
+      "start": "Centrum se mi líbí.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na důvod",
+        "Změň „mi“ na „ti“",
+        "Přidej přídavné jméno „obchodní“",
+        "Přidej „tak moc“"
+      ],
+      "hint": "Ptej se na důvod.",
+      "model": "Proč se ti obchodní centrum tak moc líbí?"
+    },
+    {
+      "start": "Petr doporučí centrum.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na příjemce doporučení",
+        "Přidej „toto“ k centru",
+        "Přidej „rád“ k Petrovi",
+        "Přidej druhou otázku na důvod"
+      ],
+      "hint": "Použij otázku „komu“.",
+      "model": "Komu Petr rád doporučí toto centrum a proč?"
+    },
+    {
+      "start": "Petr hledá obchod.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na místo",
+        "Změň Petra na Annu",
+        "Přidej přídavné jméno „sportovní“",
+        "Přidej čas „dnes“"
+      ],
+      "hint": "Ptej se kde.",
+      "model": "Kde dnes Anna hledá sportovní obchod?"
+    }
+  ],
+  "practice": {
+    "title": "Prozkoumej obchodní centrum",
+    "instructions": "Vyber skutečné nebo vymyšlené centrum. Odpověz na otázky a ke každé odpovědi zkus vytvořit další otázku. Můžeš mluvit s učitelem nebo si vše připravit samostatně.",
+    "sections": [
+      {
+        "title": "Od odpovědi k otázce",
+        "items": [
+          "Ke každé odpovědi napiš vhodnou celou otázku. Může existovat více správných otázek.",
+          "V centru města.",
+          "Dvě patra.",
+          "Jednou týdně.",
+          "S kamarádkou.",
+          "Protože je blízko domova."
+        ]
+      },
+      {
+        "title": "Poloha a orientace",
+        "items": [
+          "Kde centrum je, kolik má pater a jak se do něj dostaneš?",
+          "Kde jsou vchod, výtah, parkoviště a kavárna?"
+        ]
+      },
+      {
+        "title": "Obchody a zkušenosti",
+        "items": [
+          "Jaké obchody a služby tam jsou? Kam chodíš nejčastěji?",
+          "Jaký nákup se ti povedl? Co se ti líbí a co bys zlepšil{{|a}}?",
+          "Komu a proč bys centrum doporučil{{|a}}?"
+        ]
+      }
+    ],
+    "phrases": [
+      "Kde najdu…?",
+      "Jak se tam dostanu?",
+      "Co se ti tam nejvíc líbí?"
+    ],
+    "editorLabel": "Moje odpovědi a poznámky"
+  },
+  "homework": {
+    "title": "Moje oblíbené obchodní centrum",
+    "prompt": "Napiš esej o skutečném nebo vymyšleném obchodním centru (150–180 slov).",
+    "outline": [
+      "Název, poloha, jak často a s kým tam chodíš.",
+      "Patra, parkoviště, obchody, služby a prostředí.",
+      "Oblíbené obchody a konkrétní zkušenost s nákupem.",
+      "Co se ti líbí, co bys zlepšil{{|a}} a zda centrum doporučíš."
+    ],
+    "phrases": [
+      "Moje oblíbené obchodní centrum se jmenuje…",
+      "Nachází se v…",
+      "Nejraději nakupuji v…",
+      "Doporučuji ho, protože…"
+    ],
+    "wordCount": "150–180",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "shoppingLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "shoppingLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:shopping:1:review-draft" });</script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 5 – Hodnocení produktu</title>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 5, title: "Hodnocení produktu", icon: "fa-star", notesKey: "b1:shopping:5:notes", homeworkKey: "b1:shopping:5:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="shoppingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Hodnocení produktu",
+  "vocabFormLabel": "Slovníkový tvar",
+  "categories": [
+    {
+      "id": "shopping",
+      "label": "Nakupování a komunikace"
+    }
+  ],
+  "vocab": [
+    [
+      "recenze",
+      "výraz",
+      "review",
+      "recenze",
+      "Napíšu recenzi na sluchátka.",
+      "shopping"
+    ],
+    [
+      "bezdrátový",
+      "výraz",
+      "wireless",
+      "bezdrátový",
+      "Vybrala jsem si bezdrátová sluchátka.",
+      "shopping"
+    ],
+    [
+      "sluchátka",
+      "výraz",
+      "headphones",
+      "sluchátka",
+      "Sluchátka používám při cestování.",
+      "shopping"
+    ],
+    [
+      "výdrž baterie",
+      "výraz",
+      "battery life",
+      "výdrž baterie",
+      "Výdrž baterie je osm hodin.",
+      "shopping"
+    ],
+    [
+      "nabíjet",
+      "výraz",
+      "charge",
+      "nabíjet",
+      "Sluchátka nabíjím přes kabel.",
+      "shopping"
+    ],
+    [
+      "zvuk",
+      "výraz",
+      "sound",
+      "zvuk",
+      "Zvuk je čistý a příjemný.",
+      "shopping"
+    ],
+    [
+      "ovládání",
+      "výraz",
+      "controls",
+      "ovládání",
+      "Ovládání výrobku je jednoduché.",
+      "shopping"
+    ],
+    [
+      "displej",
+      "výraz",
+      "display",
+      "displej",
+      "Telefon má velký displej.",
+      "shopping"
+    ],
+    [
+      "kapacita",
+      "výraz",
+      "capacity",
+      "kapacita",
+      "Kapacita baterie mi stačí.",
+      "shopping"
+    ],
+    [
+      "design",
+      "výraz",
+      "design",
+      "design",
+      "Sluchátka mají jednoduchý design.",
+      "shopping"
+    ],
+    [
+      "funkčnost",
+      "výraz",
+      "functionality",
+      "funkčnost",
+      "Oceňuji funkčnost výrobku.",
+      "shopping"
+    ],
+    [
+      "vydržet",
+      "výraz",
+      "last",
+      "vydržet",
+      "Baterie vydrží celý den.",
+      "shopping"
+    ],
+    [
+      "poškodit",
+      "výraz",
+      "damage",
+      "poškodit",
+      "Při dopravě se výrobek poškodil.",
+      "shopping"
+    ],
+    [
+      "očekávání",
+      "výraz",
+      "expectations",
+      "očekávání",
+      "Kniha splnila moje očekávání.",
+      "shopping"
+    ],
+    [
+      "splnit",
+      "výraz",
+      "fulfil",
+      "splnit",
+      "Výrobek splnil moje očekávání.",
+      "shopping"
+    ],
+    [
+      "poměr ceny a kvality",
+      "výraz",
+      "value for money",
+      "poměr ceny a kvality",
+      "Poměr ceny a kvality je dobrý.",
+      "shopping"
+    ],
+    [
+      "přijatelný",
+      "výraz",
+      "reasonable",
+      "přijatelný",
+      "Cena je přijatelná.",
+      "shopping"
+    ],
+    [
+      "výhodná koupě",
+      "výraz",
+      "good purchase",
+      "výhodná koupě",
+      "Byla to výhodná koupě.",
+      "shopping"
+    ],
+    [
+      "kladně",
+      "výraz",
+      "positively",
+      "kladně",
+      "Produkt hodnotím kladně.",
+      "shopping"
+    ],
+    [
+      "záporně",
+      "výraz",
+      "negatively",
+      "záporně",
+      "Výrobek hodnotil záporně.",
+      "shopping"
+    ],
+    [
+      "ideální",
+      "výraz",
+      "ideal",
+      "ideální",
+      "Taška je ideální na cestování.",
+      "shopping"
+    ]
+  ],
+  "modelTitle": "Modelový text a otázky",
+  "modelInstructions": "Student čte nahlas. Označ tázací slova v otázkách; potom odpověz na otázky ke čtení.",
+  "model": "Pavlova recenze: Nedávno jsem si koupil bezdrátová sluchátka v obchodě s elektronikou. Potřeboval jsem je hlavně na cestování a na sport. Vybral jsem si značku, kterou znám a které věřím. Sluchátka jsou černá, lehká a mají moderní design. Mají dobrou výdrž baterie – asi 8 hodin – a nabíjejí se přes USB-C. Zvuk je čistý, basy jsou silné a dobře drží v uších. S produktem jsem velmi spokojený. Nejvíc se mi líbí kvalita zvuku a jednoduché ovládání. Také oceňuji, že je možné sluchátka propojit s mobilem i notebookem. Jediné, co mi trochu vadí, je vyšší cena, ale myslím, že za kvalitu to stojí. Celkově produkt doporučuji. Hodí se pro lidi, kteří často cestují nebo sportují a chtějí poslouchat hudbu bez kabelů. Co sis koupil? Bezdrátová sluchátka na cestování a sport. Jakou mají výdrž baterie? Asi osm hodin. Co se ti nejvíc líbí? Čistý zvuk a jednoduché ovládání. Co ti vadí? Vyšší cena. Komu je doporučuješ? Lidem, kteří rádi cestují nebo sportují.",
+  "marked": [
+    "Co ~sis",
+    "Jakou ~mají",
+    "Co ~se",
+    "Co ~ti",
+    "Komu"
+  ],
+  "markLabel": "tázacích slov",
+  "quiz": [
+    {
+      "question": "Jaký produkt mluvčí hodnotí?",
+      "options": [
+        "Bezdrátová sluchátka.",
+        "Sportovní boty.",
+        "Notebook.",
+        "Kufr."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Jak dlouho vydrží baterie?",
+      "options": [
+        "Asi osm hodin.",
+        "Asi jednu hodinu.",
+        "Tři dny.",
+        "Jeden měsíc."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co mluvčímu vadí?",
+      "options": [
+        "Vyšší cena.",
+        "Nízká hlasitost.",
+        "Těžké ovládání.",
+        "Chybějící kabel."
+      ],
+      "answer": 0
+    }
+  ],
+  "exAInstructions": "Podle odpovědi doplň slovo do otázky. Slovo v závorce použij ve správném tvaru; je-li uveden podmět nebo čas, dodrž ho. Celou otázku si potom přečti nahlas.",
+  "exA": [
+    [
+      "Odpověď: Bezdrátová sluchátka. Otázka: Co si Petr ___? (koupit, minulý čas)",
+      "koupil"
+    ],
+    [
+      "Odpověď: Osm hodin. Otázka: Jak dlouho baterie ___? (vydržet)",
+      "vydrží"
+    ],
+    [
+      "Odpověď: Čistý zvuk. Otázka: Co se ti na sluchátkách ___? (líbit se)",
+      "líbí"
+    ],
+    [
+      "Odpověď: Vyšší cena. Otázka: Co Janě ___? (vadit)",
+      "vadí"
+    ],
+    [
+      "Odpověď: Sportovcům. Otázka: Komu je Petr ___? (doporučit)",
+      "doporučí"
+    ],
+    [
+      "Odpověď: Na cestování. Otázka: K čemu sluchátka Jana ___? (používat)",
+      "používá"
+    ],
+    [
+      "Odpověď: Přes kabel. Otázka: Jak je Petr ___? (nabíjet)",
+      "nabíjí"
+    ],
+    [
+      "Odpověď: Černou. Otázka: Jakou barvu sluchátka ___? (mít)",
+      "mají"
+    ],
+    [
+      "Odpověď: Jednoduché. Otázka: Jaké ___ ovládání? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Velký displej. Otázka: Co telefon ___? (mít)",
+      "má"
+    ],
+    [
+      "Odpověď: Protože je lehký. Otázka: Proč si Petra telefon ___? (vybrat, minulý čas)",
+      "vybrala"
+    ],
+    [
+      "Odpověď: Ano, splnil. Otázka: ___ výrobek tvoje očekávání? (splnit, minulý čas)",
+      "Splnil"
+    ],
+    [
+      "Odpověď: Dobrý. Otázka: Jaký ___ poměr ceny a kvality? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Na internetu. Otázka: Kde si Jana sluchátka ___? (objednat, minulý čas)",
+      "objednala"
+    ],
+    [
+      "Odpověď: Tři měsíce. Otázka: Jak dlouho Petr telefon ___? (mít)",
+      "má"
+    ],
+    [
+      "Odpověď: Přijatelná. Otázka: Jaká ___ cena? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Kladně. Otázka: Jak Petra produkt ___? (hodnotit)",
+      "hodnotí"
+    ],
+    [
+      "Odpověď: Na sport. Otázka: Na co se sluchátka ___? (hodit se)",
+      "hodí"
+    ],
+    [
+      "Odpověď: Zvuk a výdrž. Otázka: Co Petr na výrobku ___? (oceňovat)",
+      "oceňuje"
+    ],
+    [
+      "Odpověď: V obchodě. Otázka: Kde je Jana ___? (koupit, minulý čas)",
+      "koupila"
+    ],
+    [
+      "Odpověď: Včera. Otázka: Kdy Petra ___ recenzi? (napsat, minulý čas)",
+      "napsala"
+    ],
+    [
+      "Odpověď: Nefungoval. Otázka: Proč ho Petr ___? (vrátit, minulý čas)",
+      "vrátil"
+    ],
+    [
+      "Odpověď: Pohodlný. Otázka: Jaký střih kalhot Jana ___? (potřebovat)",
+      "potřebuje"
+    ],
+    [
+      "Odpověď: Ano, jsou. Otázka: ___ sluchátka vhodná na sport? (být)",
+      "Jsou"
+    ],
+    [
+      "Odpověď: Ostatním zákazníkům. Otázka: Komu Petr recenzi ___? (napsat)",
+      "napíše"
+    ]
+  ],
+  "exBInstructions": "Postupně proveď všech pět změn a napiš celou otázku. Model je jen jedna z možných správných formulací.",
+  "exB": [
+    {
+      "start": "Petr koupil sluchátka.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se co koupil",
+        "Přidej přídavné jméno „bezdrátový“",
+        "Přidej účel „na cestování“",
+        "Přidej čas „minulý týden“"
+      ],
+      "hint": "Ptej se na produkt.",
+      "model": "Jaká bezdrátová sluchátka si Petr koupil minulý týden na cestování?"
+    },
+    {
+      "start": "Baterie vydrží osm hodin.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na délku",
+        "Přidej „v těchto sluchátkách“",
+        "Přidej „přibližně“",
+        "Přidej podmínku „když posloucháš hudbu“"
+      ],
+      "hint": "Ptej se jak dlouho.",
+      "model": "Jak dlouho přibližně vydrží baterie v těchto sluchátkách, když posloucháš hudbu?"
+    },
+    {
+      "start": "Jana hodnotí výrobek.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jak",
+        "Přidej přídavné jméno „nový“",
+        "Přidej čas „po měsíci“",
+        "Připoj druhou otázku na důvod"
+      ],
+      "hint": "Použij otázku jak.",
+      "model": "Jak Jana hodnotí nový výrobek po měsíci a proč?"
+    },
+    {
+      "start": "Telefon má displej.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na vlastnost displeje",
+        "Přidej „tento“ k telefonu",
+        "Přidej čas „po aktualizaci“",
+        "Přidej „nyní“"
+      ],
+      "hint": "Ptej se jaký.",
+      "model": "Jaký displej má tento telefon nyní po aktualizaci?"
+    },
+    {
+      "start": "Sluchátka jsou černá.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na barvu",
+        "Přidej přídavné jméno „bezdrátový“",
+        "Přidej „tvoje“",
+        "Připoj „která jsi koupil{{|a}}“"
+      ],
+      "hint": "Ptej se jakou barvu.",
+      "model": "Jakou barvu mají tvoje bezdrátová sluchátka, která jsi koupil{{|a}}?"
+    },
+    {
+      "start": "Jana oceňuje zvuk.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se co oceňuje",
+        "Přidej „na sluchátkách“",
+        "Přidej „nejvíc“",
+        "Připoj „která používá každý den“"
+      ],
+      "hint": "Ptej se na vlastnost.",
+      "model": "Co Jana nejvíc oceňuje na sluchátkách, která používá každý den?"
+    },
+    {
+      "start": "Petr doporučí výrobek.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se komu",
+        "Přidej přídavné jméno „sportovní“",
+        "Přidej „tento“",
+        "Přidej druhou otázku na důvod"
+      ],
+      "hint": "Ptej se komu.",
+      "model": "Komu Petr doporučí tento sportovní výrobek a proč?"
+    },
+    {
+      "start": "Boty splnily očekávání.",
+      "changes": [
+        "Změň větu na otázku ano/ne",
+        "Přidej „tyto“ k botám",
+        "Upřesni očekávání jako „tvoje“",
+        "Přidej „při běhání“",
+        "Přidej „opravdu“"
+      ],
+      "hint": "Sloveso bývá na začátku.",
+      "model": "Splnily tyto boty opravdu tvoje očekávání při běhání?"
+    },
+    {
+      "start": "Petra píše recenzi.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kde",
+        "Přidej přídavné jméno „krátký“",
+        "Přidej téma „na telefon“",
+        "Přidej čas „dnes“"
+      ],
+      "hint": "Ptej se na místo.",
+      "model": "Kde dnes Petra píše krátkou recenzi na telefon?"
+    },
+    {
+      "start": "Cena je vysoká.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jaká",
+        "Přidej „tohoto výrobku“",
+        "Přidej čas „v současnosti“",
+        "Přidej srovnání „oproti minulému měsíci“"
+      ],
+      "hint": "Ptej se jaká.",
+      "model": "Jaká je v současnosti cena tohoto výrobku oproti minulému měsíci?"
+    }
+  ],
+  "practice": {
+    "title": "Připrav si recenzi",
+    "instructions": "Vyber produkt a zkus jej popsat nebo o něm mluvit s učitelem. Ke každé odpovědi vytvoř otázku, kterou by se mohl zeptat jiný zákazník.",
+    "sections": [
+      {
+        "title": "Od odpovědi k otázce",
+        "items": [
+          "Ke každé odpovědi napiš vhodnou celou otázku. Může existovat více správných otázek.",
+          "Bezdrátová sluchátka.",
+          "Osm hodin.",
+          "Čistý zvuk.",
+          "Vyšší cena.",
+          "Lidem, kteří rádi sportují."
+        ]
+      },
+      {
+        "title": "Popis a použití",
+        "items": [
+          "Co sis koupil{{|a}}, kde a proč?",
+          "Jak produkt vypadá a jaké má vlastnosti? K čemu se hodí?"
+        ]
+      },
+      {
+        "title": "Hodnocení",
+        "items": [
+          "Co oceňuješ a co ti vadí? Funguje podle očekávání?",
+          "Jak hodnotíš poměr ceny a kvality?",
+          "Komu a proč bys výrobek doporučil{{|a}}?"
+        ]
+      }
+    ],
+    "phrases": [
+      "Oceňuji, že…",
+      "Vadí mi, že…",
+      "Poměr ceny a kvality je…",
+      "Doporučuji ho lidem, kteří…"
+    ],
+    "editorLabel": "Moje odpovědi a poznámky"
+  },
+  "homework": {
+    "title": "Recenze produktu",
+    "prompt": "Napiš recenzi pro internetový obchod (80–100 slov, asi 15–20 minut). Můžeš použít skutečný nebo vymyšlený produkt.",
+    "outline": [
+      "Co a kde jsi koupil{{|a}} a proč?",
+      "Popiš vzhled, vlastnosti a použití.",
+      "Uveď výhody a nevýhody; případnou reklamaci můžeš zmínit dobrovolně.",
+      "Shrň hodnocení a napiš, komu bys produkt doporučil{{|a}}."
+    ],
+    "phrases": [
+      "Produkt jsem si vybral{{|a}}, protože…",
+      "Oceňuji hlavně…",
+      "Vadí mi, že…",
+      "Celkově produkt doporučuji…"
+    ],
+    "wordCount": "80–100",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "shoppingLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "shoppingLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:shopping:5:review-draft" });</script>
+</body>
+</html>

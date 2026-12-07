@@ -4,7 +4,7 @@ main page
 ## B1 lesson review
 
 Sign in as the site teacher to see the review checkboxes and teacher overview in
-the food, family, travel, and work lessons. Each lesson keeps its own content
+the food, family, travel, work, and shopping lessons. Each lesson keeps its own content
 in its HTML file, and the review logic is in the shared B1 core.
 Review individual vocabulary
 entries, quiz questions and exercises, or the grammar, model text, practice
@@ -33,6 +33,11 @@ Long texts must be pasted into the message; if automatic copying fails, copy
 the text manually. Change the homework recipient once using `HOMEWORK_EMAIL` in
 `lessons/B1/core/b1-core.js`. This setting is separate from the teacher account
 used for review access.
+
+Structured lessons may define `practice.passages` with a title and text
+containing `___` gaps for open-ended practice. Answers are saved locally under
+the lesson's notes key with the `:practice-passages` suffix; they are not
+automatically graded or included in homework emails.
 
 ## B1 grammar summaries
 

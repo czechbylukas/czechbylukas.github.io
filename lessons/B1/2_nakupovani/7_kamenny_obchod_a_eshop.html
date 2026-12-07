@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 7 – Kamenný obchod a e-shop</title>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 7, title: "Kamenný obchod a e-shop", icon: "fa-cart-shopping", notesKey: "b1:shopping:7:notes", homeworkKey: "b1:shopping:7:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="shoppingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Kamenný obchod a e-shop",
+  "vocabFormLabel": "Slovníkový tvar",
+  "categories": [
+    {
+      "id": "places",
+      "label": "Obchody a služby"
+    },
+    {
+      "id": "shopping",
+      "label": "Nakupování a komunikace"
+    }
+  ],
+  "vocab": [
+    [
+      "kamenný obchod",
+      "výraz",
+      "physical shop",
+      "kamenný obchod",
+      "V kamenném obchodě si zboží prohlédnu.",
+      "places"
+    ],
+    [
+      "e-shop",
+      "výraz",
+      "online shop",
+      "e-shop",
+      "V e-shopu objednám zboží z domova.",
+      "places"
+    ],
+    [
+      "internetový obchod",
+      "výraz",
+      "online shop",
+      "internetový obchod",
+      "Internetový obchod nabízí mnoho výrobků.",
+      "places"
+    ],
+    [
+      "objednávka",
+      "výraz",
+      "order",
+      "objednávka",
+      "Pošlu objednávku přes internet.",
+      "shopping"
+    ],
+    [
+      "doručení",
+      "výraz",
+      "delivery",
+      "doručení",
+      "Doručení trvá několik dní.",
+      "shopping"
+    ],
+    [
+      "doprava",
+      "výraz",
+      "shipping",
+      "doprava",
+      "Kolik stojí doprava?",
+      "shopping"
+    ],
+    [
+      "výdejní místo",
+      "výraz",
+      "collection point",
+      "výdejní místo",
+      "Balíček vyzvednu na výdejním místě.",
+      "places"
+    ],
+    [
+      "balíček",
+      "výraz",
+      "parcel",
+      "balíček",
+      "Balíček přišel včera.",
+      "shopping"
+    ],
+    [
+      "osahat si",
+      "výraz",
+      "feel, touch",
+      "osahat si",
+      "V obchodě si mohu osahat materiál.",
+      "shopping"
+    ],
+    [
+      "porovnávat",
+      "výraz",
+      "compare",
+      "porovnávat",
+      "Na internetu porovnávám ceny.",
+      "shopping"
+    ],
+    [
+      "nabídka",
+      "výraz",
+      "range, offer",
+      "nabídka",
+      "E-shop má širokou nabídku.",
+      "shopping"
+    ],
+    [
+      "pohodlí",
+      "výraz",
+      "convenience",
+      "pohodlí",
+      "Oceňuji pohodlí nákupu z domova.",
+      "shopping"
+    ],
+    [
+      "rychlost",
+      "výraz",
+      "speed",
+      "rychlost",
+      "Rychlost doručení je důležitá.",
+      "shopping"
+    ],
+    [
+      "bezpečnost",
+      "výraz",
+      "security",
+      "bezpečnost",
+      "Při platbě kontroluji bezpečnost stránky.",
+      "shopping"
+    ],
+    [
+      "důvěra",
+      "výraz",
+      "trust",
+      "důvěra",
+      "Důvěra v prodejce je důležitá.",
+      "shopping"
+    ],
+    [
+      "recenze zákazníků",
+      "výraz",
+      "customer reviews",
+      "recenze zákazníků",
+      "Před nákupem čtu recenze zákazníků.",
+      "shopping"
+    ],
+    [
+      "ověřit",
+      "výraz",
+      "check, verify",
+      "ověřit",
+      "Před objednávkou si ověřím informace.",
+      "shopping"
+    ],
+    [
+      "upřednostňovat",
+      "výraz",
+      "prefer",
+      "upřednostňovat",
+      "Upřednostňuji osobní nákup.",
+      "shopping"
+    ],
+    [
+      "na rozdíl od",
+      "výraz",
+      "unlike",
+      "na rozdíl od",
+      "Na rozdíl od e-shopu vidím v prodejně zboží hned.",
+      "shopping"
+    ],
+    [
+      "zatímco",
+      "výraz",
+      "whereas",
+      "zatímco",
+      "V obchodě si boty vyzkouším, zatímco online šetřím čas.",
+      "shopping"
+    ],
+    [
+      "shrnutí",
+      "výraz",
+      "summary",
+      "shrnutí",
+      "Na závěr napíšu krátké shrnutí.",
+      "shopping"
+    ]
+  ],
+  "modelTitle": "Modelový text a otázky",
+  "modelInstructions": "Student čte nahlas. Označ tázací slova v otázkách; potom odpověz na otázky ke čtení.",
+  "model": "Kde nejraději kupuješ knihy? Na internetu, protože tam snadno porovnám ceny. Proč ale kupuješ boty v kamenném obchodě? Mohu si je vyzkoušet. Jak dlouho obvykle čekáš na balíček? Dva dny. Co kontroluješ před objednávkou? Dopravu a recenze zákazníků. Který způsob ti šetří čas? Nákup na internetu.",
+  "marked": [
+    "Kde",
+    "Proč",
+    "Jak",
+    "Co",
+    "Který"
+  ],
+  "markLabel": "tázacích slov",
+  "quiz": [
+    {
+      "question": "Kde mluvčí nejraději kupuje knihy?",
+      "options": [
+        "Na internetu.",
+        "Na trhu.",
+        "V knihovně.",
+        "V papírnictví."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Proč kupuje boty v kamenném obchodě?",
+      "options": [
+        "Může si je vyzkoušet.",
+        "Doručení je zdarma.",
+        "Nikdy tam nečeká.",
+        "Má tam vždy nejnižší cenu."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co kontroluje před objednávkou?",
+      "options": [
+        "Dopravu a recenze zákazníků.",
+        "Jízdní řád a počasí.",
+        "Otevírací dobu kina.",
+        "Jen barvu obchodu."
+      ],
+      "answer": 0
+    }
+  ],
+  "exAInstructions": "Podle odpovědi doplň slovo do otázky. Slovo v závorce použij ve správném tvaru; je-li uveden podmět nebo čas, dodrž ho. Celou otázku si potom přečti nahlas.",
+  "exA": [
+    [
+      "Odpověď: Na internetu. Otázka: Kde si Jana ___ knihy? (kupovat)",
+      "kupuje"
+    ],
+    [
+      "Odpověď: Protože si je vyzkouší. Otázka: Proč Petr ___ boty v obchodě? (kupovat)",
+      "kupuje"
+    ],
+    [
+      "Odpověď: Dva dny. Otázka: Jak dlouho Jana na balíček ___? (čekat)",
+      "čeká"
+    ],
+    [
+      "Odpověď: Recenze zákazníků. Otázka: Co Petr před objednávkou ___? (kontrolovat)",
+      "kontroluje"
+    ],
+    [
+      "Odpověď: Na výdejním místě. Otázka: Kde si Jana balíček ___? (vyzvednout)",
+      "vyzvedne"
+    ],
+    [
+      "Odpověď: Z domova. Otázka: Odkud Petra zboží ___? (objednávat)",
+      "objednává"
+    ],
+    [
+      "Odpověď: Padesát korun. Otázka: Kolik doprava ___? (stát)",
+      "stojí"
+    ],
+    [
+      "Odpověď: S prodavačem. Otázka: S kým Petr v obchodě ___? (mluvit)",
+      "mluví"
+    ],
+    [
+      "Odpověď: Včera. Otázka: Kdy balíček ___? (dorazit, minulý čas)",
+      "dorazil"
+    ],
+    [
+      "Odpověď: Ano, je bezpečná. Otázka: ___ tato stránka bezpečná? (být)",
+      "Je"
+    ],
+    [
+      "Odpověď: Na sport. Otázka: Na co Jana boty ___? (potřebovat)",
+      "potřebuje"
+    ],
+    [
+      "Odpověď: Širokou nabídku. Otázka: Co e-shop ___? (mít)",
+      "má"
+    ],
+    [
+      "Odpověď: Pohodlí. Otázka: Co Petra na online nákupu ___? (oceňovat)",
+      "oceňuje"
+    ],
+    [
+      "Odpověď: Protože šetří čas. Otázka: Proč Petr online nákup ___? (upřednostňovat)",
+      "upřednostňuje"
+    ],
+    [
+      "Odpověď: Ceny výrobků. Otázka: Co Jana na internetu ___? (porovnávat)",
+      "porovnává"
+    ],
+    [
+      "Odpověď: Na poštu. Otázka: Kam si Petr nechá zboží ___? (doručit)",
+      "doručit"
+    ],
+    [
+      "Odpověď: O víkendu. Otázka: Kdy Petra obvykle ___? (nakupovat)",
+      "nakupuje"
+    ],
+    [
+      "Odpověď: Recenze. Otázka: Co Jana před nákupem ___? (číst)",
+      "čte"
+    ],
+    [
+      "Odpověď: Kartou. Otázka: Jak Petr online ___? (platit)",
+      "platí"
+    ],
+    [
+      "Odpověď: Osobní nákup. Otázka: Který způsob Jana ___? (preferovat)",
+      "preferuje"
+    ],
+    [
+      "Odpověď: Na internetu i v obchodě. Otázka: Kde ___ cenu? (porovnat, já)",
+      "porovnám"
+    ],
+    [
+      "Odpověď: Nic. Otázka: Kolik Jana za doručení ___? (platit)",
+      "platí"
+    ],
+    [
+      "Odpověď: Tři výrobky. Otázka: Kolik výrobků Petr ___? (objednat, minulý čas)",
+      "objednal"
+    ],
+    [
+      "Odpověď: Vhodný způsob. Otázka: Co si Jana před nákupem ___? (vybrat)",
+      "vybere"
+    ],
+    [
+      "Odpověď: Přímo v prodejně. Otázka: Kde si Petr látku ___? (osahat)",
+      "osahá"
+    ]
+  ],
+  "exBInstructions": "Postupně proveď všech pět změn a napiš celou otázku. Model je jen jedna z možných správných formulací.",
+  "exB": [
+    {
+      "start": "Jana kupuje knihy online.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kde",
+        "Přidej přídavné jméno „nový“",
+        "Přidej čas „nejčastěji“",
+        "Připoj „když hledá dárek“"
+      ],
+      "hint": "Ptej se na místo.",
+      "model": "Kde Jana nejčastěji kupuje nové knihy, když hledá dárek?"
+    },
+    {
+      "start": "Petr čeká na balíček.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jak dlouho",
+        "Přidej „z e-shopu“",
+        "Přidej „obvykle“",
+        "Přidej „po objednávce“"
+      ],
+      "hint": "Ptej se na délku.",
+      "model": "Jak dlouho Petr obvykle čeká na balíček z e-shopu po objednávce?"
+    },
+    {
+      "start": "Anna kontroluje recenze.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se co kontroluje",
+        "Přidej čas „před objednávkou“",
+        "Přidej místo „na internetu“",
+        "Přidej „vždy“"
+      ],
+      "hint": "Ptej se na věc.",
+      "model": "Co Anna vždy kontroluje na internetu před objednávkou?"
+    },
+    {
+      "start": "Doprava stojí padesát korun.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na cenu",
+        "Přidej „do výdejního místa“",
+        "Přidej „v tomto e-shopu“",
+        "Přidej „obvykle“"
+      ],
+      "hint": "Ptej se kolik.",
+      "model": "Kolik obvykle stojí doprava do výdejního místa v tomto e-shopu?"
+    },
+    {
+      "start": "Petr kupuje boty v obchodě.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na důvod",
+        "Přidej přídavné jméno „sportovní“",
+        "Přidej „raději“",
+        "Přidej „než online“"
+      ],
+      "hint": "Ptej se proč.",
+      "model": "Proč Petr kupuje sportovní boty raději v obchodě než online?"
+    },
+    {
+      "start": "Jana porovnává ceny.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jak",
+        "Přidej „dvou výrobků“ k cenám",
+        "Přidej čas „před nákupem“",
+        "Přidej místo „na internetu“"
+      ],
+      "hint": "Ptej se na způsob.",
+      "model": "Jak Jana před nákupem porovnává ceny dvou výrobků na internetu?"
+    },
+    {
+      "start": "Petr vyzvedne balíček.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kde",
+        "Přidej „svůj“ k balíčku",
+        "Přidej čas „zítra“",
+        "Připoj „který si objednal“"
+      ],
+      "hint": "Ptej se kde.",
+      "model": "Kde Petr zítra vyzvedne svůj balíček, který si objednal?"
+    },
+    {
+      "start": "Prodejna nabízí oblečení.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jaké",
+        "Přidej „tato“ k prodejně",
+        "Přidej „pro děti“",
+        "Přidej čas „v zimě“"
+      ],
+      "hint": "Ptej se jaké oblečení.",
+      "model": "Jaké oblečení pro děti nabízí tato prodejna v zimě?"
+    },
+    {
+      "start": "Jana platí kartou.",
+      "changes": [
+        "Změň větu na otázku ano/ne",
+        "Přidej „online“",
+        "Přidej čas „vždy“",
+        "Přidej „za objednávku“",
+        "Připoj druhou otázku na důvod"
+      ],
+      "hint": "Otázka ano/ne začíná slovesem.",
+      "model": "Platí Jana vždy online kartou za objednávku a proč?"
+    },
+    {
+      "start": "Petr preferuje nákup online.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se který způsob",
+        "Změň Petra na Annu",
+        "Přidej srovnání „online nebo v obchodě“",
+        "Přidej druhou otázku na důvod"
+      ],
+      "hint": "Ptej se který.",
+      "model": "Který způsob nákupu Anna preferuje, online nebo v obchodě, a proč?"
+    }
+  ],
+  "practice": {
+    "title": "Srovnání: obchod nebo internet?",
+    "instructions": "Porovnej obě možnosti samostatně nebo s učitelem. U každého tématu vytvoř otázku, odpověz a uveď příklad ze života. Napiš krátké shrnutí o 80–100 slovech.",
+    "sections": [
+      {
+        "title": "Od odpovědi k otázce",
+        "items": [
+          "Ke každé odpovědi napiš vhodnou celou otázku. Může existovat více správných otázek.",
+          "Na internetu.",
+          "Protože si je můžu vyzkoušet.",
+          "Dva dny.",
+          "Dopravu a recenze zákazníků.",
+          "Nákup na internetu."
+        ]
+      },
+      {
+        "title": "Porovnání",
+        "items": [
+          "Pohodlí a rychlost: kdy a kde se ti nakupuje lépe?",
+          "Cena a výběr: jak porovnáš výrobky a celkové náklady včetně dopravy?",
+          "Vyzkoušení: co si chceš prohlédnout nebo osahat?",
+          "Doručení a reklamace: co může být snadné nebo komplikované?",
+          "Důvěra a bezpečnost: co si před nákupem ověříš?"
+        ]
+      },
+      {
+        "title": "Shrnutí",
+        "items": [
+          "Uveď výhody a nevýhody obou možností a vysvětli svůj názor."
+        ]
+      }
+    ],
+    "phrases": [
+      "Na internetu je větší výběr.",
+      "V obchodě si mohu zboží vyzkoušet.",
+      "Podle mě je lepší…",
+      "Souhlasím / Nesouhlasím, protože…"
+    ],
+    "editorLabel": "Moje odpovědi a poznámky"
+  },
+  "homework": {
+    "title": "Kamenný obchod a internet",
+    "prompt": "Napiš srovnávací esej (150–180 slov, přibližně 30 minut). Porovnej nakupování v kamenných obchodech a e-shopech a vyjádři svůj názor.",
+    "outline": [
+      "Úvod: představ obě možnosti.",
+      "Hlavní část: porovnej výběr, cenu, pohodlí, vyzkoušení, doručení a reklamace.",
+      "Závěr: napiš, co preferuješ a proč."
+    ],
+    "phrases": [
+      "Nakupování online má několik výhod.",
+      "Nevýhodou je, že…",
+      "Na rozdíl od e-shopu…",
+      "Osobně preferuji…, protože…"
+    ],
+    "wordCount": "150–180",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "shoppingLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "shoppingLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:shopping:7:review-draft" });</script>
+</body>
+</html>

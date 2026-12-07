@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 6 – Reklamace</title>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 6, title: "Reklamace", icon: "fa-receipt", notesKey: "b1:shopping:6:notes", homeworkKey: "b1:shopping:6:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="shoppingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Reklamace",
+  "vocabFormLabel": "Slovníkový tvar",
+  "categories": [
+    {
+      "id": "shopping",
+      "label": "Nakupování a komunikace"
+    }
+  ],
+  "vocab": [
+    [
+      "reklamace",
+      "výraz",
+      "complaint about faulty goods",
+      "reklamace",
+      "Reklamaci vyřizuji v obchodě.",
+      "shopping"
+    ],
+    [
+      "reklamovat",
+      "výraz",
+      "make a complaint about",
+      "reklamovat",
+      "Chtěla bych reklamovat telefon.",
+      "shopping"
+    ],
+    [
+      "vada",
+      "výraz",
+      "defect",
+      "vada",
+      "Na výrobku jsem našla vadu.",
+      "shopping"
+    ],
+    [
+      "poškozený",
+      "výraz",
+      "damaged",
+      "poškozený",
+      "Zboží přišlo poškozené.",
+      "shopping"
+    ],
+    [
+      "nefunkční",
+      "výraz",
+      "not working",
+      "nefunkční",
+      "Telefon je nefunkční.",
+      "shopping"
+    ],
+    [
+      "chybějící část",
+      "výraz",
+      "missing part",
+      "chybějící část",
+      "Zákazník popisuje chybějící část výrobku.",
+      "shopping"
+    ],
+    [
+      "záruční list",
+      "výraz",
+      "warranty certificate",
+      "záruční list",
+      "K výrobku mám záruční list.",
+      "shopping"
+    ],
+    [
+      "doklad o koupi",
+      "výraz",
+      "proof of purchase",
+      "doklad o koupi",
+      "Přinesu doklad o koupi.",
+      "shopping"
+    ],
+    [
+      "výměna",
+      "výraz",
+      "replacement",
+      "výměna",
+      "Prosím o výměnu výrobku.",
+      "shopping"
+    ],
+    [
+      "oprava",
+      "výraz",
+      "repair",
+      "oprava",
+      "Zeptám se na možnost opravy.",
+      "shopping"
+    ],
+    [
+      "vrácení peněz",
+      "výraz",
+      "refund",
+      "vrácení peněz",
+      "Žádám vrácení peněz.",
+      "shopping"
+    ],
+    [
+      "potvrzení",
+      "výraz",
+      "confirmation",
+      "potvrzení",
+      "Dostanu potvrzení o reklamaci.",
+      "shopping"
+    ],
+    [
+      "vyřídit",
+      "výraz",
+      "handle",
+      "vyřídit",
+      "Obchod reklamaci vyřídí.",
+      "shopping"
+    ],
+    [
+      "omluvit se",
+      "výraz",
+      "apologize",
+      "omluvit se",
+      "Prodavač se omluvil za potíže.",
+      "shopping"
+    ],
+    [
+      "navrhnout",
+      "výraz",
+      "propose",
+      "navrhnout",
+      "Navrhnu možné řešení.",
+      "shopping"
+    ],
+    [
+      "chybět",
+      "výraz",
+      "be missing",
+      "chybět",
+      "V balení chybí kabel.",
+      "shopping"
+    ],
+    [
+      "rozbitý",
+      "výraz",
+      "broken",
+      "rozbitý",
+      "Výrobek je rozbitý.",
+      "shopping"
+    ],
+    [
+      "neodpovídat",
+      "výraz",
+      "not match",
+      "neodpovídat",
+      "Výrobek neodpovídá popisu.",
+      "shopping"
+    ],
+    [
+      "vyzkoušet",
+      "výraz",
+      "test",
+      "vyzkoušet",
+      "Prodavač telefon vyzkouší.",
+      "shopping"
+    ],
+    [
+      "lhůta",
+      "výraz",
+      "time limit",
+      "lhůta",
+      "Na lhůtu vyřízení se zeptám v obchodě.",
+      "shopping"
+    ],
+    [
+      "řešení",
+      "výraz",
+      "solution",
+      "řešení",
+      "Společně hledáme vhodné řešení.",
+      "shopping"
+    ]
+  ],
+  "modelTitle": "Modelový text a otázky",
+  "modelInstructions": "Student čte nahlas. Označ tázací slova v otázkách; potom odpověz na otázky ke čtení.",
+  "model": "Zákaznice: Dobrý den, chtěla bych reklamovat sluchátka. Prodavač: Kdy jste je koupila? Zákaznice: Minulý týden. Prodavač: Co přesně nefunguje? Zákaznice: Levé sluchátko nehraje. Prodavač: Máte doklad o koupi? Zákaznice: Ano, tady je. Prodavač: Jaké řešení navrhujete? Zákaznice: Prosím o opravu nebo výměnu.",
+  "marked": [
+    "Kdy",
+    "Co",
+    "Jaké"
+  ],
+  "markLabel": "tázacích slov",
+  "quiz": [
+    {
+      "question": "Kdy zákaznice sluchátka koupila?",
+      "options": [
+        "Minulý týden.",
+        "Dnes ráno.",
+        "Před rokem.",
+        "Včera večer."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Jaký mají problém?",
+      "options": [
+        "Levé sluchátko nehraje.",
+        "Chybí nabíječka.",
+        "Obal je špinavý.",
+        "Jsou příliš těžká."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co zákaznice navrhuje?",
+      "options": [
+        "Opravu nebo výměnu.",
+        "Jen slevu.",
+        "Novou barvu.",
+        "Doručení domů."
+      ],
+      "answer": 0
+    }
+  ],
+  "exAInstructions": "Podle odpovědi doplň slovo do otázky. Slovo v závorce použij ve správném tvaru; je-li uveden podmět nebo čas, dodrž ho. Celou otázku si potom přečti nahlas.",
+  "exA": [
+    [
+      "Odpověď: Minulý týden. Otázka: Kdy Jana sluchátka ___? (koupit, minulý čas)",
+      "koupila"
+    ],
+    [
+      "Odpověď: Levé sluchátko. Otázka: Co ___? (nefungovat)",
+      "nefunguje"
+    ],
+    [
+      "Odpověď: Doklad o koupi. Otázka: Co zákaznice ___? (přinést, minulý čas)",
+      "přinesla"
+    ],
+    [
+      "Odpověď: Opravu. Otázka: Jaké řešení Jana ___? (navrhnout)",
+      "navrhne"
+    ],
+    [
+      "Odpověď: V obchodě. Otázka: Kde Petr reklamaci ___? (vyřídit)",
+      "vyřídí"
+    ],
+    [
+      "Odpověď: Kabel. Otázka: Co v balení ___? (chybět)",
+      "chybí"
+    ],
+    [
+      "Odpověď: Protože nefunguje. Otázka: Proč Petra výrobek ___? (reklamovat)",
+      "reklamuje"
+    ],
+    [
+      "Odpověď: Výměnu. Otázka: O co zákazník ___? (požádat, minulý čas)",
+      "požádal"
+    ],
+    [
+      "Odpověď: Poškozené. Otázka: Jaké zboží Jana ___? (dostat, minulý čas)",
+      "dostala"
+    ],
+    [
+      "Odpověď: Potvrzení. Otázka: Co zákazník po podání reklamace ___? (dostat)",
+      "dostane"
+    ],
+    [
+      "Odpověď: Včera. Otázka: Kdy Petra balíček ___? (otevřít, minulý čas)",
+      "otevřela"
+    ],
+    [
+      "Odpověď: Ano, mám. Otázka: ___ doklad o koupi? (mít, vy)",
+      "Máte"
+    ],
+    [
+      "Odpověď: Ne, nefunguje. Otázka: ___ telefon správně? (fungovat)",
+      "Funguje"
+    ],
+    [
+      "Odpověď: Prodavačka. Otázka: Kdo se za potíže ___? (omluvit se, minulý čas)",
+      "omluvil"
+    ],
+    [
+      "Odpověď: Telefon. Otázka: Co by Petr ___ reklamovat? (chtít)",
+      "chtěl"
+    ],
+    [
+      "Odpověď: V obchodě v centru. Otázka: Kde Jana výrobek ___? (koupit, minulý čas)",
+      "koupila"
+    ],
+    [
+      "Odpověď: Zítra. Otázka: Kdy Petr do obchodu ___? (přijít)",
+      "přijde"
+    ],
+    [
+      "Odpověď: Za dva tisíce korun. Otázka: Za kolik si Jana telefon ___? (koupit, minulý čas)",
+      "koupila"
+    ],
+    [
+      "Odpověď: Jedna část. Otázka: Kolik částí v balení ___? (chybět)",
+      "chybí"
+    ],
+    [
+      "Odpověď: Vedoucímu prodejny. Otázka: Komu Jana problém ___? (vysvětlit)",
+      "vysvětlí"
+    ],
+    [
+      "Odpověď: Podrobně. Otázka: Jak závadu Petr ___? (popsat)",
+      "popíše"
+    ],
+    [
+      "Odpověď: Do obchodu. Otázka: Kam Petra zboží ___? (vrátit)",
+      "vrátí"
+    ],
+    [
+      "Odpověď: Ve čtvrtek. Otázka: Kdy Jana reklamaci ___? (podat)",
+      "podá"
+    ],
+    [
+      "Odpověď: Na lhůtu. Otázka: Na co se zákaznice ___? (zeptat se)",
+      "zeptá"
+    ],
+    [
+      "Odpověď: Neodpovídá popisu. Otázka: Proč Jana zboží ___? (vrátit, minulý čas)",
+      "vrátila"
+    ]
+  ],
+  "exBInstructions": "Postupně proveď všech pět změn a napiš celou otázku. Model je jen jedna z možných správných formulací.",
+  "exB": [
+    {
+      "start": "Jana koupila telefon.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kdy",
+        "Přidej přídavné jméno „nový“",
+        "Přidej místo „v obchodě“",
+        "Připoj „který teď nefunguje“"
+      ],
+      "hint": "Ptej se na čas.",
+      "model": "Kdy Jana koupila v obchodě nový telefon, který teď nefunguje?"
+    },
+    {
+      "start": "Na výrobku je vada.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jaká",
+        "Přidej „přesně“",
+        "Přidej „na tomto“ k výrobku",
+        "Přidej čas „nyní“"
+      ],
+      "hint": "Ptej se na závadu.",
+      "model": "Jaká vada je nyní přesně na tomto výrobku?"
+    },
+    {
+      "start": "Prodavačka pomůže zákaznici.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jak",
+        "Přidej „s reklamací“",
+        "Přidej místo „v obchodě“",
+        "Přidej čas „dnes“"
+      ],
+      "hint": "Ptej se jak.",
+      "model": "Jak dnes prodavačka v obchodě pomůže zákaznici s reklamací?"
+    },
+    {
+      "start": "Petr žádá opravu.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se o co žádá",
+        "Přidej „tohoto telefonu“",
+        "Přidej místo „v prodejně“",
+        "Přidej čas „dnes“"
+      ],
+      "hint": "Po „žádat“ se ptej „o co“.",
+      "model": "O co Petr dnes žádá v prodejně při reklamaci tohoto telefonu?"
+    },
+    {
+      "start": "Zákaznice má doklad.",
+      "changes": [
+        "Změň větu na otázku ano/ne",
+        "Oslov zákaznici vykáním",
+        "Upřesni „doklad o koupi“",
+        "Přidej „s sebou“",
+        "Přidej „také“"
+      ],
+      "hint": "Sloveso bývá na začátku.",
+      "model": "Máte s sebou také doklad o koupi?"
+    },
+    {
+      "start": "Kabel chybí v balení.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se co chybí",
+        "Přidej „v tomto“ k balení",
+        "Přidej „přesně“",
+        "Přidej čas „po otevření“"
+      ],
+      "hint": "Ptej se na věc.",
+      "model": "Co přesně chybí v tomto balení po otevření?"
+    },
+    {
+      "start": "Petr vrací sluchátka.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se proč",
+        "Přidej „nová“ ke sluchátkům",
+        "Přidej čas „dnes“",
+        "Přidej místo „do obchodu“"
+      ],
+      "hint": "Ptej se na důvod.",
+      "model": "Proč Petr dnes vrací nová sluchátka do obchodu?"
+    },
+    {
+      "start": "Prodavač navrhuje řešení.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jaké",
+        "Přidej „pro zákaznici“",
+        "Přidej čas „nyní“",
+        "Přidej „v této situaci“"
+      ],
+      "hint": "Ptej se jaké řešení.",
+      "model": "Jaké řešení prodavač nyní navrhuje zákaznici v této situaci?"
+    },
+    {
+      "start": "Jana podala reklamaci.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kde",
+        "Přidej „na sluchátka“",
+        "Přidej čas „včera“",
+        "Přidej „osobně“"
+      ],
+      "hint": "Ptej se kde.",
+      "model": "Kde Jana včera osobně podala reklamaci na sluchátka?"
+    },
+    {
+      "start": "Obchod vyřídí reklamaci.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kdy",
+        "Přidej „tuto“ k reklamaci",
+        "Přidej „přibližně“",
+        "Připoj „pokud je to možné“"
+      ],
+      "hint": "Ptej se kdy.",
+      "model": "Kdy obchod přibližně vyřídí tuto reklamaci, pokud je to možné?"
+    }
+  ],
+  "practice": {
+    "title": "Reklamace v obchodě",
+    "instructions": "Zahraj si zákazníka a prodavače s učitelem, nebo si napiš obě role. Vyber vadu a zdvořile prober možná řešení. Lhůty a práva závisí na okolnostech a pravidlech; ověř si aktuální informace.",
+    "sections": [
+      {
+        "title": "Od odpovědi k otázce",
+        "items": [
+          "Ke každé odpovědi napiš vhodnou celou otázku. Může existovat více správných otázek.",
+          "Minulý týden.",
+          "Levé sluchátko nehraje.",
+          "V obchodě v centru.",
+          "Opravu nebo výměnu.",
+          "Ano, mám doklad o koupi."
+        ]
+      },
+      {
+        "title": "Zákazník",
+        "items": [
+          "Řekni, co, kde a kdy jsi koupil{{|a}} a jaká je vada.",
+          "Předlož doklad a požádej o opravu, výměnu nebo vrácení peněz."
+        ]
+      },
+      {
+        "title": "Prodavač",
+        "items": [
+          "Zeptej se na datum nákupu a podrobnosti vady.",
+          "Omluv se, popiš další postup a prober možné řešení.",
+          "Zeptej se na doklad a nabídni potvrzení."
+        ]
+      }
+    ],
+    "phrases": [
+      "Chtěl{{|a}} bych reklamovat tento výrobek.",
+      "Co přesně nefunguje?",
+      "Máte doklad o koupi?",
+      "Omlouvám se za potíže.",
+      "Můžeme se domluvit na dalším postupu."
+    ],
+    "editorLabel": "Moje odpovědi a poznámky"
+  },
+  "homework": {
+    "title": "Reklamace v obchodě",
+    "prompt": "Napiš obchodu krátký cvičný e-mail nebo dopis o vadném zboží (50–70 slov, asi 10 minut).",
+    "outline": [
+      "Pozdrav a důvod zprávy.",
+      "Co jsi koupil{{|a}}, kde a kdy?",
+      "Jaká je vada?",
+      "Požádej o opravu, výměnu nebo vrácení peněz.",
+      "Poděkuj a rozluč se."
+    ],
+    "phrases": [
+      "Dobrý den, chtěl{{|a}} bych reklamovat…",
+      "Výrobek nefunguje / chybí část.",
+      "Prosím o opravu nebo výměnu.",
+      "Děkuji. S pozdravem…"
+    ],
+    "wordCount": "50–70",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "shoppingLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "shoppingLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:shopping:6:review-draft" });</script>
+</body>
+</html>

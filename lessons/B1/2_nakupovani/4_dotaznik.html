@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 4 – Dotazník: Hodnocení produktu</title>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 4, title: "Dotazník: Hodnocení produktu", icon: "fa-clipboard-question", notesKey: "b1:shopping:4:notes", homeworkKey: "b1:shopping:4:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="shoppingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Dotazník: Hodnocení produktu",
+  "vocabFormLabel": "Slovníkový tvar",
+  "categories": [
+    {
+      "id": "shopping",
+      "label": "Nakupování a komunikace"
+    }
+  ],
+  "vocab": [
+    [
+      "dotazník",
+      "výraz",
+      "questionnaire",
+      "dotazník",
+      "Vyplním krátký dotazník o nákupu.",
+      "shopping"
+    ],
+    [
+      "produkt",
+      "výraz",
+      "product",
+      "produkt",
+      "Jaký produkt jsi koupila?",
+      "shopping"
+    ],
+    [
+      "údaj",
+      "výraz",
+      "detail",
+      "údaj",
+      "Do formuláře napiš jen potřebné údaje.",
+      "shopping"
+    ],
+    [
+      "datum",
+      "výraz",
+      "date",
+      "datum",
+      "Kdy vyplňuješ dotazník? Dnes.",
+      "shopping"
+    ],
+    [
+      "účel",
+      "výraz",
+      "purpose",
+      "účel",
+      "K jakému účelu používáš tašku?",
+      "shopping"
+    ],
+    [
+      "vlastnost",
+      "výraz",
+      "feature",
+      "vlastnost",
+      "Jaké vlastnosti má nový telefon?",
+      "shopping"
+    ],
+    [
+      "materiál",
+      "výraz",
+      "material",
+      "materiál",
+      "Z jakého materiálu je ta bunda?",
+      "shopping"
+    ],
+    [
+      "značka",
+      "výraz",
+      "brand",
+      "značka",
+      "Jakou značku sis vybrala?",
+      "shopping"
+    ],
+    [
+      "používat",
+      "výraz",
+      "use",
+      "používat",
+      "Jak často používáš sluchátka?",
+      "shopping"
+    ],
+    [
+      "fungovat",
+      "výraz",
+      "work, function",
+      "fungovat",
+      "Funguje výrobek správně?",
+      "shopping"
+    ],
+    [
+      "každodenní",
+      "výraz",
+      "everyday",
+      "každodenní",
+      "Taška se hodí ke každodennímu použití.",
+      "shopping"
+    ],
+    [
+      "výhoda",
+      "výraz",
+      "advantage",
+      "výhoda",
+      "Výhodou produktu je nízká hmotnost.",
+      "shopping"
+    ],
+    [
+      "nevýhoda",
+      "výraz",
+      "disadvantage",
+      "nevýhoda",
+      "Nevýhodou je krátká výdrž baterie.",
+      "shopping"
+    ],
+    [
+      "vzhled",
+      "výraz",
+      "appearance",
+      "vzhled",
+      "Líbí se mi jednoduchý vzhled.",
+      "shopping"
+    ],
+    [
+      "kvalita",
+      "výraz",
+      "quality",
+      "kvalita",
+      "Jak hodnotíš kvalitu materiálu?",
+      "shopping"
+    ],
+    [
+      "hodnotit",
+      "výraz",
+      "evaluate",
+      "hodnotit",
+      "Produkt hodnotím pozitivně.",
+      "shopping"
+    ],
+    [
+      "zlepšit",
+      "výraz",
+      "improve",
+      "zlepšit",
+      "Co bys na výrobku zlepšil?",
+      "shopping"
+    ],
+    [
+      "doporučení",
+      "výraz",
+      "recommendation",
+      "doporučení",
+      "Napíšu doporučení pro ostatní.",
+      "shopping"
+    ],
+    [
+      "spolehlivý",
+      "výraz",
+      "reliable",
+      "spolehlivý",
+      "Potřebuji spolehlivý telefon.",
+      "shopping"
+    ],
+    [
+      "praktický",
+      "výraz",
+      "practical",
+      "praktický",
+      "Batoh je praktický a lehký.",
+      "shopping"
+    ],
+    [
+      "hodnocení",
+      "výraz",
+      "rating",
+      "hodnocení",
+      "Moje hodnocení je kladné.",
+      "shopping"
+    ]
+  ],
+  "modelTitle": "Modelový text a otázky",
+  "modelInstructions": "Student čte nahlas. Označ tázací slova v otázkách; potom odpověz na otázky ke čtení.",
+  "model": "Rozhovor s Petrou: Jaký produkt sis koupila? Malý batoh. Kde jsi ho koupila? V obchodě se sportovním vybavením. Proč sis ho vybrala? Je lehký a hodí se na výlety. Jak často ho používáš? Každý týden. Co bys zlepšila? Přidala bych další kapsu.",
+  "marked": [
+    "Jaký",
+    "Kde",
+    "Proč",
+    "Jak",
+    "Co"
+  ],
+  "markLabel": "tázacích slov",
+  "quiz": [
+    {
+      "question": "Jaký produkt mluvčí koupila?",
+      "options": [
+        "Malý batoh.",
+        "Velký kufr.",
+        "Telefon.",
+        "Zimní bundu."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Jak často ho používá?",
+      "options": [
+        "Každý týden.",
+        "Jednou za rok.",
+        "Každý měsíc.",
+        "Nikdy."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co by na batohu zlepšila?",
+      "options": [
+        "Přidala by kapsu.",
+        "Změnila by barvu.",
+        "Zkrátila by popruhy.",
+        "Zmenšila by ho."
+      ],
+      "answer": 0
+    }
+  ],
+  "exAInstructions": "Podle odpovědi doplň slovo do otázky. Slovo v závorce použij ve správném tvaru; je-li uveden podmět nebo čas, dodrž ho. Celou otázku si potom přečti nahlas.",
+  "exA": [
+    [
+      "Odpověď: Malý batoh. Otázka: Jaký produkt si Petra ___? (koupit, minulý čas)",
+      "koupila"
+    ],
+    [
+      "Odpověď: Ve sportovním obchodě. Otázka: Kde si ho Jana ___? (vybrat, minulý čas)",
+      "vybrala"
+    ],
+    [
+      "Odpověď: Na výlety. Otázka: K čemu batoh Petra ___? (používat)",
+      "používá"
+    ],
+    [
+      "Odpověď: Každý týden. Otázka: Jak často ho Anna ___? (nosit)",
+      "nosí"
+    ],
+    [
+      "Odpověď: Další kapsu. Otázka: Co by Petra na batohu ___? (přidat)",
+      "přidala"
+    ],
+    [
+      "Odpověď: Z látky. Otázka: Z jakého materiálu batoh ___? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Černou. Otázka: Jakou barvu si Jana ___? (vybrat, minulý čas)",
+      "vybrala"
+    ],
+    [
+      "Odpověď: Levný. Otázka: Jaký ___ ten batoh? (být)",
+      "je"
+    ],
+    [
+      "Odpověď: Protože je lehký. Otázka: Proč si ho Petr ___? (koupit, minulý čas)",
+      "koupil"
+    ],
+    [
+      "Odpověď: Šest set korun. Otázka: Kolik batoh ___? (stát, minulý čas)",
+      "stál"
+    ],
+    [
+      "Odpověď: Včera. Otázka: Kdy ho Jana ___? (koupit, minulý čas)",
+      "koupila"
+    ],
+    [
+      "Odpověď: Kamarádce. Otázka: Komu by ho Petra ___? (doporučit)",
+      "doporučila"
+    ],
+    [
+      "Odpověď: Na internetu. Otázka: Kde Petr produkt ___? (objednat, minulý čas)",
+      "objednal"
+    ],
+    [
+      "Odpověď: Ano, funguje. Otázka: ___ telefon správně? (fungovat)",
+      "Funguje"
+    ],
+    [
+      "Odpověď: Modrá. Otázka: Jaká barva se ti ___? (líbit se)",
+      "líbí"
+    ],
+    [
+      "Odpověď: Jednoduchý vzhled. Otázka: Co se Janě nejvíc ___? (líbit se)",
+      "líbí"
+    ],
+    [
+      "Odpověď: Každý den. Otázka: Kdy Petr sluchátka ___? (používat)",
+      "používá"
+    ],
+    [
+      "Odpověď: Krátká výdrž baterie. Otázka: Co by Petra ___? (zlepšit)",
+      "zlepšila"
+    ],
+    [
+      "Odpověď: Kladně. Otázka: Jak Petr výrobek ___? (hodnotit)",
+      "hodnotí"
+    ],
+    [
+      "Odpověď: Pro děti. Otázka: Pro koho se batoh ___? (hodit se)",
+      "hodí"
+    ],
+    [
+      "Odpověď: V obchodě s elektronikou. Otázka: Kde Jana ___ telefon? (koupit, minulý čas)",
+      "koupila"
+    ],
+    [
+      "Odpověď: Tři měsíce. Otázka: Jak dlouho Petra produkt ___? (mít)",
+      "má"
+    ],
+    [
+      "Odpověď: Malou slevu. Otázka: Jakou slevu Petr ___? (dostat, minulý čas)",
+      "dostal"
+    ],
+    [
+      "Odpověď: Protože je praktický. Otázka: Proč je Jana s batohem ___? (spokojený)",
+      "spokojená"
+    ],
+    [
+      "Odpověď: Na výletě. Otázka: Kde Petr batoh poprvé ___? (použít, minulý čas)",
+      "použil"
+    ]
+  ],
+  "exBInstructions": "Postupně proveď všech pět změn a napiš celou otázku. Model je jen jedna z možných správných formulací.",
+  "exB": [
+    {
+      "start": "Petra koupila batoh.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jaký produkt",
+        "Přidej místo „ve sportovním obchodě“",
+        "Přidej čas „včera“",
+        "Připoj „když se připravovala na výlet“"
+      ],
+      "hint": "Ptej se na produkt.",
+      "model": "Jaký batoh Petra včera koupila ve sportovním obchodě, když se připravovala na výlet?"
+    },
+    {
+      "start": "Telefon funguje dobře.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jak",
+        "Přidej „tvůj nový“ k telefonu",
+        "Přidej čas „po týdnu“",
+        "Přidej „používání“"
+      ],
+      "hint": "Ptej se na způsob.",
+      "model": "Jak funguje tvůj nový telefon po týdnu používání?"
+    },
+    {
+      "start": "Anna používá batoh.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jak často",
+        "Přidej přídavné jméno „nový“",
+        "Přidej místo „na výletech“",
+        "Přidej čas „v létě“"
+      ],
+      "hint": "Ptej se na frekvenci.",
+      "model": "Jak často používá Anna v létě na výletech nový batoh?"
+    },
+    {
+      "start": "Taška je z látky.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na materiál",
+        "Přidej „tato“ k tašce",
+        "Přidej přídavné jméno „praktický“",
+        "Přidej „z obchodu“"
+      ],
+      "hint": "Ptej se z jakého materiálu.",
+      "model": "Z jakého materiálu je tato praktická taška z obchodu?"
+    },
+    {
+      "start": "Petr hodnotí produkt kladně.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jak",
+        "Přidej „svůj“ k produktu",
+        "Přidej čas „po měsíci“",
+        "Připoj druhou otázku na důvod"
+      ],
+      "hint": "Použij otázku jak a proč.",
+      "model": "Jak Petr hodnotí svůj produkt po měsíci a proč?"
+    },
+    {
+      "start": "Jana doporučí telefon.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se komu",
+        "Přidej přídavné jméno „spolehlivý“",
+        "Přidej „tento“",
+        "Přidej druhou otázku na důvod"
+      ],
+      "hint": "Ptej se na příjemce.",
+      "model": "Komu Jana doporučí tento spolehlivý telefon a proč?"
+    },
+    {
+      "start": "Batoh má výhodu.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se jakou výhodu",
+        "Přidej „tvůj“ k batohu",
+        "Přidej přídavné jméno „nový“",
+        "Přidej „pro každodenní použití“"
+      ],
+      "hint": "Ptej se na vlastnost.",
+      "model": "Jakou výhodu má tvůj nový batoh pro každodenní použití?"
+    },
+    {
+      "start": "Petr používá sluchátka.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se kde",
+        "Přidej přídavné jméno „bezdrátový“",
+        "Přidej čas „nejčastěji“",
+        "Připoj „která si koupil“"
+      ],
+      "hint": "Vztažná věta se vztahuje ke sluchátkům.",
+      "model": "Kde Petr nejčastěji používá bezdrátová sluchátka, která si koupil?"
+    },
+    {
+      "start": "Jana změní barvu.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se co by změnila",
+        "Přidej „na výrobku“",
+        "Přidej „jako první“",
+        "Přidej podmínku „kdyby mohla“"
+      ],
+      "hint": "Použij podmiňovací způsob.",
+      "model": "Co by Jana na výrobku změnila jako první, kdyby mohla?"
+    },
+    {
+      "start": "Produkt stál pět set korun.",
+      "changes": [
+        "Změň větu na otázku",
+        "Ptej se na cenu",
+        "Přidej „tento“",
+        "Přidej místo „v obchodě“",
+        "Přidej čas „před slevou“"
+      ],
+      "hint": "Ptej se kolik.",
+      "model": "Kolik stál tento produkt v obchodě před slevou?"
+    }
+  ],
+  "practice": {
+    "title": "Dotazník: hodnocení produktu",
+    "instructions": "Vyber skutečný nebo vymyšlený výrobek. Zapiš odpovědi a pak si zkus představit rozhovor: ke každé odpovědi polož vhodnou otázku. Můžeš také odpovědi probrat s učitelem. Jméno a datum mohou být fiktivní.",
+    "sections": [
+      {
+        "title": "Od odpovědi k otázce",
+        "items": [
+          "Ke každé odpovědi napiš vhodnou celou otázku. Může existovat více správných otázek.",
+          "Malý batoh.",
+          "V obchodě se sportovním vybavením.",
+          "Každý týden.",
+          "Další kapsu.",
+          "Kamarádce, protože ráda cestuje."
+        ]
+      },
+      {
+        "title": "Informace o produktu",
+        "items": [
+          "Jaký produkt jsi koupil{{|a}}?",
+          "Kde jsi ho koupil{{|a}}?",
+          "Kolik stál a byla sleva?",
+          "Proč sis ho koupil{{|a}}?"
+        ]
+      },
+      {
+        "title": "Popis produktu",
+        "items": [
+          "Jak vypadá: barva, velikost, materiál a značka?",
+          "Jak a jak často ho používáš? Jak funguje?",
+          "Jsi {{spokojený|spokojená}}? Proč?"
+        ]
+      },
+      {
+        "title": "Celkové hodnocení",
+        "items": [
+          "Co se ti líbí nejvíc?",
+          "Co bys změnil{{|a}} nebo zlepšil{{|a}}?",
+          "Doporučil{{|a}} bys produkt? Komu a proč?"
+        ]
+      }
+    ],
+    "phrases": [
+      "Kde jsi to koupil{{|a}}?",
+      "Jak často to používáš?",
+      "Co bys zlepšil{{|a}}?",
+      "Komu bys produkt doporučil{{|a}}?"
+    ],
+    "editorLabel": "Odpovědi do dotazníku"
+  },
+  "homework": {
+    "title": "Dotazník o produktu",
+    "prompt": "Vyplň dotazník o skutečném nebo vymyšleném produktu. Odpověz na všech deset otázek celými větami.",
+    "outline": [
+      "Jaký produkt jsi koupil{{|a}}?",
+      "Kde jsi ho koupil{{|a}}?",
+      "Kolik stál a byla sleva?",
+      "Proč sis ho koupil{{|a}}?",
+      "Jak vypadá: barva, velikost, materiál a značka?",
+      "Jak a jak často ho používáš? Jak funguje?",
+      "Jsi {{spokojený|spokojená}} a proč?",
+      "Co se ti líbí nejvíc?",
+      "Co bys změnil{{|a}} nebo zlepšil{{|a}}?",
+      "Doporučil{{|a}} bys produkt, komu a proč?"
+    ],
+    "phrases": [
+      "Koupil{{|a}} jsem si…",
+      "Používám ho na…",
+      "Líbí se mi…",
+      "Doporučil{{|a}} bych ho, protože…"
+    ],
+    "wordCount": "10 odpovědí",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "shoppingLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "shoppingLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:shopping:4:review-draft" });</script>
+</body>
+</html>
