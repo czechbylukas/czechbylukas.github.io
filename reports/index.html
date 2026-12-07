@@ -120,6 +120,23 @@
     </div>
     
 
+            <div class="report-card" style="margin-top:20px;">
+                <h4>Homework correction credits</h4>
+                <p>Separate from paid status. A credit is used when the student opens a homework email, even if it is not sent.</p>
+                <div class="controls">
+                    <label for="homework-credit-mode">Access</label>
+                    <select id="homework-credit-mode" class="filter-select">
+                        <option value="finite">Limited</option>
+                        <option value="unlimited">Unlimited</option>
+                    </select>
+                    <label for="homework-credit-count">Credits remaining</label>
+                    <input type="number" id="homework-credit-count" class="filter-select" min="0" step="1" value="0" style="width:100px;">
+                    <button type="button" class="test-btn" id="save-homework-credits">Save credits</button>
+                    <span id="homework-credits-status" role="status"></span>
+                </div>
+                <p>Set the remaining balance to 0 to disable homework correction.</p>
+            </div>
+
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
                 <div class="report-card">
                     <h4>Time Development (Last 14 Days)</h4>
@@ -173,6 +190,46 @@
     let grammarPracticeData = null;
     let grammarPracticeLoadId = 0;
     let grammarPracticeDraftTimer = null;
+    let homeworkCreditStudent = null;
+    let homeworkCreditOriginal = null;
+    let homeworkCreditReportVersion = 0;
+
+    const creditMode = document.getElementById('homework-credit-mode');
+    const creditCount = document.getElementById('homework-credit-count');
+    const creditStatus = document.getElementById('homework-credits-status');
+    creditMode.addEventListener('change', () => { creditCount.disabled = creditMode.value === 'unlimited'; });
+    document.getElementById('save-homework-credits').addEventListener('click', async () => {
+        const uid = homeworkCreditStudent;
+        if (!uid) { creditStatus.textContent = 'Select a student first.'; return; }
+        const value = creditMode.value === 'unlimited' ? 'unlimited' : creditCount.valueAsNumber;
+        if (value !== 'unlimited' && (!Number.isSafeInteger(value) || value < 0)) {
+            creditStatus.textContent = 'Enter a whole number of credits (0 or more).';
+            return;
+        }
+        const button = document.getElementById('save-homework-credits');
+        const original = homeworkCreditOriginal;
+        const reportVersion = homeworkCreditReportVersion;
+        button.disabled = true;
+        creditStatus.textContent = 'Saving…';
+        try {
+            const result = await dbRef.ref(`users/${uid}/homeworkCorrectionCredits`).transaction(current =>
+                JSON.stringify(current) === JSON.stringify(original) ? value : undefined
+            );
+            if (homeworkCreditReportVersion === reportVersion) {
+                if (result.committed) {
+                    homeworkCreditOriginal = result.snapshot.val();
+                    creditStatus.textContent = 'Credits saved.';
+                } else {
+                    creditStatus.textContent = 'The balance changed. Reopen this report before saving.';
+                }
+            }
+        } catch (error) {
+            console.error('Could not save homework correction credits.', error);
+            if (homeworkCreditReportVersion === reportVersion) creditStatus.textContent = 'Could not save credits. Please try again.';
+        } finally {
+            button.disabled = false;
+        }
+    });
 
     auth.onAuthStateChanged(user => {
         if (user && user.email === 'lukas@hackczech.com') {
@@ -316,6 +373,15 @@
 
     function showReport(uid) {
         const u = allUsersRaw[uid];
+        homeworkCreditStudent = uid;
+        const credits = u.homeworkCorrectionCredits;
+        homeworkCreditOriginal = credits == null ? null : credits;
+        homeworkCreditReportVersion++;
+        creditMode.value = credits === 'unlimited' ? 'unlimited' : 'finite';
+        creditCount.disabled = credits === 'unlimited';
+        creditCount.value = Number.isSafeInteger(credits) && credits >= 0 ? credits : 0;
+        creditStatus.textContent = credits == null || credits === 'unlimited' || (Number.isSafeInteger(credits) && credits >= 0)
+            ? '' : 'Invalid saved credit balance; enter a new value.';
         document.getElementById('reset-weights-btn').onclick = () => resetUserWeights(uid);
         document.getElementById('current-user-reset-btn').onclick = () => resetUserStats(uid);
 

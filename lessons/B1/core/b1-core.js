@@ -230,6 +230,111 @@ window.B1Gender = (() => {
     window.location.href = `mailto:${HOMEWORK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
   };
 
+  const setupHomeworkCorrection = (button, getText, status) => {
+    const info = document.createElement("span");
+    info.className = "text-sm text-slate-400";
+    info.setAttribute("aria-live", "polite");
+    const purchase = document.createElement("a");
+    purchase.className = "rounded-lg border border-sky-700 px-3 py-2 text-sm text-sky-300 underline";
+    purchase.textContent = "Požádat o kredity na opravu";
+    purchase.href = `mailto:${HOMEWORK_EMAIL}?subject=${encodeURIComponent("Žádost o kredity na opravu domácích úkolů")}&body=${encodeURIComponent("Dobrý den,\n\nchtěl(a) bych si zakoupit kredity na opravu domácích úkolů.\n\nDěkuji.")}`;
+    purchase.hidden = true;
+    button.insertAdjacentElement("afterend", info);
+    info.insertAdjacentElement("afterend", purchase);
+    button.disabled = true;
+    button.classList.add("disabled:cursor-not-allowed", "disabled:opacity-50");
+    const explanation = document.createElement("span");
+    explanation.className = "text-xs text-slate-400";
+    explanation.textContent = "Otevření e-mailu spotřebuje jeden kredit, i když zprávu neodešleš. Neomezené opravy kredit nespotřebují.";
+    purchase.insertAdjacentElement("afterend", explanation);
+    let ref = null;
+    let listener = null;
+    let currentUser = null;
+    let balance = null;
+    let busy = false;
+    let verificationError = "";
+    const render = () => {
+      const available = balance === "unlimited" || (Number.isSafeInteger(balance) && balance > 0);
+      button.disabled = busy || !available;
+      purchase.hidden = balance !== 0;
+      info.textContent = balance === "unlimited" ? "Opravy: neomezeně."
+        : Number.isSafeInteger(balance) ? `Zbývající kredity na opravu: ${balance}.`
+        : verificationError || (currentUser ? "Ověřujeme kredity na opravu…" : "Pro ověření kreditů se přihlas.");
+      if (balance === 0) info.textContent += " Pro zakoupení kreditů kontaktuj učitele.";
+    };
+    if (!window.firebase || !firebase.auth || !firebase.database) {
+      info.textContent = "Kredity nelze ověřit. Obnov stránku nebo kontaktuj učitele.";
+      console.error("Firebase Authentication nebo databáze není dostupná.");
+      return;
+    }
+    firebase.auth().onAuthStateChanged(user => {
+      if (ref && listener) ref.off("value", listener);
+      ref = null;
+      listener = null;
+      currentUser = user;
+      balance = null;
+      verificationError = "";
+      render();
+      if (!user) return;
+      ref = firebase.database().ref(`users/${user.uid}/homeworkCorrectionCredits`);
+      listener = ref.on("value", snapshot => {
+        const value = snapshot.val();
+        verificationError = "";
+        if (value === null) balance = 0;
+        else if (value === "unlimited" || (Number.isSafeInteger(value) && value >= 0)) balance = value;
+        else {
+          balance = null;
+          verificationError = "Neplatný stav kreditů. Kontaktuj učitele.";
+          render();
+          console.error("Neplatný stav kreditů na opravu domácích úkolů.");
+          return;
+        }
+        render();
+      }, error => {
+        balance = null;
+        verificationError = "Kredity se nepodařilo načíst. Zkus to později nebo kontaktuj učitele.";
+        render();
+        console.error("Kredity se nepodařilo načíst.", error);
+      });
+    });
+    button.addEventListener("click", async () => {
+      const text = getText();
+      if (!text.trim()) { status.textContent = "Nejdřív napiš text."; return; }
+      if (busy || !ref || !currentUser || button.disabled) return;
+      const user = currentUser;
+      const creditRef = ref;
+      busy = true;
+      render();
+      let consumed = false;
+      try {
+        const result = await creditRef.transaction(value => {
+          if (value === "unlimited") return value;
+          if (Number.isSafeInteger(value) && value > 0) return value - 1;
+          return;
+        });
+        if (!result.committed) {
+          status.textContent = "Kredit se nepodařilo použít. Zkontroluj svůj zůstatek.";
+          return;
+        }
+        consumed = result.snapshot.val() !== "unlimited";
+        if (!firebase.auth().currentUser || firebase.auth().currentUser.uid !== user.uid) {
+          status.textContent = consumed ? "Účet se změnil po odečtení kreditu. Kontaktuj učitele."
+            : "Účet se změnil. Zkus to znovu.";
+          return;
+        }
+        await sendHomework(text, status);
+      } catch (error) {
+        status.textContent = consumed ? "Kredit byl odečten, ale e-mail se nepodařilo otevřít. Kontaktuj učitele."
+          : "Kredit se nepodařilo ověřit nebo použít. Zkus to znovu.";
+        console.error("Odeslání domácího úkolu se nezdařilo.", error);
+      } finally {
+        busy = false;
+        render();
+      }
+    });
+    render();
+  };
+
   const setupHomeworkSend = () => {
     if (cfg.topic !== "Cestování" && cfg.topic !== "Osobní život a rodina") return;
     const section = document.getElementById("tab-homework");
@@ -270,9 +375,9 @@ window.B1Gender = (() => {
     const addControls = container => {
       const controls = document.createElement("div");
       controls.className = "mt-3 flex flex-wrap items-center gap-2";
-      controls.innerHTML = `<button type="button" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Odeslat učiteli e-mailem</button><span class="text-sm text-slate-400" aria-live="polite"></span>`;
+      controls.innerHTML = `<button type="button" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Odeslat k opravě e-mailem</button><span class="text-sm text-slate-400" aria-live="polite"></span>`;
       container(controls);
-      controls.querySelector("button").addEventListener("click", () => sendHomework(field.value, controls.querySelector("span")));
+      setupHomeworkCorrection(controls.querySelector("button"), () => field.value, controls.querySelector("span"));
     };
     addControls(controls => field.insertAdjacentElement("afterend", controls));
     if (essayEditor) {
@@ -393,7 +498,7 @@ window.B1Gender = (() => {
             <div class="flex items-start gap-3"><label for="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="w-7 shrink-0 pt-3 text-right font-semibold text-sky-300"><span class="sr-only">Věta </span>${index + 1}.</label><textarea id="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="structured-homework-sentence min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 p-3 leading-6" rows="2" placeholder="${esc(data.homework.placeholder || "Napiš jednu větu…")}"></textarea></div>`).join("")}</div>`
           : `<textarea id="structuredHomeworkText" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.homework.placeholder || "Napiš svůj text…")}"></textarea>`}
           <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
-          <div class="flex flex-wrap items-center gap-2"><button type="button" id="mailStructuredHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat učiteli e-mailem</button><button type="button" id="copyStructuredHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
+          <div class="flex flex-wrap items-center gap-2"><button type="button" id="mailStructuredHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat k opravě e-mailem</button><button type="button" id="copyStructuredHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
           <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s připravenou zprávou.</p>
         </article>
       </section>`;
@@ -749,7 +854,7 @@ window.B1Gender = (() => {
       homeworkStatus.textContent = !homeworkText().trim() ? "Nejdřív napiš text."
         : await copyHomework() ? "Text je zkopírovaný do schránky." : "Kopírování se nezdařilo – označ text a zkopíruj ho ručně.";
     });
-    get("mailStructuredHomework").addEventListener("click", () => sendHomework(homeworkText(), homeworkStatus));
+    setupHomeworkCorrection(get("mailStructuredHomework"), homeworkText, homeworkStatus);
     updateHomeworkCount();
   };
 
@@ -1206,7 +1311,9 @@ window.B1LessonReview = (() => {
       { label: "Procvičování", tab: "practice", entries: [["practice", data.practice]] },
       { label: "Domácí úkol", tab: "homework", entries: [["homework", data.homework]] }
     ];
-    const entries = groups.flatMap(group => group.entries.map(([key, content]) => ({ key, content })));
+    const entries = groups.flatMap(group => group.entries.map(([key, content]) => ({
+      key, content: key === "homework" ? [content, "homework-correction-credits-v1"] : content
+    })));
     const lists = (options.listIds || ["structuredVocabGrid", "structuredQuiz", "structuredExAList", "structuredExBList"]).map(id => document.getElementById(id));
     const panel = document.createElement("aside");
     panel.hidden = true;

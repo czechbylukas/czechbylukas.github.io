@@ -34,6 +34,24 @@ the text manually. Change the homework recipient once using `HOMEWORK_EMAIL` in
 `lessons/B1/core/b1-core.js`. This setting is separate from the teacher account
 used for review access.
 
+In the teacher console, open a student's report to set homework correction
+credits independently of paid status. A non-negative integer is the remaining
+balance; zero or a missing value disables sending, and `unlimited` enables it
+without deductions. The value is stored at `users/<uid>/homeworkCorrectionCredits`
+in the existing Firebase Realtime Database. Firebase rules must allow the
+teacher to set it and students to read and update their own value.
+If the balance changes while the teacher is editing it, saving is rejected;
+reopen the student's report to see the latest balance before editing again.
+
+Each successful click with non-empty homework deducts a credit before opening
+an email draft, even if the draft is abandoned. Students with no credits can
+open a prefilled purchase request. This is a client-side convenience gate, not
+secure payment enforcement: users able to change their database value can
+alter credits, and anyone who knows the address can email directly. A trusted
+backend and appropriate database rules are needed for reliable enforcement.
+Homework review fingerprints include the correction-credit policy, so existing
+homework approvals become pending; other review approvals are unchanged.
+
 Structured lessons may define `practice.passages` with a title and text
 containing `___` gaps for open-ended practice. Answers are saved locally under
 the lesson's notes key with the `:practice-passages` suffix; they are not
