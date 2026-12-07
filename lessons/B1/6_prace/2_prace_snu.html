@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 2 – Práce snů</title>
+  <script>window.B1_LESSON = { topic: "Práce", number: 2, title: "Práce snů", icon: "fa-star", notesKey: "b1:work:2:notes", homeworkKey: "b1:work:2:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script>
+  <script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script>
+  <main id="workLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Práce snů",
+  "vocabFormLabel": "7. pád",
+  "categories": [
+    { "id": "conditions", "label": "Pracovní podmínky" },
+    { "id": "skills", "label": "Schopnosti a rozvoj" }
+  ],
+  "vocab": [
+    ["pracovní prostředí", "podstatné jméno (s)", "working environment", "pracovním prostředím", "Jsem spokojená s pracovním prostředím.", "conditions"],
+    ["pracovní doba", "podstatné jméno (ž)", "working hours", "pracovní dobou", "Jsem spokojený s pracovní dobou.", "conditions"],
+    ["plat", "podstatné jméno (m)", "salary", "platem", "Je spokojená se svým platem.", "conditions"],
+    ["kolektiv", "podstatné jméno (m)", "team of colleagues", "kolektivem", "V novém zaměstnání je spokojený s kolektivem.", "conditions"],
+    ["výhoda", "podstatné jméno (ž)", "advantage", "výhodou", "Výhodou práce z domova je klid.", "conditions"],
+    ["nevýhoda", "podstatné jméno (ž)", "disadvantage", "nevýhodou", "Nevýhodou je dlouhá cesta.", "conditions"],
+    ["stres", "podstatné jméno (m)", "stress", "stresem", "Někdy se musím vyrovnat se stresem.", "conditions"],
+    ["směna", "podstatné jméno (ž)", "shift", "směnou", "Před ranní směnou si dám kávu.", "conditions"],
+    ["home office", "podstatné jméno (m)", "working from home", "home officem", "Jsem spokojený s občasným home officem.", "conditions"],
+    ["pracovní úvazek", "podstatné jméno (m)", "work schedule / employment fraction", "pracovním úvazkem", "Je spokojená s částečným pracovním úvazkem.", "conditions"],
+    ["kariérní růst", "podstatné jméno (m)", "career progression", "kariérním růstem", "Je spokojená se svým kariérním růstem.", "conditions"],
+    ["zodpovědnost", "podstatné jméno (ž)", "responsibility", "zodpovědností", "S novou pozicí přichází větší zodpovědnost.", "skills"],
+    ["dovednost", "podstatné jméno (ž)", "skill", "dovedností", "Práce s počítačem je užitečnou dovedností.", "skills"],
+    ["schopnost", "podstatné jméno (ž)", "ability", "schopností", "S touto schopností se mu lépe spolupracuje.", "skills"],
+    ["vzdělání", "podstatné jméno (s)", "education", "vzděláním", "Uchazeč s odborným vzděláním má výhodu.", "skills"],
+    ["zkušenost", "podstatné jméno (ž)", "experience", "zkušeností", "S touto zkušeností se mu bude práce hledat lépe.", "skills"],
+    ["jazyk", "podstatné jméno (m)", "language", "jazykem", "S cizím jazykem může pracovat v zahraničí.", "skills"],
+    ["trpělivost", "podstatné jméno (ž)", "patience", "trpělivostí", "Učitel přistupuje k dětem s trpělivostí.", "skills"],
+    ["komunikace", "podstatné jméno (ž)", "communication", "komunikací", "Zabývá se komunikací se zákazníky.", "skills"],
+    ["spolupráce", "podstatné jméno (ž)", "cooperation", "spoluprací", "Je spokojená se spoluprací v týmu.", "skills"],
+    ["příležitost", "podstatné jméno (ž)", "opportunity", "příležitostí", "Nová pozice je příležitostí k rozvoji.", "skills"]
+  ],
+  "modelTitle": "Modelový dialog: Co je důležité v práci?",
+  "modelInstructions": "Student čte nahlas. Přečti dialog, označ slova v 7. pádě a odpověz na otázky. Předložky neoznačuj.",
+  "model": "Anna: Mým snem je pracovat jako novinářka. Baví mě psát a mluvit s různými lidmi. Petr: Já bych raději pracoval v kanceláři jako účetní. Důležitý je pro mě dobrý kolektiv. Anna: Souhlasím. S příjemným kolektivem je práce lepší. Petr: A co plat? Anna: Dobrý plat je důležitý, ale výhodou mé vysněné práce je možnost cestovat. Petr: Já jsem spokojený s pravidelnou pracovní dobou. Anna: Pro mě je důležitá také spolupráce s kolegy.",
+  "marked": ["Mým snem", "~s různými lidmi", "~S příjemným kolektivem", "výhodou", "~s pravidelnou pracovní dobou", "~s kolegy"],
+  "markLabel": "slov v 7. pádě",
+  "quiz": [
+    { "question": "Jakou práci by chtěla dělat Anna?", "options": ["Pracovat jako novinářka.", "Pracovat jako účetní.", "Řídit autobus.", "Pracovat jako kadeřnice."], "answer": 0 },
+    { "question": "Co je pro Petra důležité?", "options": ["Dobrý kolektiv.", "Každý den cestovat.", "Pracovat venku.", "Pracovat v nemocnici."], "answer": 0 },
+    { "question": "Jakou výhodu vidí Anna ve své vysněné práci?", "options": ["Možnost cestovat.", "Krátkou cestu do kanceláře.", "Pravidelnou pracovní dobu.", "Práci s čísly."], "answer": 0 }
+  ],
+  "exAInstructions": "Doplň celý výraz v 7. pádě, včetně přídavného jména. U povolání po slovese „být“ je v běžné češtině možný i 1. pád, ale v tomto cvičení použij vždy 7. pád. Základní tvar je v závorce.",
+  "exA": [
+    ["Jsem spokojený s ___ (příjemný kolektiv).", "příjemným kolektivem"],
+    ["Anna je spokojená s ___ (pružná pracovní doba).", "pružnou pracovní dobou"],
+    ["Petr je spokojený s ___ (dobrý plat).", "dobrým platem"],
+    ["Pracuji s ___ (nový počítač).", "novým počítačem"],
+    ["Ve firmě spolupracuji s ___ (zkušená kolegyně).", "zkušenou kolegyní"],
+    ["Práce s ___ (cizí jazyk) mě baví.", "cizím jazykem"],
+    ["Mým ___ (velký sen) je práce v zahraničí.", "velkým snem"],
+    ["Jana je ___ (zdravotní sestra).", "zdravotní sestrou"],
+    ["Petr je ___ (pečlivý účetní).", "pečlivým účetním"],
+    ["Anna je ___ (zkušená novinářka).", "zkušenou novinářkou"],
+    ["Před ___ (ranní směna) si připravuji snídani.", "ranní směnou"],
+    ["Jsem spokojený s ___ (příjemné pracovní prostředí).", "příjemným pracovním prostředím"],
+    ["Vedoucí se zabývá ___ (důležitá komunikace) s klienty.", "důležitou komunikací"],
+    ["Práce s ___ (moderní technika) mě zajímá.", "moderní technikou"],
+    ["S ___ (odborné vzdělání) můžeš pracovat v tomto oboru.", "odborným vzděláním"],
+    ["Před ___ (nová zkušenost) mám trochu obavy.", "novou zkušeností"],
+    ["Jsem spokojená s ___ (částečný pracovní úvazek).", "částečným pracovním úvazkem"],
+    ["S ___ (nová zodpovědnost) přicházejí další úkoly.", "novou zodpovědností"],
+    ["Jsem spokojený se ___ (vzájemná spolupráce) v týmu.", "vzájemnou spoluprací"],
+    ["Tato pozice je ___ (zajímavá příležitost) k rozvoji.", "zajímavou příležitostí"],
+    ["Výhodou je práce s ___ (nový kolega - pl.).", "novými kolegy"],
+    ["Učitelka pracuje s ___ (malé dítě - pl.).", "malými dětmi"],
+    ["Chci pracovat s ___ (moderní přístroj - pl.).", "moderními přístroji"],
+    ["Bavilo by mě mluvit se ___ (zahraniční zákazník - pl.).", "zahraničními zákazníky"],
+    ["Zabýváme se ___ (zajímavý projekt - pl.).", "zajímavými projekty"]
+  ],
+  "exBInstructions": "Postupně proveď všech pět změn a napiš celou větu. Pak ji porovnej s modelem; správné mohou být i jiné věty.",
+  "exB": [
+    { "start": "Pracuji s kolegou.", "changes": ["Změň sloveso na „chtít pracovat“.", "Použij první osobu jednotného čísla.", "Místo kolegy použij „tým“.", "Přidej přídavné jméno „přátelský“.", "Připoj důvod „protože {{rád|ráda}} spolupracuji“."], "hint": "Po předložce „s“ použij 7. pád.", "model": "Chci pracovat s přátelským týmem, protože {{rád|ráda}} spolupracuji." },
+    { "start": "Jana je učitelka.", "changes": ["Změň Janu na Annu.", "Místo učitelky použij „novinářka“ v 7. pádě.", "Přidej přídavné jméno „zkušený“.", "Přidej místo „v redakci“.", "Připoj důvod „protože ji baví psaní“."], "hint": "Přídavné jméno i povolání patří do 7. pádu.", "model": "Anna je zkušenou novinářkou v redakci, protože ji baví psaní." },
+    { "start": "Petr je spokojený s prací.", "changes": ["Změň Petra na Janu.", "Přizpůsob přídavné jméno „spokojený“.", "Místo práce použij „pracovní doba“.", "Přidej přídavné jméno „pravidelný“.", "Připoj důvod „protože má večer volno“."], "hint": "V ženském rodě po „s“ použij koncovky -ou.", "model": "Jana je spokojená s pravidelnou pracovní dobou, protože má večer volno." },
+    { "start": "Pracuji s lidmi.", "changes": ["Změň sloveso na „chtít pracovat“.", "Použij první osobu množného čísla.", "Místo lidí použij „zákazník“ v množném čísle.", "Přidej přídavné jméno „zahraniční“.", "Přidej místo „v hotelu“."], "hint": "Po „se“ použij 7. pád množného čísla.", "model": "Chceme pracovat v hotelu se zahraničními zákazníky." },
+    { "start": "Zabývám se projektem.", "changes": ["Změň první osobu na „Anna“.", "Místo projektu použij „komunikace“.", "Přidej přídavné jméno „online“.", "Přidej „se zákazníky“.", "Připoj důvod „protože pracuje v obchodě“."], "hint": "Sloveso „zabývat se“ vyžaduje 7. pád.", "model": "Anna se zabývá online komunikací se zákazníky, protože pracuje v obchodě." },
+    { "start": "Výhodou práce je plat.", "changes": ["Místo práce použij „práce z domova“.", "Místo platu použij „klid“.", "Přidej ke klidu přídavné jméno „větší“.", "Přidej časové určení „někdy“.", "Připoj důvod „protože člověk nemusí dojíždět“."], "hint": "Před vedlejší větou napiš čárku.", "model": "Výhodou práce z domova je někdy větší klid, protože člověk nemusí dojíždět." },
+    { "start": "Marie je zdravotní sestra.", "changes": ["Změň Marii na Janu.", "Použij povolání v 7. pádě.", "Přidej přídavné jméno „zkušený“.", "Přidej místo „v nemocnici“.", "Přidej, že pracuje s pacienty."], "hint": "Změň celý výraz „zkušená zdravotní sestra“.", "model": "Jana je zkušenou zdravotní sestrou v nemocnici a pracuje s pacienty." },
+    { "start": "Firma pracuje s technikou.", "changes": ["Změň firmu na technika.", "Místo techniky použij „přístroj“ v množném čísle.", "Přidej přídavné jméno „moderní“.", "Přidej místo „v laboratoři“.", "Přidej čas „každý den“."], "hint": "Přídavné i podstatné jméno musí být v 7. pádě množného čísla.", "model": "Technik pracuje každý den v laboratoři s moderními přístroji." },
+    { "start": "Jsem spokojený s platem.", "changes": ["Změň první osobu na Janu.", "Přizpůsob přídavné jméno „spokojený“.", "Místo platu použij „pracovní prostředí“.", "Přidej přídavné jméno „příjemný“.", "Připoj důvod „protože má dobré kolegy“."], "hint": "Střední rod: s příjemným prostředím.", "model": "Jana je spokojená s příjemným pracovním prostředím, protože má dobré kolegy." },
+    { "start": "Kurz je příležitost.", "changes": ["Místo kurzu použij „nová pozice“.", "Použij slovo „příležitost“ v 7. pádě.", "Přidej přídavné jméno „zajímavý“.", "Doplň „k profesnímu rozvoji“.", "Připoj důvod „protože se mohu učit nové věci“."], "hint": "Ženský rod v 7. pádě: zajímavou příležitostí.", "model": "Nová pozice je zajímavou příležitostí k profesnímu rozvoji, protože se mohu učit nové věci." }
+  ],
+  "practice": {
+    "title": "Diskuze: Práce snů",
+    "instructions": "Nejprve si 3–5 minut připrav poznámky. Potom odpověz nahlas učiteli nebo si odpovědi napiš. Vysvětli své preference a důvody; použij několik spojení v 7. pádě.",
+    "sections": [
+      { "title": "Otázky", "items": ["Jaká je tvoje vysněná práce a proč tě zajímá?", "Kde a s kým bys {{chtěl|chtěla}} pracovat? Co bys {{dělal|dělala}}?", "Jaké schopnosti nebo vzdělání potřebuješ?", "Kolik bys {{chtěl|chtěla}} vydělávat? Co je pro tebe důležitější než peníze?", "Jaké jsou výhody a nevýhody této práce?", "Co je pro tebe v práci nejdůležitější?"] },
+      { "title": "Krátké shrnutí", "items": ["Napiš 6–8 vět o své práci snů. Popiš, co bys {{dělal|dělala}}, kde bys {{pracoval|pracovala}} a proč tě tato práce zajímá."] }
+    ],
+    "phrases": ["Mým snem je…", "{{Chtěl|Chtěla}} bych pracovat s…", "Výhodou je…, ale nevýhodou je…", "Pro mě je nejdůležitější…"],
+    "editorLabel": "Poznámky a krátké shrnutí"
+  },
+  "homework": {
+    "title": "Moje vysněná práce",
+    "prompt": "Napiš esej o své vysněné práci (150–180 slov). Vysvětli, proč tě zajímá, jaké schopnosti nebo vzdělání jsou potřeba, jak vypadá běžný pracovní den a zda bys {{chtěl|chtěla}} pracovat v Česku, nebo v zahraničí.",
+    "outline": ["Představ svou vysněnou práci a vysvětli, proč tě obor zajímá.", "Popiš potřebné vzdělání a dovednosti, typický den a místo práce.", "Uveď výhody, nevýhody a nejtěžší stránku této práce.", "Vysvětli, proč by tě bavila, zda ji chceš v budoucnu dělat a zda bys ji {{doporučil|doporučila}} ostatním."],
+    "phrases": ["Moje vysněná práce je…", "Tento obor mě zajímá, protože…", "Je potřeba znát cizí jazyky a pracovat s počítačem.", "Výhodou této práce je…, nevýhodou je…", "V budoucnu bych {{chtěl|chtěla}} pracovat jako…"],
+    "wordCount": "150–180",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:work:2:review-draft" });</script>
+</body>
+</html>

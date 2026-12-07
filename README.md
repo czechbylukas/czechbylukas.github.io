@@ -4,7 +4,7 @@ main page
 ## B1 lesson review
 
 Sign in as the site teacher to see the review checkboxes and teacher overview in
-the food, family, and travel lessons. Each lesson keeps its own content
+the food, family, travel, and work lessons. Each lesson keeps its own content
 in its HTML file, and the review logic is in the shared B1 core.
 Review individual vocabulary
 entries, quiz questions and exercises, or the grammar, model text, practice

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 6 – Nástup do práce</title>
+  <script>window.B1_LESSON = { topic: "Práce", number: 6, title: "Nástup do práce", icon: "fa-id-card", notesKey: "b1:work:6:notes", homeworkKey: "b1:work:6:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="workLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title":"Nástup do práce (onboarding)",
+  "vocabFormLabel":"7. pád",
+  "categories":[{"id":"documents","label":"Dokumenty a podmínky"},{"id":"workplace","label":"První den"}],
+  "vocab":[
+    ["pracovní smlouva","podstatné jméno (ž)","employment contract","pracovní smlouvou","Seznámím se s pracovní smlouvou.","documents"],
+    ["vstupní formulář","podstatné jméno (m)","onboarding form","vstupním formulářem","Personalistka mi pomůže se vstupním formulářem.","documents"],
+    ["občanský průkaz","podstatné jméno (m)","identity card","občanským průkazem","Totožnost prokážu občanským průkazem.","documents"],
+    ["doklad o vzdělání","podstatné jméno (m)","proof of education","dokladem o vzdělání","Vzdělání doložím dokladem o vzdělání.","documents"],
+    ["pracovní úvazek","podstatné jméno (m)","working hours arrangement","pracovním úvazkem","Pracuje s částečným pracovním úvazkem.","documents"],
+    ["zkušební doba","podstatné jméno (ž)","probation period","zkušební dobou","Před zkušební dobou podepíše smlouvu.","documents"],
+    ["pracovní doba","podstatné jméno (ž)","working hours","pracovní dobou","Je spokojená s pracovní dobou.","documents"],
+    ["mzda","podstatné jméno (ž)","wages","mzdou","Před podpisem se seznámí s nabízenou mzdou.","documents"],
+    ["pracovní podmínky","podstatné jméno (mn.)","working conditions","pracovními podmínkami","Souhlasí s pracovními podmínkami.","documents"],
+    ["dovolená","podstatné jméno (ž)","annual leave","dovolenou","Počítá s letní dovolenou.","documents"],
+    ["zaměstnanecký benefit","podstatné jméno (m)","employee benefit","zaměstnaneckým benefitem","Jedním zaměstnaneckým benefitem jsou stravenky.","documents"],
+    ["nástup","podstatné jméno (m)","starting a job","nástupem","Před nástupem dostane potřebné informace.","workplace"],
+    ["vstupní prohlídka","podstatné jméno (ž)","pre-employment medical examination","vstupní prohlídkou","Před vstupní prohlídkou zavolá lékaři.","workplace"],
+    ["bezpečnostní školení","podstatné jméno (s)","safety training","bezpečnostním školením","Začneme bezpečnostním školením.","workplace"],
+    ["ochranné oblečení","podstatné jméno (s)","protective clothing","ochranným oblečením","Firma pracovníky vybaví ochranným oblečením.","workplace"],
+    ["přímý nadřízený","podstatné jméno (m)","direct supervisor","přímým nadřízeným","První den se seznámím s přímým nadřízeným.","workplace"],
+    ["pracovní náplň","podstatné jméno (ž)","job duties","pracovní náplní","Vedoucí mě seznámí s pracovní náplní.","workplace"],
+    ["pracovní pomůcka","podstatné jméno (ž)","work tool","pracovní pomůckou","Notebook je pracovní pomůckou.","workplace"],
+    ["přístupová karta","podstatné jméno (ž)","access card","přístupovou kartou","Dveře otevřu přístupovou kartou.","workplace"],
+    ["pracoviště","podstatné jméno (s)","workplace","pracovištěm","Vedoucí mě provede pracovištěm.","workplace"],
+    ["home office","podstatné jméno (m)","working from home","home officem","Počítá s občasným home officem.","workplace"]
+  ],
+  "modelTitle":"Modelový dialog: První den",
+  "modelInstructions":"Označ všechna slova v 7. pádě. Předložky neoznačuj.",
+  "model":"Personalistka: Dobrý den, vítejte ve firmě. Pomohu vám s novým formulářem. Zaměstnankyně: Děkuji. Mohu si před podpisem přečíst smlouvu? Personalistka: Samozřejmě. Potom vás seznámím s přímým nadřízeným a s pracovní náplní. Zaměstnankyně: A kdy začíná školení? Personalistka: Dnes v deset. Po školení dostanete přístupovou kartu.",
+  "marked":["~s novým formulářem","podpisem","~s přímým nadřízeným","~s pracovní náplní"],
+  "markLabel":"slov v 7. pádě",
+  "quiz":[
+    {"question":"S čím personalistka pomůže?","options":["S formulářem.","S hledáním bytu.","S cestou domů.","S obědem."],"answer":0},
+    {"question":"Kdy začíná školení?","options":["Dnes v deset.","Zítra v deset.","Dnes ve dvě.","Příští týden."],"answer":0},
+    {"question":"Co zaměstnankyně dostane po školení?","options":["Přístupovou kartu.","Řidičský průkaz.","Jízdní řád.","Osvědčení o vzdělání."],"answer":0}
+  ],
+  "exAInstructions":"Doplň celý výraz v 7. pádě včetně přídavných jmen. Po slovese „být“ může být u povolání možný také 1. pád, ale v tomto cvičení použij vždy 7. pád.",
+  "exA":[
+    ["Seznámím se s ___ (pracovní smlouva).","pracovní smlouvou"],
+    ["Pomůžete mi s ___ (vstupní formulář)?","vstupním formulářem"],
+    ["Totožnost prokáže ___ (občanský průkaz).","občanským průkazem"],
+    ["Vzdělání doloží ___ (platný doklad).","platným dokladem"],
+    ["Souhlasím s ___ (nabízená mzda).","nabízenou mzdou"],
+    ["Před ___ (zkušební doba) podepíšu smlouvu.","zkušební dobou"],
+    ["Je spokojená s ___ (pružná pracovní doba).","pružnou pracovní dobou"],
+    ["Seznámím se s ___ (nové pracovní podmínky).","novými pracovními podmínkami"],
+    ["Počítáme s ___ (letní dovolená).","letní dovolenou"],
+    ["Jedním ___ (firemní benefit) je příspěvek na oběd.","firemním benefitem"],
+    ["Před ___ (první nástup) si připravím doklady.","prvním nástupem"],
+    ["Před ___ (vstupní prohlídka) zavolám lékaři.","vstupní prohlídkou"],
+    ["Začneme ___ (bezpečnostní školení).","bezpečnostním školením"],
+    ["Firma mě vybaví ___ (ochranné oblečení).","ochranným oblečením"],
+    ["Seznámím se s ___ (přímý nadřízený).","přímým nadřízeným"],
+    ["Vedoucí mě seznámí s ___ (nová pracovní náplň).","novou pracovní náplní"],
+    ["Dveře otevřu ___ (přístupová karta).","přístupovou kartou"],
+    ["Provede mě ___ (nové pracoviště).","novým pracovištěm"],
+    ["Pracuji s ___ (částečný úvazek).","částečným úvazkem"],
+    ["Mluvím s ___ (nová kolegyně).","novou kolegyní"],
+    ["Pracujeme s ___ (moderní pomůcky).","moderními pomůckami"],
+    ["Petr je ___ (nový zaměstnanec).","novým zaměstnancem"],
+    ["Jana je ___ (zkušená personalistka).","zkušenou personalistkou"],
+    ["Před ___ (důležitá schůzka) si přečtu smlouvu.","důležitou schůzkou"],
+    ["Je spokojený s ___ (nové vybavení).","novým vybavením"]
+  ],
+  "exBInstructions":"Proveď všech pět změn a napiš celou větu. Pak ji porovnej s modelem; správné mohou být i jiné věty.",
+  "exB":[
+    {"start":"Mluvím s kolegou.","changes":["Změň kolegu na personalistku.","Přidej přídavné jméno „nový“.","Přidej čas „ráno“.","Přidej místo „ve firmě“.","Připoj důvod „protože nastupuji“."],"hint":"Po „s“ použij 7. pád.","model":"Ráno mluvím ve firmě s novou personalistkou, protože nastupuji."},
+    {"start":"Pomáhám s formulářem.","changes":["Změň podmět na personalistku.","Přidej k formuláři přídavné jméno „vstupní“.","Přidej komu pomáhá: „novému zaměstnanci“.","Přidej čas „dnes“.","Přidej místo „v kanceláři“."],"hint":"Přídavné jméno po předložce změň do 7. pádu.","model":"Personalistka dnes v kanceláři pomáhá novému zaměstnanci se vstupním formulářem."},
+    {"start":"Petr je zaměstnanec.","changes":["Změň Petra na Janu.","Použij „zaměstnankyně“ v 7. pádě.","Přidej přídavné jméno „nový“.","Přidej místo „ve firmě“.","Připoj důvod „protože dnes nastupuje“."],"hint":"V tomto úkolu použij po „je“ 7. pád.","model":"Jana je novou zaměstnankyní ve firmě, protože dnes nastupuje."},
+    {"start":"Seznámím se s kolegou.","changes":["Změň kolegu na nadřízeného.","Přidej přídavné jméno „přímý“.","Přidej čas „zítra“.","Přidej místo „v kanceláři“.","Připoj důvod „protože začínám pracovat“."],"hint":"Po „s“ použij 7. pád.","model":"Zítra se v kanceláři seznámím s přímým nadřízeným, protože začínám pracovat."},
+    {"start":"Otevřu dveře klíčem.","changes":["Změň první osobu na „Jana“.","Místo klíče použij „karta“.","Přidej přídavné jméno „přístupový“.","Přidej čas „ráno“.","Upřesni dveře „do kanceláře“."],"hint":"Nástroj vyjádři 7. pádem.","model":"Jana ráno otevře dveře do kanceláře přístupovou kartou."},
+    {"start":"Jsem spokojený s prací.","changes":["Změň podmět na Petru.","Přizpůsob „spokojený“.","Místo práce použij „pracovní doba“.","Přidej přídavné jméno „pružný“.","Připoj důvod „protože může začít později“."],"hint":"Po „s“ použij 7. pád celého výrazu.","model":"Petra je spokojená s pružnou pracovní dobou, protože může začít později."},
+    {"start":"Začneme školením.","changes":["Přidej přídavné jméno „bezpečnostní“.","Přidej čas „dnes“.","Přidej místo „v nové práci“.","Upřesni začátek „v deset“.","Připoj, že potom dostaneme kartu."],"hint":"Slovo po „začneme“ je v 7. pádě.","model":"Dnes v nové práci začneme v deset bezpečnostním školením a potom dostaneme kartu."},
+    {"start":"Pracuji s pomůckou.","changes":["Změň podmět na „my“.","Použij pomůcku v množném čísle.","Přidej přídavné jméno „ochranný“.","Přidej místo „v dílně“.","Přidej čas „každý den“."],"hint":"Použij 7. pád množného čísla.","model":"Každý den pracujeme v dílně s ochrannými pomůckami."},
+    {"start":"Mluvím s lékařem.","changes":["Změň lékaře na lékařku.","Přidej přídavné jméno „smluvní“.","Přidej čas „před prohlídkou“.","Přidej způsob „telefonicky“.","Připoj důvod „protože se chci objednat“."],"hint":"Po „s“ použij 7. pád ženského rodu.","model":"Před prohlídkou mluvím telefonicky se smluvní lékařkou, protože se chci objednat."},
+    {"start":"Souhlasím s podmínkami.","changes":["Změň podmět na Petra.","Přidej přídavné jméno „pracovní“.","Přidej čas „dnes“.","Přidej místo „ve firmě“.","Připoj důvod „protože jsou výhodné“."],"hint":"Po „s“ použij 7. pád množného čísla.","model":"Petr dnes ve firmě souhlasí s pracovními podmínkami, protože jsou výhodné."}
+  ],
+  "practice":{
+    "title":"První den: rozhovor s personalistou",
+    "instructions":"Procvič si role nového zaměstnance a personalisty s učitelem, nebo si otázky a odpovědi připrav samostatně. Údaje mohou být fiktivní.",
+    "sections":[
+      {"title":"Dokumenty a smlouva","items":["Přivítejte zaměstnance a požádejte o potřebné dokumenty.","Projděte vstupní formulář a pracovní smlouvu.","Domluvte úvazek, pracovní dobu a místo výkonu práce."]},
+      {"title":"Bezpečnost, firma a benefity","items":["Promluvte o vstupní prohlídce a bezpečnostním školení.","Představte pracoviště, nadřízeného a pracovní náplň.","Zeptejte se na dovolenou, mzdu a benefity."]}
+    ],
+    "phrases":["Dobrý den, vítejte u nás.","Mohl{{|a}} byste mi vysvětlit pracovní dobu?","Kdy mám absolvovat školení?","Mohu dostat kopii smlouvy?","Děkuji, těším se na spolupráci."],
+    "editorLabel":"Poznámky k rozhovoru"
+  },
+  "homework":{"title":"Můj první den v nové práci","prompt":"Představ si, že jsi právě nastoupil{{|a}} do nové práce. Odpověz personalistovi celými větami na všech 15 otázek. Můžeš použít fiktivní údaje.","outline":["Jak se jmenuješ a odkud jsi?","Na jakou pozici nastupuješ a v jaké firmě budeš pracovat?","Kdy začínáš pracovat (datum nástupu)?","Budeš pracovat na plný nebo částečný úvazek, nebo na DPP či DPČ?","Jak dlouhá bude zkušební doba?","Jaká je tvá pracovní doba (od kdy do kdy)?","Budeš pracovat v kanceláři, z domova, nebo kombinovaně?","Kdo je tvůj přímý nadřízený?","Jaké jsou tvoje hlavní pracovní úkoly?","Jaké pracovní pomůcky potřebuješ?","Jaký máš plat nebo mzdu? Může být přibližná nebo fiktivní.","Jaké benefity firma nabízí?","Jaké školení nebo vstupní prohlídky musíš absolvovat?","Jaký jazyk nebo dovednosti chceš v práci zlepšit?","Proč jsi tuto práci přijal{{|a}} a co se chceš naučit?"],"phrases":["Nastupuji na pozici…","Budu pracovat od… do…","Mým nadřízeným je…","Chtěl{{|a}} bych se naučit…"],"sentenceCount":15,"wordCount":"15 odpovědí","submission":"Až text dokončíš, odešli ho učiteli e-mailem."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:work:6:review-draft" });</script>
+</body>
+</html>

@@ -313,7 +313,7 @@ window.B1Gender = (() => {
     app.innerHTML = `
       <section id="tab-vocab" class="tab-panel space-y-6">
         <article ${reviewAttr("grammar")} class="glass-card rounded-2xl p-5">
-          ${B1Grammar.markup("accusative")}
+          ${B1Grammar.markup(cfg.grammarTopic || "accusative")}
         </article>
         <article class="glass-card space-y-4 rounded-2xl p-5">
           <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
@@ -343,7 +343,7 @@ window.B1Gender = (() => {
         </article>
       </section>
       <section id="tab-exA" class="tab-panel hidden space-y-5">
-        <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení A: Doplň mezery (${data.exA.length} vět)</h2><p class="mt-1 text-slate-300">Doplň správný tvar podle věty. Základní tvar nebo požadované množství je uvedeno v závorce.</p><p id="structuredExAProgress" class="mt-3 text-sky-300"></p></article>
+        <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení A: Doplň mezery (${data.exA.length} vět)</h2><p class="mt-1 text-slate-300">${esc(data.exAInstructions || "Doplň správný tvar podle věty. Základní tvar nebo požadované množství je uvedeno v závorce.")}</p><p id="structuredExAProgress" class="mt-3 text-sky-300"></p></article>
         <div id="structuredExAList" class="space-y-3"></div>
         <div class="exercise-actions sticky z-10 flex flex-wrap items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-3 backdrop-blur">
           <button type="button" id="checkStructuredExA" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat</button><button type="button" id="revealStructuredExA" class="rounded-lg bg-amber-700 px-4 py-2 font-bold">Ukázat řešení</button><button type="button" id="resetStructuredExA" class="rounded-lg bg-slate-700 px-4 py-2 font-bold">Začít znovu</button><span id="structuredExAFeedback" aria-live="polite"></span>
@@ -402,14 +402,15 @@ window.B1Gender = (() => {
             <span class="rounded-full bg-slate-800 px-2 py-1 text-sm text-slate-300">${esc(item[1])}</span>
           </div>
           <p class="mt-2 text-sky-200">${esc(item[2])}</p>
-          <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${/^(podstatné jméno|přídavné jméno)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"}:</b> ${esc(item[3])}</p>
+          <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${esc(data.vocabFormLabel || (/^(podstatné jméno|přídavné jméno)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"))}:</b> ${esc(item[3])}</p>
           <p class="mt-2 rounded-lg bg-slate-950 p-3 leading-6 text-slate-100"><b>Příklad:</b> ${genderText(item[4])}</p>
         </article>`).join("") : `<p class="col-span-full py-8 text-center text-slate-400">Žádná slovíčka neodpovídají hledání.</p>`;
     };
-    const renderQuiz = () => {
+    const renderQuiz = (preserve = false) => {
+      const selectedOptions = preserve ? new Map([...app.querySelectorAll('#structuredQuiz input[type="radio"]:checked')].map(input => [input.name, input.dataset.optionIndex])) : new Map();
       get("structuredQuiz").innerHTML = data.quiz.map((question, index) => {
-        const options = shuffle(question.options.map((text, optionIndex) => ({ text, correct: optionIndex === question.answer })));
-        return `<fieldset ${reviewAttr(`quiz-${index + 1}`)} class="rounded-xl border border-slate-700 bg-slate-950/50 p-4"><legend class="px-1 font-bold">${index + 1}. ${esc(B1Gender.t(question.question))}</legend><div class="mt-3 grid gap-2 sm:grid-cols-2">${options.map((option, i) => `<label class="flex cursor-pointer gap-2 rounded-lg border border-slate-700 p-3 hover:bg-slate-800"><input type="radio" name="structuredQuiz-${index}" value="${option.correct}"><span><b>${String.fromCharCode(65 + i)}.</b> ${esc(B1Gender.t(option.text))}</span></label>`).join("")}</div></fieldset>`;
+        const options = shuffle(question.options.map((text, optionIndex) => ({ text, optionIndex, correct: optionIndex === question.answer })));
+        return `<fieldset ${reviewAttr(`quiz-${index + 1}`)} class="rounded-xl border border-slate-700 bg-slate-950/50 p-4"><legend class="px-1 font-bold">${index + 1}. ${esc(B1Gender.t(question.question))}</legend><div class="mt-3 grid gap-2 sm:grid-cols-2">${options.map((option, i) => `<label class="flex cursor-pointer gap-2 rounded-lg border border-slate-700 p-3 hover:bg-slate-800"><input type="radio" name="structuredQuiz-${index}" value="${option.correct}" data-option-index="${option.optionIndex}"${selectedOptions.get(`structuredQuiz-${index}`) === String(option.optionIndex) ? " checked" : ""}><span><b>${String.fromCharCode(65 + i)}.</b> ${esc(B1Gender.t(option.text))}</span></label>`).join("")}</div></fieldset>`;
       }).join("");
     };
     const updateProgress = () => {
@@ -460,7 +461,7 @@ window.B1Gender = (() => {
     B1Gender.onChange(() => {
       app.querySelectorAll("[data-gender-source]").forEach(element => { element.textContent = B1Gender.t(element.dataset.genderSource); });
       renderVocabulary();
-      renderQuiz();
+      renderQuiz(true);
       renderExercises(true);
     });
     get("checkStructuredQuiz").addEventListener("click", () => {
@@ -1148,11 +1149,11 @@ window.B1LessonReview = (() => {
     const root = typeof rootId === "string" ? document.getElementById(rootId) : rootId;
     const draftKey = options.draftKey || `b1:food:${window.B1_LESSON.number}:review-draft`;
     const groups = options.groups || [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", B1Grammar.content("accusative")]] },
-      { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${item[0]}`, [item, data.categories.find(category => category.id === item[5])]]) },
+      { label: "Gramatika", tab: "vocab", entries: [["grammar", B1Grammar.content(window.B1_LESSON.grammarTopic || "accusative")]] },
+      { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${item[0]}`, data.vocabFormLabel ? [item, data.categories.find(category => category.id === item[5]), data.vocabFormLabel] : [item, data.categories.find(category => category.id === item[5])]]) },
       { label: "Modelový text", tab: "vocab", entries: [["model", [data.modelTitle, data.modelInstructions, data.model, data.marked, data.markLabel]]] },
       { label: "Otázky k textu", tab: "vocab", entries: data.quiz.map((item, index) => [`quiz-${index + 1}`, [data.model, item]]) },
-      { label: "Cvičení A", tab: "exA", entries: data.exA.map((item, index) => [`exA-${index + 1}`, item]) },
+      { label: "Cvičení A", tab: "exA", entries: data.exA.map((item, index) => [`exA-${index + 1}`, data.exAInstructions ? [data.exAInstructions, item] : item]) },
       { label: "Cvičení B", tab: "exB", entries: data.exB.map((item, index) => [`exB-${index + 1}`, [data.exBInstructions, item]]) },
       { label: "Procvičování", tab: "practice", entries: [["practice", data.practice]] },
       { label: "Domácí úkol", tab: "homework", entries: [["homework", data.homework]] }

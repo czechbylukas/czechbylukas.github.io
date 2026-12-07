@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 8 – Evaluační pohovor</title>
+  <script>window.B1_LESSON = { topic: "Práce", number: 8, title: "Evaluační pohovor", icon: "fa-chart-line", notesKey: "b1:work:8:notes", homeworkKey: "b1:work:8:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="workLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title":"Evaluační pohovor",
+  "vocabFormLabel":"7. pád",
+  "categories":[{"id":"evaluation","label":"Hodnocení práce"},{"id":"development","label":"Rozvoj a cíle"}],
+  "vocab":[
+    ["hodnocení","podstatné jméno (s)","evaluation","hodnocením","Začneme hodnocením práce.","evaluation"],
+    ["sebehodnocení","podstatné jméno (s)","self-evaluation","sebehodnocením","Zaměstnanec začíná sebehodnocením.","evaluation"],
+    ["zpětná vazba","podstatné jméno (ž)","feedback","zpětnou vazbou","Vedoucí mi pomáhá zpětnou vazbou.","evaluation"],
+    ["pracovní výkon","podstatné jméno (m)","work performance","pracovním výkonem","Vedoucí je spokojený s pracovním výkonem.","evaluation"],
+    ["výsledek","podstatné jméno (m)","result","výsledkem","Je spokojená s výsledkem projektu.","evaluation"],
+    ["spolupráce","podstatné jméno (ž)","cooperation","spoluprací","Jsem spokojená se spoluprací v týmu.","evaluation"],
+    ["komunikace","podstatné jméno (ž)","communication","komunikací","Zabýváme se komunikací se zákazníky.","evaluation"],
+    ["zodpovědnost","podstatné jméno (ž)","responsibility","zodpovědností","S velkou zodpovědností přichází i náročná rozhodnutí.","evaluation"],
+    ["samostatnost","podstatné jméno (ž)","independence","samostatností","Kolegyně se vyznačuje samostatností.","evaluation"],
+    ["pracovní disciplína","podstatné jméno (ž)","work discipline","pracovní disciplínou","Vedoucí je spokojen s její pracovní disciplínou.","evaluation"],
+    ["potíž","podstatné jméno (ž)","difficulty","potíží","Zabýváme se potíží v projektu.","evaluation"],
+    ["profesní rozvoj","podstatné jméno (m)","professional development","profesním rozvojem","Zabývá se svým profesním rozvojem.","development"],
+    ["pokrok","podstatné jméno (m)","progress","pokrokem","Je spokojený se svým pokrokem.","development"],
+    ["zlepšení","podstatné jméno (s)","improvement","zlepšením","Je spokojená se zlepšením komunikace.","development"],
+    ["výzva","podstatné jméno (ž)","challenge","výzvou","Největší výzvou byla organizace času.","development"],
+    ["doporučení","podstatné jméno (s)","recommendation","doporučením","Řídí se doporučením vedoucího.","development"],
+    ["dohodnutý krok","podstatné jméno (m)","agreed step","dohodnutým krokem","Prvním dohodnutým krokem je kurz.","development"],
+    ["pracovní ohodnocení","podstatné jméno (s)","compensation","pracovním ohodnocením","Je spokojená se svým pracovním ohodnocením.","development"],
+    ["zvýšení platu","podstatné jméno (s)","pay rise","zvýšením platu","Vedoucí souhlasí se zvýšením platu.","development"],
+    ["argument","podstatné jméno (m)","argument","argumentem","Své přání podpoří konkrétním argumentem.","development"],
+    ["odměna","podstatné jméno (ž)","reward","odměnou","Je spokojený s finanční odměnou.","development"]
+  ],
+  "modelTitle":"Modelový dialog: Hodnocení po půl roce",
+  "modelInstructions":"Označ slova v 7. pádě. Předložky neoznačuj.",
+  "model":"Vedoucí: Děkuji, že jste přišla na hodnocení. Jak jste spokojená s posledním projektem? Zaměstnankyně: Jsem spokojená s výsledkem a s dobrou spoluprací v týmu. Ráda bych ale zlepšila komunikaci se zákazníky. Vedoucí: Souhlasím. Vaším dalším cílem může být jazykový kurz. Zaměstnankyně: Děkuji za zpětnou vazbu. S vaším návrhem souhlasím.",
+  "marked":["~s posledním projektem","~s výsledkem","~s dobrou spoluprací","~se zákazníky","Vaším dalším cílem","~S vaším návrhem"],
+  "markLabel":"slov v 7. pádě",
+  "quiz":[
+    {"question":"Co chce zaměstnankyně zlepšit?","options":["Komunikaci se zákazníky.","Řízení auta.","Vaření.","Práci o víkendu."],"answer":0},
+    {"question":"Co vedoucí navrhuje?","options":["Jazykový kurz.","Změnu zaměstnání.","Delší dovolenou.","Novou kancelář."],"answer":0},
+    {"question":"Jak zaměstnankyně reaguje na návrh?","options":["Souhlasí.","Odmítá ho.","Nerozumí mu.","Neodpovídá."],"answer":0}
+  ],
+  "exAInstructions":"Doplň celý výraz v 7. pádě včetně přídavných jmen. Po slovese „být“ může být u povolání možný také 1. pád, ale v tomto cvičení použij vždy 7. pád.",
+  "exA":[
+    ["Začneme ___ (pravidelné hodnocení).","pravidelným hodnocením"],
+    ["Začínám ___ (vlastní sebehodnocení).","vlastním sebehodnocením"],
+    ["Pomáhá mi ___ (užitečná zpětná vazba).","užitečnou zpětnou vazbou"],
+    ["Vedoucí je spokojen s ___ (dobrý pracovní výkon).","dobrým pracovním výkonem"],
+    ["Jsem spokojená s ___ (výsledek projektu).","výsledkem projektu"],
+    ["Jsem spokojený se ___ (týmová spolupráce).","týmovou spoluprací"],
+    ["Zabývám se ___ (lepší komunikace).","lepší komunikací"],
+    ["S ___ (velká zodpovědnost) přicházejí i náročná rozhodnutí.","velkou zodpovědností"],
+    ["Vyznačuje se ___ (dobrá samostatnost).","dobrou samostatností"],
+    ["Je spokojen s její ___ (pracovní disciplína).","pracovní disciplínou"],
+    ["Zabýváme se ___ (vážná potíž).","vážnou potíží"],
+    ["Zabývám se ___ (svůj profesní rozvoj).","svým profesním rozvojem"],
+    ["Je spokojený se ___ (svůj pokrok).","svým pokrokem"],
+    ["Práce pokračuje ___ (postupné zlepšení).","postupným zlepšením"],
+    ["___ (největší výzva) byla organizace času.","Největší výzvou"],
+    ["Řídí se ___ (užitečné doporučení).","užitečným doporučením"],
+    ["___ (první dohodnutý krok) je kurz.","Prvním dohodnutým krokem"],
+    ["Je spokojená s ___ (pracovní ohodnocení).","pracovním ohodnocením"],
+    ["Souhlasím se ___ (navržené zvýšení platu).","navrženým zvýšením platu"],
+    ["Přání podpořím ___ (konkrétní argument).","konkrétním argumentem"],
+    ["Jsem spokojená s ___ (finanční odměna).","finanční odměnou"],
+    ["Mluvím s ___ (zkušená vedoucí).","zkušenou vedoucí"],
+    ["Spolupracuji s ___ (noví kolegové).","novými kolegy"],
+    ["Petr je ___ (zkušený pracovník).","zkušeným pracovníkem"],
+    ["Jana je ___ (odpovědná vedoucí).","odpovědnou vedoucí"]
+  ],
+  "exBInstructions":"Proveď všech pět změn a napiš celou větu. Pak ji porovnej s modelem; správné mohou být i jiné věty.",
+  "exB":[
+    {"start":"Jsem spokojený s prací.","changes":["Změň podmět na Petru.","Přizpůsob „spokojený“.","Místo práce použij „výsledek“.","Přidej přídavné jméno „dobrý“.","Připoj důvod „protože tým spolupracoval“."],"hint":"Po „s“ použij 7. pád.","model":"Petra je spokojená s dobrým výsledkem, protože tým spolupracoval."},
+    {"start":"Mluvím s kolegou.","changes":["Změň kolegu na vedoucího.","Přidej přídavné jméno „nový“.","Přidej téma „o hodnocení“.","Přidej čas „dnes“.","Přidej místo „v kanceláři“."],"hint":"Po „s“ použij 7. pád.","model":"Dnes mluvím v kanceláři s novým vedoucím o hodnocení."},
+    {"start":"Zabývám se prací.","changes":["Změň podmět na Janu.","Místo práce použij „rozvoj“.","Přidej přídavné jméno „profesní“.","Přidej čas „nyní“.","Připoj důvod „protože chce postupovat“."],"hint":"Sloveso „zabývat se“ vyžaduje 7. pád.","model":"Jana se nyní zabývá profesním rozvojem, protože chce postupovat."},
+    {"start":"Petr pracuje s kolegou.","changes":["Změň Petra na Annu.","Použij kolegu v množném čísle.","Přidej přídavné jméno „zkušený“.","Přidej místo „na projektu“.","Přidej čas „každý den“."],"hint":"Po předložce použij 7. pád množného čísla.","model":"Anna pracuje každý den na projektu se zkušenými kolegy."},
+    {"start":"Cílem je kurz.","changes":["Přidej k cíli zájmeno „můj“.","Přidej přídavné jméno „další“.","Upřesni kurz jako „jazykový“.","Přidej čas „příští rok“.","Připoj důvod „protože potřebuji lépe komunikovat“."],"hint":"Celý výraz na začátku je v 7. pádě.","model":"Mým dalším cílem je příští rok jazykový kurz, protože potřebuji lépe komunikovat."},
+    {"start":"Souhlasím s návrhem.","changes":["Změň podmět na vedoucího.","Přidej k návrhu přídavné jméno „nový“.","Upřesni návrh jako návrh kolegyně.","Přidej čas „dnes“.","Připoj důvod „protože je užitečný“."],"hint":"Po „s“ použij 7. pád.","model":"Vedoucí dnes souhlasí s novým návrhem kolegyně, protože je užitečný."},
+    {"start":"Řídím se radou.","changes":["Změň podmět na Petra.","Místo rady použij „doporučení“.","Přidej přídavné jméno „užitečný“.","Upřesni, že doporučení je od vedoucí.","Přidej čas „při práci“."],"hint":"Sloveso „řídit se“ vyžaduje 7. pád.","model":"Petr se při práci řídí užitečným doporučením vedoucí."},
+    {"start":"Jana je pracovnice.","changes":["Změň Janu na Petra.","Místo pracovnice použij „vedoucí“ v 7. pádě.","Přidej přídavné jméno „odpovědný“.","Přidej místo „v týmu“.","Připoj důvod „protože pomáhá kolegům“."],"hint":"V tomto úkolu použij po „je“ 7. pád.","model":"Petr je odpovědným vedoucím v týmu, protože pomáhá kolegům."},
+    {"start":"Začneme hodnocením.","changes":["Přidej přídavné jméno „krátký“.","Upřesni, že jde o hodnocení výsledků.","Přidej čas „dnes“.","Přidej místo „na schůzce“.","Připoj, že potom probereme cíle."],"hint":"Po „začneme“ použij 7. pád.","model":"Dnes na schůzce začneme krátkým hodnocením výsledků a potom probereme cíle."},
+    {"start":"Pracuji s klienty.","changes":["Změň podmět na Janu.","Přidej ke klientům přídavné jméno „zahraniční“.","Přidej místo „ve firmě“.","Přidej čas „už půl roku“.","Připoj, že chce zlepšit komunikaci."],"hint":"Použij 7. pád množného čísla.","model":"Jana už půl roku pracuje ve firmě se zahraničními klienty a chce zlepšit komunikaci."}
+  ],
+  "practice":{
+    "title":"Sebehodnocení a rozhovor po půl roce",
+    "instructions":"Vyplň cvičný hodnoticí formulář do poznámek. Potom si zahraj rozhovor s učitelem nebo si napiš obě role. Použij fiktivní údaje.",
+    "sections":[
+      {"title":"Údaje a pracovní výsledky","items":["Uveď zaměstnance, pozici, vedoucího a datum.","Co se ti podařilo, jaké dovednosti ses naučil{{|a}} a jaké potíže ovlivnily práci?","Jako vedoucí ohodnoť výkon: vynikající, velmi dobrý, dobrý, potřebuje zlepšení."]},
+      {"title":"Spolupráce a odpovědnost","items":["Jak komunikuješ s kolegy a klienty a jak reaguješ na zpětnou vazbu?","Jak zvládáš samostatnou práci, termíny, stres a pracovní disciplínu?","Jako vedoucí ohodnoť spolupráci i odpovědnost stejnou stupnicí."]},
+      {"title":"Cíle a shrnutí","items":["Navrhni dva až tři cíle na další půlrok a podporu od firmy.","Zapiš dohodnuté kroky a doporučení vedoucího.","Shrň svou spokojenost, případný návrh změny a celkové hodnocení."]},
+      {"title":"Žádost o zvýšení platu","items":["Představ si, že ve firmě pracuješ rok. Připrav si věcné argumenty a požádej o zvýšení platu například o 10 %.","Reaguj zdvořile na souhlas i případné odmítnutí."]}
+    ],
+    "phrases":["Jsem spokojený{{|á}} s…","Chtěl{{|a}} bych zlepšit…","Souhlasím, ale myslím si, že…","Děkuji za zpětnou vazbu.","Navrhoval{{|a}} bych zvýšení platu o…"],
+    "editorLabel":"Hodnoticí formulář a příprava"
+  },
+  "homework":{"title":"Formální žádost o zvýšení platu","prompt":"Napiš zdvořilou formální žádost o zvýšení platu (120–150 slov). Můžeš vycházet z fiktivního hodnocení své práce.","outline":["Oslov vedoucího a vysvětli účel zprávy.","Popiš konkrétní výsledky, nové úkoly nebo odpovědnosti.","Navrhni zvýšení a nabídni možnost osobního rozhovoru.","Zdvořile poděkuj a rozluč se."],"phrases":["Chtěl{{|a}} bych s vámi probrat své pracovní ohodnocení.","Za poslední měsíce jsem…","Navrhoval{{|a}} bych zvýšení platu o…","Děkuji za zvážení mé žádosti."],"wordCount":"120–150","submission":"Až žádost dokončíš, odešli ji učiteli e-mailem."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:work:8:review-draft" });</script>
+</body>
+</html>

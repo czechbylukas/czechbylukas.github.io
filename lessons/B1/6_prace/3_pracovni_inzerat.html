@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 3 – Pracovní inzerát</title>
+  <script>window.B1_LESSON = { topic: "Práce", number: 3, title: "Pracovní inzerát", icon: "fa-bullhorn", notesKey: "b1:work:3:notes", homeworkKey: "b1:work:3:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script>
+  <script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script>
+  <main id="workLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title": "Pracovní inzerát",
+  "vocabFormLabel": "7. pád",
+  "categories": [
+    { "id": "ad", "label": "Inzerát a nabídka" },
+    { "id": "requirements", "label": "Požadavky a uchazeči" }
+  ],
+  "vocab": [
+    ["pracovní inzerát", "podstatné jméno (m)", "job advertisement", "pracovním inzerátem", "Firma seznamuje uchazeče s pracovním inzerátem.", "ad"],
+    ["nabídka", "podstatné jméno (ž)", "offer", "nabídkou", "Je spokojený s pracovní nabídkou.", "ad"],
+    ["pozice", "podstatné jméno (ž)", "position", "pozicí", "S novou pozicí jsou spojeny další úkoly.", "ad"],
+    ["pracovní náplň", "podstatné jméno (ž)", "job duties", "pracovní náplní", "Seznamujeme uchazeče s pracovní náplní.", "ad"],
+    ["místo výkonu práce", "podstatné jméno (s)", "place of work", "místem výkonu práce", "Praha je místem výkonu práce.", "ad"],
+    ["plný úvazek", "podstatné jméno (m)", "full-time employment", "plným úvazkem", "Hledá práci s plným úvazkem.", "ad"],
+    ["částečný úvazek", "podstatné jméno (m)", "part-time employment", "částečným úvazkem", "Je spokojená s částečným úvazkem.", "ad"],
+    ["směnný provoz", "podstatné jméno (m)", "shift work", "směnným provozem", "Počítá se směnným provozem.", "ad"],
+    ["benefit", "podstatné jméno (m)", "employee benefit", "benefitem", "Příspěvek na dopravu je užitečným benefitem.", "ad"],
+    ["odměna", "podstatné jméno (ž)", "remuneration", "odměnou", "Uchazečka je spokojená s nabízenou odměnou.", "ad"],
+    ["nástup", "podstatné jméno (m)", "start of employment", "nástupem", "Před nástupem podepíše smlouvu.", "ad"],
+    ["požadavek", "podstatné jméno (m)", "requirement", "požadavkem", "Znalost češtiny je důležitým požadavkem.", "requirements"],
+    ["praxe", "podstatné jméno (ž)", "practical experience", "praxí", "Firma hledá člověka s praxí.", "requirements"],
+    ["znalost", "podstatné jméno (ž)", "knowledge", "znalostí", "Hledáme uchazečku se znalostí češtiny.", "requirements"],
+    ["spolehlivost", "podstatné jméno (ž)", "reliability", "spolehlivostí", "S její spolehlivostí jsme spokojeni.", "requirements"],
+    ["samostatnost", "podstatné jméno (ž)", "independence", "samostatností", "Kandidát se vyznačuje samostatností.", "requirements"],
+    ["pečlivost", "podstatné jméno (ž)", "attention to detail", "pečlivostí", "Pracuje s velkou pečlivostí.", "requirements"],
+    ["komunikativnost", "podstatné jméno (ž)", "communication skills", "komunikativností", "Uchazečka se vyznačuje komunikativností.", "requirements"],
+    ["uchazeč", "podstatné jméno (m)", "applicant", "uchazečem", "Personalistka mluví s uchazečem.", "requirements"],
+    ["kandidátka", "podstatné jméno (ž)", "candidate", "kandidátkou", "Vedoucí se sešel s kandidátkou.", "requirements"],
+    ["kvalifikace", "podstatné jméno (ž)", "qualification", "kvalifikací", "Hledáme člověka s odpovídající kvalifikací.", "requirements"]
+  ],
+  "modelTitle": "Modelový inzerát: Asistent zákaznického centra",
+  "modelInstructions": "Student čte nahlas. Přečti inzerát, označ slova v 7. pádě a odpověz na otázky. Předložky neoznačuj.",
+  "model": "Hledáme asistenta nebo asistentku do zákaznického centra v Brně. Nabízíme práci s příjemným kolektivem a s pružnou pracovní dobou. Uchazeč bude komunikovat s klienty a pracovat s počítačem. Hledáme člověka se znalostí češtiny a s dobrou organizací práce. Výhodou je zkušenost se zákaznickým servisem. Nabízíme plný úvazek a příspěvek na dopravu. Nástup je v září.",
+  "marked": ["~s příjemným kolektivem", "~s pružnou pracovní dobou", "~s klienty", "~s počítačem", "~se znalostí", "~s dobrou organizací", "Výhodou", "~se zákaznickým servisem"],
+  "markLabel": "slov v 7. pádě",
+  "quiz": [
+    { "question": "Kde je zákaznické centrum?", "options": ["V Brně.", "V Praze.", "V Olomouci.", "V Plzni."], "answer": 0 },
+    { "question": "Jaký úvazek firma nabízí?", "options": ["Plný úvazek.", "Pouze brigádu.", "Pouze práci o víkendu.", "Částečný úvazek."], "answer": 0 },
+    { "question": "Kdy je nástup?", "options": ["V září.", "V lednu.", "V květnu.", "V prosinci."], "answer": 0 }
+  ],
+  "exAInstructions": "Doplň celý výraz v 7. pádě, včetně přídavného jména. U povolání po slovese „být“ je v běžné češtině možný i 1. pád, ale v tomto cvičení použij vždy 7. pád. Základní tvar je v závorce.",
+  "exA": [
+    ["Hledáme člověka s ___ (dlouhá praxe).", "dlouhou praxí"],
+    ["Chceme spolupracovat se ___ (zkušená asistentka).", "zkušenou asistentkou"],
+    ["Firma nabízí práci s ___ (pružná pracovní doba).", "pružnou pracovní dobou"],
+    ["Uchazečka mluví s ___ (personální manažer).", "personálním manažerem"],
+    ["Hledáme člověka se ___ (znalost češtiny).", "znalostí češtiny"],
+    ["Práce s ___ (nový zákazník - pl.) je zajímavá.", "novými zákazníky"],
+    ["Firma nabízí místo s ___ (plný úvazek).", "plným úvazkem"],
+    ["Uchazečka je spokojená s ___ (pracovní nabídka).", "pracovní nabídkou"],
+    ["Seznámili jsme ho s ___ (pracovní náplň).", "pracovní náplní"],
+    ["Výhodou je zkušenost s ___ (zákaznický servis).", "zákaznickým servisem"],
+    ["Před ___ (první nástup) do práce si zkontroluje dokumenty.", "prvním nástupem"],
+    ["Znalost češtiny je ___ (důležitý požadavek).", "důležitým požadavkem"],
+    ["Příspěvek na dopravu je ___ (užitečný benefit).", "užitečným benefitem"],
+    ["Jednáme se ___ (zájemce - pl.) o práci.", "zájemci"],
+    ["Práce s ___ (malé dítě - pl.) vyžaduje trpělivost.", "malými dětmi"],
+    ["Vedoucí se setkal s ___ (vhodná kandidátka).", "vhodnou kandidátkou"],
+    ["Seznamte se s ___ (náš pracovní inzerát).", "naším pracovním inzerátem"],
+    ["Firma hledá člověka s ___ (odpovídající kvalifikace).", "odpovídající kvalifikací"],
+    ["Počítáme se ___ (směnný provoz).", "směnným provozem"],
+    ["Pracovník je spokojený s ___ (nabízená odměna).", "nabízenou odměnou"],
+    ["Místo je spojeno s ___ (velká zodpovědnost).", "velkou zodpovědností"],
+    ["Zaměstnanec pracuje s ___ (moderní počítač - pl.).", "moderními počítači"],
+    ["Práce je spojena s ___ (pravidelné cestování).", "pravidelným cestováním"],
+    ["Jana je ___ (zdravotní sestra).", "zdravotní sestrou"],
+    ["Praha je ___ (místo výkonu práce).", "místem výkonu práce"]
+  ],
+  "exBInstructions": "Postupně proveď všech pět změn a napiš celou větu. Pak ji porovnej s modelem; správné mohou být i jiné věty.",
+  "exB": [
+    { "start": "Hledáme asistenta.", "changes": ["Změň asistenta na asistentku.", "Přidej, že hledáte člověka s praxí.", "Přidej k praxi přídavné jméno „dlouhý“.", "Přidej místo „do kanceláře“.", "Připoj informaci, že je kancelář v Brně."], "hint": "Po „s“ použij 7. pád.", "model": "Hledáme asistentku s dlouhou praxí do kanceláře, která je v Brně." },
+    { "start": "Nabízíme práci.", "changes": ["Přidej, že je práce v obchodě.", "Přidej „s úvazkem“.", "Přidej k úvazku přídavné jméno „plný“.", "Přidej, že nabízíte také školení.", "Přidej ke školení přídavné jméno „úvodní“."], "hint": "Po „s“ použij celý výraz v 7. pádě.", "model": "Nabízíme práci v obchodě s plným úvazkem a úvodní školení." },
+    { "start": "Firma hledá prodavače.", "changes": ["Změň prodavače na prodavačku.", "Přidej místo „do knihkupectví“.", "Přidej požadavek „s praxí“.", "Přidej k praxi přídavné jméno „předchozí“.", "Připoj, že knihkupectví je v Praze."], "hint": "V ženském rodě může mít přídavné jméno v 7. pádě koncovku -í.", "model": "Firma hledá prodavačku s předchozí praxí do knihkupectví v Praze." },
+    { "start": "Pracovník mluví s klienty.", "changes": ["Změň pracovníka na asistentku.", "Přidej ke klientům přídavné jméno „zahraniční“.", "Přidej místo „v kanceláři“.", "Přidej čas „každý den“.", "Připoj důvod „protože jim pomáhá“."], "hint": "Po „se“ použij 7. pád množného čísla.", "model": "Asistentka mluví každý den v kanceláři se zahraničními klienty, protože jim pomáhá." },
+    { "start": "Místo je spojeno s cestováním.", "changes": ["Změň „místo“ na „pozice“.", "Přizpůsob tvar slovesa.", "Přidej k cestování přídavné jméno „pravidelný“.", "Přidej místo „do zahraničí“.", "Připoj důvod „protože firma má zahraniční zákazníky“."], "hint": "Střední rod: s pravidelným cestováním.", "model": "Pozice je spojena s pravidelným cestováním do zahraničí, protože firma má zahraniční zákazníky." },
+    { "start": "Kandidát mluví s vedoucím.", "changes": ["Změň kandidáta na kandidátku.", "Přidej ke slovu vedoucí přídavné jméno „nový“.", "Přidej místo „v kanceláři“.", "Přidej čas „dnes“.", "Připoj důvod „protože má zájem o pozici“."], "hint": "Obě slova po „s“ mají v 7. pádě zakončení -ým.", "model": "Kandidátka dnes mluví v kanceláři s novým vedoucím, protože má zájem o pozici." },
+    { "start": "Znalost češtiny je požadavek.", "changes": ["Změň „požadavek“ na 7. pád.", "Přidej přídavné jméno „důležitý“.", "Upřesni, že jde o požadavek firmy.", "Přidej, že se týká pozice asistentky.", "Připoj důvod „protože asistentka pracuje s klienty“."], "hint": "Po slovese „být“ použij požadovaný 7. pád.", "model": "Znalost češtiny je důležitým požadavkem firmy pro pozici asistentky, protože asistentka pracuje s klienty." },
+    { "start": "Pracujeme s počítačem.", "changes": ["Změň osobu na „asistentka“.", "Použij počítač v množném čísle.", "Přidej přídavné jméno „moderní“.", "Přidej místo „v zákaznickém centru“.", "Připoj důvod „protože vyřizuje objednávky“."], "hint": "V množném čísle použij 7. pád obou slov.", "model": "Asistentka pracuje v zákaznickém centru s moderními počítači, protože vyřizuje objednávky." },
+    { "start": "Hledáme učitele.", "changes": ["Změň učitele na učitelku.", "Přidej místo „do školy“.", "Přidej „se zkušeností“.", "Přidej k zkušenosti přídavné jméno „předchozí“.", "Doplň, že má zkušenost s dětmi."], "hint": "Použij 7. pád po obou předložkách.", "model": "Hledáme učitelku s předchozí zkušeností s dětmi do školy." },
+    { "start": "Firma nabízí práci s úvazkem.", "changes": ["Změň „firma“ na „restaurace“.", "Upřesni, že jde o práci servírky.", "Přidej k úvazku přídavné jméno „částečný“.", "Přidej místo „v centru města“.", "Přidej, že restaurace nabízí také školení."], "hint": "Po „s“ použij tvar „částečným úvazkem“.", "model": "Restaurace nabízí práci servírky s částečným úvazkem v centru města a také školení." }
+  ],
+  "practice": {
+    "title": "Vytvoř pracovní inzerát",
+    "instructions": "Nejprve si odpověz, kde lidé hledají práci a které informace v inzerátu potřebují. Potom samostatně napiš inzerát o 4–6 větách. Přečti ho učiteli nebo nahlas a odpověz na otázky níže.",
+    "sections": [
+      { "title": "Vzor", "items": ["Hledáme prodavačku do obchodu s oblečením. Požadujeme spolehlivost a příjemné vystupování. Nabízíme práci na plný úvazek a příjemný kolektiv. Místo výkonu práce: Praha. Kontakt: e-mailem."] },
+      { "title": "Otázky", "items": ["Koho firma hledá?", "Jaká je pracovní doba a jaký je plat?", "Kde se pracuje?", "Jaké jsou požadavky?", "Jde o plný úvazek, částečný úvazek, nebo brigádu?"] },
+      { "title": "Jazykový tip", "items": ["Po slovesech hledat, nabízet a požadovat použij přímý předmět ve 4. pádě: hledáme učitele, nabízíme práci, požadujeme praxi. V dnešním cvičení A procvičuješ 7. pád."] }
+    ],
+    "phrases": ["Hledáme…", "Požadujeme…", "Nabízíme…", "Místo výkonu práce je…", "Kontaktujte nás e-mailem."],
+    "editorLabel": "Tvůj pracovní inzerát"
+  },
+  "homework": {
+    "title": "Inzerát na moji vysněnou práci",
+    "prompt": "Napiš pracovní inzerát na pozici ze své eseje o vysněné práci. Napiš 100–120 slov; vytvoř inzerát, ne vypravování.",
+    "outline": ["Uveď, koho hledáš a kde bude pracovat.", "Popiš požadavky a hlavní pracovní úkoly.", "Představ nabídku, pracovní dobu nebo úvazek a způsob kontaktu."],
+    "phrases": ["Hledáme…", "Požadujeme praxi a znalost jazyků.", "Nabízíme zajímavou práci a příjemný kolektiv.", "Pracovní doba je…", "Kontaktujte nás e-mailem nebo telefonicky."],
+    "links": [{ "label": "Inspirace: Práce.cz", "url": "https://www.prace.cz/" }, { "label": "Inspirace: JenPráce.cz", "url": "https://www.jenprace.cz/" }],
+    "wordCount": "100–120",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:work:3:review-draft" });</script>
+</body>
+</html>

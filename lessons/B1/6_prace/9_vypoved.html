@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 9 – Výpověď</title>
+  <script>window.B1_LESSON = { topic: "Práce", number: 9, title: "Výpověď", icon: "fa-door-open", notesKey: "b1:work:9:notes", homeworkKey: "b1:work:9:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="workLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title":"Výpověď",
+  "vocabFormLabel":"7. pád",
+  "categories":[{"id":"departure","label":"Odchod ze zaměstnání"},{"id":"communication","label":"Dopis a komunikace"}],
+  "vocab":[
+    ["výpověď","podstatné jméno (ž)","resignation notice","výpovědí","Před výpovědí si zjistí potřebné informace.","departure"],
+    ["pracovní poměr","podstatné jméno (m)","employment relationship","pracovním poměrem","Se svým pracovním poměrem je spokojený.","departure"],
+    ["ukončení","podstatné jméno (s)","termination","ukončením","Před ukončením práce předá úkoly.","departure"],
+    ["výpovědní doba","podstatné jméno (ž)","notice period","výpovědní dobou","Před výpovědní dobou se poradí o postupu.","departure"],
+    ["odchod","podstatné jméno (m)","departure","odchodem","Před odchodem se rozloučí s kolegy.","departure"],
+    ["pracovní nabídka","podstatné jméno (ž)","job offer","pracovní nabídkou","Je spokojený s novou pracovní nabídkou.","departure"],
+    ["změna","podstatné jméno (ž)","change","změnou","Počítá se změnou zaměstnání.","departure"],
+    ["rozhodnutí","podstatné jméno (s)","decision","rozhodnutím","Je spokojená se svým rozhodnutím.","departure"],
+    ["předání práce","podstatné jméno (s)","work handover","předáním práce","Zabývá se předáním práce.","departure"],
+    ["nástupce","podstatné jméno (m)","successor","nástupcem","Sejde se s nástupcem.","departure"],
+    ["rozloučení","podstatné jméno (s)","farewell","rozloučením","Schůzka končí rozloučením.","departure"],
+    ["formální dopis","podstatné jméno (m)","formal letter","formálním dopisem","Své rozhodnutí oznámí formálním dopisem.","communication"],
+    ["oslovení","podstatné jméno (s)","salutation","oslovením","Dopis začíná oslovením.","communication"],
+    ["poděkování","podstatné jméno (s)","thanks","poděkováním","Dopis končí poděkováním.","communication"],
+    ["podpis","podstatné jméno (m)","signature","podpisem","Podpisem dokument potvrdí.","communication"],
+    ["adresát","podstatné jméno (m)","addressee","adresátem","Adresátem dopisu je zaměstnavatel.","communication"],
+    ["odesílatel","podstatné jméno (m)","sender","odesílatelem","Odesílatelem dopisu je zaměstnanec.","communication"],
+    ["datum","podstatné jméno (s)","date","datem","Pod datem je podpis.","communication"],
+    ["důvod","podstatné jméno (m)","reason","důvodem","Důvodem změny je nová příležitost.","communication"],
+    ["příležitost","podstatné jméno (ž)","opportunity","příležitostí","Je spokojená s novou příležitostí.","communication"],
+    ["zkušenost","podstatné jméno (ž)","experience","zkušeností","Odchází s cennou zkušeností.","communication"]
+  ],
+  "modelTitle":"Modelový dialog: Rozhovor o odchodu",
+  "modelInstructions":"Označ slova v 7. pádě. Předložky neoznačuj.",
+  "model":"Zaměstnankyně: Chtěla bych s vámi probrat svůj odchod. Rozhodla jsem se přijmout novou nabídku. Vedoucí: Rozumím. Jste spokojená se svým rozhodnutím? Zaměstnankyně: Ano. Děkuji za příležitost a za spolupráci s celým týmem. Před odchodem ráda pomohu s předáním práce. Vedoucí: Děkuji. Domluvíme se na dalších krocích.",
+  "marked":["~s vámi","~se svým rozhodnutím","~s celým týmem","odchodem","~s předáním ~práce"],
+  "markLabel":"slov v 7. pádě",
+  "quiz":[
+    {"question":"Proč chce zaměstnankyně odejít?","options":["Přijala novou nabídku.","Stěhuje kancelář.","Chce delší přestávku.","Končí jí kurz."],"answer":0},
+    {"question":"S čím chce před odchodem pomoci?","options":["S předáním práce.","S opravou auta.","S organizací dovolené.","S hledáním bytu."],"answer":0},
+    {"question":"Jak reaguje vedoucí?","options":["Domluví další kroky.","Okamžitě odchází.","Žádá o nový životopis.","Nenabízí rozhovor."],"answer":0}
+  ],
+  "exAInstructions":"Doplň celý výraz v 7. pádě včetně přídavných jmen. Po slovese „být“ může být u povolání možný také 1. pád, ale v tomto cvičení použij vždy 7. pád.",
+  "exA":[
+    ["Před ___ (formální výpověď) se poradí.","formální výpovědí"],
+    ["Před ___ (nový pracovní poměr) podepsal smlouvu.","novým pracovním poměrem"],
+    ["Před ___ (plánované ukončení) předá úkoly.","plánovaným ukončením"],
+    ["Seznámí se s ___ (výpovědní doba).","výpovědní dobou"],
+    ["Před ___ (můj odchod) se rozloučím.","mým odchodem"],
+    ["Je spokojená s ___ (nová pracovní nabídka).","novou pracovní nabídkou"],
+    ["Počítá se ___ (velká změna).","velkou změnou"],
+    ["Je spokojený se ___ (své rozhodnutí).","svým rozhodnutím"],
+    ["Zabývá se ___ (předání práce).","předáním práce"],
+    ["Sejdu se s ___ (nový nástupce).","novým nástupcem"],
+    ["Schůzka končí ___ (zdvořilé rozloučení).","zdvořilým rozloučením"],
+    ["Rozhodnutí oznámí ___ (formální dopis).","formálním dopisem"],
+    ["Dopis začíná ___ (vhodné oslovení).","vhodným oslovením"],
+    ["Dopis končí ___ (stručné poděkování).","stručným poděkováním"],
+    ["Pod ___ (vlastnoruční podpis) je jméno.","vlastnoručním podpisem"],
+    ["___ (hlavní adresát) je zaměstnavatel.","Hlavním adresátem"],
+    ["___ (skutečný odesílatel) je zaměstnanec.","Skutečným odesílatelem"],
+    ["Pod ___ (dnešní datum) je podpis.","dnešním datem"],
+    ["___ (hlavní důvod) je nová příležitost.","Hlavním důvodem"],
+    ["Je spokojená s ___ (nová příležitost).","novou příležitostí"],
+    ["Odchází s ___ (cenná zkušenost).","cennou zkušeností"],
+    ["Mluví s ___ (přímý nadřízený).","přímým nadřízeným"],
+    ["Loučí se s ___ (milí kolegové).","milými kolegy"],
+    ["Petr je ___ (zkušený pracovník).","zkušeným pracovníkem"],
+    ["Jana je ___ (odpovědná zaměstnankyně).","odpovědnou zaměstnankyní"]
+  ],
+  "exBInstructions":"Proveď všech pět změn a napiš celou větu. Pak ji porovnej s modelem; správné mohou být i jiné věty.",
+  "exB":[
+    {"start":"Mluvím s kolegou.","changes":["Změň kolegu na vedoucího.","Přidej přídavné jméno „přímý“.","Přidej téma „o odchodu“.","Přidej čas „dnes“.","Přidej místo „v kanceláři“."],"hint":"Po „s“ použij 7. pád.","model":"Dnes mluvím v kanceláři s přímým vedoucím o odchodu."},
+    {"start":"Jsem spokojený s prací.","changes":["Změň podmět na Petru.","Přizpůsob „spokojený“.","Místo práce použij „nabídka“.","Přidej přídavné jméno „nový“.","Připoj důvod „protože odpovídá jejím plánům“."],"hint":"Po „s“ použij 7. pád celého výrazu.","model":"Petra je spokojená s novou nabídkou, protože odpovídá jejím plánům."},
+    {"start":"Loučím se s kolegou.","changes":["Změň podmět na Janu.","Použij kolegu v množném čísle.","Přidej přídavné jméno „milý“.","Přidej místo „v kanceláři“.","Přidej čas „před odchodem“."],"hint":"Použij 7. pád množného čísla.","model":"Jana se před odchodem loučí v kanceláři s milými kolegy."},
+    {"start":"Pomáhám s prací.","changes":["Změň podmět na Petra.","Místo práce použij „předání úkolů“.","Přidej přídavné jméno „důležitý“ k úkolům.","Přidej čas „před odchodem“.","Přidej příjemce pomoci „kolegyni“."],"hint":"Po „s“ použij 7. pád u slova „předání“.","model":"Petr před odchodem pomáhá kolegyni s předáním důležitých úkolů."},
+    {"start":"Dopis končí pozdravem.","changes":["Upřesni dopis jako „formální“.","Místo pozdravu použij „poděkování“.","Přidej přídavné jméno „zdvořilý“.","Přidej, že dopis píše Jana.","Připoj, že děkuje za spolupráci."],"hint":"Po „končí“ použij 7. pád.","model":"Formální dopis, který píše Jana, končí zdvořilým poděkováním za spolupráci."},
+    {"start":"Odcházím se zkušeností.","changes":["Změň podmět na Annu.","Přidej ke zkušenosti přídavné jméno „cenný“.","Přidej místo „z firmy“.","Přidej čas „na konci měsíce“.","Připoj, že děkuje kolegům."],"hint":"Po „s“ použij 7. pád.","model":"Anna na konci měsíce odchází z firmy s cennou zkušeností a děkuje kolegům."},
+    {"start":"Petr je pracovník.","changes":["Změň Petra na Janu.","Místo pracovníka použij „zaměstnankyně“ v 7. pádě.","Přidej přídavné jméno „odpovědný“.","Přidej místo „ve firmě“.","Připoj, že předává práci."],"hint":"V tomto úkolu použij po „je“ 7. pád.","model":"Jana je odpovědnou zaměstnankyní ve firmě a předává práci."},
+    {"start":"Jsem spokojený s rozhodnutím.","changes":["Změň podmět na Petra.","Přidej k rozhodnutí zájmeno „svůj“.","Přidej čas „nyní“.","Upřesni, že jde o rozhodnutí o změně práce.","Připoj důvod „protože má novou nabídku“."],"hint":"Po „s“ použij 7. pád.","model":"Petr je nyní spokojený se svým rozhodnutím o změně práce, protože má novou nabídku."},
+    {"start":"Dopis začíná oslovením.","changes":["Přidej k dopisu přídavné jméno „formální“.","Přidej k oslovení přídavné jméno „zdvořilý“.","Upřesni adresáta jako vedoucího.","Přidej, že dopis píše Jana.","Připoj, že dále následuje poděkování."],"hint":"Po „začíná“ použij 7. pád.","model":"Formální dopis, který Jana píše vedoucímu, začíná zdvořilým oslovením a dále následuje poděkování."},
+    {"start":"Sejdu se s nástupcem.","changes":["Změň podmět na Petru.","Přidej k nástupci přídavné jméno „nový“.","Přidej místo „v kanceláři“.","Přidej čas „zítra“.","Připoj důvod „protože mu předá úkoly“."],"hint":"Po „s“ použij 7. pád.","model":"Petra se zítra v kanceláři sejde s novým nástupcem, protože mu předá úkoly."}
+  ],
+  "practice":{
+    "title":"Zdvořilý rozhovor o odchodu",
+    "instructions":"Procvič si rozhovor s učitelem nebo si napiš obě role. Jde o jazykové cvičení, nikoli o právní radu; skutečný postup a podmínky si ověř podle své situace.",
+    "sections":[
+      {"title":"Úvod a důvody","items":["Co se ti v práci líbí a co bys chtěl{{|a}} změnit?","Jak zdvořile oznámíš své rozhodnutí odejít?","Jak odpovíš na otázku, zda odcházíš kvůli platu, kolegům nebo pracovní náplni?"]},
+      {"title":"Role-play a reflexe","items":["Vedoucí nabídne jinou pozici a zeptá se, kdy plánuješ odejít. Odpověz a navrhni předání práce.","Poděkuj za příležitost a rozluč se.","Co bylo v rozhovoru nejtěžší a jak by mohli reagovat kolegové?"]}
+    ],
+    "phrases":["Rozhodl{{|a}} jsem se ukončit pracovní poměr.","Děkuji za příležitost a spolupráci.","Rád{{|a}} bych se domluvil{{|a}} na předání práce.","Vážení, … S pozdravem, …"],
+    "editorLabel":"Příprava rozhovoru"
+  },
+  "homework":{"title":"Formální dopis o odchodu","prompt":"Napiš cvičný formální dopis o ukončení zaměstnání (120–150 slov) s fiktivními údaji. Jde o jazykové cvičení, ne o právní vzor. Skutečné náležitosti a způsob doručení si před podáním ověř podle aktuálních pravidel a své situace.","outline":["Uveď fiktivního odesílatele, adresáta a datum; zdvořile oslov příjemce.","Jasně vyjádři rozhodnutí ukončit pracovní poměr; případný důvod může být obecný.","Poděkuj, navrhni domluvu na předání práce a dopis podepiš.","Dobrovolně napiš také kratší osobní, ale zdvořilou zprávu vedoucímu."],"phrases":["Vážení,","Tímto dávám výpověď z pracovního poměru.","Děkuji za možnost pracovat ve vaší společnosti.","S pozdravem, …"],"wordCount":"120–150","submission":"Až text dokončíš, odešli ho učiteli e-mailem."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:work:9:review-draft" });</script>
+</body>
+</html>

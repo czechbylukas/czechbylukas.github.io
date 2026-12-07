@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 5 – Pracovní pohovor</title>
+  <script>window.B1_LESSON = { topic: "Práce", number: 5, title: "Pracovní pohovor", icon: "fa-comments", notesKey: "b1:work:5:notes", homeworkKey: "b1:work:5:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="workLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title":"Pracovní pohovor",
+  "vocabFormLabel":"7. pád",
+  "categories":[{"id":"interview","label":"Průběh pohovoru"},{"id":"qualities","label":"Osobnost a dovednosti"}],
+  "vocab":[
+    ["pracovní pohovor","podstatné jméno (m)","job interview","pracovním pohovorem","Před pracovním pohovorem si připravuji odpovědi.","interview"],
+    ["personalista","podstatné jméno (m)","recruiter","personalistou","Na pohovoru mluvíme s personalistou.","interview"],
+    ["pozvání","podstatné jméno (s)","invitation","pozváním","Byla překvapená pozváním na pohovor.","interview"],
+    ["představení","podstatné jméno (s)","introduction","představením","Rozhovor začíná krátkým představením.","interview"],
+    ["otázka","podstatné jméno (ž)","question","otázkou","Zabýváme se otázkou pracovních zkušeností.","interview"],
+    ["odpověď","podstatné jméno (ž)","answer","odpovědí","Personalistka je spokojená s odpovědí.","interview"],
+    ["nástupní termín","podstatné jméno (m)","start date","nástupním termínem","Souhlasí s navrženým nástupním termínem.","interview"],
+    ["platové očekávání","podstatné jméno (s)","salary expectation","platovým očekáváním","Personalistka se seznámila s platovým očekáváním uchazeče.","interview"],
+    ["zaměření","podstatné jméno (s)","specialization","zaměřením","Uchazeč se zabývá svým odborným zaměřením.","interview"],
+    ["motivace","podstatné jméno (ž)","motivation","motivací","S velkou motivací se připravuje na pohovor.","qualities"],
+    ["silná stránka","podstatné jméno (ž)","strength","silnou stránkou","Mou silnou stránkou je plánování.","qualities"],
+    ["slabá stránka","podstatné jméno (ž)","weakness","slabou stránkou","Mou slabou stránkou bývala netrpělivost.","qualities"],
+    ["týmový hráč","podstatné jméno (m)","team player","týmovým hráčem","Je týmovým hráčem a spolupracuje s ostatními.","qualities"],
+    ["samostatný pracovník","podstatné jméno (m)","independent worker","samostatným pracovníkem","Je samostatným pracovníkem.","qualities"],
+    ["profesní úspěch","podstatné jméno (m)","professional achievement","profesním úspěchem","Je spokojená se svým profesním úspěchem.","qualities"],
+    ["priorita","podstatné jméno (ž)","priority","prioritou","Jeho prioritou je dokončit úkol včas.","qualities"],
+    ["termín","podstatné jméno (m)","deadline","termínem","Před termínem zkontroluje výsledky.","qualities"],
+    ["krizová situace","podstatné jméno (ž)","crisis situation","krizovou situací","Umí se vyrovnat s krizovou situací.","qualities"],
+    ["pracovní nasazení","podstatné jméno (s)","work commitment","pracovním nasazením","Vedoucí je spokojený s jejím pracovním nasazením.","qualities"],
+    ["kariérní cíl","podstatné jméno (m)","career goal","kariérním cílem","Jeho kariérním cílem je vést tým.","qualities"],
+    ["pověst firmy","podstatné jméno (ž)","company reputation","pověstí firmy","Firma se může pochlubit dobrou pověstí.","qualities"]
+  ],
+  "modelTitle":"Modelový dialog: Pracovní pohovor",
+  "modelInstructions":"Student čte nahlas. Označ slova v 7. pádě a odpověz na otázky. Předložky neoznačuj.",
+  "model":"Personalistka: Dobrý den, můžete se krátce představit? Uchazečka: Dobrý den, jmenuji se Petra a děkuji za pozvání. Mám zkušenost s administrativní prací a s komunikací se zákazníky. Personalistka: Jaká je vaše silná stránka? Petra: Mojí silnou stránkou je pečlivost. Ráda pracuji s ostatními kolegy, ale zvládám také samostatné úkoly. Personalistka: Kdy můžete nastoupit? Petra: Od prvního září.",
+  "marked":["~s administrativní prací","~s komunikací","~se zákazníky","Mojí silnou stránkou","~s ostatními kolegy"],
+  "markLabel":"slov v 7. pádě",
+  "quiz":[
+    {"question":"Jak se uchazečka jmenuje?","options":["Petra.","Anna.","Jana.","Klára."],"answer":0},
+    {"question":"Co je její silnou stránkou?","options":["Pečlivost.","Řízení auta.","Účetnictví.","Cestování."],"answer":0},
+    {"question":"Kdy může nastoupit?","options":["Od prvního září.","Od prvního ledna.","Od prvního června.","Ihned zítra."],"answer":0}
+  ],
+  "exAInstructions":"Doplň celý výraz v 7. pádě, včetně přídavného jména. U povolání po slovese „být“ je v běžné češtině možný i 1. pád, ale v tomto cvičení použij vždy 7. pád. Základní tvar je v závorce.",
+  "exA":[
+    ["Před ___ (pracovní pohovor) si přečtu inzerát.","pracovním pohovorem"],
+    ["Mluvím s ___ (zkušená personalistka).","zkušenou personalistkou"],
+    ["Rozhovor začíná ___ (krátké představení).","krátkým představením"],
+    ["Zabýváme se ___ (důležitá otázka).","důležitou otázkou"],
+    ["Je spokojená s ___ (jeho odpověď).","jeho odpovědí"],
+    ["Souhlasím s ___ (navržený nástupní termín).","navrženým nástupním termínem"],
+    ["Pracuji s ___ (zahraniční zákazník - pl.).","zahraničními zákazníky"],
+    ["Mou ___ (silná stránka) je pečlivost.","silnou stránkou"],
+    ["Mou ___ (slabá stránka) bývala netrpělivost.","slabou stránkou"],
+    ["Petr je ___ (týmový hráč).","týmovým hráčem"],
+    ["Jana je ___ (zkušená pracovnice).","zkušenou pracovnicí"],
+    ["Vedoucí je spokojený s ___ (moje pracovní nasazení).","mým pracovním nasazením"],
+    ["Před ___ (důležitý termín) práci zkontroluji.","důležitým termínem"],
+    ["Umím se vyrovnat s ___ (náročná situace).","náročnou situací"],
+    ["S ___ (nový kolega - pl.) plánuji projekt.","novými kolegy"],
+    ["Mým ___ (kariérní cíl) je vést tým.","kariérním cílem"],
+    ["Seznámil se s ___ (moje platové očekávání).","mým platovým očekáváním"],
+    ["Mám zkušenost s ___ (administrativní práce).","administrativní prací"],
+    ["Zabývám se ___ (odborné zaměření).","odborným zaměřením"],
+    ["Pracuji s ___ (moderní počítač).","moderním počítačem"],
+    ["Je spokojená se ___ (svůj profesní úspěch).","svým profesním úspěchem"],
+    ["Uchazeč se může pochlubit ___ (úspěšný projekt).","úspěšným projektem"],
+    ["Chci se sejít s ___ (budoucí vedoucí).","budoucím vedoucím"],
+    ["S ___ (dobrá organizace) je práce jednodušší.","dobrou organizací"],
+    ["Pracuji se ___ (zkušený tým).","zkušeným týmem"]
+  ],
+  "exBInstructions":"Postupně proveď všech pět změn a napiš celou větu. Pak ji porovnej s modelem; správné mohou být i jiné věty.",
+  "exB":[
+    {"start":"Mluvím s kolegou.","changes":["Změň kolegu na personalistku.","Přidej přídavné jméno „zkušený“.","Přidej čas „dnes“.","Přidej místo „ve firmě“.","Připoj důvod „protože mám pohovor“."],"hint":"Po „s“ použij 7. pád obou slov.","model":"Dnes mluvím ve firmě se zkušenou personalistkou, protože mám pohovor."},
+    {"start":"Petr pracuje s klientem.","changes":["Změň Petra na Janu.","Použij klienta v množném čísle.","Přidej přídavné jméno „zahraniční“.","Přidej místo „v kanceláři“.","Přidej čas „každý den“."],"hint":"Po „se“ použij 7. pád množného čísla.","model":"Jana pracuje každý den v kanceláři se zahraničními klienty."},
+    {"start":"Petr je pracovník.","changes":["Změň Petra na Annu.","Místo pracovníka použij „asistentka“ v 7. pádě.","Přidej přídavné jméno „zkušený“.","Přidej místo „v kanceláři“.","Připoj důvod „protože tam pracuje dlouho“."],"hint":"V tomto úkolu použij po „je“ 7. pád.","model":"Anna je zkušenou asistentkou v kanceláři, protože tam pracuje dlouho."},
+    {"start":"Jsem spokojený s kurzem.","changes":["Změň první osobu na Janu.","Přizpůsob „spokojený“.","Místo kurzu použij „odpověď“.","Přidej přídavné jméno „jasný“.","Připoj důvod „protože obsahuje příklad“."],"hint":"Ženský rod po předložce změň do 7. pádu.","model":"Jana je spokojená s jasnou odpovědí, protože obsahuje příklad."},
+    {"start":"Mluvím s vedoucím.","changes":["Změň první osobu na množné číslo.","Přidej k vedoucímu přídavné jméno „nový“.","Přidej čas „ráno“.","Přidej místo „v kanceláři“.","Připoj důvod „protože plánujeme práci“."],"hint":"Přídavné jméno se shoduje s podstatným v 7. pádě.","model":"Ráno mluvíme v kanceláři s novým vedoucím, protože plánujeme práci."},
+    {"start":"Mám zkušenost s prací.","changes":["Změň podmět na Petru.","Přidej k práci přídavné jméno „administrativní“.","Přidej místo „v kanceláři“.","Přidej čas „z předchozího zaměstnání“.","Připoj, že tam pracovala dva roky."],"hint":"Po předložce „s“ je 7. pád.","model":"Petra má zkušenost s administrativní prací v kanceláři z předchozího zaměstnání, kde pracovala dva roky."},
+    {"start":"Cílem je práce.","changes":["Přidej zájmeno „můj“ ke slovu cíl.","Přidej k cíli přídavné jméno „kariérní“.","Místo práce použij „vést tým“.","Přidej čas „v budoucnu“.","Připoj důvod „protože rád spolupracuji“ v odpovídajícím rodě."],"hint":"Počáteční výraz je v 7. pádě.","model":"Mým kariérním cílem je v budoucnu vést tým, protože {{rád|ráda}} spolupracuji."},
+    {"start":"Zabývám se otázkou.","changes":["Změň první osobu na „personalistka“.","Přidej k otázce přídavné jméno „důležitý“.","Upřesni, že jde o otázku nástupu.","Přidej čas „dnes“.","Přidej místo „na pohovoru“."],"hint":"Sloveso „zabývat se“ vyžaduje 7. pád.","model":"Personalistka se dnes na pohovoru zabývá důležitou otázkou nástupu."},
+    {"start":"Jana je spokojená s prací.","changes":["Změň Janu na Petra.","Přizpůsob „spokojená“.","Místo práce použij „výsledek“.","Přidej přídavné jméno „dobrý“.","Připoj důvod „protože se připravil“."],"hint":"Po „s“ změň celý výraz do 7. pádu.","model":"Petr je spokojený s dobrým výsledkem, protože se připravil."},
+    {"start":"Spolupracuji s lidmi.","changes":["Změň podmět na „my“.","Místo lidí použij „kolega“ v množném čísle.","Přidej přídavné jméno „zkušený“.","Přidej místo „na projektu“.","Přidej čas „nyní“."],"hint":"Po předložce použij 7. pád množného čísla.","model":"Nyní spolupracujeme na projektu se zkušenými kolegy."}
+  ],
+  "practice":{
+    "title":"Nácvik pracovního pohovoru",
+    "instructions":"Vyber si pozici. Odpověz na otázky nahlas učiteli, nebo si je procvič samostatně a napiš odpovědi. Můžeš použít fiktivní zkušenosti.",
+    "sections":[
+      {"title":"O vás","items":["Můžete se krátce představit?","Jaké jsou vaše silné a slabé stránky?","Co vás motivuje?","Jak zvládáte stres?","Co děláte ve volném čase?"]},
+      {"title":"Vzdělání a zkušenosti","items":["Kde jste studoval{{|a}} a jaký obor?","Jaké máte zkušenosti?","Co jste se naučil{{|a}} v poslední práci?","Proč jste {{odešel|odešla}}?","Jaké jsou vaše úspěchy, kurzy a certifikáty?"]},
+      {"title":"Pozice a dovednosti","items":["Proč jste si vybral{{|a}} tuto profesi?","Co vás na ní baví?","Jaké máte zkušenosti s klienty, dětmi nebo zvířaty?","Jak řešíte náročnou situaci?","Jak pracujete v týmu a jak samostatně?","Jak organizujete práci a co pro vás znamená zodpovědnost?"]},
+      {"title":"Cíle a závěr","items":["Proč vás zajímá naše firma?","Co očekáváte od pozice?","Kde se vidíte za pět let?","Jaké prostředí a plat vám vyhovují?","Kdy můžete nastoupit?","Na co byste se chtěl{{|a}} zeptat?"]}
+    ],
+    "phrases":["Děkuji za pozvání na pohovor.","Mám zkušenosti s…","Moje silná stránka je…","O pozici mám zájem, protože…","Mohl{{|a}} bych nastoupit od…"],
+    "editorLabel":"Příprava odpovědí"
+  },
+  "homework":{"title":"Imaginární pracovní pohovor","prompt":"Věnuj přibližně 20 minut napsání rozhovoru mezi personalistou a uchazečem nebo uchazečkou. Vyber si profesi a použij otázky a zdvořilé odpovědi procvičené v lekci.","outline":["Pozdrav a krátké představení.","Zkušenosti, dovednosti a důvod zájmu o pozici.","Očekávání, termín nástupu a otázka uchazeče.","Zdvořilé poděkování a závěr."],"phrases":["Dobrý den, děkuji za pozvání.","Mám zkušenosti s prací s…","Mohu se zeptat na pracovní dobu?","Děkuji za váš čas."],"wordCount":"přibližně 20 minut","submission":"Až text dokončíš, odešli ho učiteli e-mailem."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:work:5:review-draft" });</script>
+</body>
+</html>

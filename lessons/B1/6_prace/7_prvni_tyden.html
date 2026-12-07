@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 7 – První týden v práci</title>
+  <script>window.B1_LESSON = { topic: "Práce", number: 7, title: "První týden v práci", icon: "fa-calendar-week", notesKey: "b1:work:7:notes", homeworkKey: "b1:work:7:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="workLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  "title":"První týden v práci",
+  "vocabFormLabel":"7. pád",
+  "categories":[{"id":"firstday","label":"Nové prostředí"},{"id":"situations","label":"Úkoly a problémy"}],
+  "vocab":[
+    ["první dojem","podstatné jméno (m)","first impression","prvním dojmem","Je spokojený s prvním dojmem z týmu.","firstday"],
+    ["přivítání","podstatné jméno (s)","welcome","přivítáním","Kolegyně mě překvapily milým přivítáním.","firstday"],
+    ["seznámení","podstatné jméno (s)","getting acquainted","seznámením","Den začal seznámením s týmem.","firstday"],
+    ["pracovní prostředí","podstatné jméno (s)","work environment","pracovním prostředím","Je spokojená s pracovním prostředím.","firstday"],
+    ["kolektiv","podstatné jméno (m)","team of colleagues","kolektivem","Ráda pracuje s přátelským kolektivem.","firstday"],
+    ["porada","podstatné jméno (ž)","meeting","poradou","Před poradou si připravím otázky.","firstday"],
+    ["přestávka","podstatné jméno (ž)","break","přestávkou","Před přestávkou dokončí úkol.","firstday"],
+    ["nervozita","podstatné jméno (ž)","nervousness","nervozitou","Před prvním dnem bojoval s nervozitou.","firstday"],
+    ["nadšení","podstatné jméno (s)","enthusiasm","nadšením","Mluví o nové práci s nadšením.","firstday"],
+    ["překvapení","podstatné jméno (s)","surprise","překvapením","Milým překvapením bylo přivítání kolegů.","firstday"],
+    ["pokyn","podstatné jméno (m)","instruction","pokynem","Řídím se pokynem vedoucího.","situations"],
+    ["vysvětlení","podstatné jméno (s)","explanation","vysvětlením","Kolegyně mi pomohla s vysvětlením systému.","situations"],
+    ["pracovní systém","podstatné jméno (m)","work system","pracovním systémem","Učím se pracovat s pracovním systémem.","situations"],
+    ["heslo","podstatné jméno (s)","password","heslem","Účet je chráněný heslem.","situations"],
+    ["přístup","podstatné jméno (m)","access","přístupem","Mám problém s přístupem do systému.","situations"],
+    ["technická podpora","podstatné jméno (ž)","technical support","technickou podporou","Problém řeším s technickou podporou.","situations"],
+    ["chyba","podstatné jméno (ž)","mistake","chybou","Učím se pracovat s chybou.","situations"],
+    ["řešení","podstatné jméno (s)","solution","řešením","Jsem spokojená s řešením problému.","situations"],
+    ["způsob práce","podstatné jméno (m)","way of working","způsobem práce","Seznámili mě se způsobem práce.","situations"],
+    ["pomoc","podstatné jméno (ž)","help","pomocí","S pomocí kolegy úkol zvládnu.","situations"],
+    ["pracovní úkol","podstatné jméno (m)","work task","pracovním úkolem","Zabývám se prvním pracovním úkolem.","situations"]
+  ],
+  "modelTitle":"Modelový text: Můj první den",
+  "modelInstructions":"Označ slova v 7. pádě. Předložky neoznačuj.",
+  "model":"První den jsem přišla trochu nervózní, ale kolegové mě překvapili milým přivítáním. Vedoucí mě seznámila s přátelským týmem a s pracovním prostředím. Potom jsem měla problém s novým systémem, protože jsem neznala heslo. S pomocí kolegyně jsem se přihlásila. Domů jsem odcházela s dobrým pocitem.",
+  "marked":["milým přivítáním","~s přátelským týmem","~s pracovním prostředím","~s novým systémem","~S pomocí","~s dobrým pocitem"],
+  "markLabel":"slov v 7. pádě",
+  "quiz":[
+    {"question":"Jak se autorka cítila ráno?","options":["Byla nervózní.","Byla rozzlobená.","Byla nemocná.","Byla unavená po dovolené."],"answer":0},
+    {"question":"S čím měla problém?","options":["S přihlášením do systému.","S cestou domů.","S hledáním oběda.","S telefonním číslem."],"answer":0},
+    {"question":"Kdo jí pomohl?","options":["Kolegyně.","Zákazník.","Lékař.","Kamarád z jiné firmy."],"answer":0}
+  ],
+  "exAInstructions":"Doplň celý výraz v 7. pádě včetně přídavných jmen. Po slovese „být“ může být u povolání možný také 1. pád, ale v tomto cvičení použij vždy 7. pád.",
+  "exA":[
+    ["Jsem spokojený s ___ (první dojem).","prvním dojmem"],
+    ["Překvapili mě ___ (milé přivítání).","milým přivítáním"],
+    ["Den začal ___ (krátké seznámení).","krátkým seznámením"],
+    ["Jsem spokojená s ___ (nové pracovní prostředí).","novým pracovním prostředím"],
+    ["Pracuji s ___ (přátelský kolektiv).","přátelským kolektivem"],
+    ["Před ___ (ranní porada) si připravím otázky.","ranní poradou"],
+    ["Před ___ (krátká přestávka) dokončí úkol.","krátkou přestávkou"],
+    ["Bojoval s ___ (velká nervozita).","velkou nervozitou"],
+    ["Mluví o práci s ___ (upřímné nadšení).","upřímným nadšením"],
+    ["___ (milé překvapení) bylo přivítání kolegů.","Milým překvapením"],
+    ["Řídím se ___ (jasný pokyn) vedoucího.","jasným pokynem"],
+    ["Pomohla mi s ___ (podrobné vysvětlení).","podrobným vysvětlením"],
+    ["Pracuji s ___ (nový systém).","novým systémem"],
+    ["Účet je chráněný ___ (bezpečné heslo).","bezpečným heslem"],
+    ["Mám problém s ___ (nový přístup) do systému.","novým přístupem"],
+    ["Mluvím s ___ (technická podpora).","technickou podporou"],
+    ["Učím se pracovat s ___ (vlastní chyba).","vlastní chybou"],
+    ["Jsem spokojená s ___ (rychlé řešení).","rychlým řešením"],
+    ["Seznámili mě se ___ (způsob práce).","způsobem práce"],
+    ["S ___ (její pomoc) úkol zvládnu.","její pomocí"],
+    ["Zabývám se ___ (první pracovní úkol).","prvním pracovním úkolem"],
+    ["Mluvím s ___ (ochotná kolegyně).","ochotnou kolegyní"],
+    ["Spolupracuji s ___ (noví kolegové).","novými kolegy"],
+    ["Petr je ___ (nový technik).","novým technikem"],
+    ["Jana je ___ (zkušená asistentka).","zkušenou asistentkou"]
+  ],
+  "exBInstructions":"Proveď všech pět změn a napiš celou větu. Pak ji porovnej s modelem; správné mohou být i jiné věty.",
+  "exB":[
+    {"start":"Mluvím s kolegou.","changes":["Změň kolegu na kolegyni.","Přidej přídavné jméno „nový“.","Přidej čas „ráno“.","Přidej místo „v kanceláři“.","Připoj důvod „protože potřebuji pomoc“."],"hint":"Po „s“ použij 7. pád.","model":"Ráno mluvím v kanceláři s novou kolegyní, protože potřebuji pomoc."},
+    {"start":"Mám problém s počítačem.","changes":["Změň podmět na Petru.","Místo počítače použij „systém“.","Přidej přídavné jméno „nový“.","Přidej čas „dnes“.","Připoj důvod „protože nezná heslo“."],"hint":"Po „s“ použij 7. pád.","model":"Petra má dnes problém s novým systémem, protože nezná heslo."},
+    {"start":"Petr pracuje s týmem.","changes":["Změň Petra na Janu.","Přidej k týmu přídavné jméno „přátelský“.","Přidej místo „ve firmě“.","Přidej čas „první týden“.","Připoj, že se učí nové věci."],"hint":"Přídavné jméno po předložce změň do 7. pádu.","model":"Jana první týden pracuje ve firmě s přátelským týmem a učí se nové věci."},
+    {"start":"Jsem spokojený s prací.","changes":["Změň podmět na Annu.","Přizpůsob „spokojený“.","Místo práce použij „přivítání“.","Přidej přídavné jméno „milý“.","Připoj důvod „protože kolegové pomáhají“."],"hint":"Po „s“ použij 7. pád celého výrazu.","model":"Anna je spokojená s milým přivítáním, protože kolegové pomáhají."},
+    {"start":"Pracuji s kolegou.","changes":["Změň podmět na „my“.","Použij kolegu v množném čísle.","Přidej přídavné jméno „zkušený“.","Přidej místo „na projektu“.","Přidej čas „tento týden“."],"hint":"Použij 7. pád množného čísla.","model":"Tento týden pracujeme na projektu se zkušenými kolegy."},
+    {"start":"Jana je pracovnice.","changes":["Změň Janu na Petra.","Místo pracovnice použij „technik“ v 7. pádě.","Přidej přídavné jméno „nový“.","Přidej místo „v dílně“.","Připoj důvod „protože tam nastoupil“."],"hint":"V tomto úkolu použij po „je“ 7. pád.","model":"Petr je novým technikem v dílně, protože tam nastoupil."},
+    {"start":"Řídím se pokynem.","changes":["Změň podmět na Janu.","Přidej k pokynu přídavné jméno „jasný“.","Upřesni, že jde o pokyn vedoucího.","Přidej čas „dnes“.","Přidej místo „v práci“."],"hint":"Sloveso „řídit se“ vyžaduje 7. pád.","model":"Jana se dnes v práci řídí jasným pokynem vedoucího."},
+    {"start":"Pomáhám s problémem.","changes":["Změň podmět na kolegu.","Přidej k problému přídavné jméno „technický“.","Přidej, komu pomáhá: „nové zaměstnankyni“.","Přidej čas „ráno“.","Připoj důvod „protože se nemůže přihlásit“."],"hint":"Po předložce použij 7. pád.","model":"Kolega ráno pomáhá nové zaměstnankyni s technickým problémem, protože se nemůže přihlásit."},
+    {"start":"Den začal poradou.","changes":["Upřesni den jako „první pracovní den“.","Přidej k poradě přídavné jméno „krátký“.","Přidej místo „v kanceláři“.","Přidej čas „ráno“.","Připoj, že potom začala práce."],"hint":"Po „začal“ použij 7. pád.","model":"První pracovní den začal ráno v kanceláři krátkou poradou a potom začala práce."},
+    {"start":"Odcházím s pocitem.","changes":["Změň podmět na Petru.","Přidej k pocitu přídavné jméno „dobrý“.","Přidej místo „z práce“.","Přidej čas „večer“.","Připoj důvod „protože poznala kolegy“."],"hint":"Po „s“ použij 7. pád.","model":"Petra večer odchází z práce s dobrým pocitem, protože poznala kolegy."}
+  ],
+  "practice":{
+    "title":"První týden: nápady, situace a reflexe",
+    "instructions":"Promysli si odpovědi. Situace můžeš zahrát s učitelem, nebo si sám či sama napiš obě role.",
+    "sections":[
+      {"title":"Brainstorming","items":["Jak se připravíš a co si vezmeš s sebou?","Kdo tě přivítá a jaké informace potřebuješ?","Jak se představíš kolegům a jak se budeš cítit?","Co udělá dobrý dojem a co bys první den nedělal{{|a}}?"]},
+      {"title":"Simulace","items":["Podepiš dokumenty a zeptej se, čemu nerozumíš.","Představ se kolegům a převezmi pracovní pomůcky.","Požádej o první instrukce k práci.","Nerozumíš systému nebo jsi ztratil{{|a}} kartu: vysvětli problém a požádej o pomoc."]},
+      {"title":"Reflexe","items":["Co bylo nejlehčí a nejtěžší?","Jak bys chtěl{{|a}}, aby tě kolegové přivítali?","Co bys poradil{{|a}} novému zaměstnanci a co by tě potěšilo?"]}
+    ],
+    "phrases":["Mohl{{|a}} byste mi to prosím vysvětlit?","Ještě jednou, prosím.","Rád{{|a}} vás poznávám.","Jsem tu první den a nevím, jak to funguje."],
+    "editorLabel":"Moje odpovědi a poznámky"
+  },
+  "homework":{"title":"Dopis kamarádovi: první den","prompt":"Napiš kamarádovi nebo kamarádce dopis o svém skutečném nebo vymyšleném prvním dni v nové práci. Použij minulý čas a napiš přibližně 150–180 slov.","outline":["Jak ses cítil{{|a}} a kdo tě přivítal?","S kým ses seznámil{{|a}} a co ses naučil{{|a}}?","Jaké bylo prostředí, problémy a překvapení?","Jak jsi spokojený{{|á}} a co tě čeká dál?"],"phrases":["Ahoj, dnes jsem…","Seznámil{{|a}} jsem se s…","Pomohl{{|a}} mi…","Nakonec jsem měl{{|a}} dobrý pocit."],"wordCount":"150–180","submission":"Až dopis dokončíš, odešli ho učiteli e-mailem."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:work:7:review-draft" });</script>
+</body>
+</html>
