@@ -934,8 +934,11 @@ window.B1Gender = (() => {
       const model = B1Gender.t(DATA.model);
       $("#modelText").classList.add("whitespace-pre-line");
       $("#modelText").textContent = model.replace(/\*\*/g, "");
-      const phrases = (model.match(/\*\*(.*?)\*\*/g) || []).map(piece =>
-        piece.slice(2, -2).split(/\s+/).map(word => /^(se|si)$/i.test(word) ? `~${word}` : word).join(" "));
+      const phrases = (model.match(/\*\*(.*?)\*\*/g) || []).map(piece => {
+        const words = piece.slice(2, -2).split(/\s+/);
+        // A lone se/si is itself the target; only se/si next to a verb is context
+        return words.length === 1 ? words[0] : words.map(word => /^(se|si)$/i.test(word) ? `~${word}` : word).join(" ");
+      });
       B1Marking.setup("modelText", "markCount", phrases, "slov v minulém čase");
     };
     const renderQuiz = () => {
