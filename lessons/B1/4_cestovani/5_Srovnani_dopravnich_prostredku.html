@@ -4,8 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lesson 5 – Esej: Srovnání dopravních prostředků</title>
+  <meta name="description" content="Lesson 5 – Esej: Srovnání dopravních prostředků: interaktivní lekce češtiny B1 se slovní zásobou, textem a cvičeními.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/4_cestovani/5_Srovnani_dopravnich_prostredku.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Czech B1 Mastery: Lesson 5 – Esej: Srovnání dopravních prostředků | HáCZech">
+  <meta property="og:description" content="Lesson 5 – Esej: Srovnání dopravních prostředků: interaktivní lekce češtiny B1 se slovní zásobou, textem a cvičeními.">
+  <meta property="og:url" content="https://www.hackczech.com/lessons/B1/4_cestovani/5_Srovnani_dopravnich_prostredku.html">
+  <meta property="og:image" content="https://www.hackczech.com/images/hackczech-logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Czech B1 Mastery: Lesson 5 – Esej: Srovnání dopravních prostředků",
+  "description": "Lesson 5 – Esej: Srovnání dopravních prostředků: interaktivní lekce češtiny B1 se slovní zásobou, textem a cvičeními.",
+  "url": "https://www.hackczech.com/lessons/B1/4_cestovani/5_Srovnani_dopravnich_prostredku.html",
+  "inLanguage": "cs",
+  "learningResourceType": "Lesson",
+  "educationalLevel": "B1",
+  "provider": {
+    "@type": "Organization",
+    "name": "HáCZech",
+    "url": "https://www.hackczech.com/"
+  }
+}
+  </script>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 5, "title": "Srovnání dopravních prostředků", "icon": "fa-bus-simple", "notesKey": "cz_b1_l5_notes", "tabs": {"editor": "Editor eseje"}};</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script>
   <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
@@ -698,6 +726,7 @@ const VOCAB_DATA = [
         feedback.innerText = "✗ Špatně, zkuste to znovu.";
         feedback.classList.add('text-rose-400');
       }
+      B1Quiz.buttons(q.opts.map((_, i) => document.getElementById(`quiz_${qIdx}_${i}`)), selectedBtn, document.getElementById(`quiz_${qIdx}_${q.ans}`));
     }
 
     /* EXERCISE A DRILLS RENDER */
