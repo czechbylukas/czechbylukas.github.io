@@ -297,7 +297,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
 // 3. COOKIE BANNER LOGIC
 document.addEventListener("DOMContentLoaded", function() {
-    if (localStorage.getItem("cookieConsent")) return;
+    const savedConsent = localStorage.getItem("cookieConsent");
+    if (savedConsent && (!window.b1ManualAd || savedConsent === "granted" || savedConsent === "denied")) return;
 
     const banner = document.createElement('div');
     banner.id = "cookie-banner";

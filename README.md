@@ -41,6 +41,8 @@ correct answer; the text labels make the result clear without relying on color.
 Each lesson has one small ad below its content. It is requested only after
 cookie consent and login, and requests non-personalized ads. It uses the
 site's existing AdSense slot; account-level Auto ads settings are separate.
+On B1 lessons, unrecognized older cookie-consent values prompt for a fresh
+choice rather than being treated as consent to ads.
 
 Homework email buttons open the student's email application with the teacher's
 address. They do not send automatically or store submissions on the server.
