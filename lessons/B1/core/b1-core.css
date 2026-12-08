@@ -26,6 +26,9 @@ main section, main .glass-card { min-width: 0; max-width: 100%; }
 .drill-input { width: clamp(8ch, calc(var(--answer-length) * 1ch + 2.5rem), 32ch); max-width: 100%; }
 .answer-correct { border-color: #10b981 !important; }
 .answer-incorrect { border-color: #ef4444 !important; }
+.b1-quiz-correct { border: 1px solid #34d399 !important; border-radius: .5rem; background: #064e3b !important; color: #d1fae5 !important; }
+.b1-quiz-incorrect { border: 1px solid #fb7185 !important; border-radius: .5rem; background: #7f1d1d !important; color: #ffe4e6 !important; }
+.b1-quiz-result { display: inline-block; font-weight: 700; font-size: .875rem; margin-inline-start: .4rem; }
 .exercise-actions { bottom: .5rem; }
 
 /* Family template marking tokens */

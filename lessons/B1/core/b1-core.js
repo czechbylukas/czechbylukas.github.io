@@ -34,6 +34,38 @@ window.B1Gender = (() => {
   return { get: () => current, isMale: () => current === "M", set, t: resolve, paint, onChange: fn => listeners.push(fn) };
 })();
 
+window.B1Quiz = (() => {
+  const clear = options => options.forEach(option => {
+    const element = option.matches("input") ? option.closest("label") : option;
+    element.classList.remove("b1-quiz-correct", "b1-quiz-incorrect");
+    element.querySelectorAll(".b1-quiz-result").forEach(result => result.remove());
+  });
+  const mark = (element, correct) => {
+    element.classList.add(correct ? "b1-quiz-correct" : "b1-quiz-incorrect");
+    const result = document.createElement("span");
+    result.className = "b1-quiz-result";
+    result.textContent = correct ? " ✓ Správná odpověď" : " ✗ Tvoje odpověď je chybná";
+    element.appendChild(result);
+  };
+  const radios = (inputs, isCorrect) => {
+    const options = [...inputs];
+    clear(options);
+    const selected = options.find(input => input.checked);
+    if (!selected) return;
+    options.forEach(input => {
+      if (isCorrect(input)) mark(input.closest("label"), true);
+      else if (input === selected) mark(input.closest("label"), false);
+    });
+  };
+  const buttons = (options, selected, correct) => {
+    options = [...options];
+    clear(options);
+    if (selected !== correct) mark(selected, false);
+    mark(correct, true);
+  };
+  return { clear, radios, buttons };
+})();
+
 (() => {
   const cfg = window.B1_LESSON || {};
   const scriptUrl = document.currentScript.src;
@@ -54,6 +86,7 @@ window.B1Gender = (() => {
   };
   addLink("stylesheet", "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
   addLink("stylesheet", "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+  addLink("stylesheet", `${coreBase}b1-site.css`);
   addLink("stylesheet", `${coreBase}b1-core.css`);
   // Hide the page until Tailwind has styled it (with a fallback so a failed CDN never leaves it blank)
   const reveal = () => document.documentElement.style.removeProperty("visibility");
@@ -98,6 +131,7 @@ window.B1Gender = (() => {
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="b1-top">
       <div class="flex items-center gap-3">
+        ${B1Site.logo}
         <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 text-xl text-white"><i class="fa-solid ${esc(cfg.icon || "fa-users")}"></i></div>
         <div>
           <p class="text-lg font-bold leading-tight text-white">Czech B1 Mastery${cfg.topic ? ` · ${esc(cfg.topic)}` : ""}</p>
@@ -194,11 +228,7 @@ window.B1Gender = (() => {
   };
 
   const setupFooter = () => {
-    document.body.insertAdjacentHTML("beforeend", `
-<div id="b1Footer"><div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 pb-28 text-sm sm:px-6 lg:px-8 lg:pb-8">
-  <span>Czech B1 Mastery${cfg.topic ? ` · ${esc(cfg.topic)}` : ""}</span>
-  <a class="text-sky-400 hover:text-sky-300" href="${indexUrl}">← Přehled lekcí</a>
-</div></div>`);
+    document.body.insertAdjacentHTML("beforeend", B1Site.footer());
   };
 
   const speakText = (text, statusId) => {
@@ -554,12 +584,14 @@ window.B1Gender = (() => {
           <p class="mt-2 rounded-lg bg-slate-950 p-3 leading-6 text-slate-100"><b>Příklad:</b> ${genderText(item[4])}</p>
         </article>`).join("") : `<p class="col-span-full py-8 text-center text-slate-400">Žádná slovíčka neodpovídají hledání.</p>`;
     };
+    let quizChecked = false;
     const renderQuiz = (preserve = false) => {
       const selectedOptions = preserve ? new Map([...app.querySelectorAll('#structuredQuiz input[type="radio"]:checked')].map(input => [input.name, input.dataset.optionIndex])) : new Map();
       get("structuredQuiz").innerHTML = data.quiz.map((question, index) => {
         const options = shuffle(question.options.map((text, optionIndex) => ({ text, optionIndex, correct: optionIndex === question.answer })));
         return `<fieldset ${reviewAttr(`quiz-${index + 1}`)} class="rounded-xl border border-slate-700 bg-slate-950/50 p-4"><legend class="px-1 font-bold">${index + 1}. ${esc(B1Gender.t(question.question))}</legend><div class="mt-3 grid gap-2 sm:grid-cols-2">${options.map((option, i) => `<label class="flex cursor-pointer gap-2 rounded-lg border border-slate-700 p-3 hover:bg-slate-800"><input type="radio" name="structuredQuiz-${index}" value="${option.correct}" data-option-index="${option.optionIndex}"${selectedOptions.get(`structuredQuiz-${index}`) === String(option.optionIndex) ? " checked" : ""}><span><b>${String.fromCharCode(65 + i)}.</b> ${esc(B1Gender.t(option.text))}</span></label>`).join("")}</div></fieldset>`;
       }).join("");
+      if (preserve && quizChecked) checkStructuredQuiz();
     };
     const updateProgress = () => {
       const inputsA = [...app.querySelectorAll(".structured-exA-input")];
@@ -612,17 +644,25 @@ window.B1Gender = (() => {
       renderQuiz(true);
       renderExercises(true);
     });
-    get("checkStructuredQuiz").addEventListener("click", () => {
+    const checkStructuredQuiz = () => {
+      quizChecked = true;
       let answered = 0, correct = 0;
       data.quiz.forEach((_, index) => {
-        const selected = app.querySelector(`input[name="structuredQuiz-${index}"]:checked`);
+        const options = app.querySelectorAll(`input[name="structuredQuiz-${index}"]`);
+        const selected = [...options].find(input => input.checked);
+        B1Quiz.radios(options, input => input.value === "true");
         if (selected) { answered++; if (selected.value === "true") correct++; }
       });
       get("structuredQuizFeedback").textContent = `Správně: ${correct} z ${data.quiz.length}. Zodpovězeno: ${answered} z ${data.quiz.length}.`;
       get("structuredQuizFeedback").className = correct === data.quiz.length ? "text-emerald-300" : "text-amber-300";
-    });
+    };
+    get("checkStructuredQuiz").addEventListener("click", checkStructuredQuiz);
+    get("structuredQuiz").addEventListener("change", checkStructuredQuiz);
     get("resetStructuredQuiz").addEventListener("click", () => {
-      app.querySelectorAll('#structuredQuiz input[type="radio"]').forEach(input => { input.checked = false; });
+      const inputs = app.querySelectorAll('#structuredQuiz input[type="radio"]');
+      B1Quiz.clear(inputs);
+      inputs.forEach(input => { input.checked = false; });
+      quizChecked = false;
       get("structuredQuizFeedback").textContent = "";
     });
     get("structuredExAList").addEventListener("input", updateProgress);
@@ -941,15 +981,18 @@ window.B1Gender = (() => {
       });
       B1Marking.setup("modelText", "markCount", phrases, "slov v minulém čase");
     };
-    const renderQuiz = () => {
+    let quizChecked = false;
+    const renderQuiz = (preserve = false) => {
+      const selectedOptions = preserve ? new Map($$('#quizList input[type="radio"]:checked').map(input => [input.name, input.value])) : new Map();
       $("#quizList").innerHTML = DATA.quiz.map((item, index) => `
         <fieldset ${cfg.review ? `data-review-key="quiz-${index + 1}"` : ""} class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <legend class="px-1 font-bold">${index + 1}. ${esc(B1Gender.t(item.question))}</legend>
           <div class="mt-3 grid gap-2 sm:grid-cols-2">${shuffle(item.options).map((option, optionIndex) => `
             <label class="flex cursor-pointer gap-2 rounded-lg border border-slate-800 p-3 text-sm hover:bg-slate-800">
-              <input type="radio" name="quiz-${index}" value="${esc(option)}"><span><b>${String.fromCharCode(65 + optionIndex)}.</b> ${esc(option)}</span>
+              <input type="radio" name="quiz-${index}" value="${esc(option)}"${selectedOptions.get(`quiz-${index}`) === option ? " checked" : ""}><span><b>${String.fromCharCode(65 + optionIndex)}.</b> ${esc(option)}</span>
             </label>`).join("")}</div>
         </fieldset>`).join("");
+      if (preserve && quizChecked) checkFamilyQuiz();
     };
     const renderExercises = () => {
       $("#exAList").innerHTML = DATA.exercises.map((item, index) => {
@@ -1017,23 +1060,31 @@ window.B1Gender = (() => {
     $("#speakModel").addEventListener("click", () => speakText(B1Gender.t(DATA.model).replace(/\*\*/g, "")));
     B1Gender.onChange(() => {
       renderModel();
-      renderQuiz();
+      renderQuiz(true);
       $$("#exBList [data-family-gender]").forEach(element => { element.textContent = B1Gender.t(element.dataset.familyGender); });
     });
-    $("#checkQuiz").addEventListener("click", () => {
+    const checkFamilyQuiz = () => {
+      quizChecked = true;
       let correct = 0;
       let answered = 0;
       DATA.quiz.forEach((question, index) => {
-        const selected = $(`input[name="quiz-${index}"]:checked`);
+        const options = $$(`input[name="quiz-${index}"]`);
+        const selected = options.find(input => input.checked);
+        B1Quiz.radios(options, input => input.value === question.correct);
         if (selected) { answered++; if (selected.value === question.correct) correct++; }
       });
       $("#quizFeedback").textContent = answered < DATA.quiz.length
         ? `Odpověděl/a jsi na ${answered} ze 3 otázek. Správně zatím ${correct}.`
         : `Výsledek: ${correct} ze 3 správně.`;
       $("#quizFeedback").className = `text-sm ${correct === 3 && answered === 3 ? "text-emerald-300" : "text-amber-200"}`;
-    });
+    };
+    $("#checkQuiz").addEventListener("click", checkFamilyQuiz);
+    $("#quizList").addEventListener("change", checkFamilyQuiz);
     $("#resetQuiz").addEventListener("click", () => {
-      $$('input[type="radio"]').forEach(input => { input.checked = false; });
+      const inputs = $$('#quizList input[type="radio"]');
+      B1Quiz.clear(inputs);
+      inputs.forEach(input => { input.checked = false; });
+      quizChecked = false;
       $("#quizFeedback").textContent = "";
     });
     $("#checkExA").addEventListener("click", checkExA);
@@ -1112,6 +1163,13 @@ window.B1Gender = (() => {
     setupTabs();
     setupHomeworkSend();
     setupFooter();
+    document.addEventListener("change", event => {
+      const input = event.target;
+      if (!input.matches('input[type="radio"]') || !input.closest("#familyQuiz, #readingQuizContainer")) return;
+      const container = input.closest("#familyQuiz, #readingQuizContainer");
+      const options = [...container.querySelectorAll('input[type="radio"]')].filter(option => option.name === input.name);
+      B1Quiz.radios(options, option => option.dataset.correct === "true");
+    });
   });
 
   window.B1Lesson = { mount, mountStructured, mountFamily, mountSentenceBuilding, config: cfg, notesKey: NOTES_KEY, speakText };
@@ -1301,7 +1359,7 @@ window.B1LessonReview = (() => {
     return copy.textContent.trim().replace(/\s+/g, " ");
   };
 
-  const mount = async (data, rootId, published, options = {}) => {
+  const mount = async (data, rootId, published = window.B1_LESSON_REVIEW, options = {}) => {
     const root = typeof rootId === "string" ? document.getElementById(rootId) : rootId;
     const draftKey = options.draftKey || `b1:food:${window.B1_LESSON.number}:review-draft`;
     const groups = options.groups || [

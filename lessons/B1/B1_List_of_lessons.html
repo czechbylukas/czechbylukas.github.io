@@ -4,6 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Přehled lekcí</title>
+  <meta name="description" content="Přehled interaktivních lekcí češtiny B1: rodina, nakupování, cestování, jídlo a práce.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/B1_List_of_lessons.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lekce češtiny B1 | HáCZech">
+  <meta property="og:description" content="Interaktivní lekce češtiny B1 pro každodenní situace.">
+  <meta property="og:url" content="https://www.hackczech.com/lessons/B1/B1_List_of_lessons.html">
+  <meta property="og:image" content="https://www.hackczech.com/images/hackczech-logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Czech B1 Mastery: Přehled lekcí",
+  "description": "Přehled interaktivních lekcí češtiny B1: rodina, nakupování, cestování, jídlo a práce.",
+  "url": "https://www.hackczech.com/lessons/B1/B1_List_of_lessons.html",
+  "inLanguage": "cs"
+}
+  </script>
+  <link rel="stylesheet" href="core/b1-site.css">
+  <script src="core/b1-site.js"></script>
+  <script>window.canShowAds = false;</script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/scripts-header.js"></script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -104,8 +130,9 @@
   <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+      <div class="flex min-h-16 flex-wrap items-center justify-between gap-2 py-2">
         <div class="flex items-center space-x-3">
+          <span id="b1-overview-logo"></span>
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/20 font-bold text-xl">
             <i class="fa-solid fa-graduation-cap"></i>
           </div>
@@ -120,10 +147,12 @@
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             Úroveň B1
           </span>
+          <div id="auth-status-container" class="flex items-center"></div>
         </div>
       </div>
     </div>
   </header>
+  <script>document.getElementById("b1-overview-logo").innerHTML = B1Site.logo;</script>
 
   <!-- MAIN CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -612,9 +641,12 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-    <p>Czech B1 Mastery Course Platform</p>
-  </footer>
+  <div id="b1-footer-placeholder"></div>
+  <script>
+    const b1FooterPlaceholder = document.getElementById("b1-footer-placeholder");
+    b1FooterPlaceholder.insertAdjacentHTML("afterend", B1Site.footer());
+    b1FooterPlaceholder.remove();
+  </script>
 
 <script>
   (() => {

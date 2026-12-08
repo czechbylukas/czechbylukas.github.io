@@ -13,7 +13,8 @@ the overview can reorder them again during class.
 
 The checkboxes save a separate draft for each lesson in this browser only. To publish approvals, copy the
 generated script from the teacher overview, replace the existing
-`window.B1_LESSON_REVIEW` script in the lesson HTML, and publish the site.
+`window.B1_LESSON_REVIEW` script near the top of the lesson HTML, and publish the site.
+The comment immediately above that script marks the replacement location.
 Students see the published state, not the local draft. The overview can also
 discard the local draft. No student answers or review approvals are sent to a
 database.
@@ -26,6 +27,16 @@ them can require review again. If shared rendering or instructions in
 `FORMAT_VERSION` in `lessons/B1/core/b1-core.js` to invalidate
 all lesson approvals. Fingerprinting requires a secure context such as HTTPS or
 localhost.
+
+The B1 lesson header and interactions use `lessons/B1/core/b1-core.js` and
+`b1-core.css`. The lesson overview shares its logo and navigation footer with
+lessons through `b1-site.js` and `b1-site.css`. Edit the shared footer links
+there. The overview loads the site's existing analytics and consent script;
+individual lessons require login and their content may not be visible to search
+engines. Their titles, descriptions, canonical URLs and sitemap entries are
+maintained in the HTML and `sitemap.xml`.
+Reading-comprehension questions mark the selected wrong answer and reveal the
+correct answer; the text labels make the result clear without relying on color.
 
 Homework email buttons open the student's email application with the teacher's
 address. They do not send automatically or store submissions on the server.

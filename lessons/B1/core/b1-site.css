@@ -1,0 +1,11 @@
+.b1-site-logo { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 90px; height: 40px; overflow: hidden; border-radius: .5rem; background: #f8fafc; }
+.b1-site-logo img { display: block; flex: 0 0 90px; width: 90px; max-width: none; height: 90px; }
+.b1-site-logo:focus-visible, .b1-site-footer a:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+.b1-site-footer { border-top: 1px solid #1e293b; color: #cbd5e1; }
+.b1-site-footer-inner { max-width: 80rem; margin: auto; padding: 1.5rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: .9rem; }
+.b1-site-footer nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.b1-site-footer a { color: #7dd3fc; text-decoration: underline; text-underline-offset: .15em; }
+.b1-site-footer a:hover { color: #e0f2fe; }
+body.b1-lesson .b1-site-footer-inner { padding-bottom: 7rem; }
+@media (min-width: 1024px) { body.b1-lesson .b1-site-footer-inner { padding-bottom: 1.5rem; } }
+@media (max-width: 640px) { .b1-site-logo { width: 72px; } .b1-site-logo img { flex-basis: 72px; width: 72px; height: 72px; } .b1-site-footer nav { gap: .75rem 1rem; } }
