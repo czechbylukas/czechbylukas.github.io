@@ -13,6 +13,7 @@
     window.canShowAds = false;
 </script>
 <script src="/scripts-header.js"></script>
+    <script src="../exercise/practicing_forms/transaction.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     
     <title>Advanced Teacher Dashboard | HáCZech</title>
@@ -62,6 +63,7 @@
         <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <h2>Teacher Console</h2>
             <div style="display:flex; gap:10px;">
+                <a class="test-btn" href="../exercise/practicing_forms/index.html">Grammar practice</a>
                 <button class="test-btn" style="background:#e67e22;" onclick="resetAllStats()">Reset All Students Time</button>
                 <button class="test-btn" onclick="location.href='../index.html'">Main Page</button>
             </div>
@@ -887,8 +889,7 @@ if (u.mistakes) {
             });
             draftStatus.textContent = 'Sending feedback…';
             const publish = reviewRequest
-                ? dbRef.ref('users/' + uid).once('value').then(() =>
-                    dbRef.ref('users/' + uid).transaction(data => {
+                ? window.runPracticeUserTransaction(dbRef.ref('users/' + uid), data => {
                         const grammar = data && data.grammar_practice;
                         const current = grammar && grammar.review_requests && grammar.review_requests[testId];
                         if (!current || current.id !== reviewRequest.id) return;
@@ -896,8 +897,7 @@ if (u.mistakes) {
                         grammar.teacher_feedback[testId] = feedback;
                         delete grammar.review_requests[testId];
                         return data;
-                    }, undefined, false)
-                ).then(result => {
+                    }).then(result => {
                     if (!result.committed) throw new Error('The review request changed; reopen the student report.');
                 })
                 : dbRef.ref('users/' + uid + '/grammar_practice/teacher_feedback/' + testId).set(feedback);

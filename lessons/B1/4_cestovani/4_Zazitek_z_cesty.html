@@ -39,6 +39,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script>
   <script src="../../../scripts-header.js"></script>
   <!-- Tailwind CSS -->
   <!-- FontAwesome Icons -->
@@ -638,11 +639,9 @@
     
     let audio1Playing = false;
     let audio1Paused = false;
-    let utt1 = null;
 
     let audio2Playing = false;
     let audio2Paused = false;
-    let utt2 = null;
 
     let currentStep = 0;
     let completedSteps = [];
@@ -669,13 +668,7 @@
     }
 
     function speakText(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'cs-CZ';
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
-      }
+      CzechSpeech.speak(text, { rate: 0.9 });
     }
 
     /* ARTICLE 1 LOGIC */
@@ -689,8 +682,7 @@
       B1Marking.setup('story1Container', 'genitiveMarkCount1', ['do krás Česka', 'letu', 'během', 'pasu', 'cestovního pojištění', 'zavazadel', 'města', 'od Honzy', 'místních muzeí', 'galerií', 'z letiště', 'do pátku', 'kol', 'vedle hotelu', 'kolem řeky', 'pneumatik', 'svého kola', 'z plastu', 'Lukáše']);
     }
 
-    function handleAudio1() {
-      if (!('speechSynthesis' in window)) return;
+    async function handleAudio1() {
       const isM = B1Gender.isMale();
       const text = `Minulý měsíc jsem se ${isM ? 'vydal' : 'vydala'} na výlet do krás Česka. Před cestou jsem si ${isM ? 'ověřil' : 'ověřila'} časy letu a zkontroloval platnost pasu a cestovního pojištění. Na letišti jsem odevzdal 6 zavazadel a koupil si průvodce s mapou města. Během letu jsem četl průvodce od Honzy a připravoval se na návštěvu místních muzeí a galerií. Po přistání jsem si vzal taxi z letiště k hotelu, kde jsem měl rezervaci do pátku. Další den jsem si půjčil kolo v půjčovně kol vedle hotelu a projel cyklostezku kolem řeky.`;
 
@@ -708,16 +700,12 @@
         document.getElementById('iconAudio1').className = 'fa-solid fa-pause';
         return;
       }
-      window.speechSynthesis.cancel();
-      utt1 = new SpeechSynthesisUtterance(text);
-      utt1.lang = 'cs-CZ';
-      utt1.rate = 0.9;
-      utt1.onend = () => {
+      const reset = () => {
         audio1Playing = false; audio1Paused = false;
         document.getElementById('txtAudio1').innerText = 'Přehrát';
         document.getElementById('iconAudio1').className = 'fa-solid fa-play';
       };
-      window.speechSynthesis.speak(utt1);
+      if (!await CzechSpeech.speak(text, { rate: 0.9, onend: reset, onerror: reset })) return;
       audio1Playing = true; audio1Paused = false;
       document.getElementById('txtAudio1').innerText = 'Pozastavit';
       document.getElementById('iconAudio1').className = 'fa-solid fa-pause';
@@ -734,8 +722,7 @@
       B1Marking.setup('story2Container', 'genitiveMarkCount2', ['do města', 'města', 'u nádraží', 'letenky', 'zavazadla', 'pasu', 'svého kufru', 'z Prahy', 'ztrát', 'nálezů', 'zavazadlového lístku', 'tašky', 'vedle letadla', 'návratu', 'památek']);
     }
 
-    function handleAudio2() {
-      if (!('speechSynthesis' in window)) return;
+    async function handleAudio2() {
       const isM = B1Gender.isMale();
       const text = `Minulý rok jsem se ${isM ? 'vydal' : 'vydala'} na dovolenou do města. Cesta začala už u nádraží, odkud jsem jel autobusem na letiště. Na letišti jsem si všiml, že jsem zapomněl číslo letenky a musel jsem ho hledat v mobilu. Při odbavení se pracovník zeptal na velikost zavazadla a také chtěl vidět kopii pasu. Po příletu jsem si nevšiml svého kufru! Kufr totiž nepřiletěl z Prahy. Šel jsem tedy na oddělení ztrát a nálezů. Úřednice se ptala na číslo zavazadlového lístku a barvu tašky. Nakonec mi řekla, že kufr zůstal na ploše vedle letadla. Po dvou hodinách jsem se konečně dočkal návratu zavazadla. Naštěstí všechno dobře dopadlo a už další den jsem se mohl vydat na prohlídku památek.`;
 
@@ -753,16 +740,12 @@
         document.getElementById('iconAudio2').className = 'fa-solid fa-pause';
         return;
       }
-      window.speechSynthesis.cancel();
-      utt2 = new SpeechSynthesisUtterance(text);
-      utt2.lang = 'cs-CZ';
-      utt2.rate = 0.9;
-      utt2.onend = () => {
+      const reset = () => {
         audio2Playing = false; audio2Paused = false;
         document.getElementById('txtAudio2').innerText = 'Přehrát';
         document.getElementById('iconAudio2').className = 'fa-solid fa-play';
       };
-      window.speechSynthesis.speak(utt2);
+      if (!await CzechSpeech.speak(text, { rate: 0.9, onend: reset, onerror: reset })) return;
       audio2Playing = true; audio2Paused = false;
       document.getElementById('txtAudio2').innerText = 'Pozastavit';
       document.getElementById('iconAudio2').className = 'fa-solid fa-pause';

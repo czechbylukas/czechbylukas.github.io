@@ -39,6 +39,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script>
   <script src="../../../scripts-header.js"></script>
   <!-- Tailwind CSS -->
   <!-- FontAwesome Icons -->
@@ -546,7 +547,6 @@ const VOCAB_DATA = [
     
     let audioModelPlaying = false;
     let audioModelPaused = false;
-    let uttModel = null;
 
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
@@ -568,13 +568,7 @@ const VOCAB_DATA = [
     }
 
     function speakText(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'cs-CZ';
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
-      }
+      CzechSpeech.speak(text, { rate: 0.9 });
     }
 
     /* ESSAY MODEL GENDER & AUDIO */
@@ -590,8 +584,7 @@ const VOCAB_DATA = [
       B1Marking.setup('modelEssayContainer', 'genitiveMarkCount', ['do práce', 'do školy', 'života', '~mnoho různých dopravních prostředků', 'z nich', 'benzínu', 'parkování']);
     }
 
-    function handleModelAudio() {
-      if (!('speechSynthesis' in window)) return;
+    async function handleModelAudio() {
       const text = document.getElementById('modelEssayContainer').innerText;
 
       if (audioModelPlaying && !audioModelPaused) {
@@ -608,16 +601,12 @@ const VOCAB_DATA = [
         document.getElementById('iconAudioModel').className = 'fa-solid fa-pause';
         return;
       }
-      window.speechSynthesis.cancel();
-      uttModel = new SpeechSynthesisUtterance(text);
-      uttModel.lang = 'cs-CZ';
-      uttModel.rate = 0.9;
-      uttModel.onend = () => {
+      const reset = () => {
         audioModelPlaying = false; audioModelPaused = false;
         document.getElementById('txtAudioModel').innerText = 'Přehrát';
         document.getElementById('iconAudioModel').className = 'fa-solid fa-play';
       };
-      window.speechSynthesis.speak(uttModel);
+      if (!await CzechSpeech.speak(text, { rate: 0.9, onend: reset, onerror: reset })) return;
       audioModelPlaying = true; audioModelPaused = false;
       document.getElementById('txtAudioModel').innerText = 'Pozastavit';
       document.getElementById('iconAudioModel').className = 'fa-solid fa-pause';

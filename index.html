@@ -376,10 +376,7 @@ window.addEventListener('load', function() {
             if (user && user.email === 'lukas@hackczech.com') {
                 console.log("Admin detected: Showing buttons.");
                 
-                if(adminBtn) {
-                    adminBtn.style.display = 'block';
-                    addMultiClickSupport('admin-console-btn', '/reports/index.html');
-                }
+                if(adminBtn) adminBtn.style.display = 'block';
                 
             } else {
                 console.log("Not an admin or not logged in.");

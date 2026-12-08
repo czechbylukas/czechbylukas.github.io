@@ -9,11 +9,7 @@ export function startWhatDidYouHear(state) {
   let score = 0;
 
   function speak(text) {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'cs-CZ'; 
-    utterance.rate = 0.9;
-    window.speechSynthesis.speak(utterance);
+    CzechSpeech.speak(text, { rate: 0.9 });
   }
 
   function show() {

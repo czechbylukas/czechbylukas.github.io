@@ -39,6 +39,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script>
   <script src="../../../scripts-header.js"></script>
   
 </head>
@@ -485,31 +486,17 @@
     }
 
     function speakText(text, gender = writerGender) {
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("audioStatus").textContent = "Tento prohlížeč nepodporuje předčítání.";
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "cs-CZ";
-      const voices = window.speechSynthesis.getVoices().filter(voice => voice.lang.toLowerCase().startsWith("cs"));
-      if (voices.length) utterance.voice = voices[0];
-      window.speechSynthesis.speak(utterance);
+      CzechSpeech.speak(text, { gender });
     }
 
-    function playLetter() {
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("audioStatus").textContent = "Tento prohlížeč nepodporuje předčítání.";
-        return;
-      }
-      window.speechSynthesis.cancel();
-      letterSpeaking = true;
-      const utterance = new SpeechSynthesisUtterance(getLetterParts().join("\n\n"));
-      utterance.lang = "cs-CZ";
-      utterance.onend = () => { letterSpeaking = false; document.getElementById("audioStatus").textContent = "Dopis byl přečten."; };
-      utterance.onerror = event => { letterSpeaking = false; document.getElementById("audioStatus").textContent = `Přehrávání se nepodařilo: ${event.error}`; };
-      document.getElementById("audioStatus").textContent = "Přehrávám dopis…";
-      window.speechSynthesis.speak(utterance);
+    async function playLetter() {
+      const played = await CzechSpeech.speak(getLetterParts().join("\n\n"), {
+        gender: writerGender,
+        onstart: () => { letterSpeaking = true; document.getElementById("audioStatus").textContent = "Přehrávám dopis…"; },
+        onend: () => { letterSpeaking = false; document.getElementById("audioStatus").textContent = "Dopis byl přečten."; },
+        onerror: event => { letterSpeaking = false; document.getElementById("audioStatus").textContent = `Přehrávání se nepodařilo: ${event.error}`; }
+      });
+      if (!played) document.getElementById("audioStatus").textContent = "Český hlas není dostupný nebo bylo přehrávání zrušeno.";
     }
 
     function pauseLetter() {
@@ -519,7 +506,7 @@
     }
 
     function stopLetter() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      CzechSpeech.cancel();
       letterSpeaking = false;
       document.getElementById("audioStatus").textContent = "Přehrávání zastaveno.";
     }

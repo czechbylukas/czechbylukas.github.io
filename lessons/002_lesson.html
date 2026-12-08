@@ -48,7 +48,8 @@
     <link rel="stylesheet" href="../css/language-selector.css">
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.6.2/sql-wasm.js"></script>
-    <script src="../scripts-header.js"></script>
+    <script src="/js/czech-speech.js"></script>
+  <script src="../scripts-header.js"></script>
 
     <style>
         .main-layout { display: flex; flex-direction: column; align-items: center; padding: 20px; flex: 1; }
@@ -874,10 +875,8 @@ function nextStep() {
 
 
     function speakCzech(text) {
-        if (!document.getElementById('audio-toggle').checked || !window.speechSynthesis) return;
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'cs-CZ';
-        window.speechSynthesis.speak(utterance);
+        if (!document.getElementById('audio-toggle').checked) return;
+        CzechSpeech.speak(text, { cancel: false });
     }
 
     const chars = ['ž','š','č','ř','ď','ť','ň','ě','á','é','í','ý','ó','ú','ů'];

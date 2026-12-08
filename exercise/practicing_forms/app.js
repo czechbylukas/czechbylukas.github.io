@@ -565,20 +565,26 @@
         status.textContent = 'Saving answers and sending for review…';
         try {
             await saveVisibleAnswers();
+            if (getTestItems(test).some(function (item) { return failedSaves.has(test.id + '/' + item.id); })) {
+                status.textContent = 'Your answers could not all be saved. Check your connection and try again.';
+                return;
+            }
             if (!currentUser || currentUser.uid !== user.uid || currentTest !== test) {
                 status.textContent = 'The account or exercise changed. Please try again.';
                 return;
             }
             const userRef = firebase.database().ref(userRoot + '/' + user.uid);
-            await userRef.once('value');
             if (!firebase.auth().currentUser || firebase.auth().currentUser.uid !== user.uid) {
                 status.textContent = 'The account changed. Please sign in and try again.';
                 return;
             }
             const requestId = userRef.child('grammar_practice/review_requests/' + test.id).push().key;
-            let reason = 'The balance, answers, or submission changed. Refresh and try again.';
-            const result = await userRef.transaction(function (data) {
-                if (!data) return;
+            let reason = 'The submission could not be completed. Refresh and try again.';
+            const result = await window.runPracticeUserTransaction(userRef, function (data) {
+                if (!data) {
+                    reason = 'Your account data could not be loaded. Refresh and try again.';
+                    return;
+                }
                 const balance = data.homeworkCorrectionCredits;
                 if (balance !== 'unlimited' && (!Number.isSafeInteger(balance) || balance <= 0)) {
                     reason = 'No correction credits available. Contact your teacher.';
@@ -608,7 +614,7 @@
                     answers: submittedAnswers
                 };
                 return data;
-            }, undefined, false);
+            });
             if (!result.committed) {
                 status.textContent = reason;
                 return;

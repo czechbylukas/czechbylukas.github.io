@@ -63,6 +63,15 @@ backend and appropriate database rules are needed for reliable enforcement.
 Homework review fingerprints include the correction-credit policy, so existing
 homework approvals become pending; other review approvals are unchanged.
 
+## Czech audio
+
+Browser-generated speech uses `js/czech-speech.js`. It waits briefly for the
+browser's voice list, selects a voice identified as Czech, and will not fall
+back to another language. If no Czech voice is available, a message explains
+how to install one; students can retry after reopening the browser. Actual
+voice availability depends on the device and browser. Prerecorded audio is
+unaffected.
+
 Structured lessons may define `practice.passages` with a title and text
 containing `___` gaps for open-ended practice. Answers are saved locally under
 the lesson's notes key with the `:practice-passages` suffix; they are not
@@ -83,6 +92,9 @@ so subsequent student edits do not change the work being reviewed. Sending
 feedback publishes the review and removes that request; a new submission is
 then allowed. Credit deduction and request creation happen together in a
 transaction at `users/<uid>`, as do publishing feedback and clearing a request.
+The practice transaction helper keeps a listener on this location until the
+transaction completes, so its update sees the account data even when Firebase
+would otherwise start with an empty local cache.
 Firebase rules must permit the relevant authenticated users to read and write
 that transaction location. Verify the deployed rules before relying on this
 flow; the repository does not contain those rules. Like B1 credits, this is a

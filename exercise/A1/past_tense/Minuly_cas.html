@@ -8,7 +8,8 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
     <script>window.canShowAds = false;</script>
-    <script src="../../../scripts-header.js"></script>
+    <script src="/js/czech-speech.js"></script>
+  <script src="../../../scripts-header.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../exercise_layout.css">
 </head>
@@ -520,18 +521,7 @@
 
         function speakCzech(text, event) {
             if (event) event.stopPropagation();
-            if (!window.speechSynthesis) {
-                feedbackBox.textContent = 'Přehrávání zvuku tento prohlížeč nepodporuje.';
-                feedbackBox.className = 'min-h-[40px] py-1.5 rounded-xl border text-sm font-bold flex items-center justify-center px-4 text-center bg-amber-950/80 border-amber-600 text-amber-200';
-                return;
-            }
-            const utterance = new SpeechSynthesisUtterance(text);
-            const czechVoice = window.speechSynthesis.getVoices().find(voice => voice.lang === 'cs-CZ' || voice.lang === 'cs_CZ');
-            if (czechVoice) utterance.voice = czechVoice;
-            utterance.lang = 'cs-CZ';
-            utterance.rate = 0.9;
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(utterance);
+            CzechSpeech.speak(text, { rate: 0.9 });
         }
 
         renderLevelCards();

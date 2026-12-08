@@ -11,7 +11,8 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/language-selector.css">
     
-    <script src="../scripts-header.js"></script>
+    <script src="/js/czech-speech.js"></script>
+  <script src="../scripts-header.js"></script>
     
     <title>Czech Grammar Engine: Noun Declension & Verb Conjugator | HáCZech</title>
 <meta name="description" content="The ultimate Czech grammar tool. Instantly decline over 40,000 nouns and conjugate verbs with native audio. Perfect for students and native speakers mastering Czech cases.">
@@ -715,39 +716,11 @@ function speakCzech(text) {
     }
     console.log("🔊 Speaking:", JSON.stringify(text));
     const isAudioOn = document.getElementById('audio-toggle').checked;
-    if (!isAudioOn || !window.speechSynthesis) return;
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    
-    // 1. Get all available system voices
-    const voices = window.speechSynthesis.getVoices();
-    
-    // 2. Find a voice that matches 'cs' (Czech)
-    // We look for 'cs-CZ' first, then any 'cs'
-    const czechVoice = voices.find(v => v.lang === 'cs-CZ') || 
-                       voices.find(v => v.lang.toLowerCase().includes('cs'));
-
-    if (czechVoice) {
-        utterance.voice = czechVoice;
-    } else {
-        // 3. Fallback: If no Czech voice object is found, we tell the 
-        // browser to try its best with the language tag anyway.
-        utterance.lang = 'cs-CZ';
-    }
-
-    utterance.rate = 0.9;
-
-    // Stop any current speech before starting new one
-    window.speechSynthesis.cancel(); 
-    window.speechSynthesis.speak(utterance);
+    if (!isAudioOn) return;
+    CzechSpeech.speak(text, { rate: 0.9 });
 }
 
 
-// This ensures voices are loaded and ready before the first click
-window.speechSynthesis.getVoices();
-if (speechSynthesis.onvoiceschanged !== undefined) {
-    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
-}
 
 
 

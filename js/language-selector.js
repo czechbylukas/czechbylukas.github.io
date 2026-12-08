@@ -84,6 +84,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!li) return;
     const newLang = li.dataset.lang;
 
+    // Home pages are separate per language, so go to the matching one
+    const homePages = { en: "/index.html", cs: "/index.html", es: "/aprender-checo.html", de: "/tschechisch-lernen.html" };
+    const path = location.pathname;
+    const onHomePage = path === "/" || Object.values(homePages).some(p => path === p);
+    if (onHomePage && homePages[newLang] && path !== homePages[newLang] && !(path === "/" && homePages[newLang] === "/index.html")) {
+      localStorage.setItem("selectedLanguage", newLang);
+      location.href = homePages[newLang];
+      return;
+    }
+
     // ✅ Apply language and reload page
     applyLanguage(newLang, true);
   });

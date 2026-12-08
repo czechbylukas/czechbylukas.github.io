@@ -39,6 +39,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script>
   <script src="../../../scripts-header.js"></script>
   <style>
 .vocab-card { min-width: 0; }
@@ -559,31 +560,12 @@
       renderDialog();
     }
 
-    function getCzechVoice(gender) {
-      const voices = window.speechSynthesis.getVoices().filter(voice => voice.lang.toLowerCase().startsWith("cs"));
-      const genderTerms = gender === "F" ? /female|woman|žena|zuzana|iva|eliska|katerina|vlasta/i : /male|man|muž|zdenek|adam|pavel/i;
-      return voices.find(voice => genderTerms.test(voice.name)) || voices[0] || null;
-    }
-
     function speakText(text, gender = studentGender) {
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("audioStatus").textContent = "Tento prohlížeč nepodporuje předčítání.";
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "cs-CZ";
-      const voice = getCzechVoice(gender);
-      if (voice) utterance.voice = voice;
-      window.speechSynthesis.speak(utterance);
+      CzechSpeech.speak(text, { gender });
     }
 
     function playDialog() {
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("audioStatus").textContent = "Tento prohlížeč nepodporuje předčítání.";
-        return;
-      }
-      window.speechSynthesis.cancel();
+      CzechSpeech.cancel();
       if (dialogIndex >= DIALOG.length) dialogIndex = 0;
       speakNextLine();
     }
@@ -595,14 +577,13 @@
         return;
       }
       const line = DIALOG[dialogIndex];
-      const utterance = new SpeechSynthesisUtterance(getDialogLineText(line));
-      utterance.lang = "cs-CZ";
-      const voice = getCzechVoice(line.role === "teacher" ? teacherGender : studentGender);
-      if (voice) utterance.voice = voice;
-      utterance.onstart = () => { document.getElementById("audioStatus").textContent = `${line.role === "teacher" ? "Učitel" : "Studentka"} (${dialogIndex + 1}/${DIALOG.length})`; };
-      utterance.onend = () => { dialogIndex++; speakNextLine(); };
-      utterance.onerror = event => { document.getElementById("audioStatus").textContent = `Přehrávání se nepodařilo: ${event.error}`; };
-      window.speechSynthesis.speak(utterance);
+      CzechSpeech.speak(getDialogLineText(line), {
+        cancel: false,
+        gender: line.role === "teacher" ? teacherGender : studentGender,
+        onstart: () => { document.getElementById("audioStatus").textContent = `${line.role === "teacher" ? "Učitel" : "Studentka"} (${dialogIndex + 1}/${DIALOG.length})`; },
+        onend: () => { dialogIndex++; speakNextLine(); },
+        onerror: event => { document.getElementById("audioStatus").textContent = `Přehrávání se nepodařilo: ${event.error}`; }
+      });
     }
 
     function pauseDialog() {
@@ -611,7 +592,7 @@
       else if (window.speechSynthesis.speaking) window.speechSynthesis.pause();
     }
     function stopDialog() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      CzechSpeech.cancel();
       dialogIndex = 0;
       document.getElementById("audioStatus").textContent = "Přehrávání zastaveno.";
     }

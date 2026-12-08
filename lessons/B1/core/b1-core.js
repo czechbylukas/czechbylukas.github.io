@@ -232,15 +232,12 @@ window.B1Quiz = (() => {
   };
 
   const speakText = (text, statusId) => {
-    if (!("speechSynthesis" in window)) {
-      const status = statusId && document.getElementById(statusId);
-      if (status) status.textContent = "Přehrávání řeči není v tomto prohlížeči dostupné.";
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "cs-CZ";
-    window.speechSynthesis.speak(utterance);
+    CzechSpeech.speak(text).then(played => {
+      if (!played && statusId) {
+        const status = document.getElementById(statusId);
+        if (status) status.textContent = "Český hlas není dostupný nebo bylo přehrávání zrušeno.";
+      }
+    });
   };
   if (typeof window.speakText !== "function") window.speakText = speakText;
 

@@ -172,7 +172,22 @@ async function applyAccessControl(user) {
     }
 
     const adminBtn = document.getElementById('admin-console-btn'); // CORRECT ID
-    if (adminBtn) adminBtn.style.display = (user && user.email === 'lukas@hackczech.com') ? 'block' : 'none';
+    if (adminBtn) {
+        adminBtn.style.display = (user && user.email === 'lukas@hackczech.com') ? 'block' : 'none';
+        if (!adminBtn.dataset.bound) {
+            adminBtn.dataset.bound = '1';
+            const adminUrl = '/reports/index.html';
+            adminBtn.addEventListener('click', (e) => {
+                if (e.button === 0) window.location.href = adminUrl;
+            });
+            adminBtn.addEventListener('auxclick', (e) => {
+                if (e.button === 1) {
+                    window.open(adminUrl, '_blank');
+                    e.preventDefault();
+                }
+            });
+        }
+    }
 }
 
 
