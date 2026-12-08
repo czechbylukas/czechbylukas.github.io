@@ -6,7 +6,7 @@
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
   <url><loc>https://www.hackczech.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://www.hackczech.com/lessons.html</loc><priority>0.85</priority></url>
+  <url><loc>https://www.hackczech.com/lessons/001_lesson.html</loc><priority>0.85</priority></url>
   <url><loc>https://www.hackczech.com/lessons/practicing_cases_and_tenses.html</loc><priority>0.9</priority></url>
   <url><loc>https://www.hackczech.com/VocabSQL_database/test.html</loc><priority>0.9</priority></url>
   <url><loc>https://www.hackczech.com/learn/games.html</loc><priority>0.8</priority></url>
@@ -130,4 +130,49 @@
   <url><loc>https://www.hackczech.com/support.html</loc><priority>0.5</priority></url>
   <url><loc>https://www.hackczech.com/privacy.html</loc><priority>0.1</priority></url>
 
+  <url><loc>https://www.hackczech.com/lessons/B1/B1_List_of_lessons.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/1_Moje_rodina.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/2_Moje_rodina.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/3_Rodokmen_a_rodinna_historie.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/4_Cesta_zivotem.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/5_Rekni_mi_o_sobe.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/6_Popis_osoby.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/7_Muj_kamarad_a_moje_identita.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/8_Zivotopis_a_CV.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/1_rodina_a_osobni_zivot/9_Osobni_udaje_a_formular.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/2_nakupovani/1_obchodni_centrum.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/2_nakupovani/2_obchody_a_sluzby.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/2_nakupovani/3_muj_nakup.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/2_nakupovani/4_dotaznik.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/2_nakupovani/5_recenze_produktu.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/2_nakupovani/6_reklamace.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/2_nakupovani/7_kamenny_obchod_a_eshop.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/4_cestovani/1_interview.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/4_cestovani/2_Esej_Moje_posledni_dovolena.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/4_cestovani/3_Role_play_Cesta_do_zahranici.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/4_cestovani/4_Zazitek_z_cesty.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/4_cestovani/5_Srovnani_dopravnich_prostredku.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/4_cestovani/6_Mapa_sv%C4%9Bta.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/4_cestovani/7_Planovani_dovolene.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/4_cestovani/8_Dopis_spolecna_dovolena.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/5_stravovani/1_co_dnes_jime.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/5_stravovani/2_stravovaci_navyky.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/5_stravovani/3_denni_menu.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/5_stravovani/4_zdrave_a_nezdrave_jidlo.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/5_stravovani/5_dialog_v_restauraci.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/5_stravovani/6_nakup_na_trhu.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/5_stravovani/7_oblibene_jidlo.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/1_kde_pracuji.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/2_prace_snu.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/3_pracovni_inzerat.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/4_zivotopis.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/5_pracovni_pohovor.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/6_onboarding.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/7_prvni_tyden.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/8_evaluacni_pohovor.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/6_prace/9_vypoved.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/present_tense/index.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/present_tense/future/future-tense.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/present_tense/aspect/verb-aspect.html</loc></url>
+  <url><loc>https://www.hackczech.com/lessons/B1/present_tense/nominative-plural/nominative-plural.html</loc></url>
 </urlset>

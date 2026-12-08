@@ -373,7 +373,7 @@ const btnAccept = isCzech ? "Přijmout" : "Accept";
 document.addEventListener("DOMContentLoaded", function() {
     const header = document.querySelector('header');
     
-    if (header) {
+    if (header && !header.querySelector('[data-site-logo]')) {
         // 1. Create a Link Wrapper (This enables the "Open in new tab" right-click menu)
         const logoLink = document.createElement('a');
         logoLink.href = window.location.origin;
