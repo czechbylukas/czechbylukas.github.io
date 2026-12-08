@@ -4,8 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Czech B1 Mastery: Lekce 4 – Životopis a CV</title>
+  <meta name="description" content="Lekce 4 – Životopis a CV: interaktivní lekce češtiny B1 se slovní zásobou, textem a cvičeními.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/6_prace/4_zivotopis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Czech B1 Mastery: Lekce 4 – Životopis a CV | HáCZech">
+  <meta property="og:description" content="Lekce 4 – Životopis a CV: interaktivní lekce češtiny B1 se slovní zásobou, textem a cvičeními.">
+  <meta property="og:url" content="https://www.hackczech.com/lessons/B1/6_prace/4_zivotopis.html">
+  <meta property="og:image" content="https://www.hackczech.com/images/hackczech-logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Czech B1 Mastery: Lekce 4 – Životopis a CV",
+  "description": "Lekce 4 – Životopis a CV: interaktivní lekce češtiny B1 se slovní zásobou, textem a cvičeními.",
+  "url": "https://www.hackczech.com/lessons/B1/6_prace/4_zivotopis.html",
+  "inLanguage": "cs",
+  "learningResourceType": "Lesson",
+  "educationalLevel": "B1",
+  "provider": {
+    "@type": "Organization",
+    "name": "HáCZech",
+    "url": "https://www.hackczech.com/"
+  }
+}
+  </script>
   <script>window.B1_LESSON = { topic: "Práce", number: 4, title: "Životopis a CV", icon: "fa-file-lines", notesKey: "b1:work:4:notes", homeworkKey: "b1:work:4:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script>
   <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
@@ -20,92 +48,513 @@
 window.B1_LESSON_DATA = {
   "title": "Životopis a CV",
   "vocabFormLabel": "7. pád",
-  "categories": [{ "id": "cv", "label": "Životopis" }, { "id": "career", "label": "Praxe a studium" }],
+  "categories": [
+    {
+      "id": "cv",
+      "label": "Životopis"
+    },
+    {
+      "id": "career",
+      "label": "Praxe a studium"
+    }
+  ],
   "vocab": [
-    ["životopis", "podstatné jméno (m)", "CV", "životopisem", "Před pohovorem se seznamuje s životopisem uchazečky.", "cv"],
-    ["osobní údaj", "podstatné jméno (m)", "personal detail", "osobním údajem", "S osobním údajem zacházíme opatrně.", "cv"],
-    ["kontaktní adresa", "podstatné jméno (ž)", "contact address", "kontaktní adresou", "S kontaktní adresou pracuj opatrně.", "cv"],
-    ["telefonní číslo", "podstatné jméno (s)", "phone number", "telefonním číslem", "Pod telefonním číslem je uveden e-mail.", "cv"],
-    ["profil", "podstatné jméno (m)", "profile", "profilem", "Nad pracovním profilem je jméno.", "cv"],
-    ["reference", "podstatné jméno (ž)", "reference", "referencí", "Uchazečka přiložila životopis s referencí.", "cv"],
-    ["osvědčení", "podstatné jméno (s)", "certificate", "osvědčením", "Znalost doložila osvědčením.", "cv"],
-    ["příloha", "podstatné jméno (ž)", "attachment", "přílohou", "Přílohou zprávy je životopis.", "cv"],
-    ["motivační dopis", "podstatné jméno (m)", "cover letter", "motivačním dopisem", "Životopis poslala s motivačním dopisem.", "cv"],
-    ["pracovní historie", "podstatné jméno (ž)", "employment history", "pracovní historií", "Personalistka se seznámila s její pracovní historií.", "cv"],
-    ["vysoká škola", "podstatné jméno (ž)", "university", "vysokou školou", "Před vysokou školou pracoval rok v obchodě.", "career"],
-    ["studijní obor", "podstatné jméno (m)", "field of study", "studijním oborem", "Jejím studijním oborem byla ekonomie.", "career"],
-    ["rekvalifikace", "podstatné jméno (ž)", "retraining", "rekvalifikací", "Před rekvalifikací pracovala v obchodě.", "career"],
-    ["praxe v oboru", "podstatné jméno (ž)", "experience in the field", "praxí v oboru", "Uchazeč s praxí v oboru má zkušenosti.", "career"],
-    ["stáž", "podstatné jméno (ž)", "internship", "stáží", "Studium doplnila stáží v kanceláři.", "career"],
-    ["zahraniční pobyt", "podstatné jméno (m)", "stay abroad", "zahraničním pobytem", "Chlubí se zahraničním pobytem.", "career"],
-    ["jazyková úroveň", "podstatné jméno (ž)", "language level", "jazykovou úrovní", "Je spokojený se svou jazykovou úrovní.", "career"],
-    ["řidičský průkaz", "podstatné jméno (m)", "driving licence", "řidičským průkazem", "Hledáme pracovníka s řidičským průkazem.", "career"],
-    ["odborný kurz", "podstatné jméno (m)", "professional course", "odborným kurzem", "Vzdělání si doplnila odborným kurzem.", "career"],
-    ["předchozí zaměstnání", "podstatné jméno (s)", "previous employment", "předchozím zaměstnáním", "Jeho předchozím zaměstnáním byla práce v obchodě.", "career"],
-    ["pracovní úspěch", "podstatné jméno (m)", "professional achievement", "pracovním úspěchem", "Je spokojená se svým pracovním úspěchem.", "career"]
+    [
+      "životopis",
+      "podstatné jméno (m)",
+      "CV",
+      "životopisem",
+      "Před pohovorem se seznamuje s životopisem uchazečky.",
+      "cv"
+    ],
+    [
+      "osobní údaj",
+      "podstatné jméno (m)",
+      "personal detail",
+      "osobním údajem",
+      "S osobním údajem zacházíme opatrně.",
+      "cv"
+    ],
+    [
+      "kontaktní adresa",
+      "podstatné jméno (ž)",
+      "contact address",
+      "kontaktní adresou",
+      "S kontaktní adresou pracuj opatrně.",
+      "cv"
+    ],
+    [
+      "telefonní číslo",
+      "podstatné jméno (s)",
+      "phone number",
+      "telefonním číslem",
+      "Pod telefonním číslem je uveden e-mail.",
+      "cv"
+    ],
+    [
+      "profil",
+      "podstatné jméno (m)",
+      "profile",
+      "profilem",
+      "Nad pracovním profilem je jméno.",
+      "cv"
+    ],
+    [
+      "reference",
+      "podstatné jméno (ž)",
+      "reference",
+      "referencí",
+      "Uchazečka přiložila životopis s referencí.",
+      "cv"
+    ],
+    [
+      "osvědčení",
+      "podstatné jméno (s)",
+      "certificate",
+      "osvědčením",
+      "Znalost doložila osvědčením.",
+      "cv"
+    ],
+    [
+      "příloha",
+      "podstatné jméno (ž)",
+      "attachment",
+      "přílohou",
+      "Přílohou zprávy je životopis.",
+      "cv"
+    ],
+    [
+      "motivační dopis",
+      "podstatné jméno (m)",
+      "cover letter",
+      "motivačním dopisem",
+      "Životopis poslala s motivačním dopisem.",
+      "cv"
+    ],
+    [
+      "pracovní historie",
+      "podstatné jméno (ž)",
+      "employment history",
+      "pracovní historií",
+      "Personalistka se seznámila s její pracovní historií.",
+      "cv"
+    ],
+    [
+      "vysoká škola",
+      "podstatné jméno (ž)",
+      "university",
+      "vysokou školou",
+      "Před vysokou školou pracoval rok v obchodě.",
+      "career"
+    ],
+    [
+      "studijní obor",
+      "podstatné jméno (m)",
+      "field of study",
+      "studijním oborem",
+      "Jejím studijním oborem byla ekonomie.",
+      "career"
+    ],
+    [
+      "rekvalifikace",
+      "podstatné jméno (ž)",
+      "retraining",
+      "rekvalifikací",
+      "Před rekvalifikací pracovala v obchodě.",
+      "career"
+    ],
+    [
+      "praxe v oboru",
+      "podstatné jméno (ž)",
+      "experience in the field",
+      "praxí v oboru",
+      "Uchazeč s praxí v oboru má zkušenosti.",
+      "career"
+    ],
+    [
+      "stáž",
+      "podstatné jméno (ž)",
+      "internship",
+      "stáží",
+      "Studium doplnila stáží v kanceláři.",
+      "career"
+    ],
+    [
+      "zahraniční pobyt",
+      "podstatné jméno (m)",
+      "stay abroad",
+      "zahraničním pobytem",
+      "Chlubí se zahraničním pobytem.",
+      "career"
+    ],
+    [
+      "jazyková úroveň",
+      "podstatné jméno (ž)",
+      "language level",
+      "jazykovou úrovní",
+      "Je spokojený se svou jazykovou úrovní.",
+      "career"
+    ],
+    [
+      "řidičský průkaz",
+      "podstatné jméno (m)",
+      "driving licence",
+      "řidičským průkazem",
+      "Hledáme pracovníka s řidičským průkazem.",
+      "career"
+    ],
+    [
+      "odborný kurz",
+      "podstatné jméno (m)",
+      "professional course",
+      "odborným kurzem",
+      "Vzdělání si doplnila odborným kurzem.",
+      "career"
+    ],
+    [
+      "předchozí zaměstnání",
+      "podstatné jméno (s)",
+      "previous employment",
+      "předchozím zaměstnáním",
+      "Jeho předchozím zaměstnáním byla práce v obchodě.",
+      "career"
+    ],
+    [
+      "pracovní úspěch",
+      "podstatné jméno (m)",
+      "professional achievement",
+      "pracovním úspěchem",
+      "Je spokojená se svým pracovním úspěchem.",
+      "career"
+    ]
   ],
   "modelTitle": "Modelový text: Příprava životopisu",
   "modelInstructions": "Student čte nahlas. Označ slova v 7. pádě a odpověz na otázky. Předložky neoznačuj.",
   "model": "Klára reaguje na pracovní inzerát a připravuje životopis. Má zkušenost s administrativní prací a s novým počítačovým programem. Vystudovala ekonomii a své vzdělání doplnila odborným kurzem. Je spokojená se svou jazykovou úrovní, protože mluví česky a anglicky. K životopisu přiloží také motivační dopis. S osobními údaji zachází opatrně a v ukázkovém životopisu používá vymyšlenou adresu.",
-  "marked": ["~s administrativní prací", "~s novým počítačovým programem", "odborným kurzem", "~se svou jazykovou úrovní", "~S osobními údaji"],
+  "marked": [
+    "~s administrativní prací",
+    "~s novým počítačovým programem",
+    "odborným kurzem",
+    "~se svou jazykovou úrovní",
+    "~S osobními údaji"
+  ],
   "markLabel": "slov v 7. pádě",
   "quiz": [
-    {"question":"Co Klára vystudovala?","options":["Ekonomii.","Medicínu.","Právo.","Architekturu."],"answer":0},
-    {"question":"Kterými jazyky mluví?","options":["Česky a anglicky.","Česky a italsky.","Anglicky a španělsky.","Německy a francouzsky."],"answer":0},
-    {"question":"Co přiloží k životopisu?","options":["Motivační dopis.","Pracovní smlouvu.","Lékařskou zprávu.","Pracovní inzerát."],"answer":0}
+    {
+      "question": "Co Klára vystudovala?",
+      "options": [
+        "Ekonomii.",
+        "Medicínu.",
+        "Právo.",
+        "Architekturu."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Kterými jazyky mluví?",
+      "options": [
+        "Česky a anglicky.",
+        "Česky a italsky.",
+        "Anglicky a španělsky.",
+        "Německy a francouzsky."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "Co přiloží k životopisu?",
+      "options": [
+        "Motivační dopis.",
+        "Pracovní smlouvu.",
+        "Lékařskou zprávu.",
+        "Pracovní inzerát."
+      ],
+      "answer": 0
+    }
   ],
   "exAInstructions": "Doplň celý výraz v 7. pádě, včetně přídavného jména. U povolání po slovese „být“ je v běžné češtině možný i 1. pád, ale v tomto cvičení použij vždy 7. pád. Základní tvar je v závorce.",
   "exA": [
-    ["Pracuji s ___ (nový životopis).","novým životopisem"],
-    ["V životopisu pracuj opatrně s ___ (osobní údaj - pl.).","osobními údaji"],
-    ["Zkušenosti doložila ___ (pracovní reference).","pracovní referencí"],
-    ["Uchazeč poslal životopis s ___ (motivační dopis).","motivačním dopisem"],
-    ["Vzdělání si doplnila ___ (odborný kurz).","odborným kurzem"],
-    ["Uchazeč s ___ (řidičský průkaz) může řídit služební auto.","řidičským průkazem"],
-    ["Mluvíme s ___ (zkušená kandidátka).","zkušenou kandidátkou"],
-    ["Firma hledá člověka s ___ (odborná praxe).","odbornou praxí"],
-    ["Před ___ (zahraniční stáž) studovala češtinu.","zahraniční stáží"],
-    ["Chlubí se ___ (zahraniční pobyt).","zahraničním pobytem"],
-    ["Seznámil se s ___ (pracovní historie) uchazečky.","pracovní historií"],
-    ["Je spokojená se ___ (její jazyková úroveň).","její jazykovou úrovní"],
-    ["Práci hledá s ___ (nové osvědčení).","novým osvědčením"],
-    ["___ (první příloha) e-mailu je životopis.","První přílohou"],
-    ["Anna je ___ (zdravotní sestra).","zdravotní sestrou"],
-    ["Petr je ___ (zkušený technik).","zkušeným technikem"],
-    ["Sešli jsme se s ___ (bývalý zaměstnavatel).","bývalým zaměstnavatelem"],
-    ["Firma pracuje s ___ (moderní program - pl.).","moderními programy"],
-    ["Před ___ (důležitý pohovor) si upravila životopis.","důležitým pohovorem"],
-    ["Pod ___ (telefonní číslo) uveď e-mail.","telefonním číslem"],
-    ["V práci se zabývala ___ (firemní administrativa).","firemní administrativou"],
-    ["___ (její studijní obor) byla ekonomie.","Jejím studijním oborem"],
-    ["Pracovala s ___ (malé dítě - pl.).","malými dětmi"],
-    ["Klára je spokojená se ___ (svůj pracovní úspěch).","svým pracovním úspěchem"],
-    ["Před ___ (změna oboru) absolvoval kurz.","změnou oboru"]
+    [
+      "Pracuji s ___ (nový životopis).",
+      "novým životopisem"
+    ],
+    [
+      "V životopisu pracuj opatrně s ___ (osobní údaj - pl.).",
+      "osobními údaji"
+    ],
+    [
+      "Zkušenosti doložila ___ (pracovní reference).",
+      "pracovní referencí"
+    ],
+    [
+      "Uchazeč poslal životopis s ___ (motivační dopis).",
+      "motivačním dopisem"
+    ],
+    [
+      "Vzdělání si doplnila ___ (odborný kurz).",
+      "odborným kurzem"
+    ],
+    [
+      "Uchazeč s ___ (řidičský průkaz) může řídit služební auto.",
+      "řidičským průkazem"
+    ],
+    [
+      "Mluvíme s ___ (zkušená kandidátka).",
+      "zkušenou kandidátkou"
+    ],
+    [
+      "Firma hledá člověka s ___ (odborná praxe).",
+      "odbornou praxí"
+    ],
+    [
+      "Před ___ (zahraniční stáž) studovala češtinu.",
+      "zahraniční stáží"
+    ],
+    [
+      "Chlubí se ___ (zahraniční pobyt).",
+      "zahraničním pobytem"
+    ],
+    [
+      "Seznámil se s ___ (pracovní historie) uchazečky.",
+      "pracovní historií"
+    ],
+    [
+      "Je spokojená se ___ (její jazyková úroveň).",
+      "její jazykovou úrovní"
+    ],
+    [
+      "Práci hledá s ___ (nové osvědčení).",
+      "novým osvědčením"
+    ],
+    [
+      "___ (první příloha) e-mailu je životopis.",
+      "První přílohou"
+    ],
+    [
+      "Anna je ___ (zdravotní sestra).",
+      "zdravotní sestrou"
+    ],
+    [
+      "Petr je ___ (zkušený technik).",
+      "zkušeným technikem"
+    ],
+    [
+      "Sešli jsme se s ___ (bývalý zaměstnavatel).",
+      "bývalým zaměstnavatelem"
+    ],
+    [
+      "Firma pracuje s ___ (moderní program - pl.).",
+      "moderními programy"
+    ],
+    [
+      "Před ___ (důležitý pohovor) si upravila životopis.",
+      "důležitým pohovorem"
+    ],
+    [
+      "Pod ___ (telefonní číslo) uveď e-mail.",
+      "telefonním číslem"
+    ],
+    [
+      "V práci se zabývala ___ (firemní administrativa).",
+      "firemní administrativou"
+    ],
+    [
+      "___ (její studijní obor) byla ekonomie.",
+      "Jejím studijním oborem"
+    ],
+    [
+      "Pracovala s ___ (malé dítě - pl.).",
+      "malými dětmi"
+    ],
+    [
+      "Klára je spokojená se ___ (svůj pracovní úspěch).",
+      "svým pracovním úspěchem"
+    ],
+    [
+      "Před ___ (změna oboru) absolvoval kurz.",
+      "změnou oboru"
+    ]
   ],
   "exBInstructions": "Postupně proveď všech pět změn a napiš celou větu. Pak ji porovnej s modelem; správné mohou být i jiné věty.",
   "exB": [
-    {"start":"Poslal{{|a}} jsem životopis.","changes":["Změň „jsem“ na „jsme“.","Přidej, že jste poslali také dopis.","Upřesni, že jde o motivační dopis.","Přidej příjemce „firmě“ založením věty na slovesu „poslat“.","Přidej čas „včera“."],"hint":"Věta může obsahovat oba dokumenty jako předměty.","model":"Včera jsme firmě poslali životopis a motivační dopis."},
-    {"start":"Petr má zkušenost.","changes":["Změň Petra na Kláru.","Přidej vazbu „s prací“.", "Přidej k práci přídavné jméno „administrativní“.", "Přidej místo „v kanceláři“.", "Připoj důvod „protože tam pracovala dva roky“."],"hint":"Po „s“ použij 7. pád.","model":"Klára má zkušenost s administrativní prací v kanceláři, protože tam pracovala dva roky."},
-    {"start":"Kurz je přílohou.","changes":["Změň kurz na osvědčení.","Přidej ke slovu osvědčení přídavné jméno „nový“.","Upřesni, že jde o přílohu životopisu.","Přidej k příloze přídavné jméno „první“.","Přidej čas „dnes“."],"hint":"Přísudek „je přílohou“ se nemění.","model":"Nové osvědčení je dnes první přílohou životopisu."},
-    {"start":"Pracuji s kolegou.","changes":["Změň osobu na „Anna“.","Místo kolegy použij „klient“ v množném čísle.","Přidej přídavné jméno „zahraniční“.","Přidej místo „v kanceláři“.","Přidej čas „každý den“."],"hint":"Po „se“ použij 7. pád množného čísla.","model":"Anna pracuje každý den v kanceláři se zahraničními klienty."},
-    {"start":"Jsem učitel.","changes":["Změň podmět na Janu.","Místo učitele použij „asistentka“ v 7. pádě.","Přidej přídavné jméno „zkušený“.","Přidej místo „ve firmě“.","Připoj větu „která sídlí v Brně“."],"hint":"Po „je“ v tomto úkolu použij 7. pád.","model":"Jana je zkušenou asistentkou ve firmě, která sídlí v Brně."},
-    {"start":"Dokládám vzdělání diplomem.","changes":["Změň podmět na Kláru.","Místo diplomu použij „osvědčení“.","Přidej přídavné jméno „nový“.","Upřesni, že osvědčení je z kurzu.","Přidej čas „dnes“."],"hint":"Po slovese „doložit“ použij 7. pád nástroje.","model":"Klára dnes dokládá vzdělání novým osvědčením z kurzu."},
-    {"start":"Petr je spokojený s kurzem.","changes":["Změň Petra na Janu.","Přizpůsob „spokojený“.","Místo kurzu použij „úroveň“.","Přidej přídavné jméno „jazykový“.","Připoj důvod „protože se zlepšila“."],"hint":"Uprav obě slova po předložce do 7. pádu.","model":"Jana je spokojená s jazykovou úrovní, protože se zlepšila."},
-    {"start":"Mluvím s učitelem.","changes":["Změň první osobu na „my“.","Místo učitele použij „lektorka“.","Přidej přídavné jméno „nový“.","Přidej místo „ve škole“.","Přidej čas „po kurzu“."],"hint":"Po „s“ použij celý výraz v 7. pádě.","model":"Po kurzu mluvíme ve škole s novou lektorkou."},
-    {"start":"Uchazeč pracuje s programem.","changes":["Změň uchazeče na uchazečku.","Použij „program“ v množném čísle.","Přidej přídavné jméno „účetní“.","Přidej místo „v kanceláři“.","Připoj důvod „protože připravuje faktury“."],"hint":"V množném čísle má přídavné jméno koncovku -mi.","model":"Uchazečka pracuje v kanceláři s účetními programy, protože připravuje faktury."},
-    {"start":"Mluvím s kolegy.","changes":["Změň první osobu jednotného čísla na množné.","Přidej ke kolegům přídavné jméno „nový“.","Přidej místo „ve firmě“.","Přidej čas „dnes“.","Připoj důvod „protože plánujeme projekt“."],"hint":"Po „s“ použij 7. pád množného čísla.","model":"Dnes mluvíme ve firmě s novými kolegy, protože plánujeme projekt."}
+    {
+      "start": "Poslal{{|a}} jsem životopis.",
+      "changes": [
+        "Změň „jsem“ na „jsme“.",
+        "Přidej, že jste poslali také dopis.",
+        "Upřesni, že jde o motivační dopis.",
+        "Přidej příjemce „firmě“ založením věty na slovesu „poslat“.",
+        "Přidej čas „včera“."
+      ],
+      "hint": "Věta může obsahovat oba dokumenty jako předměty.",
+      "model": "Včera jsme firmě poslali životopis a motivační dopis."
+    },
+    {
+      "start": "Petr má zkušenost.",
+      "changes": [
+        "Změň Petra na Kláru.",
+        "Přidej vazbu „s prací“.",
+        "Přidej k práci přídavné jméno „administrativní“.",
+        "Přidej místo „v kanceláři“.",
+        "Připoj důvod „protože tam pracovala dva roky“."
+      ],
+      "hint": "Po „s“ použij 7. pád.",
+      "model": "Klára má zkušenost s administrativní prací v kanceláři, protože tam pracovala dva roky."
+    },
+    {
+      "start": "Kurz je přílohou.",
+      "changes": [
+        "Změň kurz na osvědčení.",
+        "Přidej ke slovu osvědčení přídavné jméno „nový“.",
+        "Upřesni, že jde o přílohu životopisu.",
+        "Přidej k příloze přídavné jméno „první“.",
+        "Přidej čas „dnes“."
+      ],
+      "hint": "Přísudek „je přílohou“ se nemění.",
+      "model": "Nové osvědčení je dnes první přílohou životopisu."
+    },
+    {
+      "start": "Pracuji s kolegou.",
+      "changes": [
+        "Změň osobu na „Anna“.",
+        "Místo kolegy použij „klient“ v množném čísle.",
+        "Přidej přídavné jméno „zahraniční“.",
+        "Přidej místo „v kanceláři“.",
+        "Přidej čas „každý den“."
+      ],
+      "hint": "Po „se“ použij 7. pád množného čísla.",
+      "model": "Anna pracuje každý den v kanceláři se zahraničními klienty."
+    },
+    {
+      "start": "Jsem učitel.",
+      "changes": [
+        "Změň podmět na Janu.",
+        "Místo učitele použij „asistentka“ v 7. pádě.",
+        "Přidej přídavné jméno „zkušený“.",
+        "Přidej místo „ve firmě“.",
+        "Připoj větu „která sídlí v Brně“."
+      ],
+      "hint": "Po „je“ v tomto úkolu použij 7. pád.",
+      "model": "Jana je zkušenou asistentkou ve firmě, která sídlí v Brně."
+    },
+    {
+      "start": "Dokládám vzdělání diplomem.",
+      "changes": [
+        "Změň podmět na Kláru.",
+        "Místo diplomu použij „osvědčení“.",
+        "Přidej přídavné jméno „nový“.",
+        "Upřesni, že osvědčení je z kurzu.",
+        "Přidej čas „dnes“."
+      ],
+      "hint": "Po slovese „doložit“ použij 7. pád nástroje.",
+      "model": "Klára dnes dokládá vzdělání novým osvědčením z kurzu."
+    },
+    {
+      "start": "Petr je spokojený s kurzem.",
+      "changes": [
+        "Změň Petra na Janu.",
+        "Přizpůsob „spokojený“.",
+        "Místo kurzu použij „úroveň“.",
+        "Přidej přídavné jméno „jazykový“.",
+        "Připoj důvod „protože se zlepšila“."
+      ],
+      "hint": "Uprav obě slova po předložce do 7. pádu.",
+      "model": "Jana je spokojená s jazykovou úrovní, protože se zlepšila."
+    },
+    {
+      "start": "Mluvím s učitelem.",
+      "changes": [
+        "Změň první osobu na „my“.",
+        "Místo učitele použij „lektorka“.",
+        "Přidej přídavné jméno „nový“.",
+        "Přidej místo „ve škole“.",
+        "Přidej čas „po kurzu“."
+      ],
+      "hint": "Po „s“ použij celý výraz v 7. pádě.",
+      "model": "Po kurzu mluvíme ve škole s novou lektorkou."
+    },
+    {
+      "start": "Uchazeč pracuje s programem.",
+      "changes": [
+        "Změň uchazeče na uchazečku.",
+        "Použij „program“ v množném čísle.",
+        "Přidej přídavné jméno „účetní“.",
+        "Přidej místo „v kanceláři“.",
+        "Připoj důvod „protože připravuje faktury“."
+      ],
+      "hint": "V množném čísle má přídavné jméno koncovku -mi.",
+      "model": "Uchazečka pracuje v kanceláři s účetními programy, protože připravuje faktury."
+    },
+    {
+      "start": "Mluvím s kolegy.",
+      "changes": [
+        "Změň první osobu jednotného čísla na množné.",
+        "Přidej ke kolegům přídavné jméno „nový“.",
+        "Přidej místo „ve firmě“.",
+        "Přidej čas „dnes“.",
+        "Připoj důvod „protože plánujeme projekt“."
+      ],
+      "hint": "Po „s“ použij 7. pád množného čísla.",
+      "model": "Dnes mluvíme ve firmě s novými kolegy, protože plánujeme projekt."
+    }
   ],
   "practice": {
-    "title":"Připrav si strukturovaný životopis",
-    "instructions":"Představ si, že reaguješ na inzerát z předchozí lekce. Projdi jednotlivé části a napiš si poznámky. Můžeš použít fiktivní osobní údaje.",
-    "sections":[{"title":"Části životopisu","items":["Krátký profesní profil a kontakt","Pracovní zkušenosti a praxe","Vzdělání a kurzy","Dovednosti a znalosti jazyků","Reference nebo certifikáty, pokud jsou k dispozici"]},{"title":"Kontrola","items":["Jsou informace přehledné a relevantní pro pozici?","Jsou zkušenosti a vzdělání uvedeny srozumitelně?","Neuvádíš zbytečně citlivé osobní údaje?"]}],
-    "phrases":["Mám zkušenost s…","Vzdělání jsem doplnil{{|a}} kurzem…","Pracuji s…"],
-    "editorLabel":"Poznámky k životopisu"
+    "title": "Připrav si strukturovaný životopis",
+    "instructions": "Představ si, že reaguješ na inzerát z předchozí lekce. Projdi jednotlivé části a napiš si poznámky. Můžeš použít fiktivní osobní údaje.",
+    "sections": [
+      {
+        "title": "Části životopisu",
+        "items": [
+          "Krátký profesní profil a kontakt",
+          "Pracovní zkušenosti a praxe",
+          "Vzdělání a kurzy",
+          "Dovednosti a znalosti jazyků",
+          "Reference nebo certifikáty, pokud jsou k dispozici"
+        ]
+      },
+      {
+        "title": "Kontrola",
+        "items": [
+          "Jsou informace přehledné a relevantní pro pozici?",
+          "Jsou zkušenosti a vzdělání uvedeny srozumitelně?",
+          "Neuvádíš zbytečně citlivé osobní údaje?"
+        ]
+      }
+    ],
+    "phrases": [
+      "Mám zkušenost s…",
+      "Vzdělání jsem doplnil{{|a}} kurzem…",
+      "Pracuji s…"
+    ],
+    "editorLabel": "Poznámky k životopisu"
   },
-  "homework":{"title":"Reakce na pracovní inzerát – životopis","prompt":"Napiš strukturovaný životopis (120–150 slov), jako bys reagoval{{|a}} na inzerát z předchozí lekce. Můžeš použít fiktivní údaje; skutečná citlivá data nejsou nutná.","outline":["Krátký motivační profil a kontaktní údaje","Pracovní zkušenosti a praxe","Vzdělání","Dovednosti a jazyky","Reference nebo certifikáty, pokud je máš"],"phrases":["Mám zkušenost s…","Absolvoval{{|a}} jsem kurz…","Pracoval{{|a}} jsem s…","Zajímá mě pozice…"],"links":[{"label":"Profesní životopis a motivační dopis – Úřad práce ČR","url":"https://www.uradprace.cz/profesni-zivotopis-a-motivacni-dopis"}],"wordCount":"120–150","submission":"Až text dokončíš, odešli ho učiteli e-mailem."}
+  "homework": {
+    "title": "Reakce na pracovní inzerát – životopis",
+    "prompt": "Napiš strukturovaný životopis (120–150 slov), jako bys reagoval{{|a}} na inzerát z předchozí lekce. Můžeš použít fiktivní údaje; skutečná citlivá data nejsou nutná.",
+    "outline": [
+      "Krátký motivační profil a kontaktní údaje",
+      "Pracovní zkušenosti a praxe",
+      "Vzdělání",
+      "Dovednosti a jazyky",
+      "Reference nebo certifikáty, pokud je máš"
+    ],
+    "phrases": [
+      "Mám zkušenost s…",
+      "Absolvoval{{|a}} jsem kurz…",
+      "Pracoval{{|a}} jsem s…",
+      "Zajímá mě pozice…"
+    ],
+    "links": [
+      {
+        "label": "Profesní životopis a motivační dopis – Úřad práce ČR",
+        "url": "https://www.uradprace.cz/profesni-zivotopis-a-motivacni-dopis"
+      }
+    ],
+    "wordCount": "120–150",
+    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+  }
 };
   </script>
   <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
-  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", window.B1_LESSON_REVIEW, { draftKey: "b1:work:4:review-draft" });</script>
+  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "workLessonApp", undefined, { draftKey: "b1:work:4:review-draft" });</script>
 </body>
 </html>
