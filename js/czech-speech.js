@@ -57,6 +57,7 @@ window.CzechSpeech = (() => {
         if (request === generation) options.onend(event);
       };
       utterance.onerror = event => {
+        if (request !== generation) return;
         if (options.onerror) options.onerror(event);
         if (event.error !== "interrupted" && event.error !== "canceled") {
           console.error("Czech speech playback failed:", event.error);

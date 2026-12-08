@@ -46,11 +46,15 @@ main section, main .glass-card { min-width: 0; max-width: 100%; }
 #b1Tabs .tab-btn:hover { background: #1e293b; color: #fff; }
 #b1Tabs .tab-btn[aria-selected="true"] { background: #0284c7; color: #fff; }
 #b1Footer { border-top: 1px solid #1e293b; color: #94a3b8; }
+#b1Ad { margin: 0 auto 1.5rem; width: min(320px, 100%); text-align: center; color: #94a3b8; font-size: .75rem; }
+#b1Ad span { display: block; }
+#b1Ad ins { display: block; width: 100%; height: 100px; }
 
 /* Login gate: content stays hidden until scripts-header.js confirms a signed-in user */
 body.b1-login-only:not(.logged-in) main,
 body.b1-login-only:not(.logged-in) #b1Tabs,
 body.b1-login-only:not(.logged-in) #b1Footer,
+body.b1-login-only:not(.logged-in) #b1Ad,
 body.b1-login-only:not(.logged-in) .teacher-live-notes-dock { display: none !important; }
 
 /* Teacher Live Notes: slim fixed column on desktop, bottom bar on small screens */

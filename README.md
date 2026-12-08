@@ -38,6 +38,10 @@ maintained in the HTML and `sitemap.xml`.
 Reading-comprehension questions mark the selected wrong answer and reveal the
 correct answer; the text labels make the result clear without relying on color.
 
+Each lesson has one small ad below its content. It is requested only after
+cookie consent and login, and requests non-personalized ads. It uses the
+site's existing AdSense slot; account-level Auto ads settings are separate.
+
 Homework email buttons open the student's email application with the teacher's
 address. They do not send automatically or store submissions on the server.
 Long texts must be pasted into the message; if automatic copying fails, copy
@@ -63,6 +67,11 @@ backend and appropriate database rules are needed for reliable enforcement.
 Homework review fingerprints include the correction-credit policy, so existing
 homework approvals become pending; other review approvals are unchanged.
 
+Structured lessons may define `practice.passages` with a title and text
+containing `___` gaps for open-ended practice. Answers are saved locally under
+the lesson's notes key with the `:practice-passages` suffix; they are not
+automatically graded or included in homework emails.
+
 ## Czech audio
 
 Browser-generated speech uses `js/czech-speech.js`. It waits briefly for the
@@ -72,11 +81,6 @@ how to install one; students can retry after reopening the browser. Actual
 voice availability depends on the device and browser. Prerecorded audio is
 unaffected.
 
-Structured lessons may define `practice.passages` with a title and text
-containing `___` gaps for open-ended practice. Answers are saved locally under
-the lesson's notes key with the `:practice-passages` suffix; they are not
-automatically graded or included in homework emails.
-
 ## Grammar practice review
 
 The grammar practice overview remains available at
@@ -85,6 +89,8 @@ its `exercise` query parameter; the teacher can also copy this link from the
 student report. Students may submit any answered questions for review. Each
 submission, including a later resubmission, uses one of the same homework
 correction credits; `unlimited` does not use a credit.
+Exercise items can list additional accepted spellings in `alternativeAnswers`;
+these appear alongside the primary answer when feedback is sent.
 
 The teacher console lists pending submissions. Each request stores a snapshot
 of the submitted answers at `users/<uid>/grammar_practice/review_requests/<testId>`,

@@ -74,9 +74,9 @@ window.B1Quiz = (() => {
   const loginRequired = cfg.login !== false;
 
   // ---- Head resources: added dynamically so a slow CDN never blocks parsing ----
+  window.b1ManualAd = true;
   if (loginRequired) {
     window.isLoginOnlyPage = true; // read by scripts-header.js, which each page loads right after this file
-    window.canShowAds = false;
   }
   const addLink = (rel, href) => {
     const link = document.createElement("link");
@@ -229,6 +229,32 @@ window.B1Quiz = (() => {
 
   const setupFooter = () => {
     document.body.insertAdjacentHTML("beforeend", B1Site.footer());
+  };
+
+  const setupAd = () => {
+    const showAd = () => {
+      if (document.getElementById("b1Ad") || window.canShowAds === false ||
+          localStorage.getItem("cookieConsent") !== "granted" ||
+          (loginRequired && !document.body.classList.contains("logged-in"))) return;
+      if (typeof window.loadAdSense !== "function") {
+        console.error("B1 advertisement could not start: AdSense loader is unavailable.");
+        return;
+      }
+      document.getElementById("b1Footer").insertAdjacentHTML("beforebegin", `
+<aside id="b1Ad" aria-label="Reklama">
+  <span>Reklama</span>
+  <ins class="adsbygoogle" data-ad-client="ca-pub-9067674021614925" data-ad-slot="6031820485"></ins>
+</aside>`);
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.adsbygoogle.requestNonPersonalizedAds = 1;
+      window.loadAdSense();
+      window.adsbygoogle.push({});
+    };
+    new MutationObserver(showAd).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("click", event => {
+      if (event.target.id === "accept-cookies") showAd();
+    });
+    showAd();
   };
 
   const speakText = (text, statusId) => {
@@ -1160,6 +1186,7 @@ window.B1Quiz = (() => {
     setupTabs();
     setupHomeworkSend();
     setupFooter();
+    setupAd();
     document.addEventListener("change", event => {
       const input = event.target;
       if (!input.matches('input[type="radio"]') || !input.closest("#familyQuiz, #readingQuizContainer")) return;

@@ -550,6 +550,7 @@
 
     function setGender(role, gender) {
       if ("speechSynthesis" in window && window.speechSynthesis.speaking) stopDialog();
+      else CzechSpeech.cancel();
       if (role === "teacher") teacherGender = gender;
       else studentGender = gender;
       document.querySelectorAll(`.gender-btn[data-role="${role}"]`).forEach(button => {

@@ -78,6 +78,65 @@
             </table>
         </div>
 
+        <div id="report-section" style="display:none; margin-top:20px; border-top:5px solid #2c3e50; padding-top:20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="report-title" style="margin:0;">Student Progress</h3>
+        <div style="display:flex; gap:10px;">
+            <button id="current-user-reset-btn" class="btn-reset" style="padding: 5px 10px;">Reset Student Time</button>
+            <button class="test-btn" style="background:#7f8c8d;" onclick="document.getElementById('report-section').style.display='none'">Close Report</button>
+        </div>
+    </div>
+
+            <div class="report-card" style="margin-top:20px;">
+                <h4>Case &amp; Tense Practice</h4>
+                <p id="grammar-practice-status">Select a student report to load practice answers.</p>
+                <label for="grammar-practice-test">Exercise</label>
+                <select id="grammar-practice-test" class="filter-select" style="max-width: 100%; margin: 8px 0 16px;" disabled>
+                    <option value="">Select an exercise</option>
+                </select>
+                <div id="grammar-practice-answers"></div>
+            </div>
+
+            <div class="report-card">
+                <h4>Homework correction credits</h4>
+                <p>Separate from paid status. These credits are shared by B1 homework and grammar practice. A credit is used when a student submits practice for review or opens a homework email.</p>
+                <div class="controls">
+                    <label for="homework-credit-mode">Access</label>
+                    <select id="homework-credit-mode" class="filter-select">
+                        <option value="finite">Limited</option>
+                        <option value="unlimited">Unlimited</option>
+                    </select>
+                    <label for="homework-credit-count">Credits remaining</label>
+                    <input type="number" id="homework-credit-count" class="filter-select" min="0" step="1" value="0" style="width:100px;">
+                    <button type="button" class="test-btn" id="save-homework-credits">Save credits</button>
+                    <span id="homework-credits-status" role="status"></span>
+                </div>
+                <p>Set the remaining balance to 0 to disable homework correction.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                <div class="report-card">
+                    <h4>Time Development (Last 14 Days)</h4>
+                    <canvas id="timeChart" height="200"></canvas>
+                </div>
+                <div class="report-card">
+                    <h4>Activity Breakdown (Group | Page)</h4>
+                    <div id="matrix-container"></div>
+                </div>
+            </div>
+
+            <div class="report-card" style="background: #fffafa;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;">
+                    <h4 style="margin:0;">Top Mistakes (Study Tool)</h4>
+                    <button class="btn-reset" id="reset-weights-btn" style="font-size:0.8rem; padding: 5px 10px;">Reset All Weights</button>
+                </div>
+                <table class="matrix-table">
+                    <thead><tr style="background:#eee;"><th>Czech Word</th><th>Mistakes Count</th><th>Current Weight</th></tr></thead>
+                    <tbody id="mistake-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
         <div class="controls">
     <input type="text" 
            id="main-search-filter" 
@@ -121,73 +180,6 @@
             <tbody id="user-tbody"></tbody>
         </table>
 
-        <div id="report-section" style="display:none; margin-top:40px; border-top:5px solid #2c3e50; padding-top:20px;">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 id="report-title" style="margin:0;">Student Progress</h3>
-        <div style="display:flex; gap:10px;">
-            <button id="current-user-reset-btn" class="btn-reset" style="padding: 5px 10px;">Reset Student Time</button>
-            <button class="test-btn" style="background:#7f8c8d;" onclick="document.getElementById('report-section').style.display='none'">Close Report</button>
-        </div>
-    </div>
-    
-
-            <div class="report-card" style="margin-top:20px;">
-                <h4>Homework correction credits</h4>
-                <p>Separate from paid status. These credits are shared by B1 homework and grammar practice. A credit is used when a student submits practice for review or opens a homework email.</p>
-                <div class="controls">
-                    <label for="homework-credit-mode">Access</label>
-                    <select id="homework-credit-mode" class="filter-select">
-                        <option value="finite">Limited</option>
-                        <option value="unlimited">Unlimited</option>
-                    </select>
-                    <label for="homework-credit-count">Credits remaining</label>
-                    <input type="number" id="homework-credit-count" class="filter-select" min="0" step="1" value="0" style="width:100px;">
-                    <button type="button" class="test-btn" id="save-homework-credits">Save credits</button>
-                    <span id="homework-credits-status" role="status"></span>
-                </div>
-                <p>Set the remaining balance to 0 to disable homework correction.</p>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
-                <div class="report-card">
-                    <h4>Time Development (Last 14 Days)</h4>
-                    <canvas id="timeChart" height="200"></canvas>
-                </div>
-                
-                <div class="report-card">
-                    <h4>Activity Breakdown (Group | Page)</h4>
-                    <div id="matrix-container"></div>
-                </div>
-            </div>
-
-            <div class="report-card">
-                <h4>Case &amp; Tense Practice</h4>
-                <p id="grammar-practice-status">Select a student report to load practice answers.</p>
-                <label for="grammar-practice-test">Exercise</label>
-                <select id="grammar-practice-test" class="filter-select" style="max-width: 100%; margin: 8px 0 16px;" disabled>
-                    <option value="">Select an exercise</option>
-                </select>
-                <div id="grammar-practice-answers"></div>
-            </div>
-
-            <div class="report-card" style="background: #fffafa;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;">
-        <h4 style="margin:0;">Top Mistakes (Study Tool)</h4>
-        <button class="btn-reset" id="reset-weights-btn" style="font-size:0.8rem; padding: 5px 10px;">Reset All Weights</button>
-    </div>
-
-    <table class="matrix-table">
-        <thead>
-            <tr style="background:#eee;">
-                <th>Czech Word</th>
-                <th>Mistakes Count</th>
-                <th>Current Weight</th>
-            </tr>
-        </thead>
-        <tbody id="mistake-tbody"></tbody>
-    </table>
-</div>
-        </div>
     </div>
 </div>
 
@@ -256,8 +248,8 @@
         dbRef.ref('users').on('value', snap => {
             allUsersRaw = snap.val() || {};
             grammarUsersLoaded = true;
-            processUsers();
             renderGrammarQueue();
+            processUsers();
         }, error => {
             grammarUsersLoaded = false;
             console.error('Could not load students and pending practice:', error);
@@ -384,7 +376,7 @@
 
         // 1. APPLY FILTERS
         usersArray = usersArray.filter(u => {
-            const matchesSearch = (u.name || '').toLowerCase().includes(searchTerm) || u.email.toLowerCase().includes(searchTerm);
+            const matchesSearch = (u.name || '').toLowerCase().includes(searchTerm) || (u.email || '').toLowerCase().includes(searchTerm);
             const matchesStatus = filterVal === 'all' || u.status === filterVal;
             
             // Numeric comparison: Total minutes must be greater than or equal to input
@@ -425,7 +417,7 @@
             tbody.innerHTML += `
                 <tr>
                     <td><strong>${u.name || 'N/A'}</strong></td>
-                    <td>${u.email}</td>
+                    <td>${u.email || 'N/A'}</td>
                     <td>${totalMins} min</td>
                     <td>${weekMins} min</td> <!-- ADDED THIS MISSING TD -->
                     <td>
@@ -711,6 +703,14 @@ if (u.mistakes) {
         return String(value || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
     }
 
+    function practiceCorrectAnswers(item) {
+        return [item.answer].concat(item.alternativeAnswers || []).filter(answer => typeof answer === 'string');
+    }
+
+    function isPracticeAnswerCorrect(item, value) {
+        return practiceCorrectAnswers(item).some(answer => normalizePracticeAnswer(value) === normalizePracticeAnswer(answer));
+    }
+
     function renderGrammarPracticeAnswers(testId, uid, savedTests, legacyComments, publishedFeedback, reviewRequests) {
         const container = document.getElementById('grammar-practice-answers');
         container.replaceChildren();
@@ -748,11 +748,11 @@ if (u.mistakes) {
         });
         const correctCount = answeredItems.filter(item =>
             !test.manualReview && typeof item.answer === 'string' &&
-            normalizePracticeAnswer(answers[item.id].value) === normalizePracticeAnswer(item.answer)
+            isPracticeAnswerCorrect(item, answers[item.id].value)
         ).length;
         const incorrectCount = answeredItems.filter(item =>
             !test.manualReview && typeof item.answer === 'string' &&
-            normalizePracticeAnswer(answers[item.id].value) !== normalizePracticeAnswer(item.answer)
+            !isPracticeAnswerCorrect(item, answers[item.id].value)
         ).length;
         const summary = document.createElement('p');
         summary.id = 'grammar-practice-summary';
@@ -776,7 +776,6 @@ if (u.mistakes) {
             ? 'Feedback was sent. Changes you make now stay private until you send again.'
             : 'Comments will be saved in this browser and stay private until you send them.';
         actions.append(sendButton, draftStatus);
-        container.appendChild(actions);
 
         const commentInputs = new Map();
         const table = document.createElement('table');
@@ -809,13 +808,13 @@ if (u.mistakes) {
             const result = !response || !String(response.value || '').trim()
                 ? 'Not answered'
                 : !test.manualReview && typeof item.answer === 'string'
-                    ? normalizePracticeAnswer(response.value) === normalizePracticeAnswer(item.answer)
+                    ? isPracticeAnswerCorrect(item, response.value)
                         ? 'Correct'
                         : 'Incorrect'
                     : 'Manual review';
             const rowValues = test.group === 'shopping'
-                ? [String(index + 1), item.base, question, hasResponse ? response.value : '—', item.answer || '—', result]
-                : [String(index + 1), question, hasResponse ? response.value : '—', item.answer || '—', result];
+                ? [String(index + 1), item.base, question, hasResponse ? response.value : '—', practiceCorrectAnswers(item).join(' / ') || '—', result]
+                : [String(index + 1), question, hasResponse ? response.value : '—', practiceCorrectAnswers(item).join(' / ') || '—', result];
             const resultColumn = test.group === 'shopping' ? 5 : 4;
             rowValues.forEach((value, columnIndex) => {
                 const cell = document.createElement('td');
@@ -849,6 +848,7 @@ if (u.mistakes) {
         });
         table.appendChild(body);
         container.appendChild(table);
+        container.appendChild(actions);
 
         sendButton.addEventListener('click', () => {
             if (grammarPracticeDraftTimer) {
@@ -863,8 +863,7 @@ if (u.mistakes) {
                 const response = answers[item.id];
                 if (!response || !String(response.value || '').trim()) return;
                 const canAutoGrade = !test.manualReview && typeof item.answer === 'string';
-                const correct = canAutoGrade &&
-                    normalizePracticeAnswer(response.value) === normalizePracticeAnswer(item.answer);
+                const correct = canAutoGrade && isPracticeAnswerCorrect(item, response.value);
                 if (canAutoGrade) {
                     scoreTotal += 1;
                     if (correct) scoreCorrect += 1;
@@ -873,7 +872,7 @@ if (u.mistakes) {
                 const commentInput = commentInputs.get(item.id);
                 feedbackItems[item.id] = {
                     studentAnswer: String(response.value).trim(),
-                    correctAnswer: item.answer || '',
+                    correctAnswer: practiceCorrectAnswers(item).join(' / '),
                     result: canAutoGrade ? (correct ? 'correct' : 'incorrect') : 'manual',
                     comment: commentInput ? commentInput.value.trim() : comment
                 };

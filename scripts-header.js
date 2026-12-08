@@ -235,6 +235,11 @@ function loadAdSense() {
         console.log("Ads are disabled for this page.");
         return; 
     }
+    if (window.b1ManualAd &&
+        (localStorage.getItem("cookieConsent") !== "granted" ||
+         (window.isLoginOnlyPage && (!document.body || !document.body.classList.contains("logged-in"))))) {
+        return;
+    }
 
     // 2. Load the script if it's not already there
     if (!document.querySelector('script[src*="pagead2"]')) {
