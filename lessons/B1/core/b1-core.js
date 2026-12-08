@@ -1012,7 +1012,7 @@ window.B1Quiz = (() => {
           <legend class="px-1 font-bold">${index + 1}. ${esc(B1Gender.t(item.question))}</legend>
           <div class="mt-3 grid gap-2 sm:grid-cols-2">${shuffle(item.options).map((option, optionIndex) => `
             <label class="flex cursor-pointer gap-2 rounded-lg border border-slate-800 p-3 text-sm hover:bg-slate-800">
-              <input type="radio" name="quiz-${index}" value="${esc(option)}"${selectedOptions.get(`quiz-${index}`) === option ? " checked" : ""}><span><b>${String.fromCharCode(65 + optionIndex)}.</b> ${esc(option)}</span>
+              <input type="radio" name="quiz-${index}" value="${esc(option)}"${selectedOptions.get(`quiz-${index}`) === option ? " checked" : ""}><span><b>${String.fromCharCode(65 + optionIndex)}.</b> ${esc(B1Gender.t(option))}</span>
             </label>`).join("")}</div>
         </fieldset>`).join("");
       if (preserve && quizChecked) checkFamilyQuiz();
