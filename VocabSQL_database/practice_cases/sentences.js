@@ -41,7 +41,7 @@ const sentenceDb = [
     {"en": "French fries", "lemma": "hranolky", "gender": "masc_inan (hrad - pl)", "case": 7, "sentence": "Chci řízek s __________.", "answer": "hranolky"},
     {"en": "fruit", "lemma": "ovoce", "gender": "neutr (růže/moře)", "case": 2, "sentence": "Jím hodně __________.", "answer": "ovoce"},
     {"en": "ice-cream", "lemma": "zmrzlina", "gender": "fem (žena)", "case": 4, "sentence": "Děti milují __________.", "answer": "zmrzlinu"},
-    {"en": "lunch", "lemma": "oběd", "gender": "masc_inan (hrad)", "case": 2, "sentence": "Bude to až po __________.", "answer": "obědě"},
+    {"en": "lunch", "lemma": "oběd", "gender": "masc_inan (hrad)", "case": 6, "sentence": "Bude to až po __________.", "answer": "obědě"},
     {"en": "napkin", "lemma": "ubrousek", "gender": "masc_inan (hrad)", "case": 7, "sentence": "Utřu se __________.", "answer": "ubrouskem"},
     {"en": "pasta", "lemma": "těstoviny", "gender": "fem (žena - pl)", "case": 4, "sentence": "Dnes vařím __________.", "answer": "těstoviny"},
     {"en": "potatoes", "lemma": "brambory", "gender": "masc_inan (hrad - pl)", "case": 2, "sentence": "Kilogram __________.", "answer": "brambor"},
