@@ -14,7 +14,7 @@ const fullDatabase = [
     {cz:"tužka",pattern:"žena",en:"pencil"},{cz:"mýdlo",pattern:"město",en:"soap"},{cz:"lžička",pattern:"žena",en:"spoon"},
     {cz:"auto",pattern:"město",en:"car"},{cz:"jachta",pattern:"žena",en:"yacht"},{cz:"práce",pattern:"růže",en:"work/job"},
     {cz:"přístroj",pattern:"stroj",en:"device/instrument"},{cz:"kamarád",pattern:"pán",en:"friend (male)"},
-    {cz:"přítel",pattern:"muž",en:"boyfriend/friend"},{cz:"dáreknoun",pattern:"hrad",en:"gift / present"},
+    {cz:"přítel",pattern:"muž",en:"boyfriend/friend"},{cz:"dárek",pattern:"hrad",en:"gift / present"},
     {cz:"volno",pattern:"město",en:"time off / free time"},{cz:"posilovna",pattern:"žena",en:"gym"},
     {cz:"galerie",pattern:"růže",en:"gallery"},{cz:"víkend",pattern:"hrad",en:"weekend"},
     {cz:"počítač",pattern:"stroj",en:"computer"},{cz:"trenér",pattern:"pán",en:"coach / trainer"},
@@ -231,5 +231,15 @@ const fullDatabase = [
     {cz:"možnost",pattern:"kost",en:"opportunity"},{cz:"smlouva",pattern:"žena",en:"contract"},
     {cz:"razítko",pattern:"město",en:"stamp"},{cz:"vlk",pattern:"pán",en:"wolf"},
     {cz:"medvěd",pattern:"pán",en:"bear"},{cz:"pták",pattern:"pán",en:"bird"},
-    {cz:"ryba",pattern:"žena",en:"fish"}
+    {cz:"ryba",pattern:"žena",en:"fish"},
+    {cz:"televize",pattern:"růže",en:"TV"},{cz:"ucho",pattern:"město",en:"ear"},{cz:"jídlo",pattern:"město",en:"food"},
+    {cz:"chleba",pattern:"hrad",en:"bread"},{cz:"rohlík",pattern:"hrad",en:"roll"},{cz:"jablko",pattern:"město",en:"apple"},
+    {cz:"maso",pattern:"město",en:"meat"},{cz:"mléko",pattern:"město",en:"milk"},{cz:"sýr",pattern:"hrad",en:"cheese"},
+    {cz:"máslo",pattern:"město",en:"butter"},{cz:"sůl",pattern:"kost",en:"salt"},{cz:"čas",pattern:"stroj",en:"time"},
+    {cz:"den",pattern:"stroj",en:"day"},{cz:"noc",pattern:"kost",en:"night"},{cz:"ráno",pattern:"město",en:"morning"},
+    {cz:"večer",pattern:"hrad",en:"evening"},{cz:"týden",pattern:"stroj",en:"week"},{cz:"student",pattern:"pán",en:"student (male)"},
+    {cz:"kniha",pattern:"žena",en:"book"},{cz:"lekce",pattern:"růže",en:"lesson"},{cz:"slovo",pattern:"město",en:"word"},
+    {cz:"problém",pattern:"hrad",en:"problem"},{cz:"otázka",pattern:"žena",en:"question"},{cz:"odpověď",pattern:"kost",en:"answer"},
+    {cz:"vlak",pattern:"hrad",en:"train"},{cz:"letiště",pattern:"moře",en:"airport"},{cz:"zájezd",pattern:"hrad",en:"trip / tour"},
+    {cz:"zdraví",pattern:"stavení",en:"health"},{cz:"štěstí",pattern:"stavení",en:"happiness / luck"},{cz:"láska",pattern:"žena",en:"love"}
 ];

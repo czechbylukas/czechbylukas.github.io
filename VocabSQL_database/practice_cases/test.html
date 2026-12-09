@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Czech Master Pro</title>
     <style>
         :root { 
@@ -15,8 +16,8 @@
         .case-highlight { font-size: 1.8rem; display: block; color: var(--primary); font-weight: 800; margin: 10px 0; text-transform: uppercase; }
         .sentence-box { background: #fffde6; padding: 25px; border: 2px dashed #ffe58f; border-radius: 12px; margin: 20px 0; font-size: 1.4rem; }
         
-        input { width: 85%; padding: 18px; font-size: 1.3rem; border: 2px solid #ddd; border-radius: 12px; outline: none; text-align: center; }
-        input:focus { border-color: var(--primary); }
+        input[type="text"] { width: 85%; padding: 18px; font-size: 1.3rem; border: 2px solid #ddd; border-radius: 12px; outline: none; text-align: center; box-sizing: border-box; }
+        input[type="text"]:focus { border-color: var(--primary); }
 
         /* Modernized Gender Buttons */
         .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
@@ -74,7 +75,7 @@
         <button class="gender-btn btn-neu" onclick="checkGender('neut')">NEUTER<span>město / moře / kuře / stavení</span></button>
     </div>
 
-    <button id="main-submit" onclick="handleLogic()" disabled>Načítání dat...</button>
+    <button id="main-submit" onclick="handleLogic()">Zkontrolovat</button>
     
     <div id="lifeline-area" class="hidden" style="margin-top: 15px; background: #fdf2f2; padding: 10px; border-radius: 10px;">
         <p style="font-size: 0.9rem; margin-bottom: 5px;">Potřebujete nápovědu?</p>
@@ -87,18 +88,14 @@
 
 <script src="nouns.js"></script>
 <script src="sentences.js"></script>
+<script src="forms.js"></script>
 
 <script>
 let currentWord = {};
 let currentLevel = 1;
-let wikiForms = {};
 let currentCaseObj = null;
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !document.getElementById('input-area').classList.contains('hidden')) {
-        handleLogic();
-    }
-});
+let busy = false; // blocks input while a level transition is pending
+let transitionTimer = null;
 
 const targetCases = [
     { label: "Genitiv (2.)", id: "Genitiv" },
@@ -108,90 +105,42 @@ const targetCases = [
     { label: "Instrumentál (7.)", id: "Instrumentál" }
 ];
 
+// Pattern-less nouns (abbreviations, adjectival nouns, ...) -> accepted genders for Level 2
+const genderOverride = {
+    'psč': ['neut'], 'džíny': ['fem'], 'pokladní': ['fem', 'masc_anim'], 'cestující': ['masc_anim', 'fem'],
+    'dovolená': ['fem'], 'svíčková': ['fem'], 'spropitné': ['neut'], 'účetní': ['masc_anim', 'fem'],
+    'vedoucí': ['masc_anim', 'fem'], 'spolubydlící': ['masc_anim', 'fem'], 'mateřská': ['fem'],
+    'krev': ['fem'], 'známý': ['masc_anim']
+};
 
+// Only words that have a practice sentence are used; exact duplicates (same word and meaning) are dropped
+const wordPool = (() => {
+    const hasSentence = new Set((typeof sentenceDb !== 'undefined' ? sentenceDb : []).map(s => s.lemma.trim().toLowerCase()));
+    const seen = new Set();
+    return fullDatabase.filter(n => {
+        const key = n.cz.trim().toLowerCase() + '|' + n.en.trim().toLowerCase();
+        if (seen.has(key) || !hasSentence.has(n.cz.trim().toLowerCase())) return false;
+        seen.add(key);
+        return true;
+    });
+})();
 
-
-
-async function fetchWikiForms(word) {
-    const submitBtn = document.getElementById('main-submit');
-    const statusMsg = document.getElementById('status-msg');
-    submitBtn.disabled = true;
-    statusMsg.innerText = `Stahuji kompletní tabulku...`;
-    
-    wikiForms = {}; 
-    const cases = ["Nominativ", "Genitiv", "Dativ", "Akuzativ", "Vokativ", "Lokál", "Instrumentál"];
-    const caseMap = { "Nominativ": "1", "Genitiv": "2", "Dativ": "3", "Akuzativ": "4", "Vokativ": "5", "Lokál": "6", "Instrumentál": "7" };
-    const numbers = ["S", "P"];
-
-    console.log(`📂 Fetching FULL table for: ${word}`);
-
-    try {
-        const fetchPromises = [];
-
-        cases.forEach(cName => {
-            numbers.forEach(num => {
-                const promise = fetch('https://lessons-487913.ey.r.appspot.com/process', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ mode: 'noun', word: word, case: caseMap[cName], number: num })
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.result) {
-                        let forms = data.result.split(',').map(f => {
-                            let parts = f.trim().split(' ');
-                            return parts[parts.length - 1].toLowerCase();
-                        });
-
-                        if (!wikiForms[cName]) wikiForms[cName] = { sg: [], pl: [] };
-                        
-                        // Store as an ARRAY instead of a single string
-                        if (num === "S") wikiForms[cName].sg = forms;
-                        else wikiForms[cName].pl = forms;
-                    }
-                });
-                fetchPromises.push(promise);
-            });
-        });
-
-        await Promise.all(fetchPromises);
-        
-        // Replace the old console.table block with this:
-        const caseOrder = ["Nominativ", "Genitiv", "Dativ", "Akuzativ", "Vokativ", "Lokál", "Instrumentál"];
-        const printableTable = {};
-
-        caseOrder.forEach(c => {
-            if (wikiForms[c]) {
-                printableTable[c] = {
-                    Sg: wikiForms[c].sg.join(' / '), // Flattens the array [a, b] into "a / b"
-                    Pl: wikiForms[c].pl.join(' / ')
-                };
-            }
-        });
-        console.table(printableTable);
-        statusMsg.innerText = "Tabulka načtena!";
-        submitBtn.disabled = false;
-
-    } catch (e) {
-        console.error("❌ Scraper Error:", e);
-        statusMsg.innerText = "Chyba při stahování tabulky.";
-        submitBtn.disabled = false;
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !busy && !document.getElementById('input-area').classList.contains('hidden')) {
+        handleLogic();
     }
-}
-
-
-
-
-
-
-
+});
 
 function nextWord() {
-    if (typeof fullDatabase === 'undefined') return;
-    currentWord = fullDatabase[Math.floor(Math.random() * fullDatabase.length)];
+    if (wordPool.length === 0) return;
+    clearTimeout(transitionTimer);
+    busy = false;
+    currentWord = wordPool[Math.floor(Math.random() * wordPool.length)];
     currentLevel = 1;
+    attempts = 0;
+    hideLifeline();
     document.getElementById('sentence-container').classList.add('hidden');
-    fetchWikiForms(currentWord.cz);
+    document.getElementById('status-msg').innerText = `${wordPool.length} slov v databázi`;
     showLevel1();
 }
 
@@ -203,41 +152,36 @@ function showLevel2() {
     updateUI("LEVEL 2", "Určete rod podstatného jména:", currentWord.cz, 'gender');
 }
 
+// Returns false when the word has no trusted forms for the selected number(s), so the level is skipped
 function showLevel3() {
+    const forms = (typeof formsDb !== 'undefined') ? formsDb[currentWord.cz] : null;
+    if (!forms) return false;
+
     const sgBtn = document.getElementById('use-singular');
     const plBtn = document.getElementById('use-plural');
-
-    // Default to singular if the buttons aren't found in HTML yet
     const useSg = sgBtn ? sgBtn.checked : true;
     const usePl = plBtn ? plBtn.checked : false;
 
-    // Pick a random case (avoiding Nominative)
-    const validCases = targetCases.filter(c => c.id !== "Nominativ");
-    currentCaseObj = validCases[Math.floor(Math.random() * validCases.length)];
+    const options = [];
+    targetCases.forEach(c => {
+        if (useSg && forms[c.id].sg.length) options.push({ c, key: 'sg' });
+        if (usePl && forms[c.id].pl.length) options.push({ c, key: 'pl' });
+    });
+    if (options.length === 0) return false;
 
-    // Decide Singular or Plural
-    let pool = [];
-    if (useSg) pool.push("S");
-    if (usePl) pool.push("P");
-    if (pool.length === 0) pool = ["S"]; // Fallback
-    
-    const selectedNum = pool[Math.floor(Math.random() * pool.length)];
-    const numLabel = selectedNum === "S" ? "Jednotné číslo" : "Množné číslo";
+    const pick = options[Math.floor(Math.random() * options.length)];
+    currentCaseObj = pick.c;
+    const numLabel = pick.key === 'sg' ? "Jednotné číslo" : "Množné číslo";
 
-    // Grab the answer from the wikiForms table your console logged
-    // Get the array of possible answers
-    const possibleAnswers = selectedNum === "S" ? 
-        wikiForms[currentCaseObj.id].sg : 
-        wikiForms[currentCaseObj.id].pl;
-
-    currentWord.step3Answers = possibleAnswers; // Note the plural 'Answers'
-    console.log(`🎯 Step 3 Targets:`, possibleAnswers);
+    currentWord.step3Answers = forms[pick.c.id][pick.key];
+    console.log(`🎯 Step 3 Targets:`, currentWord.step3Answers);
 
     updateUI("LEVEL 3", 
         `Napište tvar pro: <span class="case-highlight">${currentCaseObj.label}</span><br>(${numLabel})`, 
         currentWord.cz, 
         'input'
     );
+    return true;
 }
 
 function showLevel4() {
@@ -269,26 +213,21 @@ function showLevel4() {
 let attempts = 0;
 
 function handleLogic() {
+    if (busy) return;
     const val = document.getElementById('user-input').value.trim().toLowerCase();
     let correct = false;
 
     if (currentLevel === 1) {
-    // Start with the main lemma
-    let validList = [currentWord.cz.toLowerCase().trim()];
-    
-    // If synonyms exist, split them by comma, clean them up, and add them to the list
-    if (currentWord.synonym) {
-        let synArray = currentWord.synonym.split(',').map(s => s.trim().toLowerCase());
-        validList = validList.concat(synArray);
+        // Accept the lemma and any other word in the pool with the same English meaning
+        const word = currentWord.cz.toLowerCase().trim();
+        const en = currentWord.en.toLowerCase().trim();
+        const validList = wordPool.filter(n => n.en.toLowerCase().trim() === en).map(n => n.cz.toLowerCase().trim());
+        validList.push(word);
+        correct = validList.includes(val);
     }
-    
-    // Check if what the user typed matches any of the allowed options
-    correct = validList.includes(val);
-}
     else if (currentLevel === 3) {
-            // Check if the input exists anywhere in the array of correct forms
-            correct = currentWord.step3Answers.includes(val);
-        }
+        correct = (currentWord.step3Answers || []).includes(val);
+    }
     else if (currentLevel === 4) correct = (val === currentWord.lvl4Answer.toLowerCase());
 
     if (correct) {
@@ -301,19 +240,26 @@ function handleLogic() {
 }
 
 function processCorrect() {
+    busy = true;
     showFeedback("✓ Výborně!", "var(--success)");
     attempts = 0;
     hideLifeline();
     currentLevel++;
-    setTimeout(() => {
+    clearTimeout(transitionTimer);
+    transitionTimer = setTimeout(() => {
+        busy = false;
         if (currentLevel === 2) showLevel2();
-        else if (currentLevel === 3) showLevel3();
+        else if (currentLevel === 3) {
+            if (!showLevel3()) { currentLevel = 4; showLevel4(); }
+        }
         else if (currentLevel === 4) showLevel4();
         else nextWord();
     }, 800);
 }
 
 function checkGender(choice) {
+    if (busy) return;
+    const lemma = currentWord.cz.toLowerCase().trim();
     const pattern = currentWord.pattern.toLowerCase().trim();
     const mapping = {
         'masc_anim': ['pán', 'muž', 'předseda', 'soudce'],
@@ -322,7 +268,9 @@ function checkGender(choice) {
         'neut': ['město', 'moře', 'kuře', 'stavení']
     };
 
-    if (mapping[choice] && mapping[choice].includes(pattern)) {
+    const ok = genderOverride[lemma] ? genderOverride[lemma].includes(choice)
+                                     : (mapping[choice] && mapping[choice].includes(pattern));
+    if (ok) {
         processCorrect();
     } else {
         attempts++;
