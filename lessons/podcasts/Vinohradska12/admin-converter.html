@@ -150,6 +150,9 @@ C1
 
   <label for="rawText">Raw text</label>
   <textarea id="rawText" spellcheck="false" placeholder="Paste your episode/test text here..."></textarea>
+  <label for="existingJsonInput">Keep teacher approvals from the current JSON (optional)</label>
+  <input type="file" id="existingJsonInput" accept=".json,application/json">
+  <div class="hint">If you choose the existing <code>episodes/&lt;file&gt;.json</code>, its top-level <code>"review"</code> block is kept in the converted output.</div>
   <div class="row">
     <button type="button" id="convertBtn">Convert to JSON</button>
     <button type="button" class="secondary" id="downloadBtn" disabled>Download JSON</button>
@@ -730,6 +733,11 @@ function processText() {
       }
     }
 
+    // Keep teacher approvals from the episode file chosen by the admin.
+    if (existingReview) {
+      parsed.review = existingReview;
+    }
+
     const output = JSON.stringify(parsed, null, 2);
     // Validate the generated JSON before displaying it.
     JSON.parse(output);
@@ -750,6 +758,21 @@ function processText() {
     console.error(err);
   }
 }
+let existingReview = null;
+document.getElementById("existingJsonInput").addEventListener("change", async (event) => {
+  existingReview = null;
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    existingReview = data && data.review && typeof data.review === "object" ? data.review : null;
+    showStatus(existingReview
+      ? "Teacher approvals loaded from " + file.name + "."
+      : "No \"review\" block found in " + file.name + ".", existingReview ? "success" : "error");
+  } catch (err) {
+    showStatus("Could not read " + file.name + ": " + err.message, "error");
+  }
+});
 function downloadJSON() {
   if (!convertedData) {
     showStatus("Convert the text before downloading.", "error");

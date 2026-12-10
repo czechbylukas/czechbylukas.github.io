@@ -249,7 +249,7 @@
         <h1 style="margin: 0; font-size: 1.4rem; color: #2f52b5; white-space: nowrap;">Vinohradská 12 Podcast Practice</h1>
     </div>
     <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 12px;">
-        <button id="admin-console-btn" style="display: none; background: #f39c12; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; z-index: 100;" onclick="window.location.href='/lessons/podcasts/Vinohradska12/admin-converter.html'">Admin Converter</button>
+        <button id="admin-console-btn" data-admin-url="/lessons/podcasts/Vinohradska12/admin-converter.html" style="display: none; background: #f39c12; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; z-index: 100;">Admin Converter</button>
         <div id="language-selector-container"></div>
         <div id="auth-status-container"></div>
     </div>
@@ -415,7 +415,7 @@
             document.getElementById('episode-desc').innerText = currentEpisodeData.description || '';
 
             reviewApi = await import('/lessons/B1/Grammar/shared/review.js');
-            reviewApi.initEpisodeReview(currentEpisodeData, marker);
+            reviewApi.initEpisodeReview(currentEpisodeData, { fileName: selectedEpisodeFile });
 
             const audioUrl = currentEpisodeData.audioUrl || currentEpisodeData.audio_url || null;
             const episodeUrl = currentEpisodeData.episodeUrl || currentEpisodeData.articleUrl || currentEpisodeData.link || null;
@@ -682,20 +682,22 @@
             card.querySelectorAll('select.ex-select').forEach(enhanceSelect);
             container.appendChild(card);
         });
-        reviewApi?.refreshReview();
 
         const vocabList = currentEpisodeData.levels[level].vocabulary;
         const vocabContainer = document.getElementById('vocabulary-container');
+        const isTeacher = window.haczUser?.email === 'lukas@hackczech.com';
         if (vocabList && vocabList.length > 0) {
             let vHtml = `<div class="vocab-card"><h3 style="color: #2f52b5; margin-top: 0;">Slovní zásoba (Vocabulary) - ${level}</h3><ul class="vocab-list">`;
-            vocabList.forEach(v => {
-                vHtml += `<li class="vocab-item"><div><strong>${v.czech}</strong> <span style="color: #64748b;">${v.english}</span></div></li>`;
+            vocabList.forEach((v, i) => {
+                vHtml += `<li class="vocab-item" data-review-key="levels.${level}.vocabulary[${i}]"><div><strong>${v.czech}</strong> <span style="color: #64748b;">${v.english}</span></div></li>`;
             });
             vHtml += `</ul></div>`;
             vocabContainer.innerHTML = vHtml;
+            vocabContainer.style.display = isTeacher ? 'block' : vocabContainer.style.display;
         } else {
             vocabContainer.innerHTML = '';
         }
+        reviewApi?.refreshReview();
     }
 
     function submitFromFloating() {

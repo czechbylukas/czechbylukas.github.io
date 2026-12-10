@@ -178,7 +178,7 @@ async function applyAccessControl(user) {
         adminBtn.style.display = (user && user.email === 'lukas@hackczech.com') ? 'block' : 'none';
         if (!adminBtn.dataset.bound) {
             adminBtn.dataset.bound = '1';
-            const adminUrl = '/reports/index.html';
+            const adminUrl = adminBtn.dataset.adminUrl || '/reports/index.html';
             adminBtn.addEventListener('click', (e) => {
                 if (e.button === 0) window.location.href = adminUrl;
             });

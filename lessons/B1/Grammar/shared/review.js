@@ -156,6 +156,11 @@ export function episodeItems(data) {
             });
         });
     });
+    Object.entries(data.levels || {}).forEach(([level, block]) => {
+        (block.vocabulary || []).forEach((word, i) => {
+            items.push({ key: `levels.${level}.vocabulary[${i}]`, label: `${level} · slovní zásoba · ${word.czech || i + 1}`, content: JSON.stringify(word), group: level });
+        });
+    });
     collect(data.answer_key, "answer_key", items, false);
     return dedupe(items);
 }
@@ -261,6 +266,11 @@ function mountPanel() {
     const hint = document.createElement("p");
     hint.textContent = "Zaškrtněte zkontrolované položky přímo u každého štítku. Po změně obsahu se položka vrátí do revize. Změny jsou jen návrh, dokud nenahradíte kód v HTML nebo v JSON epizody a stránku zveřejníte.";
 
+    const where = document.createElement("p");
+    if (session.format === "json" && session.fileName) {
+        where.textContent = `Kód vložte do souboru episodes/${session.fileName} jako klíč "review" na nejvyšší úrovni JSON (nahraďte celý stávající blok "review"), soubor uložte a stránku zveřejněte.`;
+    }
+
     const actions = document.createElement("div");
     actions.className = "review-panel-actions";
     const clear = document.createElement("button");
@@ -293,7 +303,7 @@ function mountPanel() {
         }
     });
 
-    panel.append(summary, hint, actions, chips, code, copy, status);
+    panel.append(summary, hint, where, actions, chips, code, copy, status);
     session.panel = { root: panel, chips, code, status, signature: null };
     const anchor = session.marker;
     if (anchor) anchor.after(panel);
@@ -348,10 +358,10 @@ function watchTeacher() {
     if (window.haczAuthReady) apply(window.haczUser);
 }
 
-function start({ items = [], collect, lists = [], approved, format, variable = "REVIEW_APPROVALS" }) {
+function start({ items = [], collect, lists = [], approved, format, variable = "REVIEW_APPROVALS", fileName }) {
     ensureStyle();
     const scan = new URLSearchParams(location.search).has("reviewScan");
-    session = { marker: ensureMarker(), items, collect, approved: { ...(approved || {}) }, format, variable, states: new Map(), panel: null, teacher: false, scan };
+    session = { marker: ensureMarker(), items, collect, approved: { ...(approved || {}) }, format, variable, fileName, states: new Map(), panel: null, teacher: false, scan };
     refresh();
     if (!scan) watchTeacher();
     lists.forEach(list => {
@@ -384,8 +394,8 @@ export function initElementReview({ root = document.querySelector("main") || doc
 }
 
 // Podcast: items are rendered by the page, which tags elements with data-review-key and calls refresh().
-export function initEpisodeReview(data) {
-    return start({ items: episodeItems(data), approved: data.review, format: "json" });
+export function initEpisodeReview(data, options = {}) {
+    return start({ items: episodeItems(data), approved: data.review, format: "json", fileName: options.fileName });
 }
 
 export function refreshReview() {
