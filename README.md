@@ -115,6 +115,12 @@ lessons.
 
 ## Exercise images
 
+In past-tense practice, second-person reflexive forms use `ses` and `sis`
+in the word details, audio text, questions and answers. Vocabulary questions
+for `ty` include the auxiliary in the answer so reflexive and non-reflexive
+options both fit the sentence. The vocabulary list scrolls with its controls;
+Start and Zpět remain below the cards.
+
 In the animal, past-tense, and question-word exercise databases, image values
 can be an Unsplash photo ID or a complete `https://images.unsplash.com/photo-...`
 image address copied from Unsplash. The exercises normalize the image URL

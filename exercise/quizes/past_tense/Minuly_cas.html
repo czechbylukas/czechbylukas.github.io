@@ -44,7 +44,7 @@
             </div>
 
             <div id="demoVocabStep" class="hidden flex flex-col h-full justify-between">
-                <div class="min-h-0 flex flex-col">
+                <div class="shrink-0 flex flex-col">
                     <div id="mistakeWarningBanner" class="hidden bg-amber-500/20 border-2 border-amber-400 rounded-xl p-3 mb-3 text-center">
                         <div class="text-amber-300 font-extrabold text-base">🙈 Zkusme si slovíčka ještě jednou</div>
                         <div class="text-amber-200 text-xs font-medium">Prohlédni si tvary a pak pokračuj v procvičování.</div>
@@ -324,7 +324,7 @@
             formsGrid.replaceChildren();
             window.CZECH_GRAMMAR_DB.subjects.forEach(subject => {
                 const form = verb.forms[subject.number][subject.gender];
-                const conjugatedPhrase = [subject.pronoun, subject.aux, verb.reflexive, form].filter(Boolean).join(' ');
+                const conjugatedPhrase = [subject.pronoun, window.pastTenseClitics(subject.aux, verb.reflexive), form].filter(Boolean).join(' ');
                 const row = document.createElement('div');
                 row.className = 'bg-slate-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-2';
                 const label = document.createElement('span');
@@ -451,10 +451,10 @@
                 const isAuxiliaryError = !isVocabularyQuiz && Boolean(currentQuestion.auxiliary) && Math.random() > 0.5;
                 const expectedAnswer = isAuxiliaryError ? currentQuestion.auxiliary : currentQuestion.correctPastForm;
                 const displayedSentence = isAuxiliaryError
-                    ? `${currentQuestion.timeMarker} ${currentQuestion.wrongAuxiliary} ${currentQuestion.reflexive || ''} ${currentQuestion.actualPastVerb} ${currentQuestion.targetItem}.`
+                    ? `${currentQuestion.timeMarker} ${currentQuestion.wrongAuxiliary} ${currentQuestion.actualPastVerb} ${currentQuestion.targetItem}.`
                     : currentQuestion.sentenceTemplate.replace('[___]', getDistractor(currentQuestion));
                 sentenceDisplay.textContent = displayedSentence.replace(/\s+/g, ' ').trim();
-                const options = isAuxiliaryError ? ['jsem', 'jsi', 'jsme', 'jste'] : currentQuestion.options;
+                const options = isAuxiliaryError ? currentQuestion.auxiliaryOptions : currentQuestion.options;
                 const grid = document.createElement('div');
                 grid.className = 'grid grid-cols-2 gap-2.5 w-full';
                 const letters = ['A', 'B', 'C', 'D'];

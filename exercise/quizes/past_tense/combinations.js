@@ -433,6 +433,12 @@ window.CZECH_GRAMMAR_DB.verbs.forEach(verb => {
   verb.image = window.exerciseImageUrl(verb.image);
 });
 
+window.pastTenseClitics = function(auxiliary, reflexive) {
+  if (auxiliary === "jsi" && reflexive === "se") return "ses";
+  if (auxiliary === "jsi" && reflexive === "si") return "sis";
+  return [auxiliary, reflexive].filter(Boolean).join(" ");
+};
+
 window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstPerson, mode = "grammar") {
   const db = window.CZECH_GRAMMAR_DB;
   const knownVerbs = window.getKnownVerbsThroughLevel(targetDifficulty);
@@ -472,6 +478,11 @@ window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstP
 
   const isVocabularyQuestion = mode === "vocab";
   const isAuxiliaryQuestion = !isVocabularyQuestion && subjectObj.aux !== "" && Math.random() < 0.3;
+  const clitics = window.pastTenseClitics(subjectObj.aux, verbObj.reflexive);
+  const auxiliaryOptions = ["jsem", "jsi", "jsme", "jste"].map(aux =>
+    window.pastTenseClitics(aux, verbObj.reflexive)
+  );
+  const vocabularyIncludesAuxiliary = isVocabularyQuestion && subjectObj.aux === "jsi";
 
   let gapTemplateParts = [timeMarkerObj.text];
   let fullSentenceParts = [timeMarkerObj.text];
@@ -479,28 +490,24 @@ window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstP
 
   if (isAuxiliaryQuestion) {
     gapTemplateParts.push("[___]");
-    if (verbObj.reflexive) gapTemplateParts.push(verbObj.reflexive);
     gapTemplateParts.push(verbPastForm);
 
-    if (subjectObj.aux) fullSentenceParts.push(subjectObj.aux);
-    if (verbObj.reflexive) fullSentenceParts.push(verbObj.reflexive);
+    if (clitics) fullSentenceParts.push(clitics);
     fullSentenceParts.push(verbPastForm);
 
-    targetCorrectAnswer = subjectObj.aux;
+    targetCorrectAnswer = clitics;
   } else {
-    if (subjectObj.aux) {
+    if (!isVocabularyQuestion && clitics) {
+      gapTemplateParts.push(clitics);
+    } else if (isVocabularyQuestion && subjectObj.aux && !vocabularyIncludesAuxiliary) {
       gapTemplateParts.push(subjectObj.aux);
-      fullSentenceParts.push(subjectObj.aux);
-    }
-    if (verbObj.reflexive && !isVocabularyQuestion) {
-      gapTemplateParts.push(verbObj.reflexive);
     }
     gapTemplateParts.push("[___]");
-    if (verbObj.reflexive) fullSentenceParts.push(verbObj.reflexive);
+    if (clitics) fullSentenceParts.push(clitics);
     fullSentenceParts.push(verbPastForm);
 
     targetCorrectAnswer = isVocabularyQuestion
-      ? `${verbObj.reflexive ? `${verbObj.reflexive} ` : ""}${verbPastForm}`
+      ? [vocabularyIncludesAuxiliary ? clitics : verbObj.reflexive, verbPastForm].filter(Boolean).join(" ")
       : verbPastForm;
   }
 
@@ -512,7 +519,7 @@ window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstP
 
   let finalOptions = [];
   if (isAuxiliaryQuestion) {
-    finalOptions = ["jsem", "jsi", "jsme", "jste"];
+    finalOptions = auxiliaryOptions;
   } else if (isVocabularyQuestion) {
     const shuffleVerbs = verbs => [...verbs].sort(() => Math.random() - 0.5);
     const distinctDistractors = shuffleVerbs(eligibleVerbs.filter(optionVerb =>
@@ -525,7 +532,10 @@ window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstP
     const vocabularyVerbs = [verbObj, ...distinctDistractors, ...remainingDistractors].slice(0, 4);
     finalOptions = vocabularyVerbs.map(optionVerb => {
       const form = optionVerb.forms[subjectObj.number][subjectObj.gender];
-      return `${optionVerb.reflexive ? `${optionVerb.reflexive} ` : ""}${form}`;
+      const prefix = vocabularyIncludesAuxiliary
+        ? window.pastTenseClitics(subjectObj.aux, optionVerb.reflexive)
+        : optionVerb.reflexive;
+      return [prefix, form].filter(Boolean).join(" ");
     }).sort(() => Math.random() - 0.5);
   } else {
     const verbOptionsSet = new Set();
@@ -539,8 +549,7 @@ window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstP
     finalOptions.sort(() => Math.random() - 0.5);
   }
 
-  const auxOptions = ["jsem", "jsi", "jsme", "jste"];
-  const wrongAuxList = auxOptions.filter(a => a !== subjectObj.aux);
+  const wrongAuxList = auxiliaryOptions.filter(a => a !== clitics);
   const wrongAux = wrongAuxList[Math.floor(Math.random() * wrongAuxList.length)];
 
   return {
@@ -557,7 +566,8 @@ window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstP
     correctPastForm: targetCorrectAnswer,
     actualPastVerb: verbPastForm,
     firstTwoChars: firstTwoChars,
-    auxiliary: subjectObj.aux,
+    auxiliary: subjectObj.aux ? clitics : "",
+    auxiliaryOptions,
     wrongAuxiliary: wrongAux,
     timeMarker: timeMarkerObj.text,
     reflexive: verbObj.reflexive,
