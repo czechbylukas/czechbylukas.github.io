@@ -499,7 +499,7 @@ window.B1Quiz = (() => {
             <div><h2 class="text-xl font-bold">${esc(data.modelTitle)}</h2><p class="mt-1 text-slate-300">${esc(data.modelInstructions || "Student čte nahlas. Přečti, označ cílové tvary a odpověz na otázky.")}</p></div>
             <button type="button" id="structuredSpeakModel" class="rounded-lg bg-slate-800 px-3 py-2 hover:bg-slate-700"><i class="fa-solid fa-volume-high mr-2"></i>Poslechnout</button>
           </div>
-          <p id="structuredModelText" class="rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-base leading-8 text-slate-100"></p>
+          <p id="structuredModelText" class="whitespace-pre-line rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-base leading-8 text-slate-100"></p>
           <div><span id="structuredMarkCount"></span></div>
         </article>
         <article class="glass-card space-y-4 rounded-2xl p-5">
@@ -1321,6 +1321,22 @@ window.B1Marking = (() => {
     container.innerHTML = window.B1Gender.t(container._b1src);
     const phrases = phrasesRaw.map(phrase => window.B1Gender.t(phrase));
     unwrapHighlights(container);
+    if (containerId === "readingText" || containerId === "storyContainer") {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        if (walker.currentNode.nodeValue.includes("\\n")) nodes.push(walker.currentNode);
+      }
+      nodes.forEach(node => {
+        const parts = node.nodeValue.split("\\n");
+        const fragment = document.createDocumentFragment();
+        parts.forEach((part, index) => {
+          if (index) fragment.appendChild(document.createElement("br"));
+          fragment.appendChild(document.createTextNode(part));
+        });
+        node.replaceWith(fragment);
+      });
+    }
     const words = tokenize(container);
     markTargets(words, phrases);
     const total = words.filter(word => word.dataset.correct === "true").length;
@@ -1375,354 +1391,59 @@ window.B1Marking = (() => {
 })();
 
 window.B1LessonReview = (() => {
-  const TEACHER_EMAIL = "lukas@hackczech.com";
-  const FORMAT_VERSION = 1;
-  const staticContent = element => {
-    const copy = element.cloneNode(true);
-    copy.querySelectorAll("input, textarea, button, [aria-live], #homeworkCount, #homeworkWordCount, #practiceCount, #plannerWordCount, #modelText, #markCount, #dialogText, #modelLetter, #genitiveMarkCount, #roleplayGoals").forEach(child => child.remove());
-    return copy.textContent.trim().replace(/\s+/g, " ");
+  const REVIEW_MODULE = "/lessons/B1/Grammar/shared/review.js";
+  const tagSections = pairs => pairs.forEach(([element, key]) => { element.dataset.reviewKey = key; });
+  const setup = (root, options = {}) => {
+    const lists = (options.listIds || []).map(id => document.getElementById(id)).filter(Boolean);
+    import(REVIEW_MODULE)
+      .then(review => review.initElementReview({ root, approved: window.B1_LESSON_REVIEW, variable: "B1_LESSON_REVIEW", lists, decorate: options.decorate }))
+      .catch(error => console.error("Revizi se nepodařilo načíst.", error));
   };
 
-  const mount = async (data, rootId, published = window.B1_LESSON_REVIEW, options = {}) => {
+  const mount = (rootId, options = {}) => {
     const root = typeof rootId === "string" ? document.getElementById(rootId) : rootId;
-    const draftKey = options.draftKey || `b1:food:${window.B1_LESSON.number}:review-draft`;
-    const groups = options.groups || [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", B1Grammar.content(window.B1_LESSON.grammarTopic || "accusative")]] },
-      { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${item[0]}`, data.vocabFormLabel ? [item, data.categories.find(category => category.id === item[5]), data.vocabFormLabel] : [item, data.categories.find(category => category.id === item[5])]]) },
-      { label: "Modelový text", tab: "vocab", entries: [["model", [data.modelTitle, data.modelInstructions, data.model, data.marked, data.markLabel]]] },
-      { label: "Otázky k textu", tab: "vocab", entries: data.quiz.map((item, index) => [`quiz-${index + 1}`, [data.model, item]]) },
-      { label: "Cvičení A", tab: "exA", entries: data.exA.map((item, index) => [`exA-${index + 1}`, data.exAInstructions ? [data.exAInstructions, item] : item]) },
-      { label: "Cvičení B", tab: "exB", entries: data.exB.map((item, index) => [`exB-${index + 1}`, [data.exBInstructions, item]]) },
-      { label: "Procvičování", tab: "practice", entries: [["practice", data.practice]] },
-      { label: "Domácí úkol", tab: "homework", entries: [["homework", data.homework]] }
-    ];
-    const entries = groups.flatMap(group => group.entries.map(([key, content]) => ({
-      key, content: key === "homework" ? [content, "homework-correction-credits-v1"] : content
-    })));
-    const lists = (options.listIds || ["structuredVocabGrid", "structuredQuiz", "structuredExAList", "structuredExBList"]).map(id => document.getElementById(id));
-    const panel = document.createElement("aside");
-    panel.hidden = true;
-    panel.className = "glass-card rounded-2xl p-4";
-    panel.innerHTML = `
-      <details>
-        <summary class="cursor-pointer font-bold text-sky-200">Učitelský přehled – kontrola obsahu</summary>
-        <p class="mt-2 text-sm text-slate-300">Zaškrtni zkontrolované položky přímo v lekci. Po načtení jsou nezkontrolované v učitelském režimu nahoře; během práce je můžeš znovu seřadit tlačítkem. Změny jsou jen návrh, dokud nenahradíš kód v HTML a stránku nezveřejníš.</p>
-        <div class="mt-3 flex flex-wrap items-center gap-2">
-          <label class="flex items-center gap-2"><input id="reviewTeacherMode" type="checkbox" checked> Učitelský režim</label>
-          <button type="button" id="reviewSort" class="rounded-lg bg-slate-700 px-3 py-2">Seřadit čekající nahoru</button>
-        </div>
-        <div id="reviewSummary" class="mt-3 flex flex-wrap gap-2"></div>
-        <label for="reviewCode" class="mt-4 block font-semibold">Kód schválení</label>
-        <p class="text-sm text-slate-300">Zkopíruj tento řádek a nahraď jím řádek <code>window.B1_LESSON_REVIEW</code> v HTML souboru této lekce. Potom změnu zveřejni.</p>
-        <textarea id="reviewCode" rows="4" readonly class="mt-2 w-full rounded-lg border border-slate-600 bg-slate-950 p-3 font-mono text-sm"></textarea>
-        <div class="mt-2 flex flex-wrap gap-2"><button type="button" id="reviewCopy" class="rounded-lg bg-sky-700 px-3 py-2 font-bold">Kopírovat kód</button><button type="button" id="reviewResetDraft" class="rounded-lg bg-slate-700 px-3 py-2">Zahodit místní návrh</button></div>
-        <p id="reviewStatus" class="mt-2 text-sm text-slate-300" aria-live="polite"></p>
-      </details>`;
-    root.prepend(panel);
-    const status = panel.querySelector("#reviewStatus");
-    const mode = panel.querySelector("#reviewTeacherMode");
-    const summary = panel.querySelector("#reviewSummary");
-    const code = panel.querySelector("#reviewCode");
-    let teacher = false;
-    let ready = false;
-    let unavailable = false;
-    let draft = {};
-    let draftAvailable = true;
-    const hashes = new Map();
-    const order = new Map(entries.map((entry, index) => [entry.key, index]));
-
-    const publishedApproval = key => hashes.has(key) && published && published[key] === hashes.get(key);
-    const draftApproval = key => {
-      const change = teacher && draft[key];
-      return change && change.hash === hashes.get(key) ? change.approved : publishedApproval(key);
-    };
-    const isTeacherMode = () => teacher && mode.checked;
-    const approved = key => isTeacherMode() ? draftApproval(key) : publishedApproval(key);
-    const observer = new MutationObserver(() => {
-      if (options.decorate) options.decorate();
-      paint();
-      sortLists();
-    });
-    const observe = () => lists.forEach(list => observer.observe(list, { childList: true }));
-    const sortLists = () => {
-      observer.disconnect();
-      lists.forEach(list => {
-        const cards = [...list.children].filter(element => element.dataset.reviewKey);
-        cards.sort((a, b) => {
-          const aKey = a.dataset.reviewKey;
-          const bKey = b.dataset.reviewKey;
-          return (isTeacherMode() ? Number(approved(aKey)) - Number(approved(bKey)) : 0) + (order.get(aKey) - order.get(bKey)) / (entries.length + 1);
-        });
-        cards.forEach(card => list.appendChild(card));
-      });
-      observe();
-    };
-    const paint = () => {
-      root.querySelectorAll("[data-review-key]").forEach(element => {
-        const key = element.dataset.reviewKey;
-        let control = element.querySelector(":scope > .b1-review-control");
-        if (!control) {
-          control = document.createElement("div");
-          control.className = "b1-review-control mb-2 flex flex-wrap items-center gap-2 text-sm";
-          control.innerHTML = `<span class="review-badge rounded-full border border-amber-500/50 bg-amber-950/50 px-2 py-1 font-semibold text-amber-200">Beta · čeká na revizi</span><label class="review-label flex items-center gap-2 text-sky-200" hidden><input type="checkbox" class="review-checkbox"><span class="review-label-text">Schváleno</span></label>`;
-          if (element.tagName === "FIELDSET") element.insertBefore(control, element.querySelector("legend").nextSibling);
-          else element.prepend(control);
-        }
-        const checkbox = control.querySelector(".review-checkbox");
-        const label = control.querySelector(".review-label");
-        checkbox.dataset.reviewTarget = key;
-        checkbox.checked = Boolean(approved(key));
-        checkbox.disabled = !ready;
-        label.hidden = !isTeacherMode();
-        label.style.display = isTeacherMode() ? "flex" : "none";
-        const change = draft[key];
-        label.querySelector(".review-label-text").textContent = change && change.hash === hashes.get(key) ? "Schváleno (návrh)" : "Schváleno";
-        const badge = control.querySelector(".review-badge");
-        badge.hidden = Boolean(approved(key));
-        badge.textContent = ready ? "Beta · čeká na revizi" : unavailable ? "Stav revize nelze ověřit" : "Načítá se stav revize…";
-      });
-      if (!teacher || !ready) return;
-      summary.replaceChildren();
-      groups.forEach(group => {
-        const remaining = group.entries.filter(([key]) => !draftApproval(key)).length;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-sm";
-        button.textContent = `${group.label}: ${remaining} čeká / ${group.entries.length}`;
-        button.addEventListener("click", () => {
-          window.switchTab(`tab-${group.tab}`);
-          if (group.label === "Slovní zásoba") {
-            if (options.clearVocabFilter) options.clearVocabFilter();
-            else {
-              const search = document.getElementById("structuredSearch");
-              const category = document.getElementById("structuredCategory");
-              search.value = "";
-              category.value = "all";
-              search.dispatchEvent(new Event("input"));
-            }
-          }
-          const first = group.entries.find(([key]) => !draftApproval(key)) || group.entries[0];
-          const target = first && [...root.querySelectorAll("[data-review-key]")].find(element => element.dataset.reviewKey === first[0]);
-          if (target) target.scrollIntoView({ block: "center", behavior: "smooth" });
-        });
-        summary.appendChild(button);
-      });
-      const selected = {};
-      entries.forEach(({ key }) => { if (draftApproval(key)) selected[key] = hashes.get(key); });
-      code.value = `<script>window.B1_LESSON_REVIEW = ${JSON.stringify(selected).replace(/</g, "\\u003c")};<\/script>`;
-    };
-
-    root.addEventListener("change", event => {
-      const checkbox = event.target.closest(".review-checkbox");
-      if (!checkbox || !isTeacherMode() || !ready) return;
-      const key = checkbox.dataset.reviewTarget;
-      if (checkbox.checked === publishedApproval(key)) delete draft[key];
-      else draft[key] = { hash: hashes.get(key), approved: checkbox.checked };
-      if (draftAvailable) {
-        try {
-          localStorage.setItem(draftKey, JSON.stringify(draft));
-          status.textContent = "Návrh je uložen v tomto prohlížeči. Pro studenty zveřejni vygenerovaný kód.";
-        } catch (error) {
-          status.textContent = "Návrh se nepodařilo uložit v prohlížeči. Zkopíruj kód před zavřením stránky.";
-          console.error("Návrh revize se nepodařilo uložit.", error);
-        }
-      }
-      if (options.decorate) options.decorate();
-      paint();
-    });
-    mode.addEventListener("change", () => { paint(); sortLists(); });
-    panel.querySelector("#reviewSort").addEventListener("click", sortLists);
-    panel.querySelector("#reviewResetDraft").addEventListener("click", () => {
-      try {
-        localStorage.removeItem(draftKey);
-        draft = {};
-        draftAvailable = true;
-        status.textContent = "Místní návrh byl zahozen. Zobrazuje se zveřejněný stav.";
-        paint();
-        sortLists();
-      } catch (error) {
-        status.textContent = "Místní návrh se nepodařilo odstranit.";
-        console.error("Návrh revize se nepodařilo odstranit.", error);
-      }
-    });
-    panel.querySelector("#reviewCopy").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(code.value);
-        status.textContent = "Kód je zkopírován. Nahraď jím řádek v HTML a změnu zveřejni.";
-      } catch (error) {
-        code.focus();
-        code.select();
-        status.textContent = "Automatické kopírování se nezdařilo. Označený kód zkopíruj ručně.";
-      }
-    });
-    if (options.decorate) options.decorate();
-    paint();
-    observe();
-    if (typeof firebase !== "undefined" && firebase.auth) {
-      firebase.auth().onAuthStateChanged(user => {
-        teacher = Boolean(user && user.email === TEACHER_EMAIL);
-        panel.hidden = !teacher;
-        paint();
-        sortLists();
-      });
-    } else {
-      console.error("Učitelský režim není dostupný: Firebase Authentication se nenačetlo.");
-    }
-
-    try {
-      if (!window.crypto || !window.crypto.subtle) throw new Error("Web Crypto není dostupné.");
-      const encoder = new TextEncoder();
-      await Promise.all(entries.map(async entry => {
-        const bytes = encoder.encode(JSON.stringify([FORMAT_VERSION, entry.key, entry.content]));
-        const digest = await crypto.subtle.digest("SHA-256", bytes);
-        hashes.set(entry.key, [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join(""));
-      }));
-      try {
-        const stored = localStorage.getItem(draftKey);
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Neplatný formát návrhu.");
-          draft = parsed;
-        }
-      } catch (error) {
-        draftAvailable = false;
-        status.textContent = "Místní návrh se nepodařilo načíst. Zkopíruj kód před zavřením stránky.";
-        console.error("Návrh revize se nepodařilo načíst.", error);
-      }
-      ready = true;
-      paint();
-      sortLists();
-    } catch (error) {
-      unavailable = true;
-      status.textContent = "Stav revize nelze ověřit. Použij zabezpečené připojení (HTTPS) a obnov stránku.";
-      console.error("Stav revize se nepodařilo ověřit.", error);
-      paint();
-    }
+    setup(root, { listIds: ["structuredVocabGrid", "structuredQuiz", "structuredExAList", "structuredExBList"], ...options });
   };
-  const mountFamily = (data, published) => {
+  const mountFamily = () => {
     const root = document.querySelector("main");
     const grammar = document.querySelector("#tab-vocab > .glass-card");
     const model = document.getElementById("modelText").closest(".glass-card");
     const practice = document.getElementById("tab-tool");
     const homework = document.getElementById("tab-homework");
-    [[grammar, "grammar"], [model, "model"], [practice, "practice"], [homework, "homework"]]
-      .forEach(([element, key]) => { element.dataset.reviewKey = key; });
-    const groups = [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", B1Grammar.content("past")]] },
-      { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${item.cz}`, item]) },
-      { label: "Modelový text", tab: "vocab", entries: [["model", [data.model, staticContent(model)]]] },
-      { label: "Otázky k textu", tab: "vocab", entries: data.quiz.map((item, index) => [`quiz-${index + 1}`, [data.model, item]]) },
-      { label: "Cvičení A", tab: "exA", entries: data.exercises.map((item, index) => [`exA-${index + 1}`, item]) },
-      { label: "Cvičení B", tab: "exB", entries: data.upgrades.map((item, index) => [`exB-${index + 1}`, item]) },
-      { label: "Procvičování", tab: "tool", entries: [["practice", staticContent(practice)]] },
-      { label: "Domácí úkol", tab: "homework", entries: [["homework", staticContent(homework)]] }
-    ];
-    return mount(data, root, published, {
-      draftKey: `b1:family:${window.B1_LESSON.number}:review-draft`,
-      groups,
-      listIds: ["vocabGrid", "quizList", "exAList", "exBList"],
-      clearVocabFilter: () => {
-        const search = document.getElementById("vocabSearch");
-        search.value = "";
-        document.querySelector('.filter-btn[data-filter="all"]').click();
-      }
-    });
+    tagSections([[grammar, "grammar"], [model, "model"], [practice, "practice"], [homework, "homework"]]);
+    setup(root, { listIds: ["vocabGrid", "quizList", "exAList", "exBList"] });
   };
   const mountTravel = data => {
     const root = document.querySelector("main");
     const grammar = document.getElementById("b1Grammar");
-    const grammarDetails = document.getElementById("vocabGrid").nextElementSibling;
     const model = document.getElementById(data.modelId).closest(".glass-card");
     const practice = document.getElementById(`tab-${data.practiceTab}`);
     const homework = document.querySelector("#tab-homework > .glass-card");
-    [[grammar, "grammar"], [model, "model"], [practice, "practice"], [homework, "homework"]]
-      .forEach(([element, key]) => { element.dataset.reviewKey = key; });
-    const modelContent = [data.model, data.modelLogic, staticContent(model)];
-    const groups = [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", [B1Grammar.content("genitive"), staticContent(grammarDetails)]]] },
-      { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${encodeURIComponent(item.cz)}`, item]) },
-      { label: "Modelový text", tab: "vocab", entries: [["model", modelContent]] },
-      { label: "Otázky k textu", tab: "vocab", entries: data.quiz.map((item, index) => [`quiz-${index + 1}`, [modelContent, item]]) },
-      { label: "Cvičení A", tab: "exA", entries: data.exercises.map((item, index) => [`exA-${index + 1}`, item]) },
-      { label: "Cvičení B", tab: "exB", entries: data.upgrades.map((item, index) => [`exB-${index + 1}`, item]) },
-      { label: "Procvičování", tab: data.practiceTab, entries: [["practice", [staticContent(practice), data.practice]]] },
-      { label: "Domácí úkol", tab: "homework", entries: [["homework", staticContent(homework)]] }
-    ];
-    return mount(data, root, window.B1_LESSON_REVIEW, {
-      draftKey: `b1:travel:${window.B1_LESSON.number}:review-draft`,
-      groups,
-      listIds: ["vocabGrid", "quiz", "drillList", "upgradeList"],
-      clearVocabFilter: () => {
-        document.getElementById("vocabSearch").value = "";
-        document.getElementById("vocabCategory").value = "all";
-        data.renderVocab();
-      }
-    });
+    tagSections([[grammar, "grammar"], [model, "model"], [practice, "practice"], [homework, "homework"]]);
+    setup(root, { listIds: ["vocabGrid", "quiz", "drillList", "upgradeList"] });
   };
-  const mountStandaloneFamily = data => {
+  const mountStandaloneFamily = () => {
     const root = document.querySelector("main");
     const grammar = document.querySelector("#tab-vocab > .glass-card");
     const model = document.getElementById("storyContainer").closest(".glass-card");
     const practice = document.getElementById("tab-exC");
     const homework = document.getElementById("tab-homework");
-    [[grammar, "grammar"], [model, "model"], [practice, "practice"], [homework, "homework"]]
-      .forEach(([element, key]) => { element.dataset.reviewKey = key; });
-    const questions = [...document.querySelectorAll("#familyQuiz > div")].map((card, index) => {
+    tagSections([[grammar, "grammar"], [model, "model"], [practice, "practice"], [homework, "homework"]]);
+    [...document.querySelectorAll("#familyQuiz > div")].forEach((card, index) => {
       card.dataset.reviewKey = `quiz-${index + 1}`;
-      const options = [...card.querySelectorAll("label")].map(label => ({
-        text: label.textContent.trim(),
-        correct: label.querySelector("input").dataset.correct === "true"
-      })).sort((a, b) => a.text.localeCompare(b.text, "cs"));
-      return { question: card.querySelector("p").textContent, options };
     });
-    const modelContent = [data.model, staticContent(model.querySelector("div"))];
-    const groups = [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", B1Grammar.content("past")]] },
-      { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${encodeURIComponent(item.cz)}`, item]) },
-      { label: "Modelový text", tab: "vocab", entries: [["model", modelContent]] },
-      { label: "Otázky k textu", tab: "vocab", entries: questions.map((item, index) => [`quiz-${index + 1}`, [modelContent, item]]) },
-      { label: "Cvičení A", tab: "exA", entries: data.exercises.map((item, index) => [`exA-${index + 1}`, item]) },
-      { label: "Cvičení B", tab: "exB", entries: data.upgrades.map((item, index) => [`exB-${index + 1}`, item]) },
-      { label: "Procvičování", tab: "exC", entries: [["practice", data.practice]] },
-      { label: "Domácí úkol", tab: "homework", entries: [["homework", staticContent(homework)]] }
-    ];
-    return mount(data, root, window.B1_LESSON_REVIEW, {
-      draftKey: `b1:family:${window.B1_LESSON.number}:review-draft`,
-      groups,
-      listIds: ["vocabGrid", "familyQuiz", "exAList", "exBGrid"],
-      clearVocabFilter: () => {
-        document.getElementById("vocabSearch").value = "";
-        data.resetVocabFilter();
-      }
-    });
+    setup(root, { listIds: ["vocabGrid", "familyQuiz", "exAList", "exBGrid"] });
   };
   const mountLegacyTravel = data => {
     const root = document.querySelector("main");
     const grammar = document.querySelector(data.grammarSelector);
     const practice = document.getElementById(`tab-${data.practiceTab}`);
     const homework = document.getElementById("tab-homework");
-    [[grammar, "grammar"], [practice, "practice"], [homework, "homework"]]
-      .forEach(([element, key]) => { element.dataset.reviewKey = key; });
-    const modelEntries = data.models.map((model, index) => {
+    tagSections([[grammar, "grammar"], [practice, "practice"], [homework, "homework"]]);
+    data.models.forEach((model, index) => {
       const card = document.getElementById(model.id).closest(".glass-card");
-      const key = data.models.length === 1 ? "model" : `model-${index + 1}`;
-      card.dataset.reviewKey = key;
-      return [key, [model.source, staticContent(card.querySelector("h3").parentElement)]];
+      card.dataset.reviewKey = data.models.length === 1 ? "model" : `model-${index + 1}`;
     });
-    const quizEntries = data.quizzes.flatMap((quiz, group) =>
-      quiz.items.map((item, index) => [`quiz-${group + 1}-${index + 1}`, [modelEntries[group][1], item]]));
-    const exerciseEntries = data.exercises.flatMap((set, group) =>
-      set.items.map((item, index) => [`exA-${group + 1}-${index + 1}`, item]));
-    const groups = [
-      { label: "Gramatika", tab: "vocab", entries: [["grammar", data.grammarSource]] },
-      { label: "Slovní zásoba", tab: "vocab", entries: data.vocab.map(item => [`vocab-${encodeURIComponent(item.cz)}`, item]) },
-      { label: "Modelový text", tab: "vocab", entries: modelEntries },
-      { label: "Otázky k textu", tab: "vocab", entries: quizEntries },
-      { label: "Cvičení A", tab: "exA", entries: exerciseEntries },
-      { label: "Cvičení B", tab: "exB", entries: data.upgrades.map((item, index) => [`exB-${index + 1}`, item]) },
-      { label: "Procvičování", tab: data.practiceTab, entries: [["practice", data.practice]] },
-      { label: "Domácí úkol", tab: "homework", entries: [["homework", staticContent(homework)]] }
-    ];
     const decorate = () => {
       document.querySelectorAll("#vocabGrid > .glass-card").forEach(card => {
         const heading = card.querySelector("h3");
@@ -1739,16 +1460,11 @@ window.B1LessonReview = (() => {
         });
       });
     };
-    return mount(data, root, window.B1_LESSON_REVIEW, {
-      draftKey: `b1:travel:${window.B1_LESSON.number}:review-draft`,
-      groups,
+    setup(root, {
       listIds: ["vocabGrid", ...data.quizzes.map(quiz => quiz.id), ...data.exercises.map(set => set.id), "exBGrid"],
-      decorate,
-      clearVocabFilter: () => {
-        document.getElementById("vocabSearch").value = "";
-        data.resetVocabFilter();
-      }
+      decorate
     });
   };
+
   return { mount, mountFamily, mountStandaloneFamily, mountTravel, mountLegacyTravel };
 })();
