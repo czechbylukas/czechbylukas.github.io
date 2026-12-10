@@ -225,6 +225,9 @@
             margin-top: 20px; text-align: center; transition: 0.2s;
         }
         .btn-submit-all:hover { background: #15803d; }
+        .floating-submit { position: fixed; right: 16px; bottom: 20px; z-index: 1000; background: #15803d; color: #fff; border: none; border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.25); cursor: pointer; }
+        .floating-submit:hover { background: #166534; }
+        .floating-submit[hidden] { display: none; }
 
         #results-dashboard {
             display: none; background: #ffffff; border: 2px solid #2f52b5; 
@@ -235,6 +238,7 @@
         .vocab-card { background: #f1f5f9; border-left: 4px solid #2f52b5; padding: 20px; border-radius: 8px; margin-top: 30px; }
         .vocab-list { list-style: none; padding-left: 0; margin: 0; }
         .vocab-item { padding: 6px 0; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; }
+
     </style>
 </head>
 <body class="home">
@@ -255,6 +259,7 @@
 
 <main class="main-layout">
     <div id="podcast-view">
+        <p data-review-status role="status"></p>
         <div class="content-card">
             <label for="episode-select" style="font-weight: bold; color: #2f52b5; display: block; margin-bottom: 10px; font-size: 20px; text-align: center;">
                 Vyber epizodu (Select Episode):
@@ -282,6 +287,7 @@
                 <div id="exercise-container"></div>
                 
                 <button id="submit-all-btn" class="btn-submit-all" onclick="evaluateAllExercises()">Vyhodnotit cvičení a zobrazit slovník</button>
+                <button id="floating-submit" class="floating-submit" type="button" onclick="submitFromFloating()" hidden>Vyhodnotit</button>
 
                 <div id="results-dashboard">
                     <h3 style="color: #2f52b5; margin-top: 0;">Výsledky cvičení</h3>
@@ -303,6 +309,7 @@
     let currentEpisodeData = null;
     let selectedLevel = 'B1';
     let myChart = null;
+    let reviewApi = null;
 
     // --- Firebase Auth Admin Verification ---
     if (typeof firebase !== 'undefined' && firebase.auth) {
@@ -325,6 +332,7 @@
         const menu = document.getElementById('dropdown-menu');
         try {
             const res = await fetch('./episodes/index.json');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const files = await res.json();
             menu.innerHTML = '';
             
@@ -353,8 +361,23 @@
                 div.onclick = () => selectEpisode(fileVal, titleVal);
                 menu.appendChild(div);
             });
+            const requested = new URLSearchParams(location.search).get('episode');
+            const episode = files.find(item => (typeof item === 'object' ? item.file : item) === requested);
+            if (episode) selectEpisode(typeof episode === 'object' ? episode.file : episode, typeof episode === 'object' ? episode.title : episode.replace(/\.json$/, '').replace(/-/g, ' '));
+            else if (requested) {
+                const marker = document.querySelector('[data-review-status]');
+                marker.dataset.reviewState = 'error';
+                marker.textContent = 'Požadovaná epizoda nebyla nalezena.';
+                console.error('Požadovaná epizoda nebyla nalezena:', requested);
+            }
         } catch (err) {
             menu.innerHTML = '<div class="dropdown-item">Chyba při načítání epizod</div>';
+            console.error('Seznam epizod se nepodařilo načíst:', err);
+            if (new URLSearchParams(location.search).has('episode')) {
+                const marker = document.querySelector('[data-review-status]');
+                marker.dataset.reviewState = 'error';
+                marker.textContent = 'Seznam epizod se nepodařilo načíst.';
+            }
         }
     }
 
@@ -378,13 +401,21 @@
 
     async function loadSelectedEpisode() {
         if (!selectedEpisodeFile) return;
+        const marker = document.querySelector('[data-review-status]');
+        delete marker.dataset.reviewState;
+        marker.hidden = false;
+        marker.textContent = 'Načítá se stav revize…';
 
         try {
             const res = await fetch(`./episodes/${selectedEpisodeFile}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             currentEpisodeData = await res.json();
             
             document.getElementById('episode-title').innerText = currentEpisodeData.title || selectedEpisodeFile;
             document.getElementById('episode-desc').innerText = currentEpisodeData.description || '';
+
+            reviewApi = await import('/lessons/B1/Grammar/shared/review.js');
+            reviewApi.initEpisodeReview(currentEpisodeData, marker);
 
             const audioUrl = currentEpisodeData.audioUrl || currentEpisodeData.audio_url || null;
             const episodeUrl = currentEpisodeData.episodeUrl || currentEpisodeData.articleUrl || currentEpisodeData.link || null;
@@ -404,9 +435,14 @@
 
             audioContainer.innerHTML = playerHTML;
             document.getElementById('episode-details').style.display = 'block';
+            document.getElementById('floating-submit').hidden = false;
             renderLevelExercises(selectedLevel);
 
         } catch (err) {
+            marker.hidden = false;
+            marker.dataset.reviewState = 'error';
+            marker.textContent = 'Stav revize nelze ověřit.';
+            console.error('Epizodu se nepodařilo načíst:', err);
             alert("Nepodařilo se načíst epizodu.");
         }
     }
@@ -633,6 +669,9 @@
             }
 
             card.innerHTML = html;
+            card.querySelectorAll('.item-row, .item-row-vertical').forEach((row, itemIdx) => {
+                row.dataset.reviewKey = `levels.${level}.exercises[${exIdx}].items[${itemIdx}]`;
+            });
             card.querySelectorAll('.word-badge').forEach(badge => {
                 badge.addEventListener('click', () => {
                     if (String(window.getSelection()).trim() !== '') return;
@@ -643,19 +682,26 @@
             card.querySelectorAll('select.ex-select').forEach(enhanceSelect);
             container.appendChild(card);
         });
+        reviewApi?.refreshReview();
 
         const vocabList = currentEpisodeData.levels[level].vocabulary;
         const vocabContainer = document.getElementById('vocabulary-container');
         if (vocabList && vocabList.length > 0) {
             let vHtml = `<div class="vocab-card"><h3 style="color: #2f52b5; margin-top: 0;">Slovní zásoba (Vocabulary) - ${level}</h3><ul class="vocab-list">`;
             vocabList.forEach(v => {
-                vHtml += `<li class="vocab-item"><strong>${v.czech}</strong> <span style="color: #64748b;">${v.english}</span></li>`;
+                vHtml += `<li class="vocab-item"><div><strong>${v.czech}</strong> <span style="color: #64748b;">${v.english}</span></div></li>`;
             });
             vHtml += `</ul></div>`;
             vocabContainer.innerHTML = vHtml;
         } else {
             vocabContainer.innerHTML = '';
         }
+    }
+
+    function submitFromFloating() {
+        evaluateAllExercises();
+        const results = document.getElementById('results-dashboard');
+        if (results.style.display !== 'none') results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function evaluateAllExercises() {
