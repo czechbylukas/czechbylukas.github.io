@@ -1823,7 +1823,7 @@
         {"id": "past-tense-13-q", "verb": "rozvést se", "meaning": "to get divorced", "aspect": "chybně", "person": "já (muž)", "answer": "rozvedl jsem se"},
         {"id": "past-tense-13-s", "verb": "rozvést se", "meaning": "to get divorced", "aspect": "chybně", "person": "ty (muž)", "answer": "rozvedl ses"},
         {"id": "past-tense-13-u", "verb": "rozvést se", "meaning": "to get divorced", "aspect": "chybně", "person": "on", "answer": "rozvedl se"},
-        {"id": "past-tense-13-w", "verb": "rozvést se", "meaning": "to get divorced", "aspect": "chybně", "person": "ona", "answer": "rozvedl se"},
+        {"id": "past-tense-13-w", "verb": "rozvést se", "meaning": "to get divorced", "aspect": "chybně", "person": "ona", "answer": "rozvedla se"},
         {"id": "past-tense-14-h", "verb": "zemřít", "meaning": "to die", "aspect": "chybně", "person": "já (žena)", "answer": "zemřela jsem"},
         {"id": "past-tense-14-j", "verb": "zemřít", "meaning": "to die", "aspect": "chybně", "person": "ty (žena)", "answer": "zemřela jsi"},
         {"id": "past-tense-14-l", "verb": "zemřít", "meaning": "to die", "aspect": "chybně", "person": "on", "answer": "zemřel"},
