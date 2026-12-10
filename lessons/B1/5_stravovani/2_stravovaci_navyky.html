@@ -32,7 +32,7 @@
   </script>
   <script>window.B1_LESSON = { topic: "Stravování", number: 2, title: "Stravovací návyky", icon: "fa-carrot", notesKey: "czechB1.food.lesson2.notes", homeworkKey: "b1:food:2:homework", review: true, tabs: { practice: "Procvičování" } };</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
-  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script>window.B1_LESSON_REVIEW = {"vocab-stravovací návyk":"f728620b824b324b83b835ab01474cf14ba98624d7f10333e3080f3ac5b86bd6","vocab-ovesná kaše":"3ac41117a2f0ca4aaec2ca58e035e494aab3a1b336cf35876860211890e7a30a","vocab-jídelníček":"32f475346e29e8c77c5bf2befb8bb76753eb8ddc2c5747883880b3627a8db5bb","vocab-strava":"c279d6a78cd3ea35c620d4e38b501f3e327babfdadfc91337dc5a115d7688039","vocab-zasytit":"99601e0b631828145ae9ad24f75fe53b52cfc84e22c1e9326515e236291c5453","vocab-porce":"bdc0db0734f2edcd7b497045da0a69ca02cda1eb1461e5a8d1368efaa229d49b","exA-1":"1a3061cae84db3322aabecbd3970d44d9e4743f4b69abe679557854bb938cf3e","exA-2":"bc88512a20382a4eaaa548b01c3e58d1845700c0c693c0b30161facc1bd4f46d","exA-3":"2a54ca4581a6f6c8df71c8fb1cdc15e862df402bf65f01f74b2087dde21d2b7e","exA-4":"784c58493e5e64268c0228dabd4ba8c2ff6960218501f20e08b5cfb36af64798","exA-5":"027a1c5da87d7cce4322520a961e52395218fcd31ef56fd8098f72805ff2b4f4","exA-6":"a6c0e804cc5e7e1079119bce63c5e8d92651782d1d1eb25d8fb702b069271204","exA-7":"ea43fa322164dc2032379b821b403e7606461cad8e009ecec346f10a020e7512","exA-9":"94b62fb8b48ad55d4fd16091b7868550167b844dbdbc7ed65437d0b0bf2fe09e","exA-10":"f5c7848c769e158fbfea3abf526cb8290e2273249e4b4e9226a7a2a8cc2da931","exB-1":"ad4cd06e85f7dd25edc7f92142565a8ef370e0e5399100d041e9692c8e3cb111"};</script>
   <script src="../core/b1-site.js"></script>
   <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
@@ -577,6 +577,6 @@ window.B1_LESSON_DATA = {
 };
   </script>
   <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
-  <script>B1LessonReview.mount(window.B1_LESSON_DATA, "foodLessonApp", undefined);</script>
+  <script>B1LessonReview.mount("foodLessonApp");</script>
 </body>
 </html>

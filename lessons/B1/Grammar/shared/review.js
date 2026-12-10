@@ -268,7 +268,7 @@ function mountPanel() {
 
     const where = document.createElement("p");
     if (session.format === "json" && session.fileName) {
-        where.textContent = `Kód vložte do souboru episodes/${session.fileName} jako klíč "review" na nejvyšší úrovni JSON (nahraďte celý stávající blok "review"), soubor uložte a stránku zveřejněte.`;
+        where.textContent = `Kód vložte do souboru episodes/${session.fileName} jako klíč "review" na nejvyšší úrovni JSON, a to hned za první řádek { (před "title"). Pokud tam už klíč "review" je, nahraďte ho celý. Soubor uložte a stránku zveřejněte.`;
     }
 
     const actions = document.createElement("div");
