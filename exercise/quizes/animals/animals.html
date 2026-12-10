@@ -24,6 +24,9 @@
     <link rel="stylesheet" href="../exercise_layout.css">
 </head>
 <body class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
+    <nav class="quiz-navigation" aria-label="Navigace kvízů">
+        <a href="../index.html">← Zpět na seznam kvízů</a>
+    </nav>
     <aside class="quiz-review"><p data-review-status role="status">Načítání stavu revize…</p></aside>
     
     <!-- App Container -->
@@ -132,9 +135,12 @@
         </dialog>
 
         <!-- TOP BAR: Progress & Streaks -->
-        <div class="flex items-center justify-between border-b border-slate-700/80 pb-3 h-10 shrink-0">
-            <span id="levelName" class="text-xs sm:text-sm font-bold tracking-wider text-amber-400 uppercase"></span>
-            <div class="flex items-center space-x-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 shrink-0">
+            <button type="button" onclick="showLevelSelection()" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-2 py-1 rounded-md border border-slate-600 transition shrink-0">
+                🏠 Úrovně
+            </button>
+            <span id="levelName" class="flex-1 min-w-0 text-xs sm:text-sm font-bold tracking-wider text-amber-400 uppercase"></span>
+            <div class="flex items-center space-x-2 shrink-0">
                 <span id="streakCounter" class="text-xs bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full font-bold border border-amber-500/40">🔥 Streak: 0/5</span>
             </div>
         </div>
@@ -459,6 +465,13 @@ renderLevelCards();
             if (!window.isPracticeSelectionsReady() || window.getKnownAnimalsThroughLevel(selectedLevel).length === 0) return;
             document.getElementById('demoModal').classList.add('hidden');
             loadNextQuestion();
+        }
+
+        function showLevelSelection() {
+            resetLevelSelection();
+            const preview = document.getElementById('demoModal');
+            preview.classList.remove('hidden');
+            preview.scrollTop = 0;
         }
 
         window.addEventListener('practiceSelectionsChanged', () => {

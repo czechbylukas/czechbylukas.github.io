@@ -14,7 +14,8 @@ pages. Students only see the badge. When `lukas@hackczech.com` is signed in
 (Firebase Auth, the same check as the admin buttons), every badge also gets a
 "Schváleno" tick box and the page shows the "Učitelský přehled – kontrola obsahu"
 panel with the generated code. Tick the items you have checked and copy the code
-back into the file.
+back into the file. In B1 lesson lists, teachers see pending items before
+approved items; students retain the original lesson order.
 
 Pages with status `Připravuje se` are work in progress (red badge). The admin
 console (`reports/index.html`) lists pages with pending items and pages in
@@ -69,6 +70,10 @@ containing `___` gaps for open-ended practice. Answers are saved locally under
 the lesson's notes key with the `:practice-passages` suffix; they are not
 automatically graded or included in homework emails.
 
+B1 model texts support `\n` for line breaks inside JavaScript strings. In the
+older lessons whose model text is written directly in HTML, use `\n` in the
+text itself; existing paragraph tags can also separate paragraphs.
+
 ## Czech audio
 
 Browser-generated speech uses `js/czech-speech.js`. It waits briefly for the
@@ -120,6 +125,11 @@ in the word details, audio text, questions and answers. Vocabulary questions
 for `ty` include the auxiliary in the answer so reflexive and non-reflexive
 options both fit the sentence. The vocabulary list scrolls with its controls;
 Start and Zpět remain below the cards.
+Question-word previews also keep these controls below the cards. During an
+animal quiz, the Úrovně button returns to level selection without clearing
+the student's chosen words.
+All three quizzes also show a separate link above the exercise to return to
+the quiz overview, available during level selection, word preview and practice.
 
 In the animal, past-tense, and question-word exercise databases, image values
 can be an Unsplash photo ID or a complete `https://images.unsplash.com/photo-...`

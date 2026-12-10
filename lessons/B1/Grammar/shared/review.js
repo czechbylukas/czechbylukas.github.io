@@ -21,6 +21,14 @@ const STYLE = `
 .review-panel button.primary { background: #0369a1; }
 .review-panel textarea { width: 100%; font-family: monospace; font-size: 11px; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; padding: 4px; }
 .review-panel-footer { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.review-sorted:not(.grid) { display: flex; flex-direction: column; }
+.review-sorted:not(.grid) > * { margin-top: 0 !important; }
+.review-sorted:not(.grid).space-y-2 { gap: .5rem; }
+.review-sorted:not(.grid).space-y-3 { gap: .75rem; }
+.review-sorted:not(.grid).space-y-4 { gap: 1rem; }
+.review-sorted:not(.grid).space-y-5 { gap: 1.25rem; }
+.review-sorted:not(.grid).space-y-6 { gap: 1.5rem; }
+.review-sorted > .review-approved { order: 1; }
 `;
 
 let session = null;
@@ -203,6 +211,15 @@ function refresh() {
     document.querySelectorAll("[data-review-key]").forEach(element => {
         ensureControls(element, session.states.get(element.dataset.reviewKey));
     });
+    session.sortLists.forEach(list => {
+        let hasApproved = false;
+        [...list.children].forEach(element => {
+            const approved = session.teacher && Boolean(session.states.get(element.dataset.reviewKey)?.done);
+            element.classList.toggle("review-approved", approved);
+            hasApproved ||= approved;
+        });
+        list.classList.toggle("review-sorted", hasApproved);
+    });
     renderPanel();
 }
 
@@ -358,10 +375,10 @@ function watchTeacher() {
     if (window.haczAuthReady) apply(window.haczUser);
 }
 
-function start({ items = [], collect, lists = [], approved, format, variable = "REVIEW_APPROVALS", fileName }) {
+function start({ items = [], collect, lists = [], sortLists = [], approved, format, variable = "REVIEW_APPROVALS", fileName }) {
     ensureStyle();
     const scan = new URLSearchParams(location.search).has("reviewScan");
-    session = { marker: ensureMarker(), items, collect, approved: { ...(approved || {}) }, format, variable, fileName, states: new Map(), panel: null, teacher: false, scan };
+    session = { marker: ensureMarker(), items, collect, sortLists, approved: { ...(approved || {}) }, format, variable, fileName, states: new Map(), panel: null, teacher: false, scan };
     refresh();
     if (!scan) watchTeacher();
     lists.forEach(list => {
@@ -390,7 +407,7 @@ export function initElementReview({ root = document.querySelector("main") || doc
     return start({ collect: () => {
         decorate?.();
         return elementItems(root);
-    }, lists, approved, format: "inline", variable });
+    }, lists, sortLists: lists, approved, format: "inline", variable });
 }
 
 // Podcast: items are rendered by the page, which tags elements with data-review-key and calls refresh().

@@ -2,6 +2,30 @@ html {
     height: auto;
 }
 
+.quiz-navigation {
+    width: 100%;
+    max-width: 72rem;
+    margin-bottom: .75rem;
+}
+
+.quiz-navigation a {
+    display: inline-block;
+    padding: .5rem .75rem;
+    border: 1px solid #64748b;
+    border-radius: .5rem;
+    background: #334155;
+    color: #f1f5f9;
+}
+
+.quiz-navigation a:hover {
+    background: #475569;
+}
+
+.quiz-navigation a:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+}
+
 .quiz-review {
     width: 100%;
     max-width: 72rem;

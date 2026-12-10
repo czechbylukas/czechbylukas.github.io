@@ -641,6 +641,7 @@
 
     function renderModelStory() {
       const container = document.getElementById('storyContainer');
+      container.classList.add('b1-model-lines');
       const isM = B1Gender.isMale();
       const narodil = isM ? 'Narodil' : 'Narodila';
       container.innerHTML = `<p>Minulou sobotu jsme měli velkou rodinnou oslavu, takže se sešla celá rodina. ${narodil} jsem se v Praze, ale moji rodiče pocházeli z Moravy a dnes žijí v Praze. Vzali se před třiceti lety a brzy potom se přestěhovali do hlavního města. Otec pracoval celé roky jako inženýr a byl vždycky neuvěřitelně pracovitý.</p><p>Na oslavu přišla celá širší rodina. Moje sestra nedávno vystudovala univerzitu a minulý rok se vdala. Její manžel, můj nový švagr, byl moc sympatický. Můj bratranec a sestřenice přijeli až z Olomouce. Babička nedávno oslavila osmdesáté narozeniny, ale dědeček bohužel před pěti lety zemřel.</p><p>Všichni prarodiče i strýcové byli vždycky velice pohostinní. Prohlíželi jsme si staré fotografie a vzpomínali jsme na dětství. Můj strýc se rozvedl před dvěma lety. Na oslavě panovala skvělá nálada a všichni jsme si to moc užili.</p>`;
