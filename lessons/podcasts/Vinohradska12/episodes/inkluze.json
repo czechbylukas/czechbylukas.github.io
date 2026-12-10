@@ -1144,7 +1144,7 @@
             },
             {
               "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
-              "prompt": "Podle expertky by segregace vedla k větší sociální soudržnost.",
+              "prompt": "Podle expertky by segregace vedla k nižší sociální sounáležitost.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1583,7 +1583,7 @@
       ],
       "Cvičení 3": [
         "správně",
-        "soudržnosti",
+        "sounáležitosti",
         "správně",
         "správně",
         "projevuje",
