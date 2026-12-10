@@ -14,6 +14,7 @@
 </script>
 <script src="/scripts-header.js"></script>
     <script src="../exercise/practicing_forms/transaction.js"></script>
+<script src="../exercise/quizes/topics.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     
     <title>Advanced Teacher Dashboard | HáCZech</title>
@@ -70,12 +71,16 @@
         </header>
 
         <div class="report-card">
-            <h4>Practice awaiting review</h4>
-            <p id="grammar-queue-status" role="status">Loading pending submissions…</p>
-            <table class="matrix-table">
-                <thead><tr><th>Student</th><th>Exercise</th><th>Submitted</th><th></th></tr></thead>
-                <tbody id="grammar-queue"></tbody>
-            </table>
+            <h4>Revize</h4>
+            <p id="review-pages-summary" role="status">Načítám stav revizí…</p>
+            <details id="review-pending-menu">
+                <summary>Čeká na revizi (<span id="review-pending-count">0</span>)</summary>
+                <ul id="review-pending-list"></ul>
+            </details>
+            <details id="review-wip-menu">
+                <summary>Připravuje se (<span id="review-wip-count">0</span>)</summary>
+                <ul id="review-wip-list"></ul>
+            </details>
         </div>
 
         <div id="report-section" style="display:none; margin-top:20px; border-top:5px solid #2c3e50; padding-top:20px;">
@@ -193,7 +198,6 @@
     let grammarPracticeData = null;
     let grammarPracticeLoadId = 0;
     let grammarPracticeDraftTimer = null;
-    let grammarUsersLoaded = false;
     let homeworkCreditStudent = null;
     let homeworkCreditOriginal = null;
     let homeworkCreditReportVersion = 0;
@@ -235,6 +239,114 @@
         }
     });
 
+    let reviewPagesData = {};
+    let reviewSourceErrors = [];
+    function renderWipList(items) {
+        const list = document.getElementById('review-wip-list');
+        list.replaceChildren();
+        items.forEach(title => {
+            const item = document.createElement('li');
+            item.textContent = title + ' ';
+            const badge = document.createElement('span');
+            badge.textContent = 'Připravuje se';
+            badge.style.cssText = 'background:#fecaca;color:#991b1b;padding:2px 8px;border-radius:10px;font-size:0.85em;font-weight:bold;';
+            item.appendChild(badge);
+            list.appendChild(item);
+        });
+        document.getElementById('review-wip-count').textContent = items.length;
+    }
+    async function loadReviewPages() {
+        const { scanReview } = await import('../lessons/B1/Grammar/shared/review.js');
+        const { topics } = await import('../lessons/B1/Grammar/shared/topics.js');
+        renderWipList([
+            ...topics.filter(t => t.status === 'wip').map(t => 'Gramatika: ' + t.title),
+            ...window.QUIZ_TOPICS.filter(t => t.status === 'wip').map(t => 'Kvíz: ' + t.title)
+        ]);
+        const sources = [
+            ...topics.filter(t => t.status === 'review').map(t => ({ id: 'grammar_' + t.id, title: 'Gramatika: ' + t.title, url: '../lessons/B1/Grammar/' + t.href })),
+            ...window.QUIZ_TOPICS.filter(t => t.status === 'review').map(t => ({ id: 'quiz_' + t.id, title: 'Kvíz: ' + t.title, url: t.url }))
+        ];
+        reviewSourceErrors = [];
+        await Promise.all([
+            (async () => {
+                try {
+                    const base = new URL('../lessons/B1/B1_List_of_lessons.html', location.href);
+                    const response = await fetch(base);
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const overview = new DOMParser().parseFromString(await response.text(), 'text/html');
+                    overview.querySelectorAll('a[href]').forEach(link => {
+                        const href = link.getAttribute('href');
+                        const title = link.querySelector('h4');
+                        if (!title || !/^\d+_[^/]+\/[^/]+\.html$/i.test(href)) return;
+                        const url = new URL(href, base).pathname;
+                        sources.push({ id: 'b1_' + url, title: 'B1: ' + title.textContent.trim(), url });
+                    });
+                } catch (error) {
+                    console.error('Could not load B1 lesson list:', error);
+                    reviewSourceErrors.push('B1');
+                }
+            })(),
+            (async () => {
+                try {
+                    const base = new URL('../lessons/podcasts/Vinohradska12/', location.href);
+                    const response = await fetch(new URL('episodes/index.json', base));
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const episodes = await response.json();
+                    episodes.forEach(episode => {
+                        const file = typeof episode === 'string' ? episode : episode.file;
+                        const title = typeof episode === 'string' ? episode.replace(/\.json$/, '').replace(/-/g, ' ') : episode.title;
+                        if (!file || !title) throw new Error('Invalid podcast episode entry.');
+                        const url = new URL('index.html', base);
+                        url.searchParams.set('episode', file);
+                        sources.push({ id: 'podcast_' + file, title: 'Podcast: ' + title, url: url.pathname + url.search });
+                    });
+                } catch (error) {
+                    console.error('Could not load podcast episode list:', error);
+                    reviewSourceErrors.push('podcasty');
+                }
+            })()
+        ]);
+        reviewPagesData = Object.fromEntries(sources.map(page => [page.id, { ...page, state: 'loading' }]));
+        renderReviewPages();
+        let next = 0;
+        await Promise.all(Array.from({ length: Math.min(6, sources.length) }, async () => {
+            while (next < sources.length) {
+                const source = sources[next++];
+                const result = await scanReview(source.url, 20000);
+                reviewPagesData[source.id] = { ...source, state: result.state, text: result.text };
+                renderReviewPages();
+            }
+        }));
+    }
+    function renderReviewPages() {
+        const pages = Object.values(reviewPagesData).sort((a, b) => a.title.localeCompare(b.title));
+        const pending = pages.filter(page => page.state === 'pending');
+        const loadingCount = pages.filter(page => page.state === 'loading').length;
+        const unavailableCount = pages.filter(page => !['pending', 'done', 'loading'].includes(page.state)).length;
+        const list = document.getElementById('review-pending-list');
+        list.replaceChildren();
+        pending.forEach(page => {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            const url = new URL(page.url, location.href);
+            link.href = url.href;
+            link.textContent = page.title;
+            const badge = document.createElement('span');
+            badge.textContent = 'Čeká na revizi';
+            badge.style.cssText = 'background:#fed7aa;color:#9a3412;padding:2px 8px;border-radius:10px;font-size:0.85em;font-weight:bold;margin-left:6px;';
+            item.append(link, ' ', badge);
+            list.appendChild(item);
+        });
+        document.getElementById('review-pending-count').textContent = pending.length;
+        let summary;
+        if (loadingCount) summary = `Kontroluji stránky: ${pages.length - loadingCount} z ${pages.length}.`;
+        else if (pending.length) summary = `${pending.length} stránek čeká na revizi.`;
+        else summary = 'Všechny položky jsou zkontrolovány.';
+        if (!loadingCount && unavailableCount) summary += ` ${unavailableCount} stránek nelze ověřit.`;
+        if (reviewSourceErrors.length) summary += ` Nepodařilo se načíst seznam: ${reviewSourceErrors.join(', ')}.`;
+        document.getElementById('review-pages-summary').textContent = summary;
+    }
+
     auth.onAuthStateChanged(user => {
         if (user && user.email === 'lukas@hackczech.com') {
             document.getElementById('admin-content').style.display = 'block';
@@ -245,66 +357,24 @@
     });
 
     function loadData() {
+        loadReviewPages().catch(error => {
+            console.error('Could not scan review pages.', error);
+            document.getElementById('review-pages-summary').textContent = 'Could not scan review pages.';
+        });
         dbRef.ref('users').on('value', snap => {
             allUsersRaw = snap.val() || {};
-            grammarUsersLoaded = true;
-            renderGrammarQueue();
             processUsers();
         }, error => {
-            grammarUsersLoaded = false;
-            console.error('Could not load students and pending practice:', error);
-            document.getElementById('grammar-queue-status').textContent = 'Could not load pending submissions.';
+            console.error('Could not load students.', error);
         });
         fetch('/exercise/practicing_forms/data/exercises.json').then(response => {
             if (!response.ok) throw new Error('Exercise data request failed: ' + response.status);
             return response.json();
         }).then(data => {
             grammarPracticeData = data;
-            renderGrammarQueue();
         }).catch(error => {
             console.error('Could not load practice exercise names:', error);
-            document.getElementById('grammar-queue-status').textContent = 'Could not load exercise names. Refresh and try again.';
         });
-    }
-
-    function renderGrammarQueue() {
-        const body = document.getElementById('grammar-queue');
-        const status = document.getElementById('grammar-queue-status');
-        body.replaceChildren();
-        if (!grammarPracticeData || !grammarUsersLoaded) return;
-        const entries = [];
-        Object.entries(allUsersRaw).forEach(([uid, user]) => {
-            const requests = user && user.grammar_practice && user.grammar_practice.review_requests || {};
-            Object.entries(requests).forEach(([testId, request]) => {
-                if (request && request.id) entries.push({ uid, user, testId, request });
-            });
-        });
-        entries.sort((a, b) => (Number(a.request.submittedAt) || 0) - (Number(b.request.submittedAt) || 0));
-        entries.forEach(entry => {
-            const row = document.createElement('tr');
-            const test = grammarPracticeData.tests.find(item => item.id === entry.testId);
-            const values = [
-                entry.user.name || entry.user.email || entry.uid,
-                test ? getGrammarPracticeTestLabel(test) : entry.testId,
-                Number.isFinite(entry.request.submittedAt)
-                    ? new Date(entry.request.submittedAt).toLocaleString()
-                    : 'Unknown'
-            ];
-            values.forEach(value => {
-                const cell = document.createElement('td');
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-            const cell = document.createElement('td');
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = 'Review';
-            button.addEventListener('click', () => showReport(entry.uid, entry.testId));
-            cell.appendChild(button);
-            row.appendChild(cell);
-            body.appendChild(row);
-        });
-        status.textContent = entries.length ? entries.length + ' submission(s) awaiting review.' : 'No submissions awaiting review.';
     }
 
     function setSort(field) {
