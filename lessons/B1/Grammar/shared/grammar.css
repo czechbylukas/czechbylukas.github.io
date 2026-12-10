@@ -1,0 +1,341 @@
+/* Shared styles for B1 grammar topic pages (Grammar/shared). */
+
+.bottom-subnav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    background: white;
+    border-top: 1px solid #ddd;
+    z-index: 9999;
+    font-size: 0.9rem;
+}
+
+.tr-text {
+    cursor: help;
+    border-bottom: 1px dashed #2d6cdf;
+}
+
+.tr-hover {
+    cursor: help;
+    text-decoration: underline dashed #2d6cdf;
+    text-underline-offset: 4px;
+}
+
+#translation-bridge {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 10000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    max-width: 80%;
+    text-align: center;
+}
+
+#translation-bridge.visible {
+    opacity: 1;
+}
+
+html, body, .content-layout, main {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+#game {
+    background: transparent;
+    padding: 30px;
+    border-radius: 12px;
+    border: 3px solid #2d6cdf;
+    min-height: 300px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.games {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card {
+    background: #2d6cdf;
+    color: white;
+    padding: 20px;
+    flex: 1 1 160px;
+    max-width: 220px;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.card:hover {
+    background: #17479e;
+    transform: scale(1.05);
+}
+
+.game-btn {
+    background: #2d6cdf;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+    max-width: 100%;
+}
+
+.game-btn:hover {
+    background: #17479e;
+}
+
+.game-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.match-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 1 140px;
+    max-width: 260px;
+}
+
+.match-box {
+    padding: 12px 16px;
+    background: #FF9800;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    user-select: none;
+    transition: background 0.2s, outline 0.2s;
+    overflow-wrap: anywhere;
+}
+
+.match-box.selected {
+    outline: 3px solid #2c3e50;
+}
+
+.match-box.matched {
+    background: #27ae60;
+    color: white;
+}
+
+.match-box.wrong {
+    background: #e74c3c;
+    color: white;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    margin: 15px 0 25px 0;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15);
+}
+
+.table-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #2d6cdf;
+    border-radius: 4px;
+}
+
+.scroll-hint {
+    display: none;
+    font-size: 0.8rem;
+    color: #2d6cdf;
+    font-weight: bold;
+    text-align: right;
+    margin-bottom: 4px;
+}
+
+.wip-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #991b1b;
+    background: #fecaca;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.review-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #1e4d2b;
+    background: #bbf7d0;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.review-status {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #9a3412;
+    background: #fed7aa;
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin: 12px 15px 0;
+}
+
+.review-status[data-review-state="done"] {
+    color: #1e4d2b;
+    background: #bbf7d0;
+}
+
+.review-panel {
+    margin: 12px 0;
+    padding: 12px;
+    border: 2px dashed #2d6cdf;
+    border-radius: 8px;
+    background: #f5f8ff;
+}
+
+.review-panel textarea {
+    width: 100%;
+    min-height: 90px;
+    font-family: monospace;
+    font-size: 0.8rem;
+}
+
+.back-to-list {
+    display: inline-block;
+    margin: 16px 15px 0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #2d6cdf;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-to-list:hover {
+    background: #17479e;
+}
+
+
+.wip-notice {
+    background: #fff7ed;
+    border-left: 4px solid #f59e0b;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.grammar-rule {
+    background: #f0f6ff;
+    border-left: 4px solid #2d6cdf;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+.topic-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.topic-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.topic-number {
+    font-weight: bold;
+    color: #2d6cdf;
+    min-width: 2.2em;
+}
+
+.topic-list a {
+    color: #1a365d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.topic-list a:hover {
+    text-decoration: underline;
+}
+
+.topic-list .wip-badge {
+    margin-left: auto;
+}
+
+@media (max-width: 768px) {
+    .scroll-hint {
+        display: block;
+    }
+
+    #game {
+        padding: 16px;
+        border-width: 2px;
+    }
+
+    .card {
+        flex: 1 1 130px;
+        padding: 14px;
+    }
+
+    .match-col {
+        flex: 1 1 120px;
+    }
+
+    .bottom-subnav {
+        font-size: 0.8rem;
+        padding: 8px 10px;
+    }
+}

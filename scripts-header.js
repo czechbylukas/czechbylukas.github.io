@@ -201,6 +201,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (typeof firebase !== 'undefined') {
         // 2. This is the official Firebase "Observer"
         firebase.auth().onAuthStateChanged(async (user) => {
+            // Other scripts (e.g. review UI) read the login state from here instead of using Firebase themselves.
             ensureAuthOverlay();
             // 3. Run your access logic (Checking paid status, etc.)
             await applyAccessControl(user);

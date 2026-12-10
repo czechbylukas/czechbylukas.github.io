@@ -11,13 +11,13 @@
     <meta name="robots" content="index, follow">
 
     <!-- Canonical -->
-    <link rel="canonical" href="https://www.hackczech.com/lessons/B1/present_tense/index.html">
+    <link rel="canonical" href="https://www.hackczech.com/lessons/B1/Grammar/01-present-tense/index.html">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="HáCZech">
     <meta property="og:locale" content="en_US">
-    <meta property="og:url" content="https://www.hackczech.com/lessons/B1/present_tense/index.html">
+    <meta property="og:url" content="https://www.hackczech.com/lessons/B1/Grammar/01-present-tense/index.html">
     <meta property="og:title" content="Czech Present Tense: Conjugation & Verb Classes | HáCZech">
     <meta property="og:description" content="Learn Czech present tense conjugation with verb classes, tables, examples, and interactive exercises.">
     <meta property="og:image" content="https://www.hackczech.com/images/hackczech-logo.png">
@@ -68,7 +68,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "Present Tense",
-          "item": "https://www.hackczech.com/lessons/B1/present_tense/index.html"
+          "item": "https://www.hackczech.com/lessons/B1/Grammar/01-present-tense/index.html"
         }
       ]
     }
@@ -80,6 +80,8 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
 
     <script src="/scripts-header.js"></script>
+
+    <script>window.REVIEW_APPROVALS = {};</script>
 
     <!-- Main stylesheets -->
     <link rel="stylesheet" href="/css/style.css">
@@ -155,7 +157,9 @@
             background: #2d6cdf;
             color: white;
             padding: 20px;
-            width: 180px;
+            flex: 1 1 160px;
+            max-width: 220px;
+            box-sizing: border-box;
             text-align: center;
             border-radius: 8px;
             cursor: pointer;
@@ -218,7 +222,6 @@
             margin: 15px 0 25px 0;
             border-radius: 8px;
             border: 1px solid #e2e8f0;
-            box-shadow: inset -10px 0 10px -10px rgba(0, 0, 0, 0.15); /* Shadow indicator on right edge */
         }
 
         /* Custom Visible Scrollbar so users know it scrolls */
@@ -248,11 +251,32 @@
             .scroll-hint {
                 display: block;
             }
+            .table-wrapper table {
+                width: 100%;
+                table-layout: fixed;
+                font-size: 0.8rem;
+            }
+            .table-wrapper th,
+            .table-wrapper td {
+                padding: 6px 4px;
+                overflow-wrap: anywhere;
+            }
         }
 
+        .back-to-list {
+            display: inline-block;
+            margin: 16px 15px 0;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #2d6cdf;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
 
-
-
+        .back-to-list:hover {
+            background: #17479e;
+        }
     </style>
     <script>
   // Mobile / Touch Detection Script
@@ -293,7 +317,10 @@
     <aside id="sidebar-placeholder"></aside>
     
     <main class="page-content">
+        <a class="back-to-list" href="/lessons/B1/Grammar/index.html">← Zpět na seznam témat</a>
 
+
+        <p data-review-status class="review-status"></p>
 
         <section style="max-width: 800px; margin: 20px auto; padding: 0 15px;">
             <h2><span class="tr-text" onmouseover="showT('Introduction')" onmouseout="hideT()">Úvod</span></h2>
@@ -388,6 +415,7 @@
                         </td>
                     </tr>
                 </table>
+            </div>
 
             <h3 style="margin-top: 30px;"><span class="tr-text" onmouseover="showT('Conjugation Examples')" onmouseout="hideT()">Příklady časování</span></h3>
 
@@ -511,15 +539,18 @@
             </div>
         
         
-            <div id="game-section" style="margin-top: 40px; display: none;">
+            <div id="game-section" data-review-ignore style="margin-top: 40px; display: none;">
             <div id="game"
-                background: transparent;
+                style="background: transparent;
                         padding: 30px;
                         border-radius: 12px;
                         border: 3px solid #2d6cdf;
                         min-height: 300px;
                         box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-                        text-align: center;">
+                        text-align: center;
+                        box-sizing: border-box;
+                        max-width: 100%;
+                        overflow-wrap: anywhere;">
 
                 <!-- Game content will load here -->
 
@@ -604,15 +635,17 @@
 
     import { gameState } from "./data.js";
 
+    import { initHeadingReview } from "../shared/review.js";
     import {
         startMultipleChoice,
         startFillGap,
         startMatchGame
-    } from "./games.js";
+    } from "../shared/games.js";
 
 
     const gameSection = document.getElementById("game-section");
     const gameContainer = document.getElementById("game");
+    initHeadingReview();
 
 
     function launchGame(gameFunction) {

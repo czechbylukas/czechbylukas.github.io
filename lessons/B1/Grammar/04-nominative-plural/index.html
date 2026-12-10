@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+
+    <title>Nominativ plurálu v češtině | HáCZech</title>
+
+    <meta name="description" content="Czech nominative plural: endings for nouns and adjectives, with examples and practice games.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- Firebase Authentication SDKs (teacher check for the review panel) -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="/scripts-header.js"></script>
+
+    <script>window.REVIEW_APPROVALS = {};</script>
+    <link rel="canonical" href="https://www.hackczech.com/lessons/B1/Grammar/04-nominative-plural/index.html">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="../shared/grammar.css">
+</head>
+<body data-topic="nominative-plural">
+
+<header>
+    <h1>Nominativ plurálu</h1>
+</header>
+
+<div class="content-layout">
+    <aside id="sidebar-placeholder"></aside>
+
+    <main class="page-content">
+        <a class="back-to-list" href="/lessons/B1/Grammar/index.html">← Zpět na seznam témat</a>
+        <p data-review-status class="review-status"></p>
+
+        <section style="max-width: 800px; margin: 20px auto; padding: 0 15px;">
+
+            <h2>Úvod</h2>
+            <p>V této lekci si krok za krokem vysvětlíme důležité pravidlo české gramatiky na úrovni B1. Nejprve si prostudujte pravidla a tabulky, potom si ověřte porozumění v příkladech a interaktivních hrách.</p>
+
+            <h2>Nominativ plurálu</h2>
+            <p>Nominativ plurálu používáme, když mluvíme o více osobách, zvířatech nebo věcech, které jsou podmětem věty, případně když je pojmenováváme.</p>
+            <p><strong>Jeden:</strong> Nový student přišel do školy.<br>
+            <strong>Více:</strong> Noví studenti přišli do školy.</p>
+
+            <h3>1. Mužský rod životný</h3>
+            <p>U mnoha podstatných jmen označujících muže nebo osoby mužského rodu se objevuje koncovka -i nebo -é. Přídavné jméno má často tvar -í.</p>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
+                    <tr><td>mladý student</td><td>mladí studenti</td></tr>
+                    <tr><td>český učitel</td><td>čeští učitelé</td></tr>
+                    <tr><td>nový kolega</td><td>noví kolegové</td></tr>
+                    <tr><td>cizí muž</td><td>cizí muži</td></tr>
+                </table>
+            </div>
+
+            <h3>2. Mužský rod neživotný</h3>
+            <p>U mnoha podstatných jmen označujících věci se používá koncovka -y nebo -e. Přídavné jméno má často tvar -é.</p>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
+                    <tr><td>starý dům</td><td>staré domy</td></tr>
+                    <tr><td>kamenný most</td><td>kamenné mosty</td></tr>
+                    <tr><td>moderní obchod</td><td>moderní obchody</td></tr>
+                    <tr><td>pražský park</td><td>pražské parky</td></tr>
+                </table>
+            </div>
+
+            <h3>3. Ženský rod</h3>
+            <p>U mnoha ženských podstatných jmen na -a je v nominativu plurálu koncovka -y. Přídavné jméno má obvykle tvar -é.</p>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
+                    <tr><td>dobrá kniha</td><td>dobré knihy</td></tr>
+                    <tr><td>česká restaurace</td><td>české restaurace</td></tr>
+                    <tr><td>malá vesnice</td><td>malé vesnice</td></tr>
+                    <tr><td>zajímavá galerie</td><td>zajímavé galerie</td></tr>
+                </table>
+            </div>
+
+            <h3>4. Střední rod</h3>
+            <p>U mnoha středních podstatných jmen na -o je v nominativu plurálu koncovka -a. Přídavné jméno má tvar -á.</p>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
+                    <tr><td>malé město</td><td>malá města</td></tr>
+                    <tr><td>moderní divadlo</td><td>moderní divadla</td></tr>
+                    <tr><td>sportovní centrum</td><td>sportovní centra</td></tr>
+                    <tr><td>nové muzeum</td><td>nová muzea</td></tr>
+                </table>
+            </div>
+
+            <h3>5. Shoda přídavného a podstatného jména</h3>
+            <p>Přídavné jméno musí odpovídat podstatnému jménu v rodě, čísle a pádě. V nominativu plurálu rozlišujeme zejména tvary -í, -é a -á.</p>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Rod / typ</th><th>Příklad</th></tr>
+                    <tr><td>Mužský životný</td><td>mladí čeští studenti</td></tr>
+                    <tr><td>Mužský neživotný</td><td>staré kamenné mosty</td></tr>
+                    <tr><td>Ženský</td><td>nové české knihy</td></tr>
+                    <tr><td>Střední</td><td>malá historická města</td></tr>
+                </table>
+            </div>
+
+            <h3>6. Národnosti a označení osob</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
+                    <tr><td>Čech</td><td>Češi</td></tr>
+                    <tr><td>Němec</td><td>Němci</td></tr>
+                    <tr><td>Slovák</td><td>Slováci</td></tr>
+                    <tr><td>Američan</td><td>Američané</td></tr>
+                    <tr><td>Francouz</td><td>Francouzi</td></tr>
+                    <tr><td>Brit</td><td>Britové</td></tr>
+                </table>
+            </div>
+
+            <div class="grammar-rule">
+                <strong>Pozor!</strong>
+                <ul>
+                    <li>Životnost u mužského rodu ovlivňuje tvar přídavného jména: <strong>mladí muži</strong>, ale <strong>nové stoly</strong>.</li>
+                    <li>Ne všechna podstatná jména tvoří množné číslo pravidelně: <strong>člověk – lidé</strong>, <strong>dítě – děti</strong>.</li>
+                    <li>Kontrolujte shodu celého spojení, nejen koncovku podstatného jména.</li>
+                </ul>
+            </div>
+
+            <h2 id="cviceni">Cvičení</h2>
+            <p>Převeďte celé spojení do nominativu plurálu. Dávejte pozor na rod a životnost.</p>
+
+        </section>
+
+        <section style="max-width: 800px; margin: 20px auto; padding: 0 15px;">
+            <h2 id="testy">Test a hry</h2>
+
+            <p>Po studiu gramatiky si vyberte hru dole a otestujte si znalosti.</p>
+
+            <div class="games">
+                <div class="card" id="btn-match">🎴<br><br>Match Cards</div>
+                <div class="card" id="btn-mc">❓<br><br>Multiple Choice Quiz</div>
+                <div class="card" id="btn-fill">✏️<br><br>Fill in the Blank</div>
+            </div>
+
+            <div id="game-section" data-review-ignore style="margin-top: 40px; display: none;">
+                <div id="game"></div>
+            </div>
+        </section>
+
+        <nav class="bottom-subnav" aria-label="Page Sections">
+            <a href="#cviceni">Cvičení</a>
+            <a href="#testy">Test a hry</a>
+            <a href="/lessons/B1/Grammar/index.html">Všechna témata</a>
+        </nav>
+
+    </main>
+</div>
+
+<div id="translation-bridge"></div>
+<div id="footer-placeholder"></div>
+
+<script type="module">
+    import { initTopicPage } from "../shared/grammar.js";
+    import { initHeadingReview } from "../shared/review.js";
+    import { initTooltips, commonGrammarTranslations } from "../shared/tooltips.js";
+    initTopicPage();
+    initTooltips({
+        ...commonGrammarTranslations,
+        "Nominativ plurálu": "Nominative plural",
+        "Nominativ plurálu používáme, když mluvíme o více osobách, zvířatech nebo věcech, které jsou podmětem věty, případně když je pojmenováváme.": "We use the nominative plural when we talk about several people, animals or things that are the subject of the sentence, or when we name them.",
+        "Jeden: Nový student přišel do školy. Více: Noví studenti přišli do školy.": "Singular: A new student came to school. Plural: New students came to school.",
+        "1. Mužský rod životný": "1. Masculine animate gender",
+        "U mnoha podstatných jmen označujících muže nebo osoby mužského rodu se objevuje koncovka -i nebo -é. Přídavné jméno má často tvar -í.": "Many nouns denoting men or masculine persons take the ending -i or -é. The adjective often has the form -í.",
+        "Jednotné číslo": "Singular",
+        "Množné číslo": "Plural",
+        "mladý student": "young student",
+        "mladí studenti": "young students",
+        "český učitel": "Czech teacher",
+        "čeští učitelé": "Czech teachers",
+        "nový kolega": "new colleague",
+        "noví kolegové": "new colleagues",
+        "cizí muž": "foreign man",
+        "cizí muži": "foreign men",
+        "2. Mužský rod neživotný": "2. Masculine inanimate gender",
+        "U mnoha podstatných jmen označujících věci se používá koncovka -y nebo -e. Přídavné jméno má často tvar -é.": "Many nouns denoting things take the ending -y or -e. The adjective often has the form -é.",
+        "starý dům": "old house",
+        "staré domy": "old houses",
+        "kamenný most": "stone bridge",
+        "kamenné mosty": "stone bridges",
+        "moderní obchod": "modern shop",
+        "moderní obchody": "modern shops",
+        "pražský park": "Prague park",
+        "pražské parky": "Prague parks",
+        "3. Ženský rod": "3. Feminine gender",
+        "U mnoha ženských podstatných jmen na -a je v nominativu plurálu koncovka -y. Přídavné jméno má obvykle tvar -é.": "Many feminine nouns ending in -a take the ending -y in the nominative plural. The adjective usually has the form -é.",
+        "dobrá kniha": "good book",
+        "dobré knihy": "good books",
+        "česká restaurace": "Czech restaurant",
+        "české restaurace": "Czech restaurants",
+        "malá vesnice": "small village",
+        "malé vesnice": "small villages",
+        "zajímavá galerie": "interesting gallery",
+        "zajímavé galerie": "interesting galleries",
+        "4. Střední rod": "4. Neuter gender",
+        "U mnoha středních podstatných jmen na -o je v nominativu plurálu koncovka -a. Přídavné jméno má tvar -á.": "Many neuter nouns ending in -o take the ending -a in the nominative plural. The adjective has the form -á.",
+        "malé město": "small town",
+        "malá města": "small towns",
+        "moderní divadlo": "modern theatre",
+        "moderní divadla": "modern theatres",
+        "sportovní centrum": "sports centre",
+        "sportovní centra": "sports centres",
+        "nové muzeum": "new museum",
+        "nová muzea": "new museums",
+        "5. Shoda přídavného a podstatného jména": "5. Agreement of adjective and noun",
+        "Přídavné jméno musí odpovídat podstatnému jménu v rodě, čísle a pádě. V nominativu plurálu rozlišujeme zejména tvary -í, -é a -á.": "The adjective must agree with the noun in gender, number and case. In the nominative plural we mainly distinguish the forms -í, -é and -á.",
+        "Rod / typ": "Gender / type",
+        "Příklad": "Example",
+        "Mužský životný": "Masculine animate",
+        "mladí čeští studenti": "young Czech students",
+        "Mužský neživotný": "Masculine inanimate",
+        "staré kamenné mosty": "old stone bridges",
+        "Ženský": "Feminine",
+        "nové české knihy": "new Czech books",
+        "Střední": "Neuter",
+        "malá historická města": "small historical towns",
+        "6. Národnosti a označení osob": "6. Nationalities and names of people",
+        "Čech": "Czech (man)",
+        "Češi": "Czechs",
+        "Němec": "German (man)",
+        "Němci": "Germans",
+        "Slovák": "Slovak (man)",
+        "Slováci": "Slovaks",
+        "Američan": "American (man)",
+        "Američané": "Americans",
+        "Francouz": "Frenchman",
+        "Francouzi": "Frenchmen",
+        "Brit": "Briton",
+        "Britové": "Britons",
+        "Životnost u mužského rodu ovlivňuje tvar přídavného jména: mladí muži, ale nové stoly.": "Animacy in the masculine gender affects the form of the adjective: mladí muži, but nové stoly.",
+        "Ne všechna podstatná jména tvoří množné číslo pravidelně: člověk – lidé, dítě – děti.": "Not all nouns form the plural regularly: člověk – lidé, dítě – děti (person – people, child – children).",
+        "Kontrolujte shodu celého spojení, nejen koncovku podstatného jména.": "Check agreement of the whole phrase, not only the noun ending.",
+        "Převeďte celé spojení do nominativu plurálu. Dávejte pozor na rod a životnost.": "Convert the whole phrase into the nominative plural. Pay attention to gender and animacy."
+    });
+    initHeadingReview();
+</script>
+
+</body>
+</html>

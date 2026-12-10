@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+
+    <title>Gramatika B1 | HáCZech</title>
+
+    <meta name="description" content="Czech B1 grammar topics: complete lessons and topics in progress.">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- Firebase Authentication SDKs (teacher check for the review panel) -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="/scripts-header.js"></script>
+
+    <link rel="canonical" href="https://www.hackczech.com/lessons/B1/Grammar/index.html">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="shared/grammar.css">
+</head>
+<body data-topic="index">
+
+<header>
+    <h1>Gramatika B1</h1>
+</header>
+
+<div class="content-layout">
+    <aside id="sidebar-placeholder"></aside>
+
+    <main class="page-content">
+        <section style="max-width: 800px; margin: 20px auto; padding: 0 15px;">
+            <p>Vyberte téma. Témata označená jako <span class="wip-badge">Připravuje se</span> jsou ve výstavbě.</p>
+            <ol class="topic-list" id="topic-list"></ol>
+        </section>
+    </main>
+</div>
+
+<div id="translation-bridge"></div>
+<div id="footer-placeholder"></div>
+
+<script type="module">
+    import { topics } from "./shared/topics.js";
+    import { loadLayout } from "./shared/grammar.js";
+    import { scanReview } from "./shared/review.js";
+
+    loadLayout();
+
+    const list = document.getElementById("topic-list");
+    for (const t of topics) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        if (t.status === "ready" || t.status === "review") {
+            a.href = t.href;
+        } else {
+            a.href = `wip/index.html?id=${encodeURIComponent(t.id)}`;
+        }
+        a.textContent = t.title;
+        li.append(a);
+        if (t.status === "wip") {
+            const badge = document.createElement("span");
+            badge.className = "wip-badge";
+            badge.textContent = "Připravuje se";
+            li.append(" ", badge);
+        }
+        list.append(li);
+        if (t.status === "review") {
+            scanReview(t.href).then(result => {
+                if (result.state !== "pending") return;
+                const badge = document.createElement("span");
+                badge.className = "review-status";
+                badge.dataset.reviewState = "pending";
+                badge.textContent = "Čeká na revizi";
+                li.append(" ", badge);
+            });
+        }
+    }
+</script>
+
+</body>
+</html>

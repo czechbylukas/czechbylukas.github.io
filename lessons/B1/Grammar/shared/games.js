@@ -1,5 +1,5 @@
 // games.js
-import { normalize } from "./core/utils.js";
+import { normalize } from "./utils.js";
 
 // --- MULTIPLE CHOICE GAME ---
 export function startMultipleChoice(state) {

@@ -1,32 +1,27 @@
 # main
 main page
 
-## B1 lesson review
+## Page review
 
-Sign in as the site teacher to see the review checkboxes and teacher overview in
-the food, family, travel, work, and shopping lessons. Each lesson keeps its own content
-in its HTML file, and the review logic is in the shared B1 core.
-Review individual vocabulary
-entries, quiz questions and exercises, or the grammar, model text, practice
-activity and homework as sections. Pending items appear first in teacher mode;
-the overview can reorder them again during class.
+Reviewable items are approved per item, not per page. Grammar headings, quiz
+database entries, podcast exercises and B1 lesson sections each show an orange
+`Čeká na revizi` badge until approved. Any change to an item's content makes it
+pending again automatically; no manual "all reviewed" flag is kept.
 
-The checkboxes save a separate draft for each lesson in this browser only. To publish approvals, copy the
-generated script from the teacher overview, replace the existing
-`window.B1_LESSON_REVIEW` script near the top of the lesson HTML, and publish the site.
-The comment immediately above that script marks the replacement location.
-Students see the published state, not the local draft. The overview can also
-discard the local draft. No student answers or review approvals are sent to a
-database.
+Approvals are stored inline: `window.REVIEW_APPROVALS` in grammar and quiz pages,
+`"review"` in each podcast episode JSON, and `window.B1_LESSON_REVIEW` in B1 lesson
+pages. Students only see the badge. When `lukas@hackczech.com` is signed in
+(Firebase Auth, the same check as the admin buttons), every badge also gets a
+"Schváleno" tick box and the page shows the "Učitelský přehled – kontrola obsahu"
+panel with the generated code. Tick the items you have checked and copy the code
+back into the file.
 
-Approvals contain SHA-256 fingerprints of the reviewed lesson data. Changed
-items return to pending; changing the model text also invalidates its quiz
-questions. Exercise and question numbers identify their entries, so reordering
-them can require review again. If shared rendering or instructions in
-`lessons/B1/core/b1-core.js` change what is being reviewed, increment
-`FORMAT_VERSION` in `lessons/B1/core/b1-core.js` to invalidate
-all lesson approvals. Fingerprinting requires a secure context such as HTTPS or
-localhost.
+Pages with status `Připravuje se` are work in progress (red badge). The admin
+console (`reports/index.html`) lists pages with pending items and pages in
+preparation. Each page exposes a hidden `[data-review-status]` marker that the
+admin reads from a hidden frame.
+
+No review data is sent to a database.
 
 The B1 lesson header and interactions use `lessons/B1/core/b1-core.js` and
 `b1-core.css`. The lesson overview shares its logo and navigation footer with
@@ -125,7 +120,7 @@ can be an Unsplash photo ID or a complete `https://images.unsplash.com/photo-...
 image address copied from Unsplash. The exercises normalize the image URL
 automatically. Other image URLs are left unchanged.
 When changing a Wikimedia animal image, also update its entry in
-`exercise/A1/animals/image-credits.html` with the photo's author, source,
+`exercise/quizes/animals/image-credits.html` with the photo's author, source,
 and license.
 
 Click a vocabulary card to see its picture and forms; click outside or press

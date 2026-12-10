@@ -183,6 +183,31 @@ nav a {
     display: block; /* Makes the whole area clickable */
 }
 
+/* Sidebar dropdown (e.g. "Czech B1 lessons" -> Lessons / Grammar) */
+.sidebar-dropdown summary {
+    white-space: nowrap;
+    color: #2f52b5;
+    padding: 12px 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(47, 82, 181, 0.2);
+    cursor: pointer;
+    list-style: none;
+}
+.sidebar-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+.sidebar-dropdown summary::after {
+    content: " ▾";
+}
+.sidebar-dropdown[open] summary::after {
+    content: " ▴";
+}
+.sidebar-dropdown > a {
+    padding-left: 40px;
+    font-weight: normal;
+}
+
 /* ============================================================
    3.5 CONTENT SPACING
    ============================================================ */
