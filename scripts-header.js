@@ -1,4 +1,6 @@
 
+const isReviewScan = new URLSearchParams(location.search).has('reviewScan');
+
 // Disable Google Translate Auto-Popup
 const metaNoTranslate = document.createElement('meta');
 metaNoTranslate.name = "google";
@@ -202,6 +204,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // 2. This is the official Firebase "Observer"
         firebase.auth().onAuthStateChanged(async (user) => {
             // Other scripts (e.g. review UI) read the login state from here instead of using Firebase themselves.
+            window.haczUser = user ? { email: user.email } : null;
+            window.haczAuthReady = true;
+            window.dispatchEvent(new CustomEvent('hacz-auth-changed', { detail: window.haczUser }));
             ensureAuthOverlay();
             // 3. Run your access logic (Checking paid status, etc.)
             await applyAccessControl(user);
@@ -231,6 +236,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // 0. FUNCTION TO LOAD ADSENSE
 function loadAdSense() {
+    if (isReviewScan) return;
     // 1. Strict block for specific pages (like your Dashboard)
     if (window.canShowAds === false) {
         console.log("Ads are disabled for this page.");
@@ -280,21 +286,21 @@ if (consentStatus === "granted") {
 }
 
 // 2. LOAD GOOGLE TAG
-var script = document.createElement('script');
-script.async = true;
-script.src = 'https://www.googletagmanager.com/gtag/js?id=G-1BCW5XQ0X5';
-document.head.appendChild(script);
+if (!isReviewScan) {
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-1BCW5XQ0X5';
+    document.head.appendChild(script);
 
-gtag('js', new Date());
-
-// FIX: Wait for the DOM to load so document.title isn't empty
-document.addEventListener("DOMContentLoaded", function() {
-    const gaLang = (localStorage.getItem("selectedLanguage") || "en").toLowerCase();
-    gtag('config', 'G-1BCW5XQ0X5', {
-        'language_code': gaLang,
-        'page_title': '[' + gaLang.toUpperCase() + '] ' + (document.title || "HáCZech")
+    gtag('js', new Date());
+    document.addEventListener("DOMContentLoaded", function() {
+        const gaLang = (localStorage.getItem("selectedLanguage") || "en").toLowerCase();
+        gtag('config', 'G-1BCW5XQ0X5', {
+            'language_code': gaLang,
+            'page_title': '[' + gaLang.toUpperCase() + '] ' + (document.title || "HáCZech")
+        });
     });
-});
+}
 
 // 3. COOKIE BANNER LOGIC
 document.addEventListener("DOMContentLoaded", function() {
@@ -545,6 +551,7 @@ const IDLE_TIMEOUT = 60000; // 1 minute: if no movement, stop counting
 });
 
 function logTimeSpent() {
+    if (isReviewScan) return;
     const timeToLog = Math.round(totalActiveTime / 1000); 
     
     if (typeof firebase !== 'undefined' && firebase.auth().currentUser && timeToLog > 1) {
