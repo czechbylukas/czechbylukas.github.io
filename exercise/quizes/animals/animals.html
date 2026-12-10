@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Czech Animals & Declension Practice</title>
+    <script>window.REVIEW_APPROVALS = {};</script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
@@ -14,6 +15,7 @@
     <link rel="stylesheet" href="../exercise_layout.css">
 </head>
 <body class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
+    <aside class="quiz-review"><p data-review-status role="status">Načítání stavu revize…</p></aside>
     
     <!-- App Container -->
     <div class="exercise-shell w-full bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between relative">
@@ -297,7 +299,7 @@ renderLevelCards();
             const grid = document.getElementById('demoCardsGrid');
             grid.innerHTML = '';
 
-            vocabList.forEach(item => {
+            vocabList.forEach((item, index) => {
                 const isKnown = window.isPracticeWordKnown('animal', item.id, item.approved);
                 const card = document.createElement('div');
                 card.className = "bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer transition active:scale-95 group";
@@ -310,6 +312,7 @@ renderLevelCards();
                     }
                 };
                 card.dataset.known = String(isKnown);
+                card.dataset.reviewKey = `ANIMAL_DATABASE.levels.${lvl}.animals[${item.id !== undefined ? item.id : index}]`;
                 updateKnownCardStyle(card, isKnown);
 
                 const checkbox = document.createElement('input');
@@ -356,6 +359,7 @@ renderLevelCards();
             });
             sortKnownCards(grid);
             updateStartPracticeButton();
+            window.refreshQuizReview?.();
         }
 
         function updateKnownCardStyle(card, isKnown) {
@@ -697,6 +701,11 @@ renderLevelCards();
         }
 
 
+    </script>
+    <script type="module">
+        import { initDatabaseReview, refreshReview } from "/lessons/B1/Grammar/shared/review.js";
+        window.refreshQuizReview = refreshReview;
+        initDatabaseReview(["ANIMAL_DATABASE"]);
     </script>
 </body>
 </html>

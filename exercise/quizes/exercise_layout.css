@@ -2,6 +2,30 @@ html {
     height: auto;
 }
 
+.quiz-review {
+    width: 100%;
+    max-width: 72rem;
+    color: #fcd34d;
+    font-size: .875rem;
+}
+
+.quiz-review textarea {
+    display: block;
+    width: 100%;
+    min-height: 4rem;
+    margin: .5rem 0;
+    padding: .5rem;
+    color: #f1f5f9;
+    background: #0f172a;
+    border: 1px solid #64748b;
+}
+
+.quiz-review button {
+    padding: .4rem .8rem;
+    border: 1px solid #64748b;
+    border-radius: .4rem;
+}
+
 body.exercise-page {
     min-height: 100vh;
     overflow: auto;
@@ -170,6 +194,22 @@ body.exercise-page {
     background: #334155;
     color: white;
     cursor: pointer;
+}
+
+/* Review badge stays in the card's flow so it never covers the word or image. */
+#demoCardsGrid > [data-review-key] {
+    flex-wrap: wrap;
+}
+
+#demoCardsGrid > [data-review-key] > .review-controls {
+    position: static;
+    top: auto;
+    right: auto;
+    order: 10;
+    margin-left: auto;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 @media (max-width: 500px) {

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Czech Quizzes | HáCZech</title>
+    <meta name="description" content="Practice Czech with interactive quizzes on vocabulary and grammar.">
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="../../scripts-header.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .quiz-list li { margin: 0.65rem 0; }
+        .quiz-badge { display: inline-block; margin-left: 0.5rem; padding: 2px 8px; border-radius: 10px; background: #fed7aa; color: #9a3412; font-size: 0.85em; font-weight: bold; }
+        .quiz-badge.wip { background: #fecaca; color: #991b1b; }
+        .quiz-badge[hidden] { display: none; }
+        .quiz-status-error { background: #eee; color: #555; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Czech Quizzes</h1>
+    </header>
+    <div class="content-layout">
+        <aside id="sidebar-placeholder"></aside>
+        <main class="page-content">
+            <h2>Choose a quiz</h2>
+            <p>Practice vocabulary and grammar with interactive exercises. New topics are being prepared.</p>
+            <ul id="quiz-list" class="quiz-list"></ul>
+        </main>
+    </div>
+    <div id="footer-placeholder"></div>
+    <script src="topics.js"></script>
+    <script type="module">
+        import { scanReview } from '../../lessons/B1/Grammar/shared/review.js';
+
+        const list = document.getElementById('quiz-list');
+        window.QUIZ_TOPICS.forEach(topic => {
+            const item = document.createElement('li');
+            if (topic.status === 'wip') {
+                item.append(document.createTextNode(topic.title));
+            } else {
+                const link = document.createElement('a');
+                link.href = topic.url;
+                link.textContent = topic.title;
+                item.appendChild(link);
+            }
+            const badge = document.createElement('span');
+            badge.className = 'quiz-badge';
+            if (topic.status === 'wip') {
+                badge.classList.add('wip');
+                badge.textContent = 'Připravuje se';
+            } else {
+                badge.textContent = 'Načítání stavu revize…';
+                scanReview(topic.url).then(result => {
+                    if (result.state === 'done') {
+                        badge.hidden = true;
+                    } else if (result.state === 'pending') {
+                        badge.textContent = 'Čeká na revizi';
+                    } else {
+                        console.error(`Could not load review status for quiz ${topic.id}:`, result);
+                        badge.textContent = 'Stav revize není dostupný';
+                        badge.classList.add('quiz-status-error');
+                    }
+                }).catch(error => {
+                    console.error(`Could not load review status for quiz ${topic.id}:`, error);
+                    badge.textContent = 'Stav revize není dostupný';
+                    badge.classList.add('quiz-status-error');
+                });
+            }
+            item.appendChild(badge);
+            list.appendChild(item);
+        });
+        fetch('/sidebar/sidebar.html')
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.text();
+            })
+            .then(html => { document.getElementById('sidebar-placeholder').innerHTML = html; })
+            .catch(error => console.error('Sidebar error:', error));
+        fetch('/footer.html')
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.text();
+            })
+            .then(html => { document.getElementById('footer-placeholder').innerHTML = html; })
+            .catch(error => console.error('Footer error:', error));
+    </script>
+</body>
+</html>

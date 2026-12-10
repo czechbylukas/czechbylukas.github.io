@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Czech Question Words Practice</title>
+    <script>window.REVIEW_APPROVALS = {};</script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
@@ -13,6 +14,7 @@
     <link rel="stylesheet" href="../exercise_layout.css">
 </head>
 <body class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
+    <aside class="quiz-review"><p data-review-status role="status">Načítání stavu revize…</p></aside>
     <main class="exercise-shell relative w-full bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col">
         <section id="demoModal" class="absolute inset-0 bg-slate-900/95 backdrop-blur-md z-40 p-6 flex flex-col overflow-y-auto rounded-2xl">
             <div id="levelSelectStep" class="flex flex-col h-full items-center text-center">
@@ -95,7 +97,8 @@
                 <button id="nextBtn" type="button" onclick="loadNextQuestion()" class="w-full h-10 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition invisible">
                     Další otázka
                 </button>
-                <footer class="flex items-center justify-center text-[11px] text-slate-400 pt-1">
+                <footer class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                    <span>Fotky z <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Unsplash</a></span>
                     <a href="https://www.hackczech.com" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-amber-400">
                         🌐 Learn more Czech @ HackCzech
                     </a>
@@ -233,9 +236,10 @@
             const grid = document.getElementById('demoCardsGrid');
             grid.replaceChildren();
 
-            window.QUESTION_DATABASE.levels[selectedLevel].questions.forEach(question => {
+            window.QUESTION_DATABASE.levels[selectedLevel].questions.forEach((question, index) => {
                 const card = document.createElement('div');
                 card.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-3 flex items-center gap-3 min-h-16 cursor-pointer';
+                card.dataset.reviewKey = `QUESTION_DATABASE.levels.${selectedLevel}.questions[${question.id !== undefined ? question.id : index}]`;
                 card.tabIndex = 0;
                 card.addEventListener('click', () => openQuestionDetails(question));
                 card.addEventListener('keydown', event => {
@@ -272,7 +276,10 @@
                 image.alt = question.czech;
                 image.loading = 'lazy';
                 image.className = 'w-12 h-12 rounded-lg object-cover border border-slate-600 shrink-0 bg-slate-900';
-                image.addEventListener('error', () => image.classList.add('hidden'), { once: true });
+                image.addEventListener('error', () => {
+                    console.error('Unable to load question-word image:', image.src);
+                    image.classList.add('hidden');
+                }, { once: true });
                 const text = document.createElement('div');
                 const czech = document.createElement('div');
                 czech.className = 'font-bold text-slate-100 text-sm';
@@ -286,6 +293,7 @@
             });
             sortQuestionCards();
             updateStartPracticeButton();
+            window.refreshQuizReview?.();
         }
 
         function sortQuestionCards() {
@@ -344,15 +352,16 @@
             return candidates[Math.floor(Math.random() * candidates.length)];
         }
 
-        function makeOptions(question, reverse = false) {
-            const approvedQuestions = window.getQuestionWordsForLevel(selectedLevel);
-            const distractors = approvedQuestions
+        function makeOptions(question) {
+            const selectedQuestions = window.getQuestionWordsForLevel(selectedLevel);
+            const otherApprovedQuestions = Object.values(window.QUESTION_DATABASE.levels)
+                .flatMap(level => level.questions.filter(candidate => candidate.approved));
+            const distractors = [...selectedQuestions, ...otherApprovedQuestions]
                 .filter(candidate => candidate.id !== question.id)
                 .sort(() => Math.random() - 0.5)
-                .slice(0, 3)
-                .map(candidate => reverse ? candidate.english : candidate.czech);
-            const correct = reverse ? question.english : question.czech;
-            return [...distractors, correct].sort(() => Math.random() - 0.5);
+                .map(candidate => candidate.czech);
+            return [...new Set(distractors)].slice(0, 3).concat(question.czech)
+                .sort(() => Math.random() - 0.5);
         }
 
         function loadNextQuestion() {
@@ -368,18 +377,22 @@
             image.src = currentQuestion.image;
             image.alt = currentQuestion.english;
             image.classList.remove('hidden');
-            image.onerror = () => image.classList.add('hidden');
+            image.onerror = () => {
+                console.error('Unable to load question-word image:', image.src);
+                image.classList.add('hidden');
+            };
             const prompt = document.getElementById('englishPrompt');
             const instruction = document.getElementById('questionInstruction');
             const hint = document.getElementById('stageHint');
             inputWorkspace.replaceChildren();
 
-            if (exerciseModeLevel === 1 || exerciseModeLevel === 2) {
-                const isReverseQuestion = exerciseModeLevel === 2;
-                instruction.textContent = isReverseQuestion ? 'Co to znamená?' : 'Jak se řekne česky?';
-                prompt.textContent = isReverseQuestion ? currentQuestion.czech : currentQuestion.english;
-                hint.textContent = '';
-                const options = makeOptions(currentQuestion, isReverseQuestion);
+            instruction.textContent = 'Jak se řekne česky?';
+            prompt.textContent = currentQuestion.english;
+            if (exerciseModeLevel === 1 || exerciseModeLevel === 3) {
+                const options = makeOptions(currentQuestion);
+                hint.textContent = exerciseModeLevel === 3
+                    ? `Opravte odpověď: ${options.find(option => option !== currentQuestion.czech)}`
+                    : '';
                 const grid = document.createElement('div');
                 grid.className = 'grid grid-cols-2 gap-2.5 w-full';
                 options.forEach((option, index) => {
@@ -396,12 +409,29 @@
                     grid.appendChild(button);
                 });
                 inputWorkspace.appendChild(grid);
+            } else if (exerciseModeLevel === 2) {
+                const options = makeOptions(currentQuestion);
+                const isCorrect = Math.random() < 0.5;
+                const displayedAnswer = isCorrect
+                    ? currentQuestion.czech
+                    : options.find(option => option !== currentQuestion.czech);
+                hint.textContent = `Je správně: ${displayedAnswer}?`;
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 gap-3 w-full';
+                [
+                    { label: 'Správně', value: true, color: 'bg-green-900/40 hover:bg-green-600 border-green-600 text-green-100' },
+                    { label: 'Špatně', value: false, color: 'bg-red-900/40 hover:bg-red-600 border-red-600 text-red-100' }
+                ].forEach(choice => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.textContent = choice.label;
+                    button.className = `${choice.color} border-2 font-bold py-3 rounded-xl text-base transition active:scale-95`;
+                    button.addEventListener('click', () => handleAnswer(choice.value === isCorrect));
+                    grid.appendChild(button);
+                });
+                inputWorkspace.appendChild(grid);
             } else {
-                instruction.textContent = 'Jak se řekne česky?';
-                prompt.textContent = currentQuestion.english;
-                hint.textContent = exerciseModeLevel === 3
-                    ? `Nápověda: ${currentQuestion.czech.slice(0, 1)}…`
-                    : 'Bez nápovědy';
+                hint.textContent = 'Bez nápovědy';
                 const form = document.createElement('form');
                 form.className = 'flex space-x-2 w-full';
                 const input = document.createElement('input');
@@ -409,9 +439,7 @@
                 input.id = 'answerInput';
                 input.autocomplete = 'off';
                 input.setAttribute('aria-label', 'Czech question word');
-                input.placeholder = exerciseModeLevel === 3
-                    ? `Tázací slovo (${currentQuestion.czech.slice(0, 1)}…)`
-                    : 'Napište česky…';
+                input.placeholder = 'Napište česky…';
                 input.className = 'w-full bg-slate-900 border-2 border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-slate-100 font-bold outline-none text-center text-lg';
                 const submit = document.createElement('button');
                 submit.type = 'submit';
@@ -429,9 +457,12 @@
 
         function checkAnswer(answer) {
             if (isAnswered || !answer.trim()) return;
+            handleAnswer(answer.trim().toLocaleLowerCase('cs') === currentQuestion.czech.toLocaleLowerCase('cs'));
+        }
+
+        function handleAnswer(isCorrect) {
+            if (isAnswered) return;
             isAnswered = true;
-            const expectedAnswer = exerciseModeLevel === 2 ? currentQuestion.english : currentQuestion.czech;
-            const isCorrect = answer.trim().toLocaleLowerCase('cs') === expectedAnswer.toLocaleLowerCase('cs');
             answeredCount++;
             if (isCorrect) {
                 correctCount++;
@@ -454,7 +485,7 @@
                     document.getElementById('demoModal').classList.remove('hidden');
                     selectStartingLevel(selectedLevel, true);
                 }
-                feedbackBox.textContent = `✗ Správná odpověď: ${expectedAnswer}`;
+                feedbackBox.textContent = `✗ Správná odpověď: ${currentQuestion.czech}`;
                 feedbackBox.className = 'min-h-[36px] py-1 rounded-xl border border-red-600 bg-red-900/40 text-sm font-bold flex items-center justify-center px-4 text-red-200 text-center';
             }
             document.getElementById('scoreCounter').textContent = `⭐ Skóre: ${correctCount}/${answeredCount}`;
@@ -467,6 +498,11 @@
         }
 
         renderLevelCards();
+    </script>
+    <script type="module">
+        import { initDatabaseReview, refreshReview } from "/lessons/B1/Grammar/shared/review.js";
+        window.refreshQuizReview = refreshReview;
+        initDatabaseReview(["QUESTION_DATABASE"]);
     </script>
 </body>
 </html>
