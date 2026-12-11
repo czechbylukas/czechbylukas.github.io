@@ -15,19 +15,31 @@
   textarea, input { width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; font:14px/1.5 Consolas,Monaco,monospace; background:white; }
   #rawText { min-height:420px; resize:vertical; }
   #jsonOutput { min-height:300px; resize:vertical; }
+  #indexEntryOutput { min-height:130px; resize:vertical; }
+  .index-fields { display:grid; grid-template-columns:120px 1fr 180px; gap:14px; }
+  .index-fields label { margin-top:8px; }
+  .index-fields input { margin-bottom:6px; }
+  h2 { margin:34px 0 0; color:var(--blue-dark); font-size:1.3rem; }
   .row { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0; }
   button { border:0; border-radius:7px; padding:11px 17px; color:white; background:var(--blue); font-weight:700; cursor:pointer; }
   button:hover { background:var(--blue-dark); }
   button.secondary { background:#526477; }
   #status { padding:12px; border-radius:8px; margin:14px 0; white-space:pre-wrap; }
   #status:empty { display:none; }
+  #missingPanel { background:#fff8e6; border:1px solid #e6c46a; border-radius:8px; padding:12px 15px; margin:14px 0; }
+  #missingPanel[hidden] { display:none; }
+  #missingPanel label { margin:10px 0 6px; }
+  #missingPanel label[hidden], #missingPanel input[hidden] { display:none; }
   .success { background:#e8f7ec; color:#176534; border:1px solid #a9d9b4; }
   .error { background:#fff0f0; color:#9b1c1c; border:1px solid #efb4b4; }
   .hint { background:#eaf3fc; padding:12px 15px; border-radius:8px; }
   code { background:#e7edf5; padding:2px 4px; border-radius:4px; }
+  .home-link { position:fixed; top:12px; right:12px; z-index:1000; background:var(--blue-dark); color:white; text-decoration:none; font-weight:700; padding:9px 14px; border-radius:7px; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  .home-link:hover { background:var(--blue); }
 </style>
 </head>
 <body>
+<a class="home-link" href="index.html">← Podcasty – domů</a>
 
 
 
@@ -159,8 +171,41 @@ C1
     <button type="button" class="secondary" id="copyBtn" disabled>Copy JSON</button>
   </div>
   <div id="status" role="status"></div>
+  <div id="missingPanel" hidden>
+    <p id="missingMessage"></p>
+    <label for="missingTitle" id="missingTitleLabel">Episode title</label>
+    <input id="missingTitle" type="text" autocomplete="off">
+    <label for="missingUrl" id="missingUrlLabel">Episode link (URL)</label>
+    <input id="missingUrl" type="text" autocomplete="off">
+    <div class="row">
+      <button type="button" id="missingConfirmBtn">Pokračovat v převodu</button>
+      <button type="button" class="secondary" id="missingCancelBtn">Zrušit</button>
+    </div>
+  </div>
   <label for="jsonOutput">JSON output</label>
   <textarea id="jsonOutput" spellcheck="false" placeholder="Converted JSON will appear here..."></textarea>
+  <h2>Záznam do episodes/index.json</h2>
+  <label for="indexJsonInput">Načíst episodes/index.json (číslo se doplní automaticky)</label>
+  <input type="file" id="indexJsonInput" accept=".json,application/json">
+  <div class="index-fields">
+    <div>
+      <label for="episodeNumber">Číslo</label>
+      <input type="number" id="episodeNumber" min="1" step="1">
+    </div>
+    <div>
+      <label for="episodeKeyword">Klíčové slovo (název souboru)</label>
+      <input type="text" id="episodeKeyword" placeholder="např. pedofilove" autocomplete="off">
+    </div>
+    <div>
+      <label for="episodeDate">Datum</label>
+      <input type="text" id="episodeDate" placeholder="7. 12. 2026">
+    </div>
+  </div>
+  <label for="indexEntryOutput">Záznam k vložení do index.json</label>
+  <textarea id="indexEntryOutput" spellcheck="false" readonly placeholder="Index entry will appear here after conversion..."></textarea>
+  <div class="row">
+    <button type="button" class="secondary" id="copyIndexBtn">Copy entry</button>
+  </div>
 </main>
 
 <script>
@@ -682,9 +727,11 @@ function processText() {
     return;
   }
   convertedData = null;
+  hideMissingPanel();
   document.getElementById("downloadBtn").disabled = true;
   document.getElementById("copyBtn").disabled = true;
   document.getElementById("jsonOutput").value = "";
+  updateIndexEntry();
   try {
     const parsed = parseRawText(raw);
     const validationErrors = inspectTestStructure(parsed);
@@ -693,46 +740,89 @@ function processText() {
       return;
     }
     if (!parsed.title || !parsed.title.trim()) {
-      const enteredTitle = prompt(
-        "The episode title was not found. Please enter the exact title:"
-      );
-
-      if (enteredTitle === null || !enteredTitle.trim()) {
-        showStatus(
-          "Conversion cancelled: episode title is required.",
-          "error"
-        );
-        return;
-      }
-
-      parsed.title = enteredTitle.trim();
+      parsed.title = "";
+    }
+    if (!parsed.episodeUrl || !parsed.episodeUrl.trim()) {
+      parsed.episodeUrl = "";
     }
 
-    // Ask for the episode URL if it is missing.
-    if (!parsed.episodeUrl.trim()) {
-      const enteredUrl = prompt(
-        "The episode link (Link) was not found. Please enter the exact URL:"
-      );
-
-      if (enteredUrl === null || !enteredUrl.trim()) {
-        showStatus(
-          "Conversion cancelled. Please provide the episode URL.",
-          "error"
-        );
-        return;
-      }
-
-      parsed.episodeUrl = extractUrl(enteredUrl);
-
-      if (!parsed.episodeUrl) {
-        showStatus(
-          "The URL is invalid. Please enter a complete URL beginning with https://",
-          "error"
-        );
-        return;
-      }
+    // Missing title or link: ask inline (native prompt() can be lost when the admin switches tabs).
+    if (!parsed.title || !parsed.episodeUrl) {
+      pendingParsed = parsed;
+      showMissingPanel(!parsed.title, !parsed.episodeUrl);
+      showStatus("Chybí název nebo odkaz. Doplňte je níže a klikněte na „Pokračovat v převodu“.", "error");
+      return;
     }
 
+    completeConversion(parsed);
+  } catch (err) {
+    convertedData = null;
+    document.getElementById("downloadBtn").disabled = true;
+    document.getElementById("copyBtn").disabled = true;
+    showStatus("Conversion failed: " + (err && err.message ? err.message : String(err)), "error");
+    console.error(err);
+  }
+}
+
+let pendingParsed = null;
+
+function showMissingPanel(needTitle, needUrl) {
+  document.getElementById("missingTitle").value = "";
+  document.getElementById("missingUrl").value = "";
+  document.getElementById("missingTitleLabel").hidden = !needTitle;
+  document.getElementById("missingTitle").hidden = !needTitle;
+  document.getElementById("missingUrlLabel").hidden = !needUrl;
+  document.getElementById("missingUrl").hidden = !needUrl;
+  document.getElementById("missingMessage").textContent = needTitle && needUrl
+    ? "Název epizody i odkaz nebyly v textu nalezeny. Zadejte je prosím."
+    : needTitle
+      ? "Název epizody nebyl v textu nalezen. Zadejte jej prosím přesně."
+      : "Odkaz na epizodu nebyl v textu nalezen. Zadejte jej prosím.";
+  document.getElementById("missingPanel").hidden = false;
+  (needTitle ? document.getElementById("missingTitle") : document.getElementById("missingUrl")).focus();
+}
+
+function hideMissingPanel() {
+  document.getElementById("missingPanel").hidden = true;
+  pendingParsed = null;
+}
+
+function confirmMissingFields() {
+  if (!pendingParsed) return;
+  const parsed = pendingParsed;
+  const titleInput = document.getElementById("missingTitle");
+  const urlInput = document.getElementById("missingUrl");
+  if (!parsed.title) {
+    const title = titleInput.value.trim();
+    if (!title) {
+      showStatus("Episode title is required.", "error");
+      titleInput.focus();
+      return;
+    }
+    parsed.title = title;
+  }
+  if (!parsed.episodeUrl) {
+    const url = extractUrl(urlInput.value);
+    if (!url) {
+      showStatus("The URL is invalid. Please enter a complete URL beginning with https://", "error");
+      urlInput.focus();
+      return;
+    }
+    parsed.episodeUrl = url;
+  }
+  hideMissingPanel();
+  try {
+    completeConversion(parsed);
+  } catch (err) {
+    convertedData = null;
+    document.getElementById("downloadBtn").disabled = true;
+    document.getElementById("copyBtn").disabled = true;
+    showStatus("Conversion failed: " + (err && err.message ? err.message : String(err)), "error");
+    console.error(err);
+  }
+}
+
+function completeConversion(parsed) {
     // Keep teacher approvals from the episode file chosen by the admin.
     if (existingReview) {
       parsed.review = existingReview;
@@ -750,14 +840,9 @@ function processText() {
     const exerciseCount = levels.reduce((sum, level) => sum + parsed.levels[level].exercises.length, 0);
     const itemCount = levels.reduce((sum, level) => sum + parsed.levels[level].exercises.reduce((n, ex) => n + ex.items.length, 0), 0);
     showStatus("Převod dokončen. Úrovně: " + levels.join(", ") + ". Cvičení: " + exerciseCount + ". Otázky: " + itemCount + ". Možnosti i klíč byly převedeny přesně podle vloženého textu.", "success");
-  } catch (err) {
-    convertedData = null;
-    document.getElementById("downloadBtn").disabled = true;
-    document.getElementById("copyBtn").disabled = true;
-    showStatus("Conversion failed: " + (err && err.message ? err.message : String(err)), "error");
-    console.error(err);
-  }
+    updateIndexEntry();
 }
+
 let existingReview = null;
 document.getElementById("existingJsonInput").addEventListener("change", async (event) => {
   existingReview = null;
@@ -785,7 +870,7 @@ function downloadJSON() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = base + ".json";
+  a.download = episodeFileName() || base + ".json";
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -805,7 +890,76 @@ async function copyJSON() {
   }
 }
 
+function slugifyKeyword(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+}
+function episodeFileName() {
+  const num = document.getElementById("episodeNumber").value.trim();
+  const keyword = slugifyKeyword(document.getElementById("episodeKeyword").value);
+  return num && keyword ? num + "_" + keyword + ".json" : "";
+}
+function updateIndexEntry() {
+  const out = document.getElementById("indexEntryOutput");
+  if (!convertedData) {
+    out.value = "";
+    return;
+  }
+  const file = episodeFileName();
+  const date = document.getElementById("episodeDate").value.trim();
+  if (!file) {
+    out.value = "Doplňte číslo a klíčové slovo.";
+    return;
+  }
+  out.value = "  {\n"
+    + "    \"file\": " + JSON.stringify(file) + ",\n"
+    + "    \"title\": " + JSON.stringify(convertedData.title) + ",\n"
+    + "    \"date\": " + JSON.stringify(date) + "\n"
+    + "  },";
+}
+function todayCzech() {
+  const d = new Date();
+  return d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear();
+}
+document.getElementById("episodeDate").value = todayCzech();
+["episodeNumber", "episodeKeyword", "episodeDate"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", updateIndexEntry);
+});
+document.getElementById("indexJsonInput").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const list = JSON.parse(await file.text());
+    if (!Array.isArray(list)) throw new Error("index.json must contain a list.");
+    const numbers = list
+      .map((entry) => /^(\d+)_/.exec(entry && entry.file ? entry.file : ""))
+      .filter(Boolean)
+      .map((match) => parseInt(match[1], 10));
+    document.getElementById("episodeNumber").value = (numbers.length ? Math.max(...numbers) : 0) + 1;
+    updateIndexEntry();
+    showStatus("Další číslo podle " + file.name + ": " + document.getElementById("episodeNumber").value + ".", "success");
+  } catch (err) {
+    showStatus("Could not read " + file.name + ": " + err.message, "error");
+  }
+});
+document.getElementById("copyIndexBtn").addEventListener("click", () => {
+  const out = document.getElementById("indexEntryOutput");
+  if (!convertedData || !episodeFileName()) {
+    showStatus("Convert the text and fill in the number and keyword first.", "error");
+    return;
+  }
+  out.focus();
+  out.select();
+  const ok = document.execCommand("copy");
+  showStatus(ok ? "Index entry copied to clipboard." : "Clipboard access failed. Select and copy the entry manually.", ok ? "success" : "error");
+});
+
 document.getElementById("convertBtn").addEventListener("click", processText);
+document.getElementById("missingConfirmBtn").addEventListener("click", confirmMissingFields);
+document.getElementById("missingCancelBtn").addEventListener("click", () => {
+  hideMissingPanel();
+  showStatus("Conversion cancelled: title and episode link are required.", "error");
+});
 document.getElementById("downloadBtn").addEventListener("click", downloadJSON);
 document.getElementById("copyBtn").addEventListener("click", copyJSON);
 </script>

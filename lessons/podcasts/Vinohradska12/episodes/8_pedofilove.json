@@ -1,0 +1,1618 @@
+{
+  "title": "Jeden e-mail, 20 minut a falešný příběh. Novinářky se infiltrovaly mezi pedofily, důkazy daly policii",
+  "description": "",
+  "audioUrl": "",
+  "episodeUrl": "https://www.irozhlas.cz/zpravy-domov/jeden-email-20-minut-a-falesny-pribeh-novinarky-se-infiltrovaly-mezi-pedofily_2612070600_jkd",
+  "levels": {
+    "B1": {
+      "vocabulary": [
+        {
+          "czech": "infiltrovat se",
+          "english": "to infiltrate"
+        },
+        {
+          "czech": "důvěra",
+          "english": "trust"
+        },
+        {
+          "czech": "zakladatel",
+          "english": "founder"
+        },
+        {
+          "czech": "přístup",
+          "english": "access"
+        },
+        {
+          "czech": "důkaz",
+          "english": "evidence"
+        },
+        {
+          "czech": "vyšetřovat",
+          "english": "to investigate"
+        },
+        {
+          "czech": "uzavřený",
+          "english": "closed"
+        },
+        {
+          "czech": "předat",
+          "english": "to hand over"
+        },
+        {
+          "czech": "komunita",
+          "english": "community"
+        },
+        {
+          "czech": "vyloučit",
+          "english": "to exclude"
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Cvičení 1 – Slovní zásoba",
+          "type": "standard",
+          "instructions": "Spojte výraz s významem.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "infiltrovat se",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "důvěra",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "zakladatel",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "přístup",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "důkaz",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "vyšetřovat",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "uzavřený",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "předat",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": "",
+          "sharedOptions": [
+            "Informace nebo předmět, který pomáhá prokázat, že se něco skutečně stalo.",
+            "Osoba, která založila nějakou organizaci nebo skupinu.",
+            "Dostat se do určité skupiny tajně, pod falešnou identitou.",
+            "Poslat nebo dát něco jiné osobě či instituci.",
+            "Možnost vstoupit někam nebo něco používat.",
+            "Pocit, že se na někoho můžeme spolehnout.",
+            "Zjišťovat informace o určité události nebo trestném činu.",
+            "Takový, kam nemá přístup každý."
+          ]
+        },
+        {
+          "title": "Cvičení 2 – Doplň do věty",
+          "type": "standard",
+          "instructions": "Doplňte vhodné slovo.\nSlova: být, dostat, fungovat, najít, napsat, předat, přihlásit se, zjistit",
+          "optionsList": [
+            "být",
+            "dostat",
+            "fungovat",
+            "najít",
+            "napsat",
+            "předat",
+            "přihlásit se",
+            "zjistit"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Novinářky __________ na staré stránce e-mail na kancléře.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Adéla __________ na fórum pomocí vymyšleného příběhu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky __________ vedení o svém falešném příběhu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Adéla __________ přístup do internetové komunity.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky __________ důkazy policii.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Fórum __________ i několik let po smrti svého zakladatele.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky __________ nové informace o členech vedení.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Někteří uživatelé __________ v minulosti vyslýcháni policií.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 3 – Podmínka a hypotéza",
+          "type": "standard",
+          "instructions": "Doplňte správný tvar slovesa v podmiňovacím způsobu.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Kdyby novinářky neměly falešný příběh, těžko by se na fórum __________ (dostat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby policie měla přístup do uzavřené komunity, __________ důležité důkazy (získat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby Adéla nekomunikovala s ostatními uživateli, __________ jejich důvěru (nezískat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby novinářky publikovaly článek později, členové fóra __________ více času na odstranění materiálů (mít).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby vedení fóra neodhalilo novinářky, komunita __________ dál beze změny (fungovat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby policie mohla použít agenta, __________ se do komunity snadněji (infiltrovat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby novinářky neověřovaly informace, některé skutečnosti __________ nepotvrzené (zůstat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby uživatelé věděli, kdo Adéla skutečně je, __________ s ní jinak (jednat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 4 – Slovní zásoba a předložky",
+          "type": "standard",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: do, na, od, o, po, pro, s, v",
+          "optionsList": [
+            "do",
+            "na",
+            "od",
+            "o",
+            "po",
+            "pro",
+            "s",
+            "v"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Novinářky napsaly e-mail __________ kancléře.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Adéla získala přístup __________ internetovému fóru.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Uživatelé diskutovali __________ svých zkušenostech.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky komunikovaly __________ ostatními členy.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Policie se zabývá případem __________ předání důkazů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Fórum vzniklo __________ jiného podobného fóra.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Někteří členové pracovali __________ dětmi.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky se zaměřily __________ činnost vedení.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 5 – Práce s textem",
+          "type": "standard",
+          "instructions": "",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Novinářky se na fórum dostaly prostřednictvím e-mailu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Adéla při registraci použila svou skutečnou identitu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Fórum založil Petr Dostál.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Všichni uživatelé měli okamžitě přístup do VIP skupin.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Adéla získávala důvěru prostřednictvím smyšleného životního příběhu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Petr Dostál zemřel ve vězení v roce 2020.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Po zveřejnění článku fórum definitivně přestalo existovat.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Novinářky předaly získané důkazy policii.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jak získaly novinářky adresu nového fóra?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Od policie.",
+                "Z e-mailu od kancléře.",
+                "Od bývalého zaměstnance.",
+                "Z novinového článku."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jak se jmenoval zakladatel Pedonie?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Oldřich.",
+                "Karel.",
+                "Matěj Skalický.",
+                "Petr Dostál."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Co se stalo s některými uživateli po odhalení novinářek?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Byli vyloučeni nebo jim byla snížena úroveň přístupu.",
+                "Stali se členy vedení.",
+                "Dostali možnost fórum založit znovu.",
+                "Začali spolupracovat s novinářkami."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Proč podle Adély nemohla policie jednoduše použít agenta?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Neměla dostatek zaměstnanců.",
+                "Fórum nemělo žádnou e-mailovou adresu.",
+                "Musela dodržet zákonné podmínky pro použití agenta.",
+                "Novinářky jí zakázaly vstup."
+              ]
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        }
+      ]
+    },
+    "B2": {
+      "vocabulary": [
+        {
+          "czech": "konspirace",
+          "english": "conspiracy"
+        },
+        {
+          "czech": "prověřenost",
+          "english": "verification"
+        },
+        {
+          "czech": "narativ",
+          "english": "narrative"
+        },
+        {
+          "czech": "odštěpek",
+          "english": "offshoot"
+        },
+        {
+          "czech": "zrcadlení",
+          "english": "mirroring"
+        },
+        {
+          "czech": "konfrontovat",
+          "english": "to confront"
+        },
+        {
+          "czech": "svědectví",
+          "english": "testimony"
+        },
+        {
+          "czech": "stíhání",
+          "english": "prosecution"
+        },
+        {
+          "czech": "investigace",
+          "english": "investigation"
+        },
+        {
+          "czech": "svěřenkyně",
+          "english": "female pupils / charges"
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Cvičení 1 – Slovní zásoba",
+          "type": "standard",
+          "instructions": "Spojte výraz s významem.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "konspirace",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "prověřenost",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "narativ",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "odštěpek",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "zrcadlení",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "konfrontovat",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "svědectví",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "stíhání",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": "",
+          "sharedOptions": [
+            "Proces, při kterém se určitá osoba nebo skupina dostává do kontaktu s podezřelým člověkem a žádá ho o vysvětlení.",
+            "Vyprávění nebo způsob interpretace určité události.",
+            "Oficiální právní postup proti člověku podezřelému z trestného činu.",
+            "Stav, kdy je někdo dostatečně ověřený a považovaný za důvěryhodného.",
+            "Skupina nebo část, která se oddělila od původního celku.",
+            "Utajování informací a činností před veřejností.",
+            "Výpověď člověka o tom, co viděl nebo zažil.",
+            "Vytvoření kopie obsahu nebo webových stránek pro pozdější porovnání."
+          ]
+        },
+        {
+          "title": "Cvičení 2 – Doplň do věty",
+          "type": "standard",
+          "instructions": "Doplňte vhodné slovo.\nSlova: důvěřovat, fungovat, konfrontovat, nabídnout, odhalit, předpokládat, prošetřovat, zveřejnit",
+          "optionsList": [
+            "důvěřovat",
+            "fungovat",
+            "konfrontovat",
+            "nabídnout",
+            "odhalit",
+            "předpokládat",
+            "prošetřovat",
+            "zveřejnit"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Novinářky __________ vedení fóra s informacemi o jeho činnosti.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Adéla si __________ falešný životní příběh.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Po zveřejnění článku členové __________ přítomnost novinářek.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky __________ materiály, které získaly během investigace.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Policie __________ předané informace.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Někteří uživatelé __________, že popisované události byly pouze fantazií.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Adéla postupně __________ důvěru ostatních členů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Pedonie __________ i po smrti svého zakladatele.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 3 – Podmínka a hypotéza",
+          "type": "standard",
+          "instructions": "Doplňte správný tvar slovesa v podmiňovacím způsobu.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Kdyby vedení fóra důkladněji kontrolovalo nové členy, novinářky by se tam tak snadno __________ (nedostat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby novinářky neporovnávaly současné materiály se staršími kopiemi, některé rozdíly by __________ (neodhalit).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby členové vedení nesdíleli své zkušenosti s ostatními, jejich vzájemná spolupráce by se __________ (neprohlubovat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby policie měla možnost využít agenta, __________ se do uzavřené komunity (infiltrovat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby novinářky nebyly odhaleny, __________ v investigaci déle (pokračovat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby uživatelé věděli o připravovaném článku, materiály z fóra __________ (odstranit).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby policie získala dostatečné důkazy, __________ trestní řízení (zahájit).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby vedení fóra dodržovalo méně přísná pravidla, do VIP skupin __________ více lidí (dostat se).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 4 – Slovní zásoba a předložky",
+          "type": "standard",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: během, kvůli, mezi, na, od, podle, proti, v",
+          "optionsList": [
+            "během",
+            "kvůli",
+            "mezi",
+            "na",
+            "od",
+            "podle",
+            "proti",
+            "v"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Novinářky pracovaly __________ informacemi získanými z různých zdrojů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Fórum vzniklo __________ jiného podobného internetového projektu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "__________ vyšetřování Petra Dostála policie vyslýchala tři muže.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Členové vedení vystupovali __________ společenským konvencím.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "__________ novinářek se některé materiály nedaly jednoznačně ověřit.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Fórum změnilo svůj obsah __________ obavám z odhalení.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Důkazy byly předány __________ policii a státnímu zastupitelství.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky se zaměřily __________ fungování uzavřené komunity.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 5 – Práce s textem",
+          "type": "standard",
+          "instructions": "",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Pedonie vznikla jako odštěpek od jiného internetového fóra.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Přístup do nejvyšších skupin byl podmíněn pouze registrací.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Adéla získávala důvěru prostřednictvím příspěvků o svém smyšleném životě.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Metadata fotografií umožnila vždy přesně určit jejich autora.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Někteří členové vedení se znali také osobně.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Tři muži z Dostálova nejbližšího okruhu při policejním výslechu jeho jednání potvrdili.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Po zveřejnění prvního článku došlo k výraznému omezení počtu uživatelů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Policie podle novinářek případ vůbec neprošetřovala.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Co podle Apoleny přispívalo k charakteru Pedonie jako sekty?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Absence jakéhokoli vedení.",
+                "Výhradně odborné diskuse.",
+                "Vysoká míra konspirace a společná rétorika.",
+                "Pravidelné veřejné konference."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Proč vznikla Pedonie jako samostatné fórum?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Její zakladatelé se cítili omezováni pravidly a právními normami původního fóra.",
+                "Původní fórum přestalo technicky fungovat.",
+                "Policie požádala o vytvoření nové komunity.",
+                "Jejím cílem bylo zveřejňovat výsledky novinářských investigací."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jaký význam mělo porovnání současných materiálů s kopiemi z roku 2019?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Umožnilo určit přesnou identitu všech uživatelů.",
+                "Prokázalo, že fórum od roku 2019 vůbec nezměnilo svůj obsah.",
+                "Potvrdilo, že policie měla k dispozici všechny materiály.",
+                "Ukázalo, že některé dřívější materiály již nebylo možné dohledat."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Proč policie nemohla jednoduše postupovat stejně jako novinářky?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Novinářky měly výhradní přístup k internetu.",
+                "Použití agenta podléhá zákonným podmínkám a omezením.",
+                "Policie nesměla vyšetřovat uzavřené internetové komunity.",
+                "Novinářky odmítly policii poskytnout informace."
+              ]
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        }
+      ]
+    },
+    "C1": {
+      "vocabulary": [
+        {
+          "czech": "indicie",
+          "english": "clue"
+        },
+        {
+          "czech": "prolínání",
+          "english": "interconnection"
+        },
+        {
+          "czech": "normalizace",
+          "english": "normalization"
+        },
+        {
+          "czech": "narativ",
+          "english": "narrative"
+        },
+        {
+          "czech": "podmínečně",
+          "english": "conditionally"
+        },
+        {
+          "czech": "závadný",
+          "english": "harmful / problematic"
+        },
+        {
+          "czech": "odůvodnit",
+          "english": "to justify"
+        },
+        {
+          "czech": "parametr",
+          "english": "parameter"
+        },
+        {
+          "czech": "transparentnost",
+          "english": "transparency"
+        },
+        {
+          "czech": "legitimita",
+          "english": "legitimacy"
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Cvičení 1 – Slovní zásoba",
+          "type": "standard",
+          "instructions": "Spojte výraz s významem.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "indicie",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "prolínání",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "normalizace",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "narativ",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "podmínečně",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "závadný",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "odůvodnit",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "parametr",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": "",
+          "sharedOptions": [
+            "Okolnost nebo údaj, který může pomoci při objasnění určité skutečnosti.",
+            "Způsob, jakým se určitá událost nebo jev dlouhodobě představuje a vysvětluje.",
+            "Uvedení důvodu, proč je určitý postup nebo rozhodnutí oprávněné.",
+            "Vzájemné spojování nebo překrývání různých oblastí či skupin.",
+            "Prvek nebo kritérium, podle kterého se něco posuzuje.",
+            "Proces, při kterém se určité problematické chování začíná považovat za běžné.",
+            "Za určitých podmínek, například při podmíněném odsouzení.",
+            "Takový, který může být škodlivý, nevhodný nebo v rozporu s pravidly."
+          ]
+        },
+        {
+          "title": "Cvičení 2 – Doplň do věty",
+          "type": "standard",
+          "instructions": "Doplňte vhodné slovo.\nSlova: důvěryhodnost, indicie, konspirace, legitimita, narativ, prověřování, transparentnost, zodpovědnost",
+          "optionsList": [
+            "důvěryhodnost",
+            "indicie",
+            "konspirace",
+            "legitimita",
+            "narativ",
+            "prověřování",
+            "transparentnost",
+            "zodpovědnost"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Vysoká míra __________ byla jedním z charakteristických rysů uzavřené komunity.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky shromáždily několik __________, které mohly pomoci objasnit souvislosti případu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Jedním z problémů investigace bylo omezené __________ identity autorů fotografií.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Veřejná __________ vedení fóra byla problematická vzhledem k popisovanému jednání jeho členů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Způsob, jakým členové vysvětlovali své jednání, vytvářel specifický __________.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářská práce vyžaduje __________ při ověřování získaných informací.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Uzavřená komunita vykazovala nízkou míru __________ vůči veřejnosti.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Otázka __________ za zveřejněný obsah zůstává významnou součástí celého případu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 3 – Gramatika a přesnost vyjadřování",
+          "type": "standard",
+          "instructions": "Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Novinářky se podařilo proniknout do uzavřené internetové komunity.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Důkazy, které získaly, byly předány příslušným institucím.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Vedení fóra se snažilo zabránit zveřejňování citlivých informací.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Policie se zabývala materiály, které jí novinářky předaly.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Někteří uživatelé byli přesvědčený, že popisované události jsou pouze fantazie.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Členové vedení si vzájemně otevírali dveře k dalším kontaktům.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Novinářky upozornily na skutečnosti, které nebyly dostatečně ověřené.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Uzavření fóra mělo podle investigativních novinářek souviset s obavou z odhalení.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte správný tvar",
+              "prompt": "Přestože novinářky získaly přístup rychle, do nejvyšších skupin se již __________ (proniknout) nemohly.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte správný tvar",
+              "prompt": "Členové vedení tvrdili, že zveřejněné příběhy __________ (být) pouze fantazie.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte správný tvar",
+              "prompt": "Pokud by policie splnila všechny zákonné podmínky, __________ agenta (nasadit).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte správný tvar",
+              "prompt": "Důkazy, které novinářky shromáždily, byly následně __________ (předat) státnímu zastupitelství.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte správný tvar",
+              "prompt": "Srovnání archivních materiálů umožnilo __________ některé změny (odhalit).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte správný tvar",
+              "prompt": "Ačkoli fórum po publikaci článku přestalo být dostupné, později znovu __________ (fungovat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte správný tvar",
+              "prompt": "Novinářky pracovaly s informacemi, které se jim podařilo __________ (ověřit).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte správný tvar",
+              "prompt": "Kdyby členové vedení nebyli odhaleni, pravděpodobně by __________ ve své činnosti (pokračovat).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 4 – Slovní zásoba a předložky",
+          "type": "standard",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: navzdory, ohledně, prostřednictvím, vůči, v rámci, v souvislosti s, z hlediska, za účelem",
+          "optionsList": [
+            "navzdory",
+            "ohledně",
+            "prostřednictvím",
+            "vůči",
+            "v rámci",
+            "v souvislosti s",
+            "z hlediska",
+            "za účelem"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "__________ investigativy novinářky získaly informace o fungování uzavřené komunity.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Některé skutečnosti se podařilo ověřit __________ geolokace.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "__________ dostupných důkazů nebylo možné určit autora všech fotografií.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Novinářky vedly rozhovory __________ fungování vedení fóra.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Někteří členové projevovali nedostatek respektu __________ právním normám.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "__________ zveřejněním článku došlo k výraznému omezení přístupu na fórum.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "__________ ověření informací novinářky porovnávaly současné materiály s archivními kopiemi.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "__________ odhalení novinářek se bezpečnostní situace celé investigace změnila.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 5 – Práce s textem",
+          "type": "standard",
+          "instructions": "",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Novinářky se do Pedonie dostaly prostřednictvím falešného příběhu a následné komunikace s jejím vedením.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Přístup do nejvyšších skupin byl podle rozhovoru založen výhradně na délce registrace.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Adéla během investigace tvrdila, že sama vykonávala nelegální činnost, aby získala přístup k materiálům.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Novinářky dokázaly pomocí geolokace potvrdit, že některé fotografie byly pořízeny na pozemcích uživatelů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Petr Dostál byl podle rozhovoru důležitou postavou nejen kvůli založení fóra, ale také kvůli pokračujícím vztahům mezi jeho bývalými spolupracovníky.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Všichni tři muži vyslýchaní policií potvrdili, že Dostálovo jednání vůči dětem bylo skutečné.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Po zveřejnění investigativního článku se počet uživatelů VIP skupiny výrazně snížil.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Novinářky tvrdily, že policie již případ definitivně uzavřela.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Co podle Apoleny představovalo jeden z nejproblematičtějších aspektů fungování Pedonie?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Nedostatek technických prostředků pro komunikaci.",
+                "Úplná absence jakýchkoli pravidel pro nové uživatele.",
+                "Propojování členů vedení s prostředím, ve kterém měli přístup k dětem.",
+                "Neschopnost členů vedení komunikovat mezi sebou."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jaký význam měla podle novinářek skutečnost, že se některé problematické výpovědi označovaly za fantazie?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Umožňovala členům vysvětlovat a zlehčovat popisované jednání.",
+                "Potvrzovala, že všechny příběhy byly smyšlené.",
+                "Dokazovala, že policie neměla žádné relevantní informace.",
+                "Znamenala, že uživatelé nemohli zveřejňovat osobní zkušenosti."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Proč novinářky začaly publikovat své texty dříve, než původně plánovaly?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Protože získaly nové informace od státního zastupitelství.",
+                "Protože jim vedení serveru Page Not Found změnilo redakční plán.",
+                "Protože policie požadovala okamžité zveřejnění.",
+                "Protože byla odhalena jejich přítomnost na fóru a vznikla bezpečnostní rizika."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jaký problém podle Adély komplikuje systémové odhalování podobných internetových komunit?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Nedostatek zájmu veřejnosti o internetovou bezpečnost.",
+                "Skutečnost, že problematický obsah může být ukrytý v uzavřeném prostředí, do něhož je nutné proniknout.",
+                "Nemožnost uchovávat digitální materiály.",
+                "Absence právních předpisů pro vyšetřování internetové kriminality."
+              ]
+            },
+            {
+              "section_title": "C. Vyberte správnou možnost / možnosti",
+              "prompt": "Která tvrzení odpovídají informacím o postupu novinářek a jejich investigaci?",
+              "type": "checkbox",
+              "is_multiselect": true,
+              "options": [
+                "Adéla získávala důvěru uživatelů prostřednictvím smyšleného životního příběhu.",
+                "Novinářky získaly možnost ověřovat některé informace také pomocí geolokace.",
+                "Všechny fotografie na fóru bylo možné jednoznačně přiřadit ke konkrétním autorům.",
+                "Novinářky předaly získané důkazy policii a státnímu zastupitelství."
+              ]
+            },
+            {
+              "section_title": "C. Vyberte správnou možnost / možnosti",
+              "prompt": "Která tvrzení vystihují informace o právních a institucionálních překážkách vyšetřování?",
+              "type": "checkbox",
+              "is_multiselect": true,
+              "options": [
+                "Použití policejního agenta podléhá zákonným podmínkám.",
+                "Policie může bez omezení napodobit jakékoli jednání novináře při infiltraci.",
+                "Jednou z podmínek použití agenta je podezření na trestný čin s minimální trestní sazbou osm let.",
+                "Novinářky uvedly, že policie jejich případ vůbec nepřevzala."
+              ]
+            }
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        }
+      ]
+    }
+  },
+  "answer_key": {
+    "B1": {
+      "Cvičení 1": [
+        "1–c, 2–f, 3–b, 4–e, 5–a, 6–g, 7–h, 8–d"
+      ],
+      "Cvičení 2": [
+        "našly",
+        "se přihlásila",
+        "napsaly",
+        "získala",
+        "předaly",
+        "fungovalo",
+        "zjistily",
+        "byli"
+      ],
+      "Cvičení 3": [
+        "dostaly",
+        "získala by",
+        "nezískala by",
+        "měli by",
+        "fungovala by",
+        "infiltrovala by se",
+        "zůstaly by",
+        "jednali by"
+      ],
+      "Cvičení 4": [
+        "na",
+        "do",
+        "o",
+        "s",
+        "po",
+        "z",
+        "pro",
+        "na"
+      ],
+      "Cvičení 5": [
+        "Ano",
+        "Ne",
+        "Ano",
+        "Ne",
+        "Ano",
+        "Ano",
+        "Ne",
+        "Ano",
+        "b",
+        "d",
+        "a",
+        "c"
+      ]
+    },
+    "B2": {
+      "Cvičení 1": [
+        "1–f, 2–d, 3–b, 4–e, 5–h, 6–a, 7–g, 8–c"
+      ],
+      "Cvičení 2": [
+        "konfrontovaly",
+        "nabídla",
+        "odhalili",
+        "zveřejnily",
+        "prošetřovala",
+        "předpokládali",
+        "získala",
+        "fungovala"
+      ],
+      "Cvičení 3": [
+        "nedostaly",
+        "neodhalily",
+        "neprohlubovala",
+        "infiltrovala by se",
+        "pokračovaly by",
+        "odstranili by",
+        "zahájila by",
+        "dostalo by se"
+      ],
+      "Cvičení 4": [
+        "na",
+        "od",
+        "během",
+        "proti",
+        "podle",
+        "kvůli",
+        "pro",
+        "v"
+      ],
+      "Cvičení 5": [
+        "Ano",
+        "Ne",
+        "Ano",
+        "Ne",
+        "Ano",
+        "Ne",
+        "Ano",
+        "Ne",
+        "c",
+        "a",
+        "d",
+        "b"
+      ]
+    },
+    "C1": {
+      "Cvičení 1": [
+        "1–a, 2–d, 3–f, 4–b, 5–g, 6–h, 7–c, 8–e"
+      ],
+      "Cvičení 2": [
+        "konspirace",
+        "indicie",
+        "prověřování",
+        "legitimita",
+        "narativ",
+        "zodpovědnost",
+        "transparentnosti",
+        "důvěryhodnost"
+      ],
+      "Cvičení 3": [
+        "Novinářkám",
+        "správně",
+        "správně",
+        "správně",
+        "přesvědčeni",
+        "správně",
+        "správně",
+        "správně",
+        "proniknout",
+        "jsou",
+        "nasadila by",
+        "předány",
+        "odhalit",
+        "fungovalo",
+        "ověřit",
+        "pokračovali"
+      ],
+      "Cvičení 4": [
+        "v rámci",
+        "prostřednictvím",
+        "z hlediska",
+        "ohledně",
+        "vůči",
+        "v souvislosti s",
+        "za účelem",
+        "navzdory"
+      ],
+      "Cvičení 5": [
+        "Ano",
+        "Ne",
+        "Ne",
+        "Ano",
+        "Ano",
+        "Ne",
+        "Ano",
+        "Ne",
+        "c",
+        "a",
+        "d",
+        "b",
+        "a, b, d",
+        "a, c"
+      ]
+    }
+  }
+}
