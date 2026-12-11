@@ -173,7 +173,7 @@
           <p class="text-xs text-slate-400 mb-3">Zapisujte opravy a zpětnou vazbu během cvičení.</p>
           <textarea id="teacherNotesExercise" oninput="saveTeacherNotes(this)" placeholder="+ Správná vazba: „z Prahy“&#10;− Oprava: „do město“ → „do města“" class="w-full flex-1 bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-sky-500 resize-none font-mono"></textarea>
           <button onclick="appendNotesToHomework()" class="mt-3 w-full py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-arrow-right"></i> Add Notes to Homework Pack
+            <i class="fa-solid fa-arrow-right"></i> Přejít k odevzdání eseje
           </button>
         </div>
       </div>
@@ -195,116 +195,161 @@
     </section>
 
     <section id="tab-exC" class="tab-content hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        <!-- Left 2 Cols: Essay Draft Workspace -->
-        <div class="lg:col-span-2 space-y-6">
+      <div class="space-y-6">
           <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 class="text-xl font-bold text-white flex items-center gap-2">
-                  <i class="fa-solid fa-file-pen text-indigo-400"></i> Exercise C: B1 Essay Workshop
+                  <i class="fa-solid fa-file-pen text-indigo-400"></i> Esej: Moje poslední cesta / dovolená
                 </h2>
-                <p class="text-xs text-slate-400 mt-1">
-                  Topic: <strong>Moje poslední cesta / dovolená</strong> (Target: 150–180 words).
+                <p class="text-sm text-slate-300 mt-2">
+                  <strong>Zadání (cca 150–180 slov):</strong> Popiš, kam jsi cestoval/a, jakým dopravním prostředkem, co jsi zažil/a a co se ti líbilo. Můžeš přidat i nějaký problém, který se stal. Na závěr napiš, jestli bys tam jel/a znovu.
                 </p>
+                <p class="text-xs text-slate-400 mt-2">Tady esej napiš a uprav. Na záložce Domácí úkol si ji zkontroluješ a odešleš k opravě.</p>
               </div>
-
-              <!-- Live Word Count Meter -->
-              <div class="flex items-center gap-3 bg-slate-900 border border-slate-800 px-4 py-2 rounded-xl">
-                <i class="fa-solid fa-arrow-down-short-wide text-indigo-400 text-lg"></i>
-                <div>
-                  <div class="flex items-center gap-1.5">
-                    <span id="essayWordCount" class="text-lg font-mono font-bold text-white leading-tight">0</span>
-                    <span class="text-xs text-slate-400 font-mono">/ 150-180 words</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_12rem] gap-6 items-start">
+          <div class="space-y-4 lg:sticky lg:top-[180px] lg:max-h-[calc(100vh-12rem)] lg:overflow-y-auto">
+            <div class="glass-card rounded-2xl p-5 border border-slate-800">
+            <div class="pt-2">
+              <h3 class="font-bold text-white text-sm mb-2">Osnova</h3>
+              <p class="text-xs text-slate-400 mb-3">Otevři část osnovy a kliknutím vlož frázi do eseje na místo kurzoru.</p>
+              <div class="flex flex-wrap items-center gap-2 text-xs mb-3" role="group" aria-label="Rod mluvčího">
+                <span class="text-slate-400">Mluvím o sobě jako:</span>
+                <button type="button" data-essay-gender="M" onclick="B1Gender.set('M')" class="rounded-lg border border-slate-600 px-3 py-1.5 aria-pressed:bg-sky-700 aria-pressed:text-white">Muž</button>
+                <button type="button" data-essay-gender="F" onclick="B1Gender.set('F')" class="rounded-lg border border-slate-600 px-3 py-1.5 aria-pressed:bg-sky-700 aria-pressed:text-white">Žena</button>
+              </div>
+              <div id="essayOutline" class="space-y-2">
+                <details data-essay-section="intro" open class="rounded-xl border border-slate-700 bg-slate-900/70">
+                  <summary class="cursor-pointer px-4 py-3 font-semibold text-sky-200">1. Úvod</summary>
+                  <ul class="list-disc space-y-1 px-9 pb-4 text-sm text-slate-300">
+                    <li>Kdy a kam jsi jel/a na poslední cestu nebo dovolenou?</li>
+                    <li>S kým jsi cestoval/a?</li>
+                  </ul>
+                  <div class="px-4 pb-4">
+                    <h4 class="mb-2 text-xs font-bold text-sky-300">Užitečné fráze</h4>
+                    <div data-phrase-list="intro" class="flex max-h-48 flex-wrap gap-2 overflow-y-auto"></div>
                   </div>
-                  <p id="essayWordStatus" class="text-[10px] text-amber-400 font-semibold uppercase tracking-wider">Too Short (&lt; 150)</p>
-                </div>
+                </details>
+                <details data-essay-section="transport" class="rounded-xl border border-slate-700 bg-slate-900/70">
+                  <summary class="cursor-pointer px-4 py-3 font-semibold text-sky-200">2. Průběh cesty</summary>
+                  <ul class="list-disc space-y-1 px-9 pb-4 text-sm text-slate-300">
+                    <li>Jakým dopravním prostředkem jsi cestoval/a a jak dlouho cesta trvala?</li>
+                    <li>Měl/a jsi nějaké problémy (zpoždění, kontrola, objížďka nebo zavazadla)?</li>
+                  </ul>
+                  <div class="px-4 pb-4">
+                    <h4 class="mb-2 text-xs font-bold text-sky-300">Užitečné fráze</h4>
+                    <div data-phrase-list="transport" class="flex max-h-48 flex-wrap gap-2 overflow-y-auto"></div>
+                  </div>
+                </details>
+                <details data-essay-section="stay" class="rounded-xl border border-slate-700 bg-slate-900/70">
+                  <summary class="cursor-pointer px-4 py-3 font-semibold text-sky-200">3. Pobyt</summary>
+                  <ul class="list-disc space-y-1 px-9 pb-4 text-sm text-slate-300">
+                    <li>Kde jsi bydlel/a (hotel, stan, apartmán nebo u rodiny)?</li>
+                    <li>Jaké památky, města nebo místa jsi navštívil/a?</li>
+                    <li>Jaká jídla jsi ochutnal/a?</li>
+                    <li>Jak jsi odpočíval/a (pláž, výlety, sport nebo muzeum)?</li>
+                  </ul>
+                  <div class="px-4 pb-4">
+                    <h4 class="mb-2 text-xs font-bold text-sky-300">Užitečné fráze</h4>
+                    <div data-phrase-list="stay" class="flex max-h-48 flex-wrap gap-2 overflow-y-auto"></div>
+                  </div>
+                </details>
+                <details data-essay-section="conclusion" class="rounded-xl border border-slate-700 bg-slate-900/70">
+                  <summary class="cursor-pointer px-4 py-3 font-semibold text-sky-200">4. Závěr</summary>
+                  <ul class="list-disc space-y-1 px-9 pb-4 text-sm text-slate-300">
+                    <li>Co se ti líbilo nejvíc a proč?</li>
+                    <li>Jel/a bys tam znovu?</li>
+                    <li>Doporučil/a bys tuto cestu kamarádům?</li>
+                  </ul>
+                  <div class="px-4 pb-4">
+                    <h4 class="mb-2 text-xs font-bold text-sky-300">Užitečné fráze</h4>
+                    <div data-phrase-list="conclusion" class="flex max-h-48 flex-wrap gap-2 overflow-y-auto"></div>
+                  </div>
+                </details>
               </div>
             </div>
-
-            <!-- Outline Checklist -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-2">
-              <div class="p-2 bg-slate-900/80 rounded-lg border border-slate-800 text-slate-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-check text-sky-400 text-xs"></i> 1. Úvod (kam & kdy)
-              </div>
-              <div class="p-2 bg-slate-900/80 rounded-lg border border-slate-800 text-slate-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-check text-sky-400 text-xs"></i> 2. Doprava & Cesta
-              </div>
-              <div class="p-2 bg-slate-900/80 rounded-lg border border-slate-800 text-slate-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-check text-sky-400 text-xs"></i> 3. Pobyt & Zážitky
-              </div>
-              <div class="p-2 bg-slate-900/80 rounded-lg border border-slate-800 text-slate-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-check text-sky-400 text-xs"></i> 4. Závěr & Hodnocení
-              </div>
             </div>
           </div>
 
-          <!-- B1 Interactive Phrase Bank -->
-          <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-3">
-            <h3 class="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i> Clickable B1 Phrase Bank (Click to insert into draft)
-            </h3>
-
-            <!-- Category Tabs for Phrase Bank -->
-            <div class="flex space-x-2 overflow-x-auto pb-1" id="phraseCategoryTabs">
-              <button onclick="setPhraseCategory('intro')" id="pcat-intro" class="pcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white transition whitespace-nowrap">1. Úvod</button>
-              <button onclick="setPhraseCategory('transport')" id="pcat-transport" class="pcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-slate-200 transition whitespace-nowrap">2. Doprava a cesta</button>
-              <button onclick="setPhraseCategory('stay')" id="pcat-stay" class="pcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-slate-200 transition whitespace-nowrap">3. Pobyt a aktivity</button>
-              <button onclick="setPhraseCategory('conclusion')" id="pcat-conclusion" class="pcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-slate-200 transition whitespace-nowrap">4. Závěr</button>
-            </div>
-
-            <!-- Chips Display -->
-            <div id="phraseChipsContainer" class="flex flex-wrap gap-2 pt-2">
-              <!-- Rendered via JS -->
-            </div>
-          </div>
-
-          <!-- Essay Text Area -->
           <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
-              <label for="essayDraft" class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                <i class="fa-solid fa-pen text-indigo-400"></i> Student Essay Draft
-              </label>
-              <button onclick="clearEssayDraft()" class="text-xs text-slate-500 hover:text-slate-300 transition">
-                <i class="fa-solid fa-trash-can"></i> Clear
+              <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-pen text-indigo-400"></i> Tvá esej
+              </h3>
+              <button type="button" onclick="clearEssayDraft()" class="text-xs text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-trash-can"></i> Smazat text
               </button>
             </div>
 
-            <textarea id="essayDraft" oninput="updateEssayStats()" rows="14" placeholder="Minulý rok v létě jsem jel na dovolenou do... Cesta trvala několik hodin a jeli jsme z..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs sm:text-sm text-slate-100 font-sans focus:outline-none focus:border-indigo-500 resize-none leading-relaxed"></textarea>
+            <p class="text-[11px] text-slate-500">
+              Počítají se všechna slova oddělená mezerou, i „a“ nebo „v“.
+              <a class="text-sky-400 underline" href="https://old.ujop.cuni.cz/upload/stories/vtc/CCE/CCE-B1_modelova_varianta_2021-final.pdf" target="_blank" rel="noopener noreferrer">Pravidlo CCE-B1</a>
+            </p>
+
+            <div class="space-y-1">
+              <div>
+                <label for="essayIntro" class="text-xs text-slate-400">Úvod</label>
+                <textarea id="essayIntro" data-essay-paragraph="intro" rows="2" placeholder="Minulé léto jsem jel/a s rodinou do…" class="block w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-100 font-sans focus:outline-none focus:border-indigo-500 resize-none overflow-hidden leading-relaxed" aria-describedby="essayDraftStatus essayWordStatus"></textarea>
+              </div>
+              <div>
+                <label for="essayTransport" class="text-xs text-slate-400">Průběh cesty</label>
+                <textarea id="essayTransport" data-essay-paragraph="transport" rows="3" placeholder="Cesta trvala…" class="block w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-100 font-sans focus:outline-none focus:border-indigo-500 resize-none overflow-hidden leading-relaxed" aria-describedby="essayDraftStatus essayWordStatus"></textarea>
+              </div>
+              <div>
+                <label for="essayStay" class="text-xs text-slate-400">Pobyt</label>
+                <textarea id="essayStay" data-essay-paragraph="stay" rows="4" placeholder="Bydleli jsme…" class="block w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-100 font-sans focus:outline-none focus:border-indigo-500 resize-none overflow-hidden leading-relaxed" aria-describedby="essayDraftStatus essayWordStatus"></textarea>
+              </div>
+              <div>
+                <label for="essayConclusion" class="text-xs text-slate-400">Závěr</label>
+                <textarea id="essayConclusion" data-essay-paragraph="conclusion" rows="2" placeholder="Nejvíc se mi líbilo…" class="block w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-100 font-sans focus:outline-none focus:border-indigo-500 resize-none overflow-hidden leading-relaxed" aria-describedby="essayDraftStatus essayWordStatus"></textarea>
+              </div>
+            </div>
+            <textarea id="essayDraft" hidden aria-hidden="true" tabindex="-1"></textarea>
+            <p id="essayDraftStatus" class="text-xs text-slate-500" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
 
             <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-              <p class="text-[11px] text-slate-400">
-                <i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> Make sure to check Genitive endings after <strong>z, do, od, u, bez, během, místo, z důvodu</strong>!
+              <p class="text-xs text-slate-400">
+                Před odevzdáním si text přečti a zkontroluj, že obsahuje všechny části osnovy.
               </p>
-              <button onclick="generateAssignmentSubmission()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-paper-plane"></i> Finalize Assignment Submission
+              <button type="button" onclick="continueEssaySubmission()" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Pokračovat k odevzdání
               </button>
             </div>
           </div>
+          </div>
+
+        <div class="pointer-events-none fixed bottom-24 right-4 z-40 w-48 rounded-xl border border-indigo-500/40 bg-slate-950/95 px-3 py-2 shadow-lg lg:bottom-4 lg:right-48">
+          <div class="flex items-baseline justify-between gap-2 text-xs">
+            <span class="font-semibold text-slate-200">Počet slov</span>
+            <span class="text-slate-400"><strong id="essayWordCount" class="text-white">0</strong> / 150–180</span>
+          </div>
+          <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label="Počet slov v eseji" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" id="essayWordProgress">
+            <div id="essayWordProgressBar" class="h-full w-0 bg-indigo-500 transition-all"></div>
+          </div>
+          <p id="essayWordStatus" class="mt-1 text-xs text-amber-400" aria-live="polite">Do minima: 150</p>
         </div>
 
-        <!-- Right Col: Live Teacher Notepad -->
-        <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col h-full min-h-[500px] lg:sticky lg:top-[180px] lg:self-start">
+        <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
             <h3 class="font-bold text-white text-sm flex items-center gap-2">
-              <i class="fa-solid fa-clipboard-user text-sky-400"></i> Teacher Live Notes
+              <i class="fa-solid fa-clipboard-user text-sky-400"></i> Poznámky učitele
             </h3>
-            <span class="text-[10px] text-slate-500">Auto-saved to session</span>
+            <span class="text-[10px] text-slate-500">Automaticky uložené</span>
           </div>
 
           <p class="text-xs text-slate-400 mb-3">
-            Log student grammar errors, 2. pád corrections, or style recommendations during essay writing:
+            Zapište si opravy gramatiky, 2. pádu nebo doporučení ke stylu:
           </p>
 
-          <textarea id="teacherNotes" oninput="saveTeacherNotes(this)" placeholder="e.g.
-+ Dobrá fráze: 'Během mého pobytu v Itálii...'
-- Oprava: 'z Francie' -> 'z Francie' (2. pád OK)
-- Pozor na: 'z důvodu špatného počasí' (z důvodu + 2. pád)
+          <textarea id="teacherNotes" oninput="saveTeacherNotes(this)" placeholder="+ Dobrá fráze: „Během mého pobytu v Itálii…“
+- Oprava: „z Francie“ (2. pád je správně)
+- Pozor: „z důvodu špatného počasí“ (z důvodu + 2. pád)
 - Doporučení: Použít více spojek (protože, i když, takže)." class="w-full flex-1 bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-sky-500 resize-none font-mono"></textarea>
 
           <button onclick="appendNotesToHomework()" class="mt-4 w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-arrow-right"></i> Add Notes to Homework Pack
+            <i class="fa-solid fa-arrow-right"></i> Přejít k odevzdání eseje
           </button>
         </div>
 
@@ -312,24 +357,33 @@
     </section>
 
     <section id="tab-homework" class="tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-5 border border-slate-800">
+      <div data-homework-task class="glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
         <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-paper-plane text-emerald-400"></i> Student Follow-Up & Homework Pack
+          <i class="fa-solid fa-paper-plane text-emerald-400"></i> Odevzdání: Moje poslední cesta / dovolená
         </h2>
-        <p class="text-xs text-slate-400 mt-1">
-          Generated complete post-lesson review email, notes, and 15-minute essay polish assignment.
-        </p>
+        <p class="text-sm text-slate-300">Napiš esej v rozsahu 150–180 slov. Popiš, kam jsi cestoval/a, jakým dopravním prostředkem, co jsi zažil/a a co se ti líbilo. Můžeš zmínit i problém, který se stal. Na závěr napiš, jestli bys tam jel/a znovu.</p>
+        <div>
+          <h3 class="font-bold text-sky-200">Osnova</h3>
+          <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-300">
+            <li>Úvod: kdy a kam jsi jel/a a s kým.</li>
+            <li>Průběh cesty: doprava, délka cesty a případné problémy.</li>
+            <li>Pobyt: ubytování, navštívená místa, jídlo a aktivity.</li>
+            <li>Závěr: co se ti líbilo nejvíc, zda bys tam jel/a znovu a jestli cestu doporučuješ.</li>
+          </ol>
+        </div>
       </div>
 
       <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Generated Follow-Up Message</span>
-          <button onclick="copyHomeworkToClipboard()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
-            <i class="fa-solid fa-copy"></i> Copy to Clipboard
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-white">Tvá esej</h3>
+          <button type="button" onclick="switchTab('tab-exC')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold">
+            <i class="fa-solid fa-pen"></i> Upravit esej
           </button>
         </div>
-
-        <textarea id="homeworkTextarea" rows="18" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 font-mono focus:outline-none focus:border-emerald-500"></textarea>
+        <p id="essaySubmissionCount" class="text-sm text-slate-400"></p>
+        <div id="essaySubmissionPreview" class="min-h-32 whitespace-pre-wrap break-words rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-200" aria-label="Náhled eseje"></div>
+        <p class="text-sm text-slate-400">Zkontroluj si text. Tlačítko níže otevře e-mail učiteli se zadáním a tvojí esejí.</p>
+        <div data-essay-send-controls></div>
       </div>
     </section>
 
@@ -576,32 +630,62 @@
 
     const PHRASE_BANK = {
       intro: [
-        { phrase: "Minulý rok v létě jsem jel do...", note: "do + 2. pád" },
-        { phrase: "Moje poslední dovolená byla v...", note: "v + 6. pád" },
-        { phrase: "Rozhodli jsme se odjet z...", note: "z + 2. pád" },
-        { phrase: "Před dvěma měsíci jsem strávil týden u...", note: "u + 2. pád" },
-        { phrase: "Plánovali jsme tuto cestu dlouho předem z...", note: "z + 2. pád (domova)" }
+        "Minulé léto / na jaře / o Vánocích jsem cestoval/a do…",
+        "Moje poslední cesta byla do…",
+        "Rozhodl/a jsem se jet do…, protože…",
+        "Chtěl/a jsem poznat nové město / zemi / lidi.",
+        "Cestoval/a jsem s rodinou / kamarády / {{sám|sama}}."
       ],
       transport: [
-        { phrase: "Cesta z ... do ... trvala přibližně ... hodin.", note: "z ... do + 2. pád" },
-        { phrase: "Nastoupili jsme do vlaku/autobusu na...", note: "do + 2. pád" },
-        { phrase: "Během cesty jsme neměli žádné zpoždění.", note: "během + 2. pád" },
-        { phrase: "Místo auta jsme zvolili raději letadlo.", note: "místo + 2. pád" },
-        { phrase: "Odjeli jsme z domova brzy ráno bez...", note: "bez + 2. pád" }
+        "Cestovali jsme autem / vlakem / autobusem / letadlem / lodí.",
+        "Cesta trvala … hodin.",
+        "Cesta probíhala bez problémů.",
+        "Měli jsme zpoždění … minut / hodin.",
+        "Museli jsme přestupovat v …",
+        "Cesta byla pohodlná / nepohodlná / dlouhá / rychlá.",
+        "Byla tam velká fronta na odbavení / kontrolu.",
+        "Letadlo přistálo včas / mělo zpoždění.",
+        "Letadlo odletělo o 10 minut později.",
+        "Na cestě jsme měli malý problém, protože …",
+        "Měl/a jsem hodně / málo zavazadel."
       ],
       stay: [
-        { phrase: "Ubytovali jsme se v penzionu kousek od...", note: "od + 2. pád" },
-        { phrase: "Během celého pobytu bylo nádherné počasí.", note: "během + 2. pád" },
-        { phrase: "Každé ráno jsme vyrazili od hotelu k...", note: "od + 2. pád" },
-        { phrase: "Procházeli jsme se kolem historického...", note: "kolem + 2. pád" },
-        { phrase: "Měli jsme spoustu skvělých zážitků z...", note: "z + 2. pád" }
+        "Bydleli jsme v hotelu / hostelu / apartmánu / u rodiny.",
+        "Pokoj byl velký / malý / čistý / pohodlný.",
+        "V hotelu byla restaurace / bazén / posilovna.",
+        "Cena byla dobrá / vysoká / přijatelná.",
+        "Rezervaci jsme udělali přes internet.",
+        "Navštívili jsme historické památky, například …",
+        "Prohlédli jsme si centrum města / muzeum / kostel …",
+        "Šli jsme na výlet do hor / k moři / do lesa.",
+        "Odpočívali jsme na pláži.",
+        "Ochutnal/a jsem místní jídlo, například …",
+        "Byli jsme v restauraci / kavárně / na trhu.",
+        "Seznámil/a jsem se s novými lidmi.",
+        "Vyzkoušel/a jsem nové sporty, například …",
+        "Počasí bylo krásné / hrozné / proměnlivé.",
+        "Měli jsme problém s dopravou / ubytováním / jídlem.",
+        "Ztratili jsme kufr / doklady.",
+        "Zapomněl/a jsem doma …",
+        "Museli jsme čekat, protože …",
+        "Počasí nebylo dobré, často pršelo.",
+        "Bylo tam moc lidí / hluk / drahé služby."
       ],
       conclusion: [
-        { phrase: "Vrátili jsme se z dovolené plní energie.", note: "z + 2. pád" },
-        { phrase: "Byla to opravdu nezapomenutelná cesta bez...", note: "bez + 2. pád" },
-        { phrase: "Celkově hodnotím tento pobyt velmi pozitivně.", note: "B1 sentence starter" },
-        { phrase: "Příště bych jel znova na stejné místo místo...", note: "místo + 2. pád" },
-        { phrase: "Už teď se těším do další cizokrajné země.", note: "do + 2. pád" }
+        "Nejvíc se mi líbilo, že …",
+        "Bylo to nezapomenutelné, protože …",
+        "Byla to moje nejlepší dovolená.",
+        "Cítil/a jsem se skvěle / unaveně / šťastně / spokojeně.",
+        "Měl/a jsem zajímavý zážitek, protože …",
+        "Byla to zajímavá zkušenost.",
+        "Byl/a jsem {{spokojený|spokojená}}, protože …",
+        "Celkově jsem byl/a s cestou {{spokojený|spokojená}}.",
+        "Určitě bych tam chtěl/a jet znovu.",
+        "Příště bych chtěl/a navštívit také …",
+        "Tuto dovolenou nikdy nezapomenu.",
+        "Doporučil/a bych tuto cestu všem, kdo …",
+        "Doporučil/a bych tuto cestu kamarádům.",
+        "Byla to zajímavá zkušenost, která mě hodně naučila."
       ]
     };
 
@@ -610,6 +694,7 @@
        ========================================================================== */
     let currentVocabCategory = 'all';
     let currentPhraseCategory = 'intro';
+    let essayLoadFailed = false;
 
     /* ==========================================================================
        NAVIGATION & CORE UTILS
@@ -627,6 +712,7 @@
         activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-md');
         activeBtn.classList.remove('text-slate-400');
       }
+      if (tabId === 'tab-exC') requestAnimationFrame(resizeEssayParagraphs);
     }
 
     function speakText(text) {
@@ -843,92 +929,121 @@
        TAB 4: ESSAY ASSISTANT LOGIC
        ========================================================================== */
     function renderPhraseChips() {
-      const container = document.getElementById('phraseChipsContainer');
-      const phrases = PHRASE_BANK[currentPhraseCategory] || [];
-
-      container.innerHTML = phrases.map(p => `
-        <button onclick="insertPhraseToEssay('${p.phrase.replace(/'/g, "\\'")}')" class="group px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-950 border border-slate-700 hover:border-indigo-500/50 text-left transition flex items-center gap-2">
-          <span class="text-xs text-slate-200 font-medium group-hover:text-indigo-300">${p.phrase}</span>
-          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30">${p.note}</span>
-        </button>
-      `).join('');
+      document.querySelectorAll('[data-essay-gender]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.essayGender === B1Gender.get()));
+      });
+      document.querySelectorAll('[data-phrase-list]').forEach(container => {
+        const phrases = PHRASE_BANK[container.dataset.phraseList];
+        container.replaceChildren(...phrases.map((phrase, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.phraseIndex = index;
+          button.className = 'px-3 py-2 rounded-xl bg-slate-900 hover:bg-indigo-950 border border-slate-700 hover:border-indigo-500/50 text-left text-sm text-slate-200 hover:text-indigo-200 transition';
+          button.textContent = B1Gender.t(phrase);
+          return button;
+        }));
+      });
     }
 
     function setPhraseCategory(cat) {
+      if (!PHRASE_BANK[cat]) return;
       currentPhraseCategory = cat;
-      document.querySelectorAll('.pcat-btn').forEach(btn => {
-        btn.classList.remove('bg-sky-600', 'text-white');
-        btn.classList.add('bg-slate-800', 'text-slate-400');
+    }
+
+    function selectEssaySection(cat) {
+      document.querySelectorAll('#essayOutline details').forEach(section => {
+        section.open = section.dataset.essaySection === cat;
       });
-      const activeBtn = document.getElementById('pcat-' + cat);
-      if (activeBtn) {
-        activeBtn.classList.add('bg-sky-600', 'text-white');
-        activeBtn.classList.remove('bg-slate-800', 'text-slate-400');
-      }
-      renderPhraseChips();
+      if (cat !== currentPhraseCategory) setPhraseCategory(cat);
+    }
+
+    function resizeEssayParagraph(field) {
+      if (!field.offsetParent) return;
+      field.style.height = 'auto';
+      field.style.height = `${field.scrollHeight + 2}px`;
+    }
+
+    function resizeEssayParagraphs() {
+      document.querySelectorAll('[data-essay-paragraph]').forEach(resizeEssayParagraph);
     }
 
     function insertPhraseToEssay(phrase) {
-      const textarea = document.getElementById('essayDraft');
-      const currentVal = textarea.value;
-      if (currentVal.length > 0 && !currentVal.endsWith(' ') && !currentVal.endsWith('\n')) {
-        textarea.value += ' ' + phrase;
-      } else {
-        textarea.value += phrase;
-      }
+      const textarea = document.querySelector(`[data-essay-paragraph="${currentPhraseCategory}"]`);
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const before = textarea.value.slice(0, start);
+      const after = textarea.value.slice(end);
+      const prefix = before && !/\s$/.test(before) ? ' ' : '';
+      const suffix = after && !/^\s/.test(after) ? ' ' : '';
+      const insertion = `${prefix}${phrase}${suffix}`;
+      textarea.setRangeText(insertion, start, end, 'end');
+      textarea.focus();
+      resizeEssayParagraph(textarea);
       updateEssayStats();
     }
 
-    function updateEssayStats() {
-      const text = document.getElementById('essayDraft').value.trim();
-      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+    function countEssayWords(text) {
+      const words = text.match(/\d{1,2}\.\s*\d{1,2}\.\s*\d{2,4}\.?|\d{1,2}:\d{2}(?::\d{2})?|[\p{L}\p{N}]+(?:[’'/-][\p{L}\p{N}]+)*/gu);
+      return words ? words.length : 0;
+    }
+
+    function updateEssayStats(save = true) {
+      const fields = [...document.querySelectorAll('[data-essay-paragraph]')];
+      const text = fields.map(field => field.value).filter(value => value.trim()).join('\n\n');
+      document.getElementById('essayDraft').value = text;
+      const words = countEssayWords(text);
       
       const countEl = document.getElementById('essayWordCount');
       const statusEl = document.getElementById('essayWordStatus');
+      const progress = document.getElementById('essayWordProgress');
+      const progressBar = document.getElementById('essayWordProgressBar');
 
-      countEl.innerText = words;
+      countEl.textContent = words;
+      progress.setAttribute('aria-valuenow', Math.min(words, 180));
+      progressBar.style.width = `${Math.min(words / 180 * 100, 100)}%`;
 
       if (words < 150) {
-        statusEl.className = 'text-[10px] text-amber-400 font-semibold uppercase tracking-wider';
-        statusEl.innerText = `Too Short (${150 - words} words needed)`;
+        statusEl.className = 'mt-1 text-xs text-amber-400';
+        statusEl.textContent = `Do minima: ${150 - words}`;
       } else if (words >= 150 && words <= 180) {
-        statusEl.className = 'text-[10px] text-emerald-400 font-semibold uppercase tracking-wider';
-        statusEl.innerText = 'Perfect Length (150-180 target met!)';
+        statusEl.className = 'mt-1 text-xs text-emerald-400';
+        statusEl.textContent = 'Rozsah je splněn.';
       } else {
-        statusEl.className = 'text-[10px] text-sky-400 font-semibold uppercase tracking-wider';
-        statusEl.innerText = `Slightly Long (+${words - 180} words over target)`;
+        statusEl.className = 'mt-1 text-xs text-sky-400';
+        statusEl.textContent = `Nad maximum: ${words - 180}`;
       }
 
-      generateHomeworkText();
+      const draftStatus = document.getElementById('essayDraftStatus');
+      if (save && !essayLoadFailed) {
+        try {
+          const paragraphs = Object.fromEntries(fields.map(field => [field.dataset.essayParagraph, field.value]));
+          localStorage.setItem('czech_b1_lesson2_essay_paragraphs', JSON.stringify(paragraphs));
+          draftStatus.textContent = 'Text je uložený v tomto prohlížeči.';
+        } catch (error) {
+          draftStatus.textContent = 'Text se nepodařilo uložit. Před zavřením stránky si ho zkopíruj.';
+          console.error('Esej se nepodařilo uložit.', error);
+        }
+      }
+      updateSubmissionPreview();
     }
 
     function clearEssayDraft() {
-      if (confirm('Are you sure you want to clear the essay draft?')) {
-        document.getElementById('essayDraft').value = '';
+      if (confirm('Opravdu chceš smazat rozepsanou esej?')) {
+        document.querySelectorAll('[data-essay-paragraph]').forEach(field => { field.value = ''; });
+        resizeEssayParagraphs();
         updateEssayStats();
       }
     }
 
     function generateAssignmentSubmission() {
-      const essay = document.getElementById('essayDraft').value.trim();
-      const wordCount = essay ? essay.split(/\s+/).filter(Boolean).length : 0;
-      const notes = document.getElementById('teacherNotes').value.trim();
-
-      const formatted = `[TASK SUBMISSION: LESSON 2 B1 ESSAY]
-Topic: Moje poslední cesta / dovolená
-Word Count: ${wordCount} words (Target: 150-180 words)
-
---------------------------------------------------
-ESSAY DRAFT:
-${essay ? essay : "(No draft written yet)"}
-
---------------------------------------------------
-TEACHER CORRECTIONS & LIVE NOTES:
-${notes ? notes : "(None recorded)"}
---------------------------------------------------`;
-
-      document.getElementById('homeworkTextarea').value = formatted;
+      updateSubmissionPreview();
       switchTab('tab-homework');
+    }
+
+    function continueEssaySubmission() {
+      const words = countEssayWords(document.getElementById('essayDraft').value);
+      if (words < 150 && !confirm(`Tvoje esej má ${words} slov; doporučený rozsah začíná na 150 slovech. Chceš přesto pokračovat?`)) return;
+      generateAssignmentSubmission();
     }
 
     function saveTeacherNotes(source = document.getElementById('teacherNotes')) {
@@ -937,59 +1052,21 @@ ${notes ? notes : "(None recorded)"}
       document.querySelectorAll('#teacherNotes, #teacherNotesExercise, #teacherNotesWidget').forEach(field => {
         if (field !== source) field.value = notes;
       });
-      generateHomeworkText();
     }
 
     function appendNotesToHomework() {
-      switchTab('tab-homework');
-      generateHomeworkText();
+      generateAssignmentSubmission();
     }
 
     /* ==========================================================================
-       TAB 5: HOMEWORK GENERATOR LOGIC
+       TAB 5: HOMEWORK PREVIEW
        ========================================================================== */
-    function generateHomeworkText() {
-      const notes = document.getElementById('teacherNotes').value.trim();
+    function updateSubmissionPreview() {
       const essay = document.getElementById('essayDraft').value.trim();
-      const wordCount = essay ? essay.split(/\s+/).filter(Boolean).length : 0;
-
-      const text = `Ahoj! Here is your post-lesson pack and assignment for Czech B1 Lesson 2: Moje poslední cesta / dovolená & 2. pád.
-
-==================================================
-1. TEACHER LIVE NOTES & CORRECTIONS
-==================================================
-${notes ? notes : "- Excellent work today! Keep practicing 2. pád endings after prepositions: z, do, od, u, bez, během, místo."}
-
-==================================================
-2. ESSAY SUBMISSION STATUS
-==================================================
-Current Draft Word Count: ${wordCount} words (Target: 150–180 words)
-
-Draft Preview:
-${essay ? (essay.substring(0, 200) + '...') : "(Draft pending completion)"}
-
-==================================================
-3. 15-MINUTE HOMEWORK ASSIGNMENT
-==================================================
-Please finish or polish your 150-180 word essay on "Moje poslední cesta / dovolená".
-Make sure your essay covers all 4 structure points:
-  1. Úvod (kam a kdy jste jeli, s kým)
-  2. Doprava a cesta (čím jste jeli, jak dlouho to trvalo, zpoždění)
-  3. Pobyt a aktivity (kde jste byli ubytovaní, co jste dělali)
-  4. Závěr (jaká byla dovolená, návrat domů)
-
-Double check all 2. pád prepositions (z, do, od, u, bez, během, místo)!
-
-Send your complete text to your teacher before our next lesson. Na shledanou!`;
-
-      document.getElementById('homeworkTextarea').value = text;
-    }
-
-    function copyHomeworkToClipboard() {
-      const textarea = document.getElementById('homeworkTextarea');
-      textarea.select();
-      document.execCommand('copy');
-      alert('Homework summary copied to clipboard! Ready to send to your student.');
+      document.getElementById('essaySubmissionCount').textContent =
+        `Počet slov: ${countEssayWords(essay)} / 150–180`;
+      document.getElementById('essaySubmissionPreview').textContent =
+        essay || 'Esej zatím není napsaná. Vrať se do pomocníka a napiš svůj text.';
     }
 
     /* ==========================================================================
@@ -1008,8 +1085,58 @@ Send your complete text to your teacher before our next lesson. Na shledanou!`;
       renderExA();
       renderExB();
       B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuizContainer", items: READING_QUIZ_DATA }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, PHRASE_BANK], resetVocabFilter: () => setVocabFilter("all") });
-      B1Gender.onChange(() => { renderReadingQuiz(); });
+      B1Gender.onChange(() => { renderReadingQuiz(); renderPhraseChips(); });
       renderPhraseChips();
+      document.getElementById('essayOutline').addEventListener('click', event => {
+        const button = event.target.closest('button[data-phrase-index]');
+        if (!button) return;
+        const cat = button.closest('[data-phrase-list]').dataset.phraseList;
+        selectEssaySection(cat);
+        const phrase = PHRASE_BANK[cat][Number(button.dataset.phraseIndex)];
+        if (phrase) insertPhraseToEssay(B1Gender.t(phrase));
+      });
+      document.querySelectorAll('#essayOutline details').forEach(section => {
+        section.addEventListener('toggle', () => {
+          const cat = section.dataset.essaySection;
+          if (!section.open || cat === currentPhraseCategory) return;
+          selectEssaySection(cat);
+          const field = document.querySelector(`[data-essay-paragraph="${cat}"]`);
+          field.focus();
+          field.setSelectionRange(field.value.length, field.value.length);
+        });
+      });
+      document.querySelectorAll('[data-essay-paragraph]').forEach(field => {
+        field.addEventListener('focus', () => selectEssaySection(field.dataset.essayParagraph));
+        field.addEventListener('input', () => {
+          resizeEssayParagraph(field);
+          updateEssayStats();
+        });
+      });
+      window.addEventListener('resize', resizeEssayParagraphs);
+
+      try {
+        const savedParagraphs = localStorage.getItem('czech_b1_lesson2_essay_paragraphs');
+        if (savedParagraphs !== null) {
+          const paragraphs = JSON.parse(savedParagraphs);
+          const fields = [...document.querySelectorAll('[data-essay-paragraph]')];
+          if (!paragraphs || fields.some(field => typeof paragraphs[field.dataset.essayParagraph] !== 'string')) {
+            throw new Error('Neplatný formát uložených odstavců.');
+          }
+          fields.forEach(field => { field.value = paragraphs[field.dataset.essayParagraph]; });
+        } else {
+          const savedEssay = localStorage.getItem('czech_b1_lesson2_essay');
+          if (savedEssay) {
+            document.getElementById('essayIntro').value = savedEssay;
+            document.getElementById('essayDraftStatus').textContent =
+              'Původní rozepsaný text je v úvodu. Můžeš ho rozdělit do ostatních odstavců.';
+          }
+        }
+      } catch (error) {
+        essayLoadFailed = true;
+        document.getElementById('essayDraftStatus').textContent =
+          'Uloženou esej se nepodařilo načíst. Nový text se neuloží; před zavřením stránky si ho zkopíruj.';
+        console.error('Uloženou esej se nepodařilo načíst.', error);
+      }
 
       // Restore saved teacher notes if any
       const savedNotes = localStorage.getItem('czech_b1_lesson2_notes');
@@ -1017,7 +1144,7 @@ Send your complete text to your teacher before our next lesson. Na shledanou!`;
         document.getElementById('teacherNotes').value = savedNotes;
         document.getElementById('teacherNotesExercise').value = savedNotes;
       }
-      generateHomeworkText();
+      updateEssayStats(false);
     };
   </script>
   

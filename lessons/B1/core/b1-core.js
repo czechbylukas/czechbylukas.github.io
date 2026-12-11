@@ -416,7 +416,8 @@ window.B1Quiz = (() => {
       console.error("Domácí úkol se nepodařilo načíst.");
       return;
     }
-    const taskText = homeworkSectionTask(section);
+    const taskScope = section.querySelector("[data-homework-task]") || section;
+    const taskText = homeworkSectionTask(taskScope);
     let field = section.querySelector("#homeworkDraft, #studentSubmission, #studentLetterArea");
     const essayEditor = !field && cfg.topic === "Cestování" ? document.getElementById("essayDraft") : null;
     if (essayEditor) field = essayEditor;
@@ -458,15 +459,18 @@ window.B1Quiz = (() => {
       setupHomeworkCorrection(controls.querySelector("button"), () => source.value, controls.querySelector("span"), taskFor(source));
     };
     if (essayEditor) {
-      const card = document.createElement("div");
-      card.className = "glass-card space-y-3 rounded-2xl p-5";
-      card.innerHTML = `<p>Text napiš v editoru eseje. Tlačítko otevře e-mail učiteli s tímto textem.</p>`;
-      section.appendChild(card);
-      addControls(essayEditor, controls => card.appendChild(controls));
+      let container = section.querySelector("[data-essay-send-controls]");
+      if (!container) {
+        container = document.createElement("div");
+        container.className = "glass-card space-y-3 rounded-2xl p-5";
+        container.innerHTML = `<p>Text napiš v editoru eseje. Tlačítko otevře e-mail učiteli s tímto textem.</p>`;
+        section.appendChild(container);
+      }
+      addControls(essayEditor, controls => container.appendChild(controls));
     } else {
       addControls(field, controls => field.insertAdjacentElement("afterend", controls));
     }
-    if (packField && packField !== field) {
+    if (packField && packField !== field && !essayEditor) {
       addControls(packField, controls => packField.insertAdjacentElement("afterend", controls));
     }
   };
