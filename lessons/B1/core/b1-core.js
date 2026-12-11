@@ -268,22 +268,43 @@ window.B1Quiz = (() => {
   if (typeof window.speakText !== "function") window.speakText = speakText;
 
   const HOMEWORK_EMAIL = "lukas@hackczech.com";
+  const MAILTO_BODY_LIMIT = 6000;
   const copyText = async text => {
     try { await navigator.clipboard.writeText(text); return true; }
     catch (error) { return false; }
   };
-  const sendHomework = async (text, status) => {
+  const homeworkTaskText = homework => {
+    const outline = homework.answerPerItem ? [] : (homework.outline || []).filter(item => !/^\s*\d+[.)]?\s*$/.test(item));
+    return ["ZADÁNÍ ÚKOLU", homework.title, homework.prompt, ...outline.map((item, index) => `${index + 1}. ${item}`), "======== MOJE ODPOVĚDI ========"]
+      .filter(Boolean).join("\n");
+  };
+  const homeworkSectionTask = section => {
+    const lines = [];
+    section.querySelectorAll("h2, h3, p, ol, ul").forEach(el => {
+      if (el.matches("ol, ul")) {
+        [...el.children].filter(li => li.tagName === "LI").forEach((li, index) => lines.push(`${index + 1}. ${li.textContent.trim()}`));
+        return;
+      }
+      if (el.closest("textarea, button, label, script") || /status|count/i.test(el.id)) return;
+      const text = el.textContent.trim();
+      if (text) lines.push(text);
+    });
+    return ["ZADÁNÍ ÚKOLU", ...lines, "======== MOJE ODPOVĚDI ========"].join("\n");
+  };
+  const sendHomework = async (text, status, taskText = "") => {
     if (!text.trim()) { status.textContent = "Nejdřív napiš text."; return; }
     const subject = `Domácí úkol – ${cfg.topic ? `${cfg.topic} – ` : ""}Lekce ${cfg.number || ""}: ${cfg.title || ""}`;
-    const fullBody = encodeURIComponent(text);
-    const copied = fullBody.length > 1800 ? await copyText(text) : false;
-    const body = fullBody.length <= 1800 ? fullBody : encodeURIComponent("(Vlož sem text domácího úkolu – Ctrl+V)");
-    status.textContent = fullBody.length <= 1800 ? "Otevírám e-mail s tvým textem…"
+    const message = taskText ? `${taskText}\n\n${text}` : text;
+    const fullBody = encodeURIComponent(message);
+    const fits = fullBody.length <= MAILTO_BODY_LIMIT;
+    const copied = fits ? false : await copyText(message);
+    const body = fits ? fullBody : encodeURIComponent("(Text je zkopírovaný do schránky – vlož ho sem pomocí Ctrl+V)");
+    status.textContent = fits ? "Otevírám e-mail s tvým textem…"
       : copied ? "Text je zkopírovaný – v e-mailu ho vlož (Ctrl+V)." : "Text je dlouhý – zkopíruj ho ručně a vlož do e-mailu.";
     window.location.href = `mailto:${HOMEWORK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
   };
 
-  const setupHomeworkCorrection = (button, getText, status) => {
+  const setupHomeworkCorrection = (button, getText, status, taskText = "") => {
     const info = document.createElement("span");
     info.className = "text-sm text-slate-400";
     info.setAttribute("aria-live", "polite");
@@ -375,7 +396,7 @@ window.B1Quiz = (() => {
             : "Účet se změnil. Zkus to znovu.";
           return;
         }
-        await sendHomework(text, status);
+        await sendHomework(text, status, taskText);
       } catch (error) {
         status.textContent = consumed ? "Kredit byl odečten, ale e-mail se nepodařilo otevřít. Kontaktuj učitele."
           : "Kredit se nepodařilo ověřit nebo použít. Zkus to znovu.";
@@ -395,10 +416,12 @@ window.B1Quiz = (() => {
       console.error("Domácí úkol se nepodařilo načíst.");
       return;
     }
+    const taskText = homeworkSectionTask(section);
     let field = section.querySelector("#homeworkDraft, #studentSubmission, #studentLetterArea");
-    if (!field && cfg.topic === "Osobní život a rodina") field = section.querySelector("#homeworkTextarea");
     const essayEditor = !field && cfg.topic === "Cestování" ? document.getElementById("essayDraft") : null;
     if (essayEditor) field = essayEditor;
+    const packField = section.querySelector("#homeworkTextarea");
+    if (!field && packField) field = packField;
     if (!field) {
       const card = document.createElement("div");
       card.className = "glass-card space-y-3 rounded-2xl p-5";
@@ -425,20 +448,26 @@ window.B1Quiz = (() => {
         }
       });
     }
-    const addControls = container => {
+    // The generated Cestování pack already contains the task, so it is sent without a second header.
+    const taskFor = source => (source === packField && cfg.topic === "Cestování" ? "" : taskText);
+    const addControls = (source, container) => {
       const controls = document.createElement("div");
       controls.className = "mt-3 flex flex-wrap items-center gap-2";
       controls.innerHTML = `<button type="button" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Odeslat k opravě e-mailem</button><span class="text-sm text-slate-400" aria-live="polite"></span>`;
       container(controls);
-      setupHomeworkCorrection(controls.querySelector("button"), () => field.value, controls.querySelector("span"));
+      setupHomeworkCorrection(controls.querySelector("button"), () => source.value, controls.querySelector("span"), taskFor(source));
     };
-    addControls(controls => field.insertAdjacentElement("afterend", controls));
     if (essayEditor) {
       const card = document.createElement("div");
       card.className = "glass-card space-y-3 rounded-2xl p-5";
       card.innerHTML = `<p>Text napiš v editoru eseje. Tlačítko otevře e-mail učiteli s tímto textem.</p>`;
       section.appendChild(card);
-      addControls(controls => card.appendChild(controls));
+      addControls(essayEditor, controls => card.appendChild(controls));
+    } else {
+      addControls(field, controls => field.insertAdjacentElement("afterend", controls));
+    }
+    if (packField && packField !== field) {
+      addControls(packField, controls => packField.insertAdjacentElement("afterend", controls));
     }
   };
 
@@ -463,6 +492,8 @@ window.B1Quiz = (() => {
     const reviewAttr = key => cfg.review ? `data-review-key="${esc(key)}"` : "";
     // Outlines made only of bare numbers ("1.", "2."…) look like empty answer fields, so they are not shown
     const homeworkOutline = (data.homework.outline || []).filter(item => !/^\s*\d+[.)]?\s*$/.test(item));
+    const perItem = Boolean(data.homework.answerPerItem) && homeworkOutline.length > 0;
+    const questionFields = `<div class="space-y-4">${homeworkOutline.map((question, index) => `<div class="space-y-2"><label for="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="block font-semibold text-slate-100">${index + 1}. ${esc(question)}</label><textarea id="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="structured-homework-sentence w-full rounded-xl border border-slate-700 bg-slate-950 p-3 leading-6" rows="2" placeholder="Napiš odpověď…"></textarea></div>`).join("")}</div>`;
     const cardList = sections => sections.map(section => `      <section class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
         <h3 class="font-bold text-sky-200">${genderText(section.title)}</h3>
         <ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${section.items.map(item => `<li>${genderText(item)}</li>`).join("")}</ul>
@@ -542,12 +573,12 @@ window.B1Quiz = (() => {
         <article ${reviewAttr("homework")} class="glass-card space-y-4 rounded-2xl p-5">
           <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: ${genderText(data.homework.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.homework.prompt)}</p>
-          ${homeworkOutline.length ? `<div><h3 class="font-bold text-sky-200">Osnova</h3><ol class="mt-2 list-inside list-decimal space-y-1 text-slate-300">${homeworkOutline.map(item => `<li>${genderText(item)}</li>`).join("")}</ol></div>` : ""}
+          ${homeworkOutline.length && !perItem ? `<div><h3 class="font-bold text-sky-200">${esc(data.homework.outlineTitle || "Osnova")}</h3><ol class="mt-2 list-inside list-decimal space-y-1 text-slate-300">${homeworkOutline.map(item => `<li>${genderText(item)}</li>`).join("")}</ol></div>` : ""}
           ${(data.homework.phrases || []).length ? `<div><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.homework.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           ${data.homework.links ? `<div class="flex flex-col gap-2">${data.homework.links.map(link => `<a class="text-sky-300 underline" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>` : ""}
           ${data.homework.submission ? `<p class="rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100">${genderText(data.homework.submission)}</p>` : ""}
           <div class="flex flex-wrap items-center justify-between gap-2">${data.homework.sentenceCount ? `<span class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</span>` : `<label for="structuredHomeworkText" class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</label>`}<span id="structuredHomeworkWords" class="font-mono text-amber-300" aria-live="polite"></span></div>
-          ${data.homework.sentenceCount ? `<div class="space-y-2">${Array.from({ length: data.homework.sentenceCount }, (_, index) => `
+          ${perItem ? questionFields : data.homework.sentenceCount ? `<div class="space-y-2">${Array.from({ length: data.homework.sentenceCount }, (_, index) => `
             <div class="flex items-start gap-3"><label for="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="w-7 shrink-0 pt-3 text-right font-semibold text-sky-300"><span class="sr-only">Věta </span>${index + 1}.</label><textarea id="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="structured-homework-sentence min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 p-3 leading-6" rows="2" placeholder="${esc(data.homework.placeholder || "Napiš jednu větu…")}"></textarea></div>`).join("")}</div>`
           : `<textarea id="structuredHomeworkText" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.homework.placeholder || "Napiš svůj text…")}"></textarea>`}
           <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
@@ -847,9 +878,16 @@ window.B1Quiz = (() => {
     const homeworkSentences = [...app.querySelectorAll(".structured-homework-sentence")];
     const sentenceKey = `${homeworkKey}:sentences`;
     let homeworkLoadFailed = false;
-    const homeworkText = () => homeworkSentences.length
-      ? homeworkSentences.map((field, index) => field.value.trim() ? `${index + 1}. ${field.value.trim()}` : "").filter(Boolean).join("\n")
-      : homework.value;
+    const homeworkQuestions = data.homework.answerPerItem ? homeworkOutline : null;
+    const homeworkText = () => {
+      if (homeworkSentences.length && homeworkQuestions) {
+        if (!homeworkSentences.some(field => field.value.trim())) return "";
+        return homeworkSentences.map((field, index) => `${index + 1}. ${homeworkQuestions[index]}\nOdpověď: ${field.value.trim() || "(bez odpovědi)"}`).join("\n\n");
+      }
+      return homeworkSentences.length
+        ? homeworkSentences.map((field, index) => field.value.trim() ? `${index + 1}. ${field.value.trim()}` : "").filter(Boolean).join("\n")
+        : homework.value;
+    };
     try {
       if (homeworkSentences.length) {
         const saved = localStorage.getItem(sentenceKey);
@@ -917,7 +955,7 @@ window.B1Quiz = (() => {
       homeworkStatus.textContent = !homeworkText().trim() ? "Nejdřív napiš text."
         : await copyHomework() ? "Text je zkopírovaný do schránky." : "Kopírování se nezdařilo – označ text a zkopíruj ho ručně.";
     });
-    setupHomeworkCorrection(get("mailStructuredHomework"), homeworkText, homeworkStatus);
+    setupHomeworkCorrection(get("mailStructuredHomework"), homeworkText, homeworkStatus, homeworkTaskText(data.homework));
     updateHomeworkCount();
   };
 
