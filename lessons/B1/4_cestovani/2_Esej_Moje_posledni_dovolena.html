@@ -32,7 +32,17 @@
   </script>
   <script>window.B1_LESSON = {"topic": "Cestování", "number": 2, "title": "Moje poslední cesta / dovolená", "icon": "fa-compass", "notesKey": "czech_b1_lesson2_notes", "tabs": {"exC": "Pomocník pro esej"}};</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
-  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script>window.B1_LESSON_REVIEW = {
+  "vocab-odjet%20z%20%2F%20do": "vn0fbmhqap",
+  "vocab-dorazit%20do": "ejwayug4nd",
+  "vocab-vystoupit%20z": "1qrlmwla2fh",
+  "vocab-nastoupit%20do": "1of4ndivq80",
+  "vocab-ubytovat%20se%20v%20%2F%20u": "auiauzg5k8",
+  "vocab-vr%C3%A1tit%20se%20z%20%2F%20do": "1olrt1lgm4y",
+  "model": "1zoh8jk8ml3"
+};</script>
+
+
   <script src="../core/b1-site.js"></script>
   <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
@@ -88,7 +98,7 @@
       <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
         <div>
           <h3 class="text-lg font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-book-open text-amber-400"></i> Model Reading: Moje poslední dovolená
+            <i class="fa-solid fa-book-open text-amber-400"></i> Modelový text: Moje poslední dovolená
           </h3>
           <p class="text-xs text-slate-400 mt-1">Přečti, označ 2. pád a odpověz na otázky.</p>
         </div>
@@ -331,26 +341,26 @@
        ========================================================================== */
 
     const VOCAB_DATA = [
-      { id: 1, cz: "odjet z / do", type: "verb", pos: "Verb (+ 2. pád)", en: "to depart from / to", rule: "Z + Genitive (z domova) / Do + Genitive (do Itálie)", ex: "Odjeli jsme z Prahy brzy ráno." },
-      { id: 2, cz: "dorazit do", type: "verb", pos: "Verb (+ 2. pád)", en: "to arrive in/at", rule: "Do + Genitive (do hotelu)", ex: "Konečně jsme dorazili do cíle." },
-      { id: 3, cz: "vystoupit z", type: "verb", pos: "Verb (+ 2. pád)", en: "to get off / exit from", rule: "Z + Genitive (z vlaku)", ex: "Vystoupili jsme z autobusu v centru." },
-      { id: 4, cz: "nastoupit do", type: "verb", pos: "Verb (+ 2. pád)", en: "to get on / enter", rule: "Do + Genitive (do letadla)", ex: "Nastoupili jsme do letadla včas." },
-      { id: 5, cz: "ubytovat se v / u", type: "verb", pos: "Verb (+ 2. pád u)", en: "to check in / stay at", rule: "U + Genitive (u moře / u známých)", ex: "Ubytovali jsme se u známých na venkově." },
-      { id: 6, cz: "vrátit se z / do", type: "verb", pos: "Verb (+ 2. pád)", en: "to return from / to", rule: "Z + Genitive (z dovolené) / Do + Gen (do práce)", ex: "Vrátili jsme se z dovolené včera." },
-      { id: 7, cz: "zapomenout doma / bez", type: "verb", pos: "Verb (+ 2. pád bez)", en: "to forget / without", rule: "Bez + Genitive (bez pasu)", ex: "Zapomněl jsem kufr a odjel bez pasu." },
-      { id: 8, cz: "vyrazit na / od", type: "verb", pos: "Verb (+ 2. pád od)", en: "to set off / start from", rule: "Od + Genitive (od hotelu)", ex: "Vyrazili jsme od hotelu směrem k moři." },
-      { id: 9, cz: "zpáteční jízdenka", type: "noun", pos: "Noun (f)", en: "return ticket", rule: "Do + Genitive (do Paříže)", ex: "Koupil jsem zpáteční jízdenku do Paříže." },
-      { id: 10, cz: "ubytování", type: "noun", pos: "Noun (n)", en: "accommodation", rule: "Bez + Genitive (bez ubytování)", ex: "Neměli jsme rezervaci bez ubytování." },
-      { id: 11, cz: "letenková rezervace", type: "noun", pos: "Noun (f)", en: "flight booking", rule: "Z + Genitive (z letiště)", ex: "Potvrdili jsme rezervaci z letiště." },
-      { id: 12, cz: "cestovní pojištění", type: "noun", pos: "Noun (n)", en: "travel insurance", rule: "Bez + Genitive (bez pojištění)", ex: "Nechci cestovat bez pojištění." },
-      { id: 13, cz: "průvodce", type: "noun", pos: "Noun (m)", en: "tour guide", rule: "Od + Genitive (od průvodce)", ex: "Dozvěděli jsme se hodně od průvodce." },
-      { id: 14, cz: "pobyt", type: "noun", pos: "Noun (m)", en: "stay / visit", rule: "Během + Genitive (během pobytu)", ex: "Během pobytu jsme viděli vše." },
-      { id: 15, cz: "památka", type: "noun", pos: "Noun (f)", en: "sight / monument", rule: "Kolem + Genitive (kolem památek)", ex: "Šli jsme kolem historických památek." },
-      { id: 16, cz: "během", type: "adj", pos: "Preposition (+ 2. pád)", en: "during", rule: "Během + Genitive (během cesty)", ex: "Během cesty moc pršelo." },
-      { id: 17, cz: "z důvodu", type: "adj", pos: "Preposition (+ 2. pád)", en: "because of / due to", rule: "Z důvodu + 2. pád", ex: "Z důvodu špatného počasí mělo letadlo zpoždění." },
-      { id: 18, cz: "kolem", type: "adj", pos: "Preposition (+ 2. pád)", en: "around / past", rule: "Kolem + Genitive (kolem jezera)", ex: "Procházeli jsme se kolem jezera." },
-      { id: 19, cz: "místo", type: "adj", pos: "Preposition (+ 2. pád)", en: "instead of", rule: "Místo + Genitive (místo moře)", ex: "Místo moře jsme jeli do hor." },
-      { id: 20, cz: "nezapomenutelný", type: "adj", pos: "Adjective", en: "unforgettable", rule: "Z + Genitive (z cesty)", ex: "Máme spoustu nezapomenutelných zážitků z cesty." },
+      { id: 1, cz: "odjet z / do", type: "verb", pos: "Verb (+ 2. pád)", en: "to depart from / to", rule: "z + Genitive (z domova) / do + Genitive (do Itálie)", ex: "Odjeli jsme z Prahy do Itálie brzy ráno." },
+      { id: 2, cz: "dorazit do", type: "verb", pos: "Verb (+ 2. pád)", en: "to arrive in/at", rule: "do + Genitive (do hotelu)", ex: "Konečně jsme dorazili do cíle." },
+      { id: 3, cz: "vystoupit z", type: "verb", pos: "Verb (+ 2. pád)", en: "to get off / exit from", rule: "z + Genitive (z vlaku)", ex: "Vystoupili jsme z autobusu v centru." },
+      { id: 4, cz: "nastoupit do", type: "verb", pos: "Verb (+ 2. pád)", en: "to get on / enter", rule: "do + Genitive (do letadla)", ex: "Nastoupili jsme do letadla včas." },
+      { id: 5, cz: "ubytovat se v / u", type: "verb", pos: "Verb (u + 2. pád)", en: "to check in / stay at", rule: "u + Genitive (u moře / u známých)", ex: "Ubytovali jsme se v hotelu u známých na venkově." },
+      { id: 6, cz: "vrátit se z / do", type: "verb", pos: "Verb (+ 2. pád)", en: "to return from / to", rule: "z + Genitive (z dovolené) / do + Gen (do práce)", ex: "Včera jsme se vrátili z dovolené do Prahy." },
+      { id: 7, cz: "zapomenout doma / bez", type: "verb", pos: "Verb (+ 2. pád bez)", en: "to forget / without", rule: "bez + Genitive (bez pasu)", ex: "Zapomněl jsem kufr a odjel bez pasu." },
+      { id: 8, cz: "vyrazit od", type: "verb", pos: "Verb (+ 2. pád od)", en: "to set off / start from", rule: "od + Genitive (od hotelu)", ex: "Vyrazili jsme od hotelu směrem k moři." },
+      { id: 9, cz: "zpáteční jízdenka", type: "noun", pos: "Noun (f)", en: "return ticket", rule: "do + Genitive (do Paříže)", ex: "Koupil jsem zpáteční jízdenku do Paříže." },
+      { id: 10, cz: "ubytování", type: "noun", pos: "Noun (n)", en: "accommodation", rule: "bez + Genitive (bez ubytování)", ex: "Neměli jsme rezervaci bez ubytování." },
+      { id: 11, cz: "letenková rezervace", type: "noun", pos: "Noun (f)", en: "flight booking", rule: "z + Genitive (z letiště)", ex: "Potvrdili jsme rezervaci z letiště." },
+      { id: 12, cz: "cestovní pojištění", type: "noun", pos: "Noun (n)", en: "travel insurance", rule: "bez + Genitive (bez pojištění)", ex: "Nechci cestovat bez pojištění." },
+      { id: 13, cz: "průvodce", type: "noun", pos: "Noun (m)", en: "tour guide", rule: "od + Genitive (od průvodce)", ex: "Dozvěděli jsme se hodně od průvodce." },
+      { id: 14, cz: "pobyt", type: "noun", pos: "Noun (m)", en: "stay / visit", rule: "během + Genitive (během pobytu)", ex: "Během pobytu jsme viděli vše." },
+      { id: 15, cz: "památka", type: "noun", pos: "Noun (f)", en: "sight / monument", rule: "kolem + Genitive (kolem památek)", ex: "Šli jsme kolem historických památek." },
+      { id: 16, cz: "během", type: "adj", pos: "Preposition (+ 2. pád)", en: "during", rule: "během + Genitive (během cesty)", ex: "Během cesty moc pršelo." },
+      { id: 17, cz: "z důvodu", type: "adj", pos: "Preposition (+ 2. pád)", en: "because of / due to", rule: "z důvodu + 2. pád", ex: "Z důvodu špatného počasí mělo letadlo zpoždění." },
+      { id: 18, cz: "kolem", type: "adj", pos: "Preposition (+ 2. pád)", en: "around / past", rule: "kolem + Genitive (kolem jezera)", ex: "Procházeli jsme se kolem jezera." },
+      { id: 19, cz: "místo", type: "adj", pos: "Preposition (+ 2. pád)", en: "instead of", rule: "místo + Genitive (místo moře)", ex: "Místo moře jsme jeli do hor." },
+      { id: 20, cz: "nezapomenutelný", type: "adj", pos: "Adjective", en: "unforgettable", rule: "z + Genitive (z cesty)", ex: "Máme spoustu nezapomenutelných zážitků z cesty." },
       { id: 21, cz: "uprostřed historického centra", type: "adj", pos: "Prepositional phrase (+ 2. pád)", en: "in the middle of the historic center", rule: "Uprostřed + Genitive (uprostřed historického centra)", ex: "Procházeli jsme se uprostřed historického centra." }
     ];
 
@@ -358,28 +368,28 @@
       {
         question: "Kde vypravěč strávil týden?",
         options: [
-          { text: "V Českém Krumlově", correct: true },
-          { text: "V Praze", correct: false },
-          { text: "V Brně", correct: false },
-          { text: "V Českých Budějovicích", correct: false }
+          { text: "v Českém Krumlově", correct: true },
+          { text: "v Praze", correct: false },
+          { text: "v Brně", correct: false },
+          { text: "v Českých Budějovicích", correct: false }
         ]
       },
       {
         question: "Jak pokračovali z nádraží?",
         options: [
-          { text: "Autobusem", correct: true },
-          { text: "Taxíkem", correct: false },
-          { text: "Pěšky", correct: false },
-          { text: "Na kole", correct: false }
+          { text: "autobusem", correct: true },
+          { text: "taxíkem", correct: false },
+          { text: "pěšky", correct: false },
+          { text: "na kole", correct: false }
         ]
       },
       {
         question: "Co během dovolené navštívili?",
         options: [
-          { text: "Zámek", correct: true },
-          { text: "Zoo", correct: false },
-          { text: "Hrad v Praze", correct: false },
-          { text: "Technické muzeum", correct: false }
+          { text: "zámek", correct: true },
+          { text: "zoo", correct: false },
+          { text: "hrad v Praze", correct: false },
+          { text: "technické muzeum", correct: false }
         ]
       }
     ];
@@ -455,11 +465,11 @@
       {
         "start": "Jeli jsme do města.",
         "changes": [
-          "Doplň, odkud: z Prahy.",
+          "Doplň, odkud: z + Praha.",
           "Popiš město jako malé.",
-          "Uveď dopravu: vlakem.",
+          "Uveď dopravu: vlak.",
           "Doplň čas: minulý rok.",
-          "Vysvětli pomocí „protože“, že jste chtěli poznat památky."
+          "Vysvětli proč ->  „protože“, jste chtěli poznat jeho památky."
         ],
         "model": "Minulý rok jsme jeli vlakem z Prahy do malého města, protože jsme chtěli poznat jeho památky."
       },
