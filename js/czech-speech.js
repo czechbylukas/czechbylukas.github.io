@@ -7,14 +7,13 @@ window.CzechSpeech = (() => {
     return (terms && available.find(voice => terms.test(voice.name))) ||
       available.find(voice => /^cs[-_]cz$/i.test(voice.lang)) || available[0];
   };
-  const VOICE_HELP = "\n\niPhone / iPad: Settings → Accessibility → Spoken Content → Voices → Čeština → download a voice.\nmacOS: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → Czech.\nWindows: Settings → Time & language → Language & region → add Czech (text-to-speech).\nAndroid: Settings → Text-to-speech output → Install voice data → Czech.\n\nAfter installing, close the browser completely, reopen the page and tap the button again.";
   const showUnavailable = unsupported => {
     alert(unsupported
-      ? "Your browser does not support text-to-speech. Try a current browser on your device."
-      : "No Czech text-to-speech voice is available in this browser. Audio will not play in another language." + VOICE_HELP);
+      ? "Your browser does not support audio playback."
+      : "Czech audio is not available on this device.");
   };
   const showSilent = () => {
-    alert("Czech audio did not start. Check that the device is not muted or in silent mode, the volume is up, and a Czech text-to-speech voice is installed." + VOICE_HELP);
+    alert("Czech audio did not play.");
   };
   const START_TIMEOUT = 3000;
   // iOS Safari may garbage-collect utterances that are not referenced, so their events never fire.
@@ -77,7 +76,7 @@ window.CzechSpeech = (() => {
         if (options.onerror) options.onerror(event);
         if (event.error !== "interrupted" && event.error !== "canceled") {
           console.error("Czech speech playback failed:", event.error);
-          alert("Czech audio could not be played. Check your device's voice settings and try again.");
+          alert("Czech audio did not play.");
         }
       };
       try {
@@ -86,7 +85,7 @@ window.CzechSpeech = (() => {
         live.delete(utterance);
         clearTimeout(watchdog);
         console.error("Czech speech playback failed:", error);
-        alert("Czech audio could not be played. Check your device's voice settings and try again.");
+        alert("Czech audio did not play.");
         return false;
       }
     }
