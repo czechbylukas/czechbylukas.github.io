@@ -1,16 +1,40 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Czech Master Pro</title>
+
+    <title>Czech Cases Practice | Declension Exercises (Genitive, Dative, Accusative) | HáCZech</title>
+
+    <link rel="canonical" href="https://www.hackczech.com/VocabSQL_database/practice_cases/test.html" />
+
+    <meta name="description" content="Practice Czech noun cases step by step: translate the word, find the gender, decline it in singular and plural, and fill in the sentence. Over 440 nouns and 800 example sentences.">
+    <meta name="keywords" content="czech cases exercise, czech declension practice, czech genitive dative accusative locative instrumental, learn czech grammar">
+
+    <meta property="og:title" content="Czech Cases Practice - HáCZech">
+    <meta property="og:description" content="Four-level drill for Czech noun cases with singular and plural forms and example sentences.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.hackczech.com/VocabSQL_database/practice_cases/test.html">
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="/scripts-header.js"></script>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/language-selector.css">
+
     <style>
         :root { 
             --primary: #2c3e50; --accent: #d32f2f; --bg: #f4f7f6; --success: #27ae60;
             --m-ani: #2196f3; --m-ina: #64b5f6; --fem: #ec407a; --neu: #66bb6a;
         }
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 20px; }
-        .game-card { background: white; width: 100%; max-width: 600px; padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; border-top: 10px solid var(--primary); }
+        .page-wrap { display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .back-btn { align-self: flex-start; width: 100%; max-width: 600px; margin: 0 auto 10px; }
+        .back-btn a { display: inline-block; padding: 8px 16px; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-size: 0.95rem; }
+        .back-btn a:hover { background: #1f2d3a; }
+        .test-btn { padding: 10px 25px; font-size: 1rem; cursor: pointer; border-radius: 5px; border: none; background: #2c3e50; color: white; margin: 5px; }
+        .game-card { background: white; width: 100%; max-width: 600px; padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; border-top: 10px solid var(--primary); box-sizing: border-box; }
         .level-tag { background: #eee; padding: 8px 20px; border-radius: 25px; font-size: 0.9rem; font-weight: 800; color: var(--primary); margin-bottom: 20px; display: inline-block; }
         .word-box { font-size: 2.8rem; font-weight: bold; color: var(--accent); margin: 20px 0; min-height: 70px; display: flex; align-items: center; justify-content: center; }
         .case-highlight { font-size: 1.8rem; display: block; color: var(--primary); font-weight: 800; margin: 10px 0; text-transform: uppercase; }
@@ -37,7 +61,51 @@
         #status-msg { font-size: 0.8rem; color: #999; margin-bottom: 10px; }
     </style>
 </head>
-<body>
+<body class="home">
+
+<div id="auth-overlay">
+    <div class="auth-card">
+        <h2 id="auth-title">Log In</h2>
+        <div id="signup-fields" style="display:none;"><input type="text" id="reg-name" placeholder="Full Name"></div>
+        <input type="email" id="auth-email" placeholder="Email">
+        <input type="password" id="auth-pass" placeholder="Password">
+        <button class="test-btn" style="width:100%; margin-top:10px;" onclick="handleAuth()">Confirm</button>
+        <p style="margin-top:15px; font-size:0.8rem;">
+            <span id="toggle-link" style="color:#3498db; cursor:pointer;" onclick="toggleAuth()">Need an account? Sign Up</span><br><br>
+            <span style="color:#e67e22; cursor:pointer;" onclick="forgotPassword()">Forgot Password?</span>
+        </p>
+    </div>
+</div>
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: white; border-bottom: 2px solid #2c3e50;">
+    <div style="flex: 1; text-align: center;">
+        <h1 id="heading-welcome" style="margin: 0; font-size: 1.5rem;">Cases Practice</h1>
+    </div>
+
+    <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px;">
+        <div class="lang-switcher">
+            <select id="ui-lang-select" onchange="localStorage.setItem('selectedLanguage', this.value); location.reload();" style="padding: 5px; border-radius: 5px; cursor: pointer;">
+                <option value="en">🇬🇧 English</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="es">🇪🇸 Español</option>
+            </select>
+        </div>
+        <div id="auth-status-container" style="min-width: 40px; display: flex; justify-content: center;"></div>
+    </div>
+</header>
+
+<aside id="sidebar-placeholder"></aside>
+
+<section style="max-width: 600px; margin: 20px auto 0; text-align: center; padding: 0 15px; width: 100%;">
+    <h1 style="font-size: 24px; color: #2c3e50; margin-bottom: 10px;">Czech Cases Practice</h1>
+    <p style="color: #64748b; font-size: 15px; line-height: 1.5;">
+        Four levels per word: translate it, choose the gender, decline it in a given case, and complete a sentence.
+    </p>
+</section>
+
+<main class="page-wrap">
+
+<div class="back-btn"><a href="/VocabSQL_database/test.html">← Back to Study Tool</a></div>
 
 <div class="game-card">
 
@@ -86,6 +154,10 @@
     <div id="feedback" class="feedback"></div>
 </div>
 
+</main>
+
+<div id="footer-placeholder"></div>
+
 <script src="nouns.js"></script>
 <script src="sentences.js"></script>
 <script src="forms.js"></script>
@@ -126,7 +198,7 @@ const wordPool = (() => {
 })();
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !busy && !document.getElementById('input-area').classList.contains('hidden')) {
+    if (e.key === 'Enter' && e.target.id === 'user-input' && !busy && !document.getElementById('input-area').classList.contains('hidden')) {
         handleLogic();
     }
 });
@@ -332,6 +404,35 @@ function updateUI(level, prompt, display, mode) {
 }
 
 window.onload = nextWord;
+
+// --- AUTH (same flow as the Study Tool; login handled by scripts-header.js) ---
+const auth = firebase.auth();
+window.userStatus = 'guest';
+
+let savedLang = localStorage.getItem("selectedLanguage") || "en";
+if (savedLang === "cs") savedLang = "en";
+document.getElementById('ui-lang-select').value = savedLang;
+
+auth.onAuthStateChanged(async user => {
+    if (typeof applyAccessControl === 'function') await applyAccessControl(user);
+    if (!user) {
+        document.getElementById('auth-overlay').style.display = 'flex';
+        document.getElementById('auth-title').innerText = "Please log in to use Cases Practice";
+    } else {
+        document.getElementById('auth-overlay').style.display = 'none';
+    }
+});
+
+// --- SIDEBAR + FOOTER ---
+fetch("/sidebar/sidebar.html")
+    .then(r => r.text())
+    .then(d => { document.getElementById("sidebar-placeholder").innerHTML = d; })
+    .catch(err => console.error("Sidebar load failed", err));
+
+fetch("/footer.html")
+    .then(r => r.text())
+    .then(d => { document.getElementById("footer-placeholder").innerHTML = d; })
+    .catch(err => console.error("Footer load failed", err));
 </script>
 </body>
 </html>
