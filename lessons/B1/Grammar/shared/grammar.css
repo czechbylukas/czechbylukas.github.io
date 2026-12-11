@@ -25,7 +25,7 @@
 
 .tr-hover {
     cursor: help;
-    text-decoration: underline dashed #2d6cdf;
+    text-decoration: underline dashed rgba(45, 108, 207, 0.35);
     text-underline-offset: 4px;
 }
 
@@ -282,12 +282,23 @@ html, body, .content-layout, main {
     border-radius: 8px;
     margin: 20px 0 24px;
     box-shadow: 0 2px 6px rgba(88, 72, 42, 0.08);
+    color: #46505a;
+    line-height: 1.55;
 }
 
-.grammar-rule strong:first-child {
+.grammar-rule .grammar-rule-title {
     display: block;
     margin-bottom: 8px;
     font-size: 1.05rem;
+    color: #252b31;
+}
+
+.grammar-rule strong {
+    color: #252b31;
+}
+
+.grammar-rule strong:not(.grammar-rule-title) {
+    white-space: nowrap;
 }
 
 .grammar-rule ul {
@@ -297,6 +308,12 @@ html, body, .content-layout, main {
 
 .grammar-rule li + li {
     margin-top: 6px;
+}
+
+.page-content p,
+.page-content li {
+    color: #46505a;
+    line-height: 1.65;
 }
 
 .topic-list {

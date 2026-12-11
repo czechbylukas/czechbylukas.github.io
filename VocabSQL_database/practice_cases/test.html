@@ -131,16 +131,48 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+function wantedNumbers() {
+    const sg = document.getElementById('use-singular').checked;
+    const pl = document.getElementById('use-plural').checked;
+    return { sg: sg || !pl, pl };
+}
+
+// A sentence is plural if its label says "- pl" or the word only exists in the plural
+function sentenceKey(s) {
+    if (/- pl\)/.test(s.gender)) return 'pl';
+    const f = (typeof formsDb !== 'undefined') ? formsDb[s.lemma.trim()] : null;
+    if (f && Object.values(f).every(c => c.sg.length === 0) && Object.values(f).some(c => c.pl.length)) return 'pl';
+    return 'sg';
+}
+
+function sentencesFor(word) {
+    const want = wantedNumbers();
+    return sentenceDb.filter(s => s.lemma && s.lemma.trim().toLowerCase() === word.cz.trim().toLowerCase() && want[sentenceKey(s)]);
+}
+
+function level3Options(word) {
+    const forms = (typeof formsDb !== 'undefined') ? formsDb[word.cz] : null;
+    if (!forms) return [];
+    const want = wantedNumbers();
+    return targetCases.map(c => ({
+        c,
+        keys: ['sg', 'pl'].filter(k => want[k] && forms[c.id][k].length)
+    })).filter(o => o.keys.length);
+}
+
 function nextWord() {
     if (wordPool.length === 0) return;
     clearTimeout(transitionTimer);
     busy = false;
-    currentWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+    // Only words that have something to practise for the selected number(s)
+    const usable = wordPool.filter(w => level3Options(w).length || sentencesFor(w).length);
+    const pool = usable.length ? usable : wordPool;
+    currentWord = pool[Math.floor(Math.random() * pool.length)];
     currentLevel = 1;
     attempts = 0;
     hideLifeline();
     document.getElementById('sentence-container').classList.add('hidden');
-    document.getElementById('status-msg').innerText = `${wordPool.length} slov v databázi`;
+    document.getElementById('status-msg').innerText = `${pool.length} slov k procvičení`;
     showLevel1();
 }
 
@@ -154,26 +186,16 @@ function showLevel2() {
 
 // Returns false when the word has no trusted forms for the selected number(s), so the level is skipped
 function showLevel3() {
-    const forms = (typeof formsDb !== 'undefined') ? formsDb[currentWord.cz] : null;
-    if (!forms) return false;
-
-    const sgBtn = document.getElementById('use-singular');
-    const plBtn = document.getElementById('use-plural');
-    const useSg = sgBtn ? sgBtn.checked : true;
-    const usePl = plBtn ? plBtn.checked : false;
-
-    const options = [];
-    targetCases.forEach(c => {
-        if (useSg && forms[c.id].sg.length) options.push({ c, key: 'sg' });
-        if (usePl && forms[c.id].pl.length) options.push({ c, key: 'pl' });
-    });
+    const options = level3Options(currentWord);
     if (options.length === 0) return false;
 
+    // Pick the case first so every case is equally likely, then the number
     const pick = options[Math.floor(Math.random() * options.length)];
+    const key = pick.keys[Math.floor(Math.random() * pick.keys.length)];
     currentCaseObj = pick.c;
-    const numLabel = pick.key === 'sg' ? "Jednotné číslo" : "Množné číslo";
+    const numLabel = key === 'sg' ? "Jednotné číslo" : "Množné číslo";
 
-    currentWord.step3Answers = forms[pick.c.id][pick.key];
+    currentWord.step3Answers = formsDb[currentWord.cz][pick.c.id][key];
     console.log(`🎯 Step 3 Targets:`, currentWord.step3Answers);
 
     updateUI("LEVEL 3", 
@@ -184,30 +206,21 @@ function showLevel3() {
     return true;
 }
 
+// Returns false when the word has no sentence for the selected number(s), so the level is skipped
 function showLevel4() {
-    let sentence = null;
-    if (typeof sentenceDb !== 'undefined') {
-        const matches = sentenceDb.filter(s => 
-            s.lemma && s.lemma.trim().toLowerCase() === currentWord.cz.trim().toLowerCase()
-        );
-        if (matches.length > 0) {
-            sentence = matches[Math.floor(Math.random() * matches.length)];
-        }
-    }
+    const matches = sentencesFor(currentWord);
+    if (matches.length === 0) return false;
+    const sentence = matches[Math.floor(Math.random() * matches.length)];
 
     const sc = document.getElementById('sentence-container');
-    if (sentence) {
-        sc.innerText = sentence.sentence; 
-        currentWord.lvl4Answer = sentence.answer;
-        console.log("STEP 4 ANSWER EXPECTED:", currentWord.lvl4Answer);
-    } else {
-        sc.innerText = `Věta pro "${currentWord.cz}" nebyla nalezena v databázi.`;
-        currentWord.lvl4Answer = currentWord.cz;
-    }
+    sc.innerText = sentence.sentence; 
+    currentWord.lvl4Answer = sentence.answer;
+    console.log("STEP 4 ANSWER EXPECTED:", currentWord.lvl4Answer);
 
     updateUI("LEVEL 4", "Doplňte správný tvar do věty:", "", 'input');
     sc.classList.remove('hidden');
     document.getElementById('target-display').innerText = currentWord.cz;
+    return true;
 }
 
 let attempts = 0;
@@ -250,9 +263,9 @@ function processCorrect() {
         busy = false;
         if (currentLevel === 2) showLevel2();
         else if (currentLevel === 3) {
-            if (!showLevel3()) { currentLevel = 4; showLevel4(); }
+            if (!showLevel3()) { currentLevel = 4; if (!showLevel4()) nextWord(); }
         }
-        else if (currentLevel === 4) showLevel4();
+        else if (currentLevel === 4) { if (!showLevel4()) nextWord(); }
         else nextWord();
     }, 800);
 }

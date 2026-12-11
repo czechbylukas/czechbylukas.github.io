@@ -42,7 +42,8 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.6.2/sql-wasm.js"></script> 
-    <script src="../scripts-header.js"></script>
+    <script src="/js/czech-speech.js"></script>
+  <script src="../scripts-header.js"></script>
 
 
     <link rel="stylesheet" href="../css/style.css">
@@ -193,6 +194,25 @@
 
 
 
+
+
+
+
+
+
+
+
+
+<div style="margin: 20px 0; padding: 15px; background: #fffde6; border: 2px dashed #ffe58f; border-radius: 12px; text-align: center;">
+    <span style="background: #2c3e50; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; vertical-align: middle; margin-right: 5px;">BETA</span>
+    <strong style="color: #2c3e50; display: block; margin-bottom: 8px;">Master Czech Cases</strong>
+    <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 12px;">Practice Genitive, Accusative, and more with new interactive tool.</p>
+    <a href="https://www.hackczech.com/VocabSQL_database/practice_cases/test.html" 
+       class="test-btn" 
+       style="text-decoration: none; display: inline-block; background: #d32f2f; width: auto;">
+       Start Practicing Cases
+    </a>
+</div>
 
 
 
@@ -512,48 +532,17 @@ async function fetchWikiImage(query) {
 function speakCzech(text, callback) {
     const isAudioOn = document.getElementById('audio-toggle').checked;
 
-    if (!isAudioOn || !window.speechSynthesis) {
+    if (!isAudioOn) {
         if (callback) callback();
         return;
     }
-
-    // 1. Find the Czech voice
-    // 1. Find the Czech voice
-    const voices = window.speechSynthesis.getVoices();
-    const czechVoice = voices.find(v => v.lang.startsWith('cs'));
-
-    if (!czechVoice && voices.length > 0) {
-        alert("Czech voice not found. Please install Czech language for Speech in your browser/system settings for audio to work correctly.");
-    }
-
-    window.speechSynthesis.cancel(); 
-
-    if (!text.includes('/')) {
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'cs-CZ';
-        if (czechVoice) utterance.voice = czechVoice;
-        utterance.rate = 0.9;
-        if (callback) utterance.onend = callback;
-        window.speechSynthesis.speak(utterance);
-    } else {
-        const mascText = text.replace(/\/([a-zA-ZžščřďťňěáéíýóúůŽŠČŘĎŤŇĚÁÉÍÝÓÚŮ]+)/g, "");
-        const femText = text.replace(/\//g, "");
-
-        const msgMasc = new SpeechSynthesisUtterance(mascText);
-        msgMasc.lang = 'cs-CZ';
-        if (czechVoice) msgMasc.voice = czechVoice;
-        msgMasc.rate = 0.9;
-
-        const msgFem = new SpeechSynthesisUtterance(femText);
-        msgFem.lang = 'cs-CZ';
-        if (czechVoice) msgFem.voice = czechVoice;
-        msgFem.rate = 0.9;
-
-        if (callback) msgFem.onend = callback;
-
-        window.speechSynthesis.speak(msgMasc);
-        window.speechSynthesis.speak(msgFem);
-    }
+    const texts = text.includes('/') ? [
+        text.replace(/\/([a-zA-ZžščřďťňěáéíýóúůŽŠČŘĎŤŇĚÁÉÍÝÓÚŮ]+)/g, ""),
+        text.replace(/\//g, "")
+    ] : [text];
+    CzechSpeech.speak(texts, { rate: 0.9, onend: callback }).then(played => {
+        if (!played && callback) callback();
+    });
 }
 
 
@@ -973,11 +962,6 @@ function insertChar(char) {
 initDatabase();
 
 
-// This ensures voices are loaded immediately on page load
-window.speechSynthesis.getVoices();
-if (speechSynthesis.onvoiceschanged !== undefined) {
-    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
-}
 
 
 </script>
