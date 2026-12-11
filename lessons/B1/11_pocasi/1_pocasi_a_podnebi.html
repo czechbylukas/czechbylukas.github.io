@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 1 – Počasí a podnebí</title>
+  <meta name="description" content="Počasí, podnebí a jejich dopady: interaktivní lekce češtiny B1 s budoucím časem.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/11_pocasi/1_pocasi_a_podnebi.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic:"Počasí", number:1, title:"Počasí a podnebí", icon:"fa-cloud-sun", notesKey:"czechB1.weather.lesson1.notes", homeworkKey:"b1:weather:1:homework", grammarTopic:"future", review:true, tabs:{practice:"Procvičování"} };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="weatherLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Počasí a podnebí",
+  modelTitle:"Modelový text: Plány a předpověď",
+  modelInstructions:"Student čte nahlas. Označ všechna slova ve tvarech budoucího času, včetně infinitivu. Potom odpověz na otázky.",
+  categories:[{id:"jevy",label:"Počasí"},{id:"podnebi",label:"Podnebí"},{id:"dopady",label:"Dopady"}],
+  vocabFormLabel:"Slovníkový tvar nebo vazba",
+  vocab:[
+    ["přeháňka","podstatné jméno (ž)","shower","přeháňka","Odpoledne přijde krátká přeháňka.","jevy"],
+    ["vytrvalý déšť","podstatné jméno (m)","persistent rain","vytrvalý déšť","Vytrvalý déšť bude trvat celý den.","jevy"],
+    ["přívalový déšť","podstatné jméno (m)","torrential rain","přívalový déšť","Přívalový déšť rychle zaplaví ulici.","jevy"],
+    ["nárazový vítr","podstatné jméno (m)","gusty wind","nárazový vítr","Nárazový vítr bude komplikovat dopravu.","jevy"],
+    ["vichřice","podstatné jméno (ž)","windstorm","vichřice","Vichřice může poškodit střechy.","jevy"],
+    ["ochlazení","podstatné jméno (s)","cooling, cold spell","ochlazení","Večer přijde výrazné ochlazení.","jevy"],
+    ["bod mrazu","podstatné jméno (m)","freezing point","bod mrazu","Teplota klesne pod bod mrazu.","jevy"],
+    ["mrazivý","přídavné jméno","freezing, frosty","mrazivý","Zítra bude mrazivé ráno.","jevy"],
+    ["tropické teploty","podstatné jméno (mn.)","tropical temperatures","tropické teploty","O víkendu očekáváme tropické teploty.","jevy"],
+    ["podnebí","podstatné jméno (s)","climate","podnebí","Podnebí popisuje počasí v oblasti z dlouhodobého hlediska.","podnebi"],
+    ["dlouhodobý","přídavné jméno","long-term","dlouhodobý","Budeme sledovat dlouhodobé změny teplot.","podnebi"],
+    ["průměrná teplota","podstatné jméno (ž)","average temperature","průměrná teplota","Průměrná teplota v létě stoupne.","podnebi"],
+    ["srážky","podstatné jméno (mn.)","precipitation","srážky","Meteorologové budou měřit srážky.","podnebi"],
+    ["klimatická změna","podstatné jméno (ž)","climate change","klimatická změna","Klimatická změna ovlivní mnoho oblastí.","podnebi"],
+    ["globální oteplování","podstatné jméno (s)","global warming","globální oteplování","Ve škole budeme mluvit o globálním oteplování.","podnebi"],
+    ["skleníkový efekt","podstatné jméno (m)","greenhouse effect","skleníkový efekt","Učitel vysvětlí skleníkový efekt.","podnebi"],
+    ["emise","podstatné jméno (mn.)","emissions","emise","Město bude omezovat emise.","podnebi"],
+    ["úroda","podstatné jméno (ž)","harvest, crop","úroda","Dlouhé sucho může poškodit úrodu.","dopady"],
+    ["povodeň","podstatné jméno (ž)","flood","povodeň","Po silném dešti může přijít povodeň.","dopady"],
+    ["škoda na majetku","podstatné jméno (ž)","damage to property","škoda na majetku","Voda způsobí škody na majetku.","dopady"],
+    ["ochrana životního prostředí","podstatné jméno (ž)","environmental protection","ochrana životního prostředí","Budeme diskutovat o ochraně životního prostředí.","dopady"]
+  ],
+  model:"Zítra bude v našem městě pršet. Odpoledne přijde silný vítr, proto zůstanu doma. Večer budu sledovat předpověď počasí. V sobotu pojedu do hor a projdu se lesem. Počasí se může rychle změnit, ale podnebí popisuje dlouhodobý charakter počasí v určité oblasti. Na výlet si vezmu teplou bundu.",
+  marked:["bude ~v ~našem ~městě pršet","přijde","zůstanu","budu sledovat","pojedu","projdu","vezmu"],
+  markLabel:"slov v budoucím čase",
+  quiz:[
+    {question:"Co bude zítra odpoledne v městě?",options:["Silný vítr.","Sněhová bouře.","Hustá mlha.","Tropické teploty."],answer:0},
+    {question:"Kam pojede vypravěč v sobotu?",options:["Do hor.","K moři.","Do Prahy.","Na letiště."],answer:0},
+    {question:"Co si vypravěč vezme na výlet?",options:["Teplou bundu.","Deštník.","Láhev čaje.","Mapu města."],answer:0}
+  ],
+  exAInstructions:"Doplň budoucí tvar slovesa v závorce podle kontextu.",
+  exA:[
+    ["Zítra celý den ___ (pršet).","bude pršet"],
+    ["Odpoledne ___ (přijít) krátká přeháňka.","přijde"],
+    ["Večer ___ (sledovat) předpověď počasí.","budu sledovat"],
+    ["V sobotu ___ (jet) do hor vlakem.","pojedu"],
+    ["Pokud bude silný vítr, ___ (zůstat) doma.","zůstanu"],
+    ["Ráno teplota ___ (klesnout) pod bod mrazu.","klesne"],
+    ["Zítra si na výlet ___ (vzít) teplou bundu.","vezmu"],
+    ["V neděli ___ (jít) pěšky k jezeru.","půjdu"],
+    ["Meteorologové ___ (měřit) srážky celý týden.","budou měřit"],
+    ["Večer nám učitel ___ (vysvětlit) rozdíl mezi počasím a podnebím.","vysvětlí"],
+    ["Příští měsíc ___ (diskutovat) o ochraně životního prostředí.","budeme diskutovat"],
+    ["Před cestou si ___ (zkontrolovat) předpověď.","zkontroluji",["zkontroluju"]],
+    ["V létě se děti často ___ (koupat) v rybníku.","budou koupat"],
+    ["Kvůli dešti ___ (odložit) dnešní výlet na zítra.","odložíme"],
+    ["Zítra ráno ___ (foukat) silný vítr.","bude foukat"],
+    ["Po přednášce ___ (napsat) krátké shrnutí.","napíšu",["napíši"]],
+    ["Příští týden ___ (pracovat) na zahradě každé ráno.","budu pracovat"],
+    ["Přívalový déšť možná ___ (způsobit) problémy v dopravě.","způsobí"],
+    ["V noci ___ (sněžit) až do rána.","bude sněžit"],
+    ["Příští rok město ___ (vysadit) nové stromy v parku.","vysadí"],
+    ["Až déšť skončí, ___ (vyjít) ven.","vyjdu"],
+    ["Zítra ráno ___ (jet) děti do školy autobusem.","pojedou"],
+    ["Celý víkend ___ (číst) knihu o přírodě.","budu číst"],
+    ["Až knihu dočtu, ___ (půjčit) ji kamarádce.","půjčím"],
+    ["V zimě ___ (být) na horách pravděpodobně chladno.","bude"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+  exB:[
+    ["Bude pršet.",["Přidej „zítra“.","Upřesni „odpoledne“.","Doplň „ve městě“.","Upřesni, že bude pršet silně.","Přidej, že proto zůstaneš doma."],"Zítra odpoledne bude ve městě silně pršet, proto zůstanu doma."],
+    ["Pojedu do hor.",["Přidej „v sobotu“.","Doplň „vlakem“.","Přidej „s kamarádkou“.","Doplň „ráno“.","Vysvětli, že chceš jít na výlet."],"V sobotu ráno pojedu s kamarádkou vlakem do hor, protože chci jít na výlet."],
+    ["Podívám se na předpověď.",["Přidej „dnes večer“.","Upřesni předpověď počasí.","Doplň „na internetu“.","Přidej, že ji zkontroluješ před cestou.","Vysvětli, že zítra plánuješ výlet."],"Dnes večer se před cestou podívám na předpověď počasí na internetu, protože zítra plánuji výlet."],
+    ["Teplota klesne.",["Doplň „v noci“.","Upřesni, že klesne pod bod mrazu.","Přidej „v horách“.","Přidej, že ráno může být náledí.","Vysvětli, že řidiči budou muset jet opatrně."],"V noci klesne v horách teplota pod bod mrazu a ráno může být náledí, proto budou řidiči muset jet opatrně."],
+    ["Budeme mluvit o podnebí.",["Doplň „zítra“.","Přidej „ve škole“.","Upřesni podnebí v Česku.","Doplň, že porovnáte roční období.","Přidej, že popíšete srážky."],"Zítra budeme ve škole mluvit o podnebí v Česku, porovnáme roční období a popíšeme srážky."],
+    ["Přijde přeháňka.",["Přidej „odpoledne“.","Upřesni, že bude krátká.","Doplň „v našem regionu“.","Přidej, že si vezmeš deštník.","Vysvětli, že půjdeš ven."],"Odpoledne přijde v našem regionu krátká přeháňka, proto si vezmu deštník, až půjdu ven."],
+    ["Budeme sázet stromy.",["Přidej „na jaře“.","Doplň „v parku“.","Přidej „s dobrovolníky“.","Upřesni, že budete sázet mladé stromy.","Vysvětli, že chcete zlepšit prostředí ve městě."],"Na jaře budeme s dobrovolníky sázet v parku mladé stromy, protože chceme zlepšit prostředí ve městě."],
+    ["Vítr způsobí problémy.",["Upřesni „silný“ vítr.","Doplň „zítra“.","Upřesni problémy v dopravě.","Přidej, že některé vlaky mohou mít zpoždění.","Doplň, že si před cestou ověříš spojení."],"Zítra způsobí silný vítr problémy v dopravě a některé vlaky mohou mít zpoždění, proto si před cestou ověřím spojení."],
+    ["Půjdu ven.",["Přidej „v neděli“.","Doplň „ráno“.","Upřesni, že půjdeš k řece.","Přidej, že budeš fotografovat přírodu.","Doplň podmínku, že nebude pršet."],"V neděli ráno půjdu k řece a budu fotografovat přírodu, pokud nebude pršet."],
+    ["Přečtu článek.",["Upřesni, že je o klimatu.","Doplň „dnes večer“.","Přidej, že ho najdeš na internetu.","Doplň, že si zapíšeš nová slova.","Vysvětli, že se chceš připravit na hodinu."],"Dnes večer si na internetu přečtu článek o klimatu a zapíšu si nová slova, protože se chci připravit na hodinu."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+  practice:{
+    title:"Počasí × podnebí: brainstorming",
+    instructions:"Odpovídej samostatně nebo s učitelem. Zapisuj si nápady a vysvětluj je celými větami.",
+    sections:[
+      {title:"1. Rychlá reakce",items:["Jaká slova tě napadnou, když slyšíš počasí?","Jaký může být déšť a vítr? Jak přesně popíšeš nízkou nebo vysokou teplotu?"]},
+      {title:"2. Počasí a podnebí",items:["Jaký je rozdíl mezi krátkodobým počasím a dlouhodobým podnebím?","Mění se podnebí každý den? Jaké podnebí má Sahara?"]},
+      {title:"3. Příčina a následek",items:["Jak počasí ovlivňuje dopravu, zemědělství, zdraví a ekonomiku?","Vysvětli například dopady sucha, sněhu, veder nebo povodní."]},
+      {title:"4. Změna klimatu",items:["Mění se klima? Jaký vliv má člověk a jaké mohou být důsledky?","Co znamená globální oteplování, skleníkový efekt, emise a ochrana životního prostředí?"]},
+      {title:"5. Mini-výzva",items:["Během 2–3 minut řekni tři věty o vlivu počasí na každodenní život. Alespoň jednou použij „proto“ nebo „kvůli“."]}
+    ],
+    phrases:["Počasí je aktuální stav atmosféry.","Podnebí popisuje dlouhodobý charakter počasí v oblasti.","Kvůli suchu…","Proto může dojít k…"],
+    editorLabel:"Moje nápady a odpovědi"
+  },
+  homework:{
+    title:"Počasí a každodenní život",
+    prompt:"Napiš 120–150 slov o počasí ve svém regionu a jeho vlivu na každodenní život.",
+    outline:["Stručně vysvětli rozdíl mezi počasím a podnebím.","Popiš typické počasí v různých částech roku.","Uveď alespoň dva dopady počasí na život lidí.","Napiš, jak se na očekávané počasí připravíš."],
+    phrases:["V našem regionu bývá…","Kvůli…","Proto…","Podle předpovědi bude…"],
+    wordCount:"120–150 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"weatherLessonApp");</script><script>B1LessonReview.mount("weatherLessonApp");</script>
+</body>
+</html>

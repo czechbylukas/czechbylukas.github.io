@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 1 – Na jaké úřady chodíme a proč</title>
+  <meta name="description" content="Úřady a každodenní situace: úvodní lekce češtiny B1 a opakování pádů.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/9_urady/1_na_jake_urady_chodime.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic:"Úřady", number:1, title:"Na jaké úřady chodíme a proč", icon:"fa-building-columns", notesKey:"czechB1.offices.lesson1.notes", homeworkKey:"b1:offices:1:homework", grammarTopic:"cases", review:true, tabs:{practice:"Procvičování"} };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="officesLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Na jaké úřady chodíme a proč",
+  modelTitle:"Modelový text: Ztráta dokladu",
+  modelInstructions:"Student čte nahlas. Označ všechna spojení ve 2. pádě včetně předložek. Potom odpověz na otázky.",
+  categories:[{id:"instituce",label:"Instituce"},{id:"doklady",label:"Doklady a postup"},{id:"situace",label:"Situace"}],
+  vocabFormLabel:"Slovníkový tvar nebo vazba",
+  vocab:[
+    ["úřad","podstatné jméno (m)","office, authority","úřad","Na úřadě vyřídím žádost.","instituce"],
+    ["obecní úřad","podstatné jméno (m)","municipal office","obecní úřad","Informace získám na obecním úřadě.","instituce"],
+    ["úřad práce","podstatné jméno (m)","employment office","úřad práce","O podporu se informuji na úřadu práce.","instituce"],
+    ["živnostenský úřad","podstatné jméno (m)","trade licensing office","živnostenský úřad","Podnikatel jedná se živnostenským úřadem.","instituce"],
+    ["registr vozidel","podstatné jméno (m)","vehicle register","registr vozidel","Změnu údaje o autě řeším v registru vozidel.","instituce"],
+    ["oddělení pobytu cizinců","podstatné jméno (s)","foreign residence department","oddělení pobytu cizinců","Na oddělení pobytu cizinců se informuji o pobytu.","instituce"],
+    ["policie","podstatné jméno (ž)","police","policie","Krádež oznámím policii.","instituce"],
+    ["soud","podstatné jméno (m)","court","soud","O sporu rozhoduje soud.","instituce"],
+    ["žádost","podstatné jméno (ž)","application","žádost o + 4. pád","Podám žádost o nový doklad.","doklady"],
+    ["osobní doklad","podstatné jméno (m)","identity document","osobní doklad","Předložím platný osobní doklad.","doklady"],
+    ["formulář","podstatné jméno (m)","form","formulář","Ve formuláři vyplním potřebné údaje.","doklady"],
+    ["poplatek","podstatné jméno (m)","fee","poplatek","Výši poplatku si předem ověřím.","doklady"],
+    ["úřední hodiny","podstatné jméno (mn.)","office hours","úřední hodiny","Před návštěvou zjistím úřední hodiny.","doklady"],
+    ["úřední překlad","podstatné jméno (m)","official translation","úřední překlad","Někdy je potřeba úřední překlad dokumentu.","doklady"],
+    ["výpis z trestního rejstříku","podstatné jméno (m)","criminal record extract","výpis z trestního rejstříku","Zaměstnavatel může požadovat výpis z trestního rejstříku.","doklady"],
+    ["povolení k pobytu","podstatné jméno (s)","residence permit","povolení k pobytu","Ptám se na povolení k pobytu.","doklady"],
+    ["ztráta","podstatné jméno (ž)","loss","ztráta + 2. pád","Nahlásím ztrátu dokladu.","situace"],
+    ["krádež","podstatné jméno (ž)","theft","krádež","Krádež peněženky oznámím policii.","situace"],
+    ["přestupek","podstatné jméno (m)","administrative offence","přestupek","Dopravní přestupek může řešit příslušný úřad.","situace"],
+    ["daň z příjmu","podstatné jméno (ž)","income tax","daň z příjmu","Podnikatel se zajímá o daň z příjmu.","situace"],
+    ["záchranka","podstatné jméno (ž)","ambulance service","záchranka","Při vážné nehodě zavolám záchranku.","situace"]
+  ],
+  model:"V pondělí pan Novák zjistil, že nemá doklad. Kvůli ztrátě osobního dokladu šel na úřad. Před návštěvou úřadu si ověřil úřední hodiny. Bez platného dokladu potřeboval další informace. Úřednice mu vysvětlila postup a dala mu formulář. Nakonec vyplnil žádost a zeptal se na poplatek.",
+  marked:["osobního dokladu","~před ~návštěvou úřadu","bez platného dokladu"],
+  markLabel:"slov ve 2. pádě a souvisejících předložek",
+  quiz:[
+    {question:"Kdy pan Novák zjistil, že nemá doklad?",options:["V pondělí.","V úterý.","V pátek.","V sobotu."],answer:0},
+    {question:"Co si pan Novák ověřil před návštěvou úřadu?",options:["Úřední hodiny.","Cenu jízdenky.","Adresu školy.","Termín schůzky u lékaře."],answer:0},
+    {question:"Co úřednice panu Novákovi dala?",options:["Formulář.","Nový pas.","Parkovací kartu.","Výpis z rejstříku."],answer:0}
+  ],
+  exAInstructions:"Doplň správný tvar výrazu v závorce. Opakuj pády podle souvislosti.",
+  exA:[
+    ["Úřednice se zeptala na číslo ___ (žádost).","žádosti"],
+    ["Nahlásím ztrátu ___ (osobní doklad).","osobního dokladu"],
+    ["Informace o pobytu získám na ___ (oddělení pobytu cizinců).","oddělení pobytu cizinců"],
+    ["Parkování na zakázaném místě může být ___ (přestupek).","přestupek"],
+    ["Na webu najdu přehled ___ (úřední hodiny; množné číslo).","úředních hodin"],
+    ["Změnu údaje o vozidle vyřídím v ___ (registr vozidel).","registru vozidel"],
+    ["Na městském úřadě najdu příslušný ___ (odbor).","odbor"],
+    ["Policii oznámím ___ (krádež).","krádež"],
+    ["Úřad může požadovat kopii ___ (úřední překlad).","úředního překladu"],
+    ["Podnikatel platí ___ (daň z příjmu).","daň z příjmu"],
+    ["Úředník se řídí pravidly podle ___ (zákon).","zákona"],
+    ["Adresu uvedu ve ___ (formulář).","formuláři"],
+    ["Pojišťovna mi sdělila výši ___ (pojistné).","pojistného"],
+    ["Při vážné nehodě můžeme potřebovat pomoc ___ (záchranka).","záchranky"],
+    ["Výše ___ (invalidní důchod) závisí na konkrétní situaci.","invalidního důchodu"],
+    ["Účastníci řízení dostali kopii ___ (rozsudek).","rozsudku"],
+    ["Policie shromažďuje informace o ___ (trestný čin).","trestném činu"],
+    ["Zaměstnavatel požadoval kopii ___ (výpis z trestního rejstříku).","výpisu z trestního rejstříku"],
+    ["Po nahlášení ___ (ztráta osobního dokladu) podám ___ (žádost) o nový doklad.",["ztráty osobního dokladu","žádost"]],
+    ["Zeptám se na výši ___ (poplatek) za ___ (povolení k pobytu).",["poplatku","povolení k pobytu"]],
+    ["V případě ___ (dopravní přestupek) přišlo předvolání k ___ (podání vysvětlení).",["dopravního přestupku","podání vysvětlení"]],
+    ["S ___ (platný pas) půjdu na úřad.","platným pasem"],
+    ["Úřednice pomohla ___ (nový klient) vyplnit formulář.","novému klientovi",["novému klientu"]],
+    ["___ (pan úředník), mohu se na něco zeptat?","Pane úředníku"],
+    ["___ (moje žádost) je připravená.","Moje žádost"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+  exB:[
+    ["Jdu na úřad.",["Přidej „zítra“.","Upřesni „městský“ úřad.","Doplň „ráno“.","Přidej, že jdeš osobně.","Vysvětli, že chceš podat žádost."],"Zítra ráno jdu osobně na městský úřad, protože chci podat žádost."],
+    ["Vyplním formulář.",["Přidej „dnes“.","Upřesni, že jde o formulář k žádosti.","Doplň „doma“.","Přidej „pečlivě“.","Vysvětli, že ho zítra předložíš na úřadě."],"Dnes doma pečlivě vyplním formulář k žádosti, protože ho zítra předložím na úřadě."],
+    ["Oznámím ztrátu.",["Upřesni ztrátu osobního dokladu.","Doplň „co nejdříve“.","Přidej, že se nejprve informuješ o postupu.","Doplň „na příslušném úřadě“.","Vysvětli, že potřebuješ nový doklad."],"Nejprve se informuji o postupu a co nejdříve oznámím ztrátu osobního dokladu na příslušném úřadě, protože potřebuji nový doklad."],
+    ["Podám žádost.",["Upřesni, že žádáš o povolení k pobytu.","Přidej „příští týden“.","Doplň „osobně“.","Přidej, že si předem připravíš doklady.","Vysvětli, že chceš v Česku studovat."],"Předem si připravím doklady a příští týden osobně podám žádost o povolení k pobytu, protože chci v Česku studovat."],
+    ["Zavolám policii.",["Přidej „hned“.","Upřesni, že chceš oznámit krádež.","Doplň „v centru města“.","Přidej, že uvedeš čas události.","Vysvětli, že ti zmizela peněženka."],"V centru města hned zavolám policii a uvedu čas události, protože chci oznámit krádež peněženky."],
+    ["Zjistím úřední hodiny.",["Přidej „předem“.","Upřesni úřední hodiny městského úřadu.","Doplň „na internetu“.","Přidej „dnes večer“.","Vysvětli, že tam chceš zítra jít."],"Dnes večer předem zjistím na internetu úřední hodiny městského úřadu, protože tam chci zítra jít."],
+    ["Připravím doklady.",["Upřesni „potřebné“ doklady.","Přidej „večer“.","Doplň „doma“.","Přidej, že zkontroluješ jejich platnost.","Vysvětli, že máš ráno schůzku na úřadě."],"Večer si doma připravím potřebné doklady a zkontroluji jejich platnost, protože mám ráno schůzku na úřadě."],
+    ["Ptám se na poplatek.",["Upřesni poplatek za nový doklad.","Přidej „zdvořile“.","Doplň „u přepážky“.","Přidej, že se ptáš úřednice.","Vysvětli, že chceš znát cenu předem."],"U přepážky se zdvořile ptám úřednice na poplatek za nový doklad, protože chci znát cenu předem."],
+    ["Jdu na úřad práce.",["Přidej „v pondělí“.","Doplň „ráno“.","Přidej, že se chceš informovat o podpoře.","Doplň, že máš s sebou doklady.","Vysvětli, že hledáš práci."],"V pondělí ráno jdu s doklady na úřad práce, abych se {{informoval|informovala}} o podpoře, protože hledám práci."],
+    ["Mluvím o přestupku.",["Upřesni „dopravním“ přestupku.","Přidej „s úředníkem“.","Doplň „na úřadě“.","Přidej „věcně“.","Vysvětli, že potřebuješ znát další postup."],"Na úřadě věcně mluvím s úředníkem o dopravním přestupku, protože potřebuji znát další postup."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+  practice:{
+    title:"Úřady – kdy, kam, proč",
+    instructions:"Vytvoř si mapu úřadů. Odpovídej celými větami samostatně nebo s učitelem. U každé situace zvaž, který úřad je příslušný a jaké doklady může požadovat.",
+    sections:[
+      {title:"1. Mapa kategorií",items:["Osobní doklady; práce a podnikání; auto a řízení; peníze a dávky; cizinci; policie a soudy; mimořádné situace.","Ke každé kategorii napiš úřad nebo službu, co tam řešíš a jaké informace či doklady můžeš potřebovat."]},
+      {title:"2. Řízené otázky",items:["Na jakém úřadě jsi {{byl|byla}} naposledy? Co jsi tam {{řešil|řešila}}?","Bylo to jednoduché, nebo složité? {{Musel|Musela}} jsi vyplnit formulář?","{{Šel|Šla}} jsi osobně, nebo jsi věc {{vyřídil|vyřídila}} online?"]},
+      {title:"3. Ztracený doklad",items:["Kdybys dnes {{ztratil|ztratila}} doklady, kam bys {{šel|šla}}? Co bys {{musel|musela}} udělat?","Popiš postup ve třech až čtyřech větách. Konkrétní postup a příslušný úřad si ověř podle druhu dokladu."]}
+    ],
+    phrases:["Potřebuji vyřídit…","Na úřadě se řeší…","K žádosti potřebuji…","Nejdřív bych… a potom bych…"],
+    editorLabel:"Moje mapa a odpovědi"
+  },
+  homework:{
+    title:"Úřady podle kategorií",
+    prompt:"Napiš 120–150 slov. U každé kategorie uveď úřad nebo službu, co se tam obvykle řeší a jaké dokumenty nebo informace mohou být potřeba. Piš 1–3 krátké souvislé věty ke každému bodu. Používej správné pády, hlavně 2., 4. a 6.",
+    outline:["Osobní doklady: například pas a ztráta dokladů.","Práce a podnikání: například úřad práce a živnostenský úřad.","Auto a řízení: například registr vozidel a dopravní přestupky.","Peníze, daně a dávky: například daň z příjmu, pojistné a důchod.","Cizinci a pobyt: například oddělení pobytu cizinců a povolení k pobytu.","Policie a soudy: například krádež, trestný čin a soud.","Mimořádné situace: například nehoda a záchranka."],
+    phrases:["Na tomto úřadě se řeší…","Potřebuji předložit…","Nejdřív vyplním…","V této situaci se obrátím na…"],
+    links:[{label:"Vzorové věty",url:"https://docs.google.com/forms/d/e/1FAIpQLSdUupFP6ZRMoDQ-vGJhSnES6UlDc6IebBeFrbeYh4iLhppq2w/viewform?usp=header"}],
+    wordCount:"120–150 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"officesLessonApp");</script><script>B1LessonReview.mount("officesLessonApp");</script>
+</body>
+</html>

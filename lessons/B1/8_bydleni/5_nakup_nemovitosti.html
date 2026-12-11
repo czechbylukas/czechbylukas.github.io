@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 5 – Nákup nemovitosti</title>
+  <meta name="description" content="Koupě bytu nebo domu, kupní smlouva a proces nákupu v češtině B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/8_bydleni/5_nakup_nemovitosti.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Bydlení",number:5,title:"Nákup nemovitosti",icon:"fa-file-signature",notesKey:"czechB1.housing.lesson5.notes",homeworkKey:"b1:housing:5:homework",grammarTopic:"locative",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="housingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+ title:"Nákup nemovitosti",modelTitle:"Modelový text: Koupě bytu",
+ modelInstructions:"Student čte nahlas. Označ předložky a tvary v 6. pádu. Potom odpověz na otázky.",
+ categories:[{id:"people",label:"Lidé a instituce"},{id:"documents",label:"Doklady"},{id:"process",label:"Proces koupi"}],
+ vocab:[
+ ["kupující","podstatné jméno (m)","buyer","kupující","Kupující podepisuje smlouvu.","people"],
+ ["prodávající","podstatné jméno (m)","seller","prodávající","Prodávající předává byt.","people"],
+ ["právník","podstatné jméno (m)","lawyer","právník","Právník kontroluje dokumenty.","people"],
+ ["kupní cena","podstatné jméno (ž)","purchase price","kupní cena","Kupní cena je 3 miliony korun.","documents"],
+ ["kupní smlouva","podstatné jméno (ž)","purchase contract","ve kupní smlouvě","Ve smlouvě jsou všechny náležitosti.","documents"],
+ ["katastr nemovitostí","podstatné jméno (m)","land registry","v katastru nemovitostí","V katastru je vlastník uvedený.","documents"],
+ ["vlastnictví","podstatné jméno (s)","ownership","přechod vlastnictví","Přechod vlastnictví je po zápisu.","documents"],
+ ["záloha","podstatné jméno (ž)","deposit","záloha","Kupující platí zálohu.","documents"],
+ ["hypotéka","podstatné jméno (ž)","mortgage","hypotéka","Hypotéka se splácí měsíčně.","documents"],
+ ["podpis smlouvy","podstatné jméno (m)","contract signing","při podpisu smlouvy","Při podpisu je nutný identifikační doklad.","process"],
+ ["předání bytu","podstatné jméno (s)","handover","předání bytu","Předání bytu proběhne v létě.","process"],
+ ["prohlídka","podstatné jméno (ž)","viewing","na prohlídce","Na prohlídce kontrolujeme stav.","process"],
+ ["dohoda","podstatné jméno (ž)","agreement","o dohoda","Kupující a prodávající uzavřeli dohodu.","process"],
+ ["převzít","sloveso","to take over","převzít","Kupující převzal byt.","process"],
+ ["stát se vlastníkem","slovesné spojení","to become owner","stát se vlastníkem","Vlastníkem se stane po zápisu.","process"],
+ ["kontrolovat","sloveso","to check","kontrolovat","Kupující kontroluje dokumenty.","process"],
+ ["přepsat","sloveso","to transfer, register","přepsat","Nemovitost se přepíše do katastru.","process"],
+ ["platit","sloveso","to pay","platit hotově","Kupující platí hotově nebo hypotékou.","process"],
+ ["splnit","sloveso","to fulfil","splnit podmínky","Kupující musí splnit všechny podmínky.","process"],
+ ["řádný","přídavné jméno","proper","řádný přepis","Byt má řádný přepis.","process"],
+ ["právní","přídavné jméno","legal","právní dokument","Kupní smlouva je právní dokument.","documents"]
+ ],
+ model:"Před koupí bytu kupující opatrně kontroluje dokumenty a stav nemovitosti. Na prohlídce si zapisuje vady, prohlíží byt a mluví s prodávajícím o ceně i termínu předání. Kupní cena i způsob placení musí být jasně uvedeny ve smlouvě. Kupující může platit hotově nebo pomocí hypotéky. Po podpisu smlouvy se nemovitost přepíše do katastru. Kupující se stává vlastníkem až po zápisu vlastnictví.",
+ marked:["před koupí bytu","na prohlídce","ve smlouvě","po podpisu smlouvy","do katastru","po zápisu vlastnictví"],
+ markLabel:"slovních tvarů v 6. pádě",
+ quiz:[
+  {question:"Co kupující kontroluje před koupí?",options:["Dokumenty a stav nemovitosti.","Jen barvu dveří.","Jen adresu školy.","Jen nábytek."],answer:0},
+  {question:"Jak může kupující platit?",options:["Hotově nebo hypotékou.","Jen kartou na ulici.","Pouze směnkou.","Pouze příslibem."],answer:0},
+  {question:"Kdy se kupující stane vlastníkem?",options:["Po zápisu vlastnictví.","Při první prohlídce.","Před podpisem smlouvy.","Po stěhování."],answer:0}
+ ],
+ exA:[
+ ["Kupující kontroluje dokumenty v ___ (katastr nemovitostí).","katastru nemovitostí"],
+ ["Kupní cena je uvedena ve ___ (kupní smlouva).","kupní smlouvě"],
+ ["Při ___ (podpis smlouvy) jsou přítomni oba.","podpisu smlouvy"],
+ ["Po ___ (přepis nemovitosti) se mění vlastník.","přepisu nemovitosti"],
+ ["Makléř mluví s kupujícím o ___ (nový byt).","novém bytě"],
+ ["Na ___ (prohlídka) kontrolujeme stav.","prohlídce"],
+ ["Před ___ (koupě domu) potřebujeme právníka.","koupí domu"],
+ ["Po ___ (předání bytu) dostane kupující klíče.","předání bytu"],
+ ["V ___ (smlouva) je termín placení.","smlouvě"],
+ ["Kupující platí hotově nebo s ___ (hypotéka).","hypotékou"],
+ ["V ___ (katastr) je viditelný vlastník.","katastru"],
+ ["O ___ (kupní cena) se domluvíme předem.","kupní ceně"],
+ ["Prodávající je přítomen při ___ (předání klíče).","předání klíče"],
+ ["Právník pracuje na ___ (kontrola dokumentů).","kontrole dokumentů"],
+ ["Kupující se stane vlastníkem po ___ (zápis vlastnictví).","zápisu vlastnictví"],
+ ["V ___ (kupní smlouva) musí být přesná adresa.","kupní smlouvě"],
+ ["Domluva o ___ (termín zaplacení) je důležitá.","termínu zaplacení"],
+ ["Převod je možný po ___ (splnění podmínek).","splnění podmínek"],
+ ["Kupující a prodávající jsou uvedeni na ___ (smlouva).","smlouvě"],
+ ["Před ___ (podpis dokumentu) musíme vše zkontrolovat.","podpisem dokumentu"],
+ ["Na ___ (předávací protokol) je stav bytu.","předávacím protokolu"],
+ ["V ___ (právní dokument) je jasný popis.","právním dokumentu"],
+ ["O ___ (pojištění nemovitosti) rozhodneme později.","pojištění nemovitosti"],
+ ["Při ___ (záloha) kupující platí část ceny.","záloze"],
+ ["Po ___ (přechod vlastnictví) má kupující práva.","přechodu vlastnictví"]
+ ],
+ exB:[
+ {start:"Kupujeme byt.",changes:["Přidej „dnes“.","Doplň „v novém domě“.","Přidej „za 3 miliony“.","Doplň „s hypotékou“.","Vysvětli, kdy chtějí převzít byt."],model:"Dnes kupujeme byt v novém domě za 3 miliony s hypotékou, protože ho chceme převzít v červnu.",hint:"Každá změna musí být věcná."},
+ {start:"Prodávající podepisuje smlouvu.",changes:["Přidej „v kanceláři“.","Doplň „před kupujícím“.","Přidej „dnes ráno“.","Doplň „po kontrole dokumentů“.","Vysvětli, že souhlasí s cenou."],model:"Dnes ráno prodávající podepisuje před kupujícím v kanceláři smlouvu po kontrole dokumentů, protože souhlasí s cenou.",hint:"Zachovej role."},
+ {start:"Kupní cena je jasná.",changes:["Přidej „kupní“.","Doplň „ve smlouvě“.","Přidej „úplně“.","Doplň „3 miliony korun“.","Vysvětli, kdo cenu zaplatí."],model:"Kupní cena 3 miliony korun je ve smlouvě úplně jasná a kupující ji zaplatí.",hint:"Ověř číslovky."},
+ {start:"Předáme byt.",changes:["Přidej „kupujícímu“.","Doplň „v červnu“.","Přidej „klíče“.","Doplň „po zaplacení“.","Vysvětli, že jsou smluvní podmínky splněné."],model:"Po zaplacení předáme kupujícímu v červnu klíče, protože jsou splněné všechny smluvní podmínky.",hint:"Použij správnou osobu."},
+ {start:"Kontrolujeme katastr.",changes:["Přidej „společně“.","Doplň „před podpisem“.","Přidej „vlastníka“.","Doplň „a všechny zástavy“.","Vysvětli, že to je bezpečné."],model:"Před podpisem společně kontrolujeme v katastru vlastníka a všechny zástavy, protože to je bezpečné.",hint:"Přidej důvod."},
+ {start:"Hypotéka je splatná.",changes:["Přidej „měsíčně“.","Doplň „po dvaceti let“.","Přidej „nízká úroková sazba“.","Doplň „ve smlouvě“.","Vysvětli, že je rozpočet omezený."],model:"Hypotéka je měsíčně splatná dvacet let s nízkou úrokovou sazbou uvedenou ve smlouvě, protože je rozpočet omezený.",hint:"Tvar musí být reálný."},
+ {start:"Smlouva obsahuje termín.",changes:["Upřesni „předání bytu“.","Přidej „datum“.","Doplň „k 1. červnu“.","Přidej „placení“.","Vysvětli, že smlouva je jasná."],model:"Smlouva obsahuje termín předání bytu k 1. červnu, datum placení i jasné podmínky.",hint:"Zachovej datum."},
+ {start:"Kupující se stane vlastníkem.",changes:["Přidej „po zápisu“.","Doplň „do katastru“.","Přidej „vlastnictví“.","Doplň „po splnění podmínek“.","Vysvětli, proč je zápis důležitý."],model:"Kupující se po zápisu vlastnictví do katastru a po splnění podmínek stane vlastníkem, protože je zápis důležitý.",hint:"Slovní pořádek uprav přirozeně."},
+ {start:"Platíme zálohu.",changes:["Přidej „deset procent“.","Doplň „před podpisem“.","Přidej „hotově“.","Doplň „na účet prodávajícího“.","Vysvětli, že část zůstává rezervovaná."],model:"Před podpisem platíme deset procent hotově na účet prodávajícího jako zálohu, aby byla nemovitost rezervovaná.",hint:"Vyvaruj se právních garancí."},
+ {start:"Kontrolujeme stav bytu.",changes:["Přidej „na prohlídce“.","Doplň „okna a dveře“.","Přidej „elektřinu“.","Doplň „topení“.","Vysvětli, že chceme záruční opravky."],model:"Na prohlídce kontrolujeme okna, dveře, elektřinu a topení, protože chceme vyřešit případné opravy před koupí.",hint:"Použij 4. i 6. pád."}
+ ],
+ practice:{title:"Proces nákupu nemovitosti",instructions:"Vypracuj kroky samostatně. Nejde o právní poradenství, ale o orientaci v B1 situaci.",
+ sections:[{title:"Brainstorming",items:["Co se řeší před podpisem smlouvy?","Co se řeší po podpisu? Co musí být jasné před koupí?","Co je pro kupujícího nejdůležitější: cena, lokalita, stav bytu nebo datum předání?"]},{title:"Řízený rozhovor",items:["Připrav otázky kupujícího: Jaký byt kupujete? Jaká je cena?","Jak se bude platit a kdy se byt převzme?","Ptá se makléř nebo kupující na hypotéku, katastr a prohlídku?"]},{title:"Obsah smlouvy",items:["Kdo kupuje, kdo prodává, co se kupuje?","Za kolik, jak a kdy se platí?","Kdy se byt předává a kdy se mění vlastnictví?"]}],
+ phrases:["Kupující je…","Prodávající je…","Kupní cena je…","Platba proběhne…","Nemovitost se předá…","Vlastnictví přechází…"],
+ editorLabel:"Poznámky k kupní smlouvě"},
+ homework:{title:"Kupní smlouva na byt",prompt:"Představ si, že kupuješ byt. Napiš jednoduchou kupní smlouvu 180–220 slov mezi kupujícím a prodávajícím.",outline:["Kdo je kupující a kdo prodávající.","Přesný popis bytu, adresa a koupě.","Kupní cena, způsob i termín zaplacení.","Datum předání, přechod vlastnictví, datum a podpisy."],phrases:["Kupující…","Prodávající…","Kupní cena činí…","Platba proběhne…","Nemovitost se předá…","Vlastnictví přechází…"],wordCount:"180–220 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"housingLessonApp");</script><script>B1LessonReview.mount("housingLessonApp");</script>
+</body>
+</html>

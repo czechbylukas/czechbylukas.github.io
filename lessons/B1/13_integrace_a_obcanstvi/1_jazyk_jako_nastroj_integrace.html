@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 1 – Jazyk jako nástroj integrace</title>
+  <meta name="description" content="B1 lekce o češtině, komunikaci a integraci; skloňování zájmen a číslovek.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/13_integrace_a_obcanstvi/1_jazyk_jako_nastroj_integrace.html">
+  <meta property="og:type" content="article"><meta property="og:title" content="Jazyk jako nástroj integrace | Czech B1 Mastery">
+  <meta property="og:description" content="B1 lekce o češtině, komunikaci a integraci.">
+  <meta property="og:url" content="https://www.hackczech.com/lessons/B1/13_integrace_a_obcanstvi/1_jazyk_jako_nastroj_integrace.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Jazyk jako nástroj integrace","description":"B1 lekce o češtině, komunikaci a integraci.","url":"https://www.hackczech.com/lessons/B1/13_integrace_a_obcanstvi/1_jazyk_jako_nastroj_integrace.html","inLanguage":"cs","learningResourceType":"Lesson","educationalLevel":"B1"}</script>
+  <script>window.B1_LESSON={topic:"Kontakt s majoritní společností",number:1,title:"Jazyk jako nástroj integrace",icon:"fa-language",notesKey:"b1:society:13:1:notes",homeworkKey:"b1:society:13:1:homework",grammarTopic:"pronounsNumerals",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="societyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+  title:"Jazyk jako nástroj integrace",vocabFormLabel:"Základní tvar nebo slovní spojení",
+  categories:[{id:"language",label:"Jazyk"},{id:"people",label:"Lidé"},{id:"communication",label:"Komunikace"}],
+  vocab:[
+    ["čeština","podstatné jméno (ž)","Czech language","čeština","Čeština mi pomáhá v práci i v běžném životě.","language"],
+    ["jazyk","podstatné jméno (m)","language, tongue","jazyk","Každý jazyk má svá pravidla a výjimky.","language"],
+    ["cizinec","podstatné jméno (m)","foreigner","cizinec","Cizinec se přihlásil do večerního kurzu.","people"],
+    ["cizinka","podstatné jméno (ž)","foreigner","cizinka","Cizinka mluví se sousedkou česky.","people"],
+    ["cizí","přídavné jméno","foreign","cizí","Na úřadě někdy používají cizí slova.","language"],
+    ["mateřský jazyk","podstatné jméno (m)","mother tongue","mateřský jazyk","V mateřském jazyce se člověk často vyjadřuje snadněji.","language"],
+    ["mluvit","sloveso","to speak","mluvit","S kolegy mluvím česky, i když dělám chyby.","communication"],
+    ["česky","příslovce","in Czech","česky","Na schůzce se pokusím mluvit česky.","communication"],
+    ["rozumět","sloveso","to understand","rozumět","Rozumím většině otázek v obchodě.","communication"],
+    ["překládat","sloveso","to translate","překládat","Kamarád mi pomáhá překládat důležité dopisy.","communication"],
+    ["přeložit","sloveso","to translate","přeložit","Potřebuji přeložit krátký formulář.","communication"],
+    ["tlumočit","sloveso","to interpret","tlumočit","Při schůzce může kolegyně tlumočit do češtiny.","communication"],
+    ["tlumočník","podstatné jméno (m)","interpreter","tlumočník","Tlumočník pomohl rodině na úřadě.","people"],
+    ["tlumočnice","podstatné jméno (ž)","interpreter","tlumočnice","Tlumočnice zopakovala otázku pomaleji.","people"],
+    ["jazykový kurz","podstatné jméno (m)","language course","jazykový kurz","Do jazykového kurzu chodí každý týden.","language"],
+    ["běžná situace","podstatné jméno (ž)","everyday situation","běžná situace","Nakupování je dobrá příležitost procvičit běžné situace.","communication"],
+    ["formulář","podstatné jméno (m)","form","formulář","Tento formulář vyplním doma a zítra ho odevzdám.","communication"],
+    ["úřad","podstatné jméno (m)","office, authority","úřad","Na úřadě se zeptám na další postup.","communication"],
+    ["kamarád","podstatné jméno (m)","friend","kamarád","Můj kamarád mi vysvětlil nové slovo.","people"],
+    ["hlavní","přídavné jméno","main","hlavní","Hlavní výhodou kurzu je pravidelné mluvení.","language"],
+    ["společnost","podstatné jméno (ž)","society","společnost","Jazyk usnadňuje kontakt s lidmi ve společnosti.","people"]
+  ],
+  modelTitle:"Modelový text: Čeština v každodenním životě",
+  modelInstructions:"Student čte nahlas. Označ přesně 12 skloňovaných zájmen a číslovek; potom odpověz na otázky.",
+  model:"V našem městě žijí tři noví studenti ze zahraničí. V jazykovém kurzu jsem {{potkal|potkala}} tři cizince a jednu cizinku. Učitel jim ukázal dvě jednoduché věty a potom si každý vybral jednu otázku. {{Mluvil|Mluvila}} jsem s nimi pomalu, protože jejich čeština je zatím začátečnická. Dvěma studentům jsem {{vysvětlil|vysvětlila}} cestu na úřad a jednu větu jsem {{přeložil|přeložila}} do jejich mateřského jazyka. V další hodině jsem si s nimi {{vyměnil|vyměnila}} telefonní čísla. Jsem {{rád|ráda}}, že se spolu domluvíme, i když ještě neznáme všechna slova.",
+  marked:["tři","jim","dvě","každý","jednu","nimi","jejich","dvěma"],markLabel:"skloňovaných zájmen a číslovek",
+  quiz:[
+    {question:"Kolik nových studentů přišlo ze zahraničí?",options:["Tři.","Dva.","Čtyři.","Pět."],answer:0},
+    {question:"Co ukázal učitel studentům?",options:["Dvě jednoduché věty.","Tři formuláře.","Jednu mapu.","Pět nových slov."],answer:0},
+    {question:"Komu mluvčí {{vysvětlil|vysvětlila}} cestu na úřad?",options:["Dvěma studentům.","Učiteli.","Sousedům.","Tlumočnici."],answer:0}
+  ],
+  exAInstructions:"Doplň správný tvar podle věty. V závorce je základní tvar; nápovědy nejsou uvedeny.",
+  exA:[
+    ["Učitel ___ (já) vysvětlil nová slova.","mě"],
+    ["Mluvím s ___ (oni) česky.","nimi"],
+    ["Tato informace je pro ___ (ty) důležitá.","tebe"],
+    ["Bez ___ (náš) překladatele bych formuláři nerozuměl.","našeho"],
+    ["Na kurzu se seznámím se ___ (dva) novými studenty.","dvěma"],
+    ["Pomůžeme ___ (některý) lidem s překladem.","některým"],
+    ["V kanceláři potkám ___ (obě) kamarádky.","obě"],
+    ["___ (tento) formulář vyplníme společně.","Tento"],
+    ["Mluvili jsme o ___ (tři) jazycích.","třech"],
+    ["Přeložím zprávu pro ___ (ona).","ni"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn a napiš celou větu. Model je jedna z možných odpovědí; přirozené varianty jsou také správné.",
+  exB:[
+    {start:"Student mluví česky.",changes:["Přidej čas „každý den“.","Přidej místo „v práci“.","Přidej přídavné jméno „nový“ před slovo „kolega“.","Doplň, s kým student mluví: „s dvěma kolegy“.","Připoj důvod: „protože chce lépe rozumět“."],hint:"Zkontroluj tvar číslovky po předložce s.","model:"Student každý den mluví v práci s dvěma novými kolegy česky, protože chce lépe rozumět."},
+    {start:"Kamarád mi přeloží dopis.",changes:["Přidej čas „zítra ráno“.","Doplň, pro koho dopis přeloží: „pro mě“.","Přidej přídavné jméno „důležitý“.","Doplň jazyk: „do češtiny“.","Připoj důvod: „protože ho potřebuji na úřadě“."],hint:"Předložka pro se pojí se 4. pádem.","model:"Kamarád mi zítra ráno přeloží důležitý dopis do češtiny, protože ho potřebuji na úřadě."},
+    {start:"Studentka chodí do kurzu.",changes:["Přidej čas „dvakrát týdně“.","Přidej přídavné jméno „večerní“.","Doplň, s kým tam chodí: „se dvěma kamarádkami“.","Přidej místo „v centru“.","Připoj účel: „aby mluvila jistěji“."],hint:"Po předložce s použij 7. pád.","model:"Studentka chodí dvakrát týdně do večerního kurzu v centru se dvěma kamarádkami, aby mluvila jistěji."},
+    {start:"Rozumím učiteli.",changes:["Změň podmět na „my“.","Přidej míru: „většinou“.","Doplň, čemu rozumíme: „jeho otázkám“.","Přidej situaci: „na kurzu“.","Připoj kontrast: „ale někdy potřebujeme překlad“."],hint:"Sloveso rozumět se pojí se 3. pádem.","model:"My většinou rozumíme jeho otázkám na kurzu, ale někdy potřebujeme překlad."},
+    {start:"Cizinka vyplňuje formulář.",changes:["Přidej čas „právě teď“.","Přidej přídavné jméno „krátký“.","Doplň, pro koho formulář vyplňuje: „pro svou rodinu“.","Přidej místo „v kanceláři“.","Připoj důvod: „protože potřebuje potvrzení“."],hint:"Přivlastňovací zájmeno se shoduje s podstatným jménem.","model:"Cizinka právě teď vyplňuje krátký formulář pro svou rodinu v kanceláři, protože potřebuje potvrzení."},
+    {start:"Tlumočník pomáhá lidem.",changes:["Přidej čas „každé pondělí“.","Doplň počet: „třem lidem“.","Přidej místo „na obecním úřadě“.","Uveď, s čím pomáhá: „s žádostmi“.","Připoj výsledek: „aby jim všichni rozuměli“."],hint:"Číslovka tři má ve 3. pádě tvar třem.","model:"Tlumočník každé pondělí pomáhá třem lidem na obecním úřadě s žádostmi, aby jim všichni rozuměli."},
+    {start:"Kamarádi si vyměňují telefonní čísla.",changes:["Změň podmět na „já“.","Přidej čas „po kurzu“.","Doplň, s kým si čísla vyměňuji: „s novými spolužáky“.","Přidej důvod: „abychom se mohli domluvit“.","Začni větu časovým údajem."],hint:"Při změně podmětu uprav také sloveso.","model:"Po kurzu si vyměňuji telefonní čísla s novými spolužáky, abychom se mohli domluvit."},
+    {start:"Učitel vysvětluje slovo.",changes:["Přidej přídavné jméno „neznámý“.","Doplň komu slovo vysvětluje: „dvěma studentům“.","Přidej místo „před tabulí“.","Uveď způsob: „pomalu“.","Připoj účel: „aby mu rozuměli“."],hint:"Po číslovce dva použij ve 3. pádě tvar dvěma.","model:"Učitel pomalu vysvětluje dvěma studentům neznámé slovo před tabulí, aby mu rozuměli."},
+    {start:"Mluvíme s tlumočnicí.",changes:["Přidej čas „zítra“.","Doplň, kde se setkáme: „na úřadě“.","Přidej přídavné jméno „zkušená“.","Doplň, o čem budeme mluvit: „o našem formuláři“.","Připoj důvod: „protože je pro nás nový“."],hint:"Po předložce o použij 6. pád.","model:"Zítra budeme na úřadě mluvit se zkušenou tlumočnicí o našem formuláři, protože je pro nás nový."},
+    {start:"Student rozumí otázce.",changes:["Změň studenta na „studentka“.","Přidej míru „už většině“.","Doplň, čí otázka to je: „její učitelky“.","Přidej čas „po několika měsících“.","Připoj kontrast: „ale stále se učí nová slova“."],hint:"Zájmeno její se nemění podle pádu podstatného jména, které vlastní.","model:"Studentka už po několika měsících rozumí většině otázek její učitelky, ale stále se učí nová slova."}
+  ],
+  practice:{title:"Kde jazyk pomáhá?",instructions:"Pracuj samostatně: vyber si tři běžné situace a ke každé napiš, co může člověk říct nebo na co se zeptat. Potom si jednu situaci zahraj nahlas za obě osoby. Zkus použít skloňovaná zájmena a číslovky.",sections:[{title:"Situace k procvičení",items:["Na úřadě nerozumíš jedné otázce.","V práci se seznamuješ se dvěma novými kolegy.","Kamarád ti pomáhá s krátkým formulářem.","V obchodě se ptáš na cenu a otevírací dobu."]}],phrases:["Můžete mi to prosím zopakovat?","Rozumím tomu správně, že…?","{{Mluvil|Mluvila}} byste trochu pomaleji?","{{Pomohl|Pomohla}} byste mi s tímto formulářem?"],editorLabel:"Moje krátké dialogy",placeholder:"Napiš dvě věty pro každou osobu."},
+  homework:{title:"Jazyk a každodenní integrace",prompt:"Napiš text o tom, v jakých situacích ti čeština pomáhá zapojit se do života ve městě. Uveď také jednu situaci, ve které může pomoci kamarád, učitel nebo tlumočník.",outline:["Uveď, kde a s kým používáš češtinu.","Popiš dvě konkrétní situace.","Vysvětli, jakou pomoc může člověk využít.","Uzavři text vlastním názorem."],phrases:["Čeština mi pomáhá, protože…","V této situaci mluvím s…","Někdo mi může pomoci s…","Podle mé zkušenosti…"],wordCount:"120–150 slov",submission:"Po dokončení odešli text k učiteli pomocí tlačítka pro e-mail. E-mail se otevře v tvé poštovní aplikaci."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"societyLessonApp");</script><script>B1LessonReview.mount("societyLessonApp");</script>
+</body>
+</html>

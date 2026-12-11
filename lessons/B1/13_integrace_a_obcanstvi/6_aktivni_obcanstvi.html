@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 6 – Aktivní občanství</title>
+  <meta name="description" content="B1 lekce o aktivním občanství, dobrovolnictví a zapojení do veřejného života.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/13_integrace_a_obcanstvi/6_aktivni_obcanstvi.html">
+  <meta property="og:type" content="article"><meta property="og:title" content="Aktivní občanství | Czech B1 Mastery"><meta property="og:description" content="B1 lekce o možnostech občanského zapojení."><meta property="og:url" content="https://www.hackczech.com/lessons/B1/13_integrace_a_obcanstvi/6_aktivni_obcanstvi.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Aktivní občanství","description":"B1 lekce o možnostech občanského zapojení.","url":"https://www.hackczech.com/lessons/B1/13_integrace_a_obcanstvi/6_aktivni_obcanstvi.html","inLanguage":"cs","learningResourceType":"Lesson","educationalLevel":"B1"}</script>
+  <script>window.B1_LESSON={topic:"Kontakt s majoritní společností",number:6,title:"Aktivní občanství",icon:"fa-hand-holding-heart",notesKey:"b1:society:13:6:notes",homeworkKey:"b1:society:13:6:homework",grammarTopic:"pronounsNumerals",review:true,tabs:{practice:"Procvičování"}};</script><script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="societyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+  title:"Aktivní občanství",vocabFormLabel:"Základní tvar nebo slovní spojení",
+  categories:[{id:"people",label:"Občané"},{id:"participation",label:"Zapojení"},{id:"community",label:"Veřejný život"}],
+  vocab:[
+    ["občan","podstatné jméno (m)","citizen","občan","Občan může poslat otázku na městský úřad.","people"],
+    ["občanka","podstatné jméno (ž)","citizen","občanka","Občanka se zajímá o plánované změny v obci.","people"],
+    ["občanství","podstatné jméno (s)","citizenship","občanství","Občanství a trvalý pobyt nejsou stejná věc.","people"],
+    ["volit","sloveso","to vote for","volit","Ve volbách mohou lidé volit své zástupce.","participation"],
+    ["hlasovat","sloveso","to vote","hlasovat","Členové mohou hlasovat o návrhu.","participation"],
+    ["volby","podstatné jméno (ž, mn. č.)","elections","volby","Volby se konají v pravidelných termínech.","participation"],
+    ["dobrovolnictví","podstatné jméno (s)","volunteering","dobrovolnictví","Dobrovolnictví může pomoci místní komunitě.","community"],
+    ["odpovědnost","podstatné jméno (ž)","responsibility","odpovědnost","Každý člen má odpovědnost za společné prostory.","people"],
+    ["veřejný","přídavné jméno","public","veřejný","Veřejné setkání je otevřené všem obyvatelům.","community"],
+    ["návrh","podstatné jméno (m)","proposal","návrh","Na setkání jsme představili dva návrhy.","participation"],
+    ["petice","podstatné jméno (ž)","petition","petice","Obyvatelé připravili petici za bezpečnější přechod.","participation"],
+    ["přihlásit se","sloveso","to sign up","přihlásit se","Na dobrovolnickou akci se může přihlásit každý.","community"],
+    ["zúčastnit se","sloveso","to take part","zúčastnit se","Setkání se zúčastnilo mnoho sousedů.","participation"],
+    ["rozhodnutí","podstatné jméno (s)","decision","rozhodnutí","Důležité rozhodnutí vysvětlili všem členům.","participation"],
+    ["zastupitel","podstatné jméno (m)","councillor","zastupitel","Zastupitel odpověděl na otázky obyvatel.","people"],
+    ["zastupitelstvo","podstatné jméno (s)","municipal council","zastupitelstvo","Zastupitelstvo města projednalo nové hřiště.","community"],
+    ["obec","podstatné jméno (ž)","municipality, village","obec","Naše obec pořádá setkání s občany.","community"],
+    ["názor","podstatné jméno (m)","opinion","názor","Svůj názor můžeme vyjádřit slušně.","participation"],
+    ["změna","podstatné jméno (ž)","change","změna","Malá změna může zlepšit život v ulici.","community"],
+    ["zlepšit","sloveso","to improve","zlepšit","Obyvatelé chtějí zlepšit dopravu v okolí školy.","community"],
+    ["účast","podstatné jméno (ž)","participation, attendance","účast","Účast na schůzi byla dobrovolná.","participation"]
+  ],
+  modelTitle:"Modelový text: Veřejné setkání v obci",
+  modelInstructions:"Student čte nahlas. Označ přesně 11 skloňovaných zájmen a číslovek; potom odpověz na otázky.",
+  model:"V našem městě se příští měsíc konají volby. Na veřejné setkání přišlo několik občanů a dvě občanky. Moderátor jim vysvětlil, kde mohou najít informace o kandidátech. Tři lidé se ptali na místní projekty a jeden z nich mluvil o dopravě. Já jsem se {{zajímal|zajímala}} o školy a {{diskutoval|diskutovala}} jsem s nimi o návrzích. Po setkání jsme si přečetli krátký program a já jsem si {{zapsal|zapsala}} dvě otázky. Každý občan se může rozhodnout podle svých potřeb.",
+  marked:["našem","několik","dvě","jim","tři","jeden","nich","nimi","svých","každý"],markLabel:"skloňovaných zájmen a číslovek",
+  quiz:[
+    {question:"Kdy se ve městě konají volby?",options:["Příští měsíc.","Příští rok.","Příští týden.","Minulý měsíc."],answer:0},
+    {question:"O čem mluvil jeden z účastníků?",options:["O dopravě.","O sportu.","O jazykových kurzech.","O novém obchodě."],answer:0},
+    {question:"Co si mluvčí po setkání {{zapsal|zapsala}}?",options:["Dvě otázky.","Tři jména.","Pět návrhů.","Jednu adresu."],answer:0}
+  ],
+  exAInstructions:"Doplň správný tvar podle věty. V závorce je základní tvar; nápovědy nejsou uvedeny.",
+  exA:[
+    ["Budu volit ___ (ona) ve volbách.","ji"],
+    ["Pomáháme ___ (náš) občanům s informacemi.","našim"],
+    ["Se ___ (čtyři) dobrovolníky připravíme setkání.","čtyřmi"],
+    ["Informace o ___ (tři) projektech jsou na webu města.","třech"],
+    ["Věřím ___ (tento) programu.","tomuto"],
+    ["Na setkání přišlo ___ (několik) občanů.","několik"],
+    ["Bez ___ (já) byste návrh nedokončili.","mě"],
+    ["Mluvili jsme o změnách ve ___ (dvě) obcích.","dvou"],
+    ["___ (každý) občanka může položit otázku.","Každá"],
+    ["Na projektu pracujeme s ___ (oni).","nimi"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn a napiš celou větu. Model je jedna z možných odpovědí; přirozené varianty jsou také správné.",
+  exB:[
+    {start:"Občané diskutují o dopravě.",changes:["Přidej místo „na veřejném setkání“.","Doplň počet: „pět občanů“.","Uveď, s kým mluví: „se zastupitelem“.","Přidej přídavné jméno „bezpečný“ ke slovu přechod.","Připoj návrh „aby děti mohly bezpečně přejít silnici“."],hint:"Po číslovce pět je podstatné jméno ve 2. pádě.","model:"Na veřejném setkání diskutuje pět občanů se zastupitelem o bezpečném přechodu, aby děti mohly bezpečně přejít silnici."},
+    {start:"Občanka se zajímá o obec.",changes:["Přidej čas „už několik let“.","Uveď, o co se zajímá: „o dvě nové služby“.","Přidej místo „ve své ulici“.","Doplň, s kým o tom mluví: „se sousedy“.","Připoj důvod „protože chce pomoci“."],hint:"Po předložce o se užívá 4. pád při zájmu o něco.","model:"Občanka se už několik let zajímá o dvě nové služby ve své ulici a mluví o nich se sousedy, protože chce pomoci."},
+    {start:"Dobrovolníci připravují akci.",changes:["Přidej čas „v sobotu ráno“.","Doplň počet: „šest dobrovolníků“.","Uveď místo „u školy“.","Přidej, komu akce pomůže: „dětem a jejich rodičům“.","Připoj účel „aby měli bezpečnější cestu“."],hint:"Po číslovce šest je podstatné jméno ve 2. pádě.","model:"Šest dobrovolníků připravuje v sobotu ráno u školy akci pro děti a jejich rodiče, aby měli bezpečnější cestu."},
+    {start:"Členové hlasují o návrhu.",changes:["Přidej čas „na konci schůze“.","Doplň počet návrhů: „dva“.","Uveď, komu výsledek oznámí: „všem členům“.","Přidej místo „v klubovně“.","Připoj, že potom společně naplánují další krok."],hint:"Číslovka dva se shoduje s rodem slova návrh.","model:"Na konci schůze hlasují členové v klubovně o dvou návrzích, výsledek oznámí všem členům a společně naplánují další krok."},
+    {start:"Zastupitel odpovídá na otázky.",changes:["Přidej čas „každý měsíc“.","Doplň počet otázek: „tři“.","Uveď, od koho je dostal: „od občanů“.","Přidej místo „na městském úřadě“.","Připoj důvod „aby lidé rozuměli jeho rozhodnutí“."],hint:"Po předložce od použij 2. pád.","model:"Zastupitel každý měsíc odpovídá na tři otázky občanů na městském úřadě, aby lidé rozuměli jeho rozhodnutí."},
+    {start:"Obyvatelé podepsali petici.",changes:["Přidej čas „minulý týden“.","Doplň počet podpisů: „sto“.","Uveď, komu petici předali: „zastupitelstvu“.","Přidej téma „o bezpečnějším přechodu“.","Připoj výsledek „a čekají na jeho odpověď“."],hint:"Sloveso předat se pojí s 3. pádem příjemce.","model:"Minulý týden obyvatelé podepsali petici o bezpečnějším přechodu se sto podpisy, předali ji zastupitelstvu a čekají na jeho odpověď."},
+    {start:"Každý občan může přijít na schůzi.",changes:["Přidej čas „ve čtvrtek večer“.","Doplň místo „do obecního domu“.","Uveď počet témat: „čtyři“.","Přidej, s kým může mluvit: „se zastupiteli“.","Připoj účel „aby získal nové informace“."],hint:"Po předložce se použij 7. pád.","model:"Každý občan může ve čtvrtek večer přijít do obecního domu, mluvit se zastupiteli o čtyřech tématech a získat nové informace."},
+    {start:"Student se zapojí do veřejného života.",changes:["Přidej čas „postupně“.","Doplň dvě možnosti zapojení.","Uveď, s kým spolupracuje: „s místními obyvateli“.","Přidej místo „ve své obci“.","Připoj, že jeho účast může přinést změnu."],hint:"Přivlastňovací zájmeno jeho se neskloňuje.","model:"Student se postupně zapojuje do veřejného života ve své obci, spolupracuje s místními obyvateli a jeho účast může přinést změnu."},
+    {start:"Obec pořádá veřejnou diskusi.",changes:["Přidej čas „příští úterý“.","Doplň počet hostů: „osm“.","Uveď místo „v kulturním domě“.","Přidej, že hosté mohou položit otázku starostovi.","Připoj téma „o novém parku“."],hint:"Po číslovce osm je počítané jméno ve 2. pádě.","model:"Obec pořádá příští úterý v kulturním domě veřejnou diskusi pro osm hostů o novém parku; každý může položit otázku starostovi."},
+    {start:"Občané hledají řešení problému.",changes:["Přidej místo „na společné schůzi“.","Doplň počet nápadů: „několik“.","Uveď, koho se problém týká: „jejich sousedů“.","Přidej přídavné jméno „praktický“.","Připoj, že si vyberou jeden návrh."],hint:"Několik se pojí s 2. pádem množného čísla.","model:"Na společné schůzi občané hledají praktické řešení problému, který se týká jejich sousedů, a z několika nápadů vyberou jeden návrh."}
+  ],
+  practice:{title:"Naplánuj malou veřejnou akci",instructions:"Jako jednotlivec navrhni jednu užitečnou akci pro svou ulici nebo obec. Napiš její cíl, komu pomůže, koho bys {{pozval|pozvala}} a jak by se mohli lidé zapojit. Potom svůj návrh nahlas představ.",sections:[{title:"Možné nápady",items:["Setkání o bezpečné cestě do školy.","Úklid parku nebo okolí domu.","Sbírka knih pro místní knihovnu.","Otevřená diskuse o dopravě v obci."]}],phrases:["{{Chtěl|Chtěla}} bych navrhnout…","Tato akce pomůže…","Zapojit se může každý, kdo…","Lidé se mohou přihlásit…"],editorLabel:"Můj návrh pro obec",placeholder:"Popiš cíl, účastníky a první krok."},
+  homework:{title:"Jak se mohou občané zapojit",prompt:"Napiš text o tom, jak mohou lidé ovlivnit život ve své obci nebo městě. Popiš alespoň dvě možnosti zapojení a vysvětli, která z nich je podle tebe užitečná.",outline:["Uveď, co znamená aktivní občanství.","Popiš dvě konkrétní možnosti zapojení.","Vysvětli jejich přínos pro obyvatele.","Napiš svůj názor a závěr."],phrases:["Občané se mohou zapojit například…","Jednou z možností je…","Tato aktivita může pomoci…","Podle mého názoru…"],wordCount:"120–150 slov",submission:"Po dokončení odešli text k učiteli pomocí tlačítka pro e-mail. E-mail se otevře v tvé poštovní aplikaci."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"societyLessonApp");</script><script>B1LessonReview.mount("societyLessonApp");</script>
+</body>
+</html>

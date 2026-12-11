@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 3 – Moje vysněné bydlení</title>
+  <meta name="description" content="Preferované bydlení, dispozice a 6. pád v češtině B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/8_bydleni/3_moje_vysnene_bydleni.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Bydlení",number:3,title:"Moje vysněné bydlení",icon:"fa-wand-magic-sparkles",notesKey:"czechB1.housing.lesson3.notes",homeworkKey:"b1:housing:3:homework",grammarTopic:"locative",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="housingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+ title:"Moje vysněné bydlení",modelTitle:"Modelový text: Dům blízko přírody",
+ modelInstructions:"Student čte nahlas. Označ předložky a tvary v 6. pádu. Potom odpověz na otázky.",
+ categories:[{id:"location",label:"Umístění"},{id:"style",label:"Styl a velikost"},{id:"features",label:"Vybavení"}],
+ vocab:[
+ ["ideální místo","podstatné jméno (s)","ideal place","v ideálním místě","Chtěl/a bych žít v ideálním místě.","location"],
+ ["okraj města","podstatné jméno (m)","edge of town","na okraji města","Bydlím na okraji města.","location"],
+ ["příroda","podstatné jméno (ž)","nature","v přírodě","Rád/a odpočívám v přírodě.","location"],
+ ["moře","podstatné jméno (s)","sea","u moře","U moře je letní domov.","location"],
+ ["hory","podstatné jméno (ž, mn.)","mountains","v horách","V horách je čistý vzduch.","location"],
+ ["chalupa","podstatné jméno (ž)","cottage","na chalupě","Na chalupě můžeme být dlouho.","location"],
+ ["vila","podstatné jméno (ž)","villa","ve vile","Ve vile je zahrada.","location"],
+ ["loft","podstatné jméno (m)","loft","v loftu","V loftu jsou vysoké stropy.","style"],
+ ["minimalistický","přídavné jméno","minimalist","minimalistický styl","V minimalistickém stylu je méně nábytku.","style"],
+ ["rustikální","přídavné jméno","rustic","rustikální styl","Rustikální styl mám na chalupě.","style"],
+ ["terasa","podstatné jméno (ž)","terrace","na terase","Rád/a snídám na terase.","features"],
+ ["pracovna","podstatné jméno (ž)","study","v pracovně","V pracovní mají plán.","features"],
+ ["zahrada","podstatné jméno (ž)","garden","na zahradě","Na zahradě budu zahradničit.","features"],
+ ["garáž","podstatné jméno (ž)","garage","v garáži","V garáži je auto.","features"],
+ ["partner","podstatné jméno (m)","partner","s partnerem","S partnerem bych chtěl/a mít větší byt.","features"],
+ ["rodina","podstatné jméno (ž)","family","s rodinou","S rodinou bydlíme na vesnici.","features"],
+ ["přátelé","podstatné jméno (m, mn.)","friends","s přáteli","S přáteli sedíme na terase.","features"],
+ ["rozpočet","podstatné jméno (m)","budget","při rozpočtu","Při rozpočtu musíme být opatrní.","features"],
+ ["preferovat","sloveso","to prefer","preferovat + 4. pád","Preferuji klidnou lokalitu.","features"],
+ ["přemýšlet","sloveso","to think","přemýšlet o + 6. pád","Přemýšlím o domě u lesa.","features"],
+ ["snít","sloveso","to dream","snít o + 6. pád","Sním o bytě v centru.","features"]
+ ],
+ model:"Chtěl/a bych bydlet v moderním domě na okraji města. Dům by měl být blízko přírody, ale zároveň blízko obchodu a metra. Sníl/a bych o velké terase s výhledem na zahradu. V prvním patře by měla být prostorná kuchyň a obývák, v druhém patře dvě ložnice a pracovna. Nejraději bydlím s partnerem nebo rodinou, protože v klidném domě máme pocit bezpečí.",
+ marked:["v moderním domě","na okraji města","blízko přírody","o velké terase","na zahradu","v prvním patře","v druhém patře","v klidném domě"],
+ markLabel:"slovních tvarů v 6. pádě",
+ quiz:[
+  {question:"Kde by měl být vysněný dům?",options:["Na okraji města.","Ve středu města.","Na vesnici.","Na mostě."],answer:0},
+  {question:"Co by měl mít dům?",options:["Velkou terasu.","Sportovní halu.","Továrnu.","Podzemní parkoviště."],answer:0},
+  {question:"S kým by student/a chtěl/a bydlet?",options:["S partnerem nebo rodinou.","S známým z práce.","S učitelem.","Jen v hotelu."],answer:0}
+ ],
+ exA:[
+ ["Chtěl/a bych bydlet v ___ (moderní dům).","moderním domě"],
+ ["Moje kuchyně je v ___ (první patro).","prvním patře"],
+ ["Rád/a relaxuji na ___ (zahrada).","zahradě"],
+ ["Sním o ___ (velká terasa).","velké terase"],
+ ["Přemýšlím o ___ (nová pracovna).","nové pracovně",["nové pracovny"]],
+ ["Vysněný byt je na ___ (okraj města).","okraji města"],
+ ["Chci bydlet v ___ (klidné místo).","klidném místě"],
+ ["V ___ (starý dům) je rustikální styl.","starém domě"],
+ ["Na ___ (dřevěný balkon) mám květiny.","dřevěném balkoně",["dřevěném balkóně"]],
+ ["V ___ (prostorný loft) jsou vysoké stropy.","prostorném loftu"],
+ ["Chci zahradu při ___ (nový dom).","novém domě"],
+ ["Bydlím raději na ___ (vesnice).","vesnici"],
+ ["Na ___ (moře) je pro mě ideální klima.","moři"],
+ ["V ___ (příroda) se dobře odpočívá.","přírodě"],
+ ["V ___ (vysoký byt) mám výhled na centrum.","vysokém bytě"],
+ ["S partnerem mluvím o ___ (budoucí bydlení).","budoucím bydlení"],
+ ["V ___ (velká vila) je bazén.","velké vile"],
+ ["Na ___ (chalupa) máme starý nábytek.","chalupě"],
+ ["Ve ___ (druhé patro) je ložnice.","druhém patře"],
+ ["V ___ (místa u lesa) je čistý vzduch.","místě u lesa"],
+ ["Přemýšlíme o ___ (společná zahrada).","společné zahradě"],
+ ["V ___ (západní část města) je metro.","západní části města"],
+ ["Na ___ (terasa) máme stůl.","terase"],
+ ["V ___ (rodinný dům) je pracovna.","rodinném domě"],
+ ["S ___ (vysoký rozpočet) to není možné.","vysokým rozpočtem"]
+ ],
+ exB:[
+ {start:"Chtěl/a bych bydlet v domě.",changes:["Přidej „moderním“.","Doplň „na okraji města“.","Přidej „blízko metra“.","Doplň „s partnerem“.","Vysvětli, proč je to ideální."],model:"Chtěl/a bych bydlet s partnerem v moderním domě na okraji města blízko metra, protože je to ideální.",hint:"Důležité je místo a důvod."},
+ {start:"Mám vysněnou kuchyň.",changes:["Upřesni „prostornou“.","Doplň „v prvním patře“.","Přidej „moderní nábytek“.","Doplň „velký stůl“.","Vysvětli, že tam vaříš s rodinou."],model:"Mám prostornou vysněnou kuchyň v prvním patře s moderním nábytkem a velkým stolem, protože tam vařím s rodinou.",hint:"Použij popis vybavení."},
+ {start:"Sníl/a jsem o zahradě.",changes:["Upřesni „velké“.","Doplň „u domu“.","Přidej „stromy a květiny“.","Doplň „bazén“.","Vysvětli, že tam odpočíváš."],model:"Sníl/a jsem o velké zahradě u domu se stromy, květinami a bazénem, kde odpočívám.",hint:"Lokativ odpovídá na kde."},
+ {start:"Bydlíme na vesnici.",changes:["Přidej „s rodinou“.","Doplň „v rustikálním domě“.","Přidej „u lesa“.","Doplň „na dvoře“.","Vysvětli, že máme klid."],model:"S rodinou bydlíme v rustikálním domě u lesa na vesnici, kde máme klid na dvoře.",hint:"Zkontroluj pořadí předložek."},
+ {start:"Vysněný loft má vysoký strop.",changes:["Přidej „prostorný“.","Doplň „v centru“.","Přidej „velké okno“.","Doplň „blízko kavárny“.","Vysvětli, že potřebuješ městský život."],model:"Prostorový loft s vysokým stropem a velkým oknem by byl v centru blízko kavárny, protože potřebuji městský život.",hint:"Prostorový i prostorný může být možné."},
+ {start:"Máme barvu práce.",changes:["Změň na „pracovna“.","Přidej „tichá“.","Doplň „při okně“.","Přidej „velký stůl“.","Vysvětli, že se tu soustředíš."],model:"Máme tichou pracovnu při okně s velkým stolem, protože se tu dobře soustředím.",hint:"Gramaticky uprav celou větu."},
+ {start:"Chci terasu.",changes:["Upřesni „dřevěnou“.","Přidej „na jih“.","Doplň „nad zahradou“.","Přidej „lehátka“.","Vysvětli, že rád/a sedíš na slunci."],model:"Chci dřevěnou terasu na jihu nad zahradou s lehátky, protože ráda sedím na slunci.",hint:"Není nutné jeden konkrétní model."},
+ {start:"Přemýšlím o bydlení.",changes:["Upřesni „o budoucím bydlení“.","Přidej „každý den“.","Doplň „na internetu“.","Přidej „s partnerem“.","Vysvětli, že máme různé požadavky."],model:"Každý den na internetu přemýšlím s partnerem o budoucím bydlení, protože máme různé požadavky.",hint:"Po o musí být 6. pád."},
+ {start:"Vila je u moře.",changes:["Přidej „bílá“.","Doplň „blízko pláže“.","Přidej „terasu“.","Upřesni, že má zahradu.","Vysvětli, že to je ideální pro dovolenou."],model:"Bílá vila u moře blízko pláže má terasu i zahradu, protože je ideální pro dovolenou.",hint:"Dávej pozor na přirozenou českou větu."},
+ {start:"Preferuji město.",changes:["Upřesni „centrum města“.","Přidej „spolubydlící“.","Doplň „malý loft“.","Přidej „metro a obchody“.","Vysvětli, že chceš být mobilní."],model:"V centru města preferuji se spolubydlícími malý loft blízko metra a obchodů, protože chceme být mobilní.",hint:"6. pád se používá po v."}
+ ],
+ practice:{title:"Třídění preferencí",instructions:"Vyber a zdůvodni své preference. Jde o samostatnou práci; kartičky nejsou nutné.",
+ sort:{title:"Třídění preferencí",categories:[{id:"location",label:"Umístění"},{id:"style",label:"Velikost a styl"},{id:"features",label:"Vybavení"},{id:"people",label:"Spolubydlení"}],items:[
+ ["město","location"],["vesnice","location"],["příroda","location"],["moře","location"],["centrum","location"],["klid","location"],
+ ["malý byt","style"],["velký dům","style"],["moderní styl","style"],["zahrada","features"],["balkon","features"],["garáž","features"],["pracovna","features"],
+ ["s partnerem","people"],["s rodinou","people"],["sám/sama","people"]
+ ]},
+ sections:[{title:"Otázky",items:["Chceš raději dům nebo byt? Proč?","Kolik místností by měl mít tvůj domov?","Je důležitá zahrada, balkon nebo garáž?","S kým bys chtěl/a bydlet a co rozhodně nechceš?"]}],
+ phrases:["Chtěl/a bych bydlet…","Sním o…","Přemýšlím o…","Nejvíc preferuji…","Tohle rozhodně ne."],
+ editorLabel:"Moje ideální bydlení"},
+ homework:{title:"Moje vysněné bydlení",prompt:"Napiš esej o vysněném bydlení (150–180 slov). Popiš místo, velikost, místnosti, vybavení, spolubydlení a důvody.",outline:["Úvod: kde a jak bys chtěl/a bydlet a proč.","Místo, velikost, dispozice a jednotlivé místnosti.","Vybavení a spolubydlení.","Závěr: proč je představa ideální a co můžeš udělat, abys se k ní přiblížil/a."],phrases:["Představoval/a bych si…","Chtěl/a bych mít…","Sním o…","Mým ideálním domovem je…","K tomuto cíli můžu…"],wordCount:"150–180 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"housingLessonApp");</script><script>B1LessonReview.mount("housingLessonApp");</script>
+</body>
+</html>

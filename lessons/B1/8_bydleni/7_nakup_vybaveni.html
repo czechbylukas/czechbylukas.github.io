@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 7 – Nákup vybavení do nového bytu</title>
+  <meta name="description" content="Nákup nábytku a spotřebičů, ceny, priority a role-play v češtině B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/8_bydleni/7_nakup_vybaveni.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Bydlení",number:7,title:"Nákup vybavení",icon:"fa-couch",notesKey:"czechB1.housing.lesson7.notes",homeworkKey:"b1:housing:7:homework",grammarTopic:"locative",review:true,tabs:{practice:"Role-play"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="housingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+ title:"Nákup vybavení",modelTitle:"Modelový text: Plánujeme vybavení",
+ modelInstructions:"Student čte nahlas. Označ předložky a tvary v 6. pádu. Potom odpověz na otázky.",
+ categories:[{id:"furniture",label:"Nábytek"},{id:"appliances",label:"Spotřebiče"},{id:"shopping",label:"Nákup a ceny"}],
+ vocab:[
+ ["základní vybavení","podstatné jméno (s)","basic equipment","základní vybavení","Základní vybavení koupíme jako první.","furniture"],
+ ["priorita","podstatné jméno (ž)","priority","vysoká priorita","Pračku máme na vysoké prioritě.","shopping"],
+ ["rozpočet","podstatné jméno (m)","budget","omezený rozpočet","Rozpočet je omezený.","shopping"],
+ ["odhad","podstatné jméno (m)","estimate","odhad ceny","Odhad ceny je 12 000 Kč.","shopping"],
+ ["dostupnost","podstatné jméno (ž)","availability","dostupnost zboží","Dostupnost zboží ověříme v obchodě.","shopping"],
+ ["záruka","podstatné jméno (ž)","warranty","na záruku","Na záruku máme 3 roky.","shopping"],
+ ["doprava","podstatné jméno (ž)","delivery","doprava domů","Doprava domů stojí 1 000 Kč.","shopping"],
+ ["nábytek","podstatné jméno (m)","furniture","nový nábytek","Nový nábytek bude ve třetí místnosti.","furniture"],
+ ["postel","podstatné jméno (ž)","bed","na posteli","Na posteli máme matraci.","furniture"],
+ ["matrace","podstatné jméno (ž)","mattress","matrace","Matrace je pohodlná.","furniture"],
+ ["jídelní stůl","podstatné jméno (m)","dining table","u jídelního stolu","U jídelního stolu sedíme.","furniture"],
+ ["lednice","podstatné jméno (ž)","fridge","v lednici","V lednici máme jídlo.","appliances"],
+ ["pračka","podstatné jméno (ž)","washing machine","v pračce","V pračce je špinavé prádlo.","appliances"],
+ ["sušička","podstatné jméno (ž)","dryer","sušička","Sušičku můžeme koupit později.","appliances"],
+ ["sporák","podstatné jméno (m)","stove","na sporáku","Na sporáku vaříme.","appliances"],
+ ["mikrovlnka","podstatné jméno (ž)","microwave","v mikrovlnce","V mikrovlnce ohřejeme jídlo.","appliances"],
+ ["bazar","podstatné jméno (m)","second-hand shop","v bazaru","V bazaru můžeme najít levný stůl.","shopping"],
+ ["vrátit","sloveso","to return","vrátit zboží","Zboží mohu vrátit do 14 dní.","shopping"],
+ ["porovnávat","sloveso","to compare","porovnávat ceny","Porovnáváme ceny na internetu.","shopping"],
+ ["vybrat","sloveso","to choose","vybrat","Vybrali jsme pračku s vysokou úsporností.","shopping"],
+ ["zdůvodnit","sloveso","to explain","zdůvodnit","Musím zdůvodnit každou prioritu.","shopping"]
+ ],
+ model:"Po přestěhování je můj byt prázdný. Nejvyšší prioritu má lednice, postel a pračka. Odhad ceny těchto věcí je 35 000 Kč. Uvažujeme o nábytku v obchodě i v bazaru. V obýváku chceme pohodlnou pohovku, ale televizor a dekorace mohou počkat. Před nákupem porovnáváme cenu, dostupnost, záruku a dopravu. V obchodě se ptám na materiál, barvu a možnost vrácení.",
+ marked:["po přestěhování","v obýváku","v obchodě","v bazaru","v obchodě","před nákupem"],
+ markLabel:"slovních tvarů v 6. pádě",
+ quiz:[
+  {question:"Co má nejvyšší prioritu?",options:["Lednice, postel a pračka.","Pohovka, televize a lampa.","Dekorace a koberec.","Terasa a zahrada."],answer:0},
+  {question:"Kde porovnávají ceny?",options:["Na internetu i v obchodech.","Jen na poště.","Jen ve škole.","Jen v katastru."],answer:0},
+  {question:"Na co se ptá zákazník v obchodě?",options:["Na materiál, barvu, záruku a dopravu.","Na kupní smlouvu a katastr.","Na kolaudačku.","Na politiku firmy."],answer:0}
+ ],
+ exA:[
+ ["Nejvyšší prioritu má lednice v ___ (můj rozpočet).","mém rozpočtu"],
+ ["Pračka je na ___ (vysoká priorita).","vysoké prioritě"],
+ ["Postel stojí v ___ (ložnice).","ložnici"],
+ ["Pohovka je v ___ (obývák).","obýváku"],
+ ["V ___ (bazar) máme levný stůl.","bazaru"],
+ ["Na ___ (internet) porovnávám ceny.","internetu"],
+ ["Slevu dostanu v ___ (kamenný obchod).","kamenném obchodě"],
+ ["Matrace je na ___ (první postel).","první posteli"],
+ ["V ___ (kuchyň) potřebujeme sporák.","kuchyni"],
+ ["Dopravu domů řešíme při ___ (objednávka).","objednávce"],
+ ["Záruka je uvedena v ___ (předání zboží).","předání zboží"],
+ ["Při ___ (nákup vybavení) se ptáme na dostupnost.","nákupu vybavení"],
+ ["O ___ (správná barva) teprve rozhodujeme.","správné barvě"],
+ ["O ___ (potřebný materiál) se ptáme prodavače.","potřebném materiálu"],
+ ["Po ___ (dostání zboží) zkontrolujeme poškození.","dostání zboží"],
+ ["V ___ (rozpočet do 40 tisíc) musí být vše.","rozpočtu do 40 tisíc"],
+ ["Na ___ (sušička) se mi nelíbí cena.","sušičce"],
+ ["V ___ (nový byt) je málo místa.","novém bytě"],
+ ["Při ___ (porovnávání cen) máme tabulku.","porovnávání cen"],
+ ["U ___ (jídelní stůl) sedí rodina.","jídelního stolu"],
+ ["Na ___ (police) je dekorace.","polici"],
+ ["S ___ (nový nábytek) počkáme.","novým nábytkem"],
+ ["Ve ___ (špatný obchod) bych nenakoupil/a.","špatném obchodě"],
+ ["O ___ (možnost vrácení) se ptáme.","možnosti vrácení"],
+ ["V ___ (druhý měsíc) koupíme sušičku.","druhém měsíci"]
+ ],
+ exB:[
+ {start:"Kupuji pračku.",changes:["Přidej „novou“.","Doplň „příští týden“.","Přidej „v obchodě“.","Doplň „za 12 000 Kč“.","Vysvětli, proč je nutná."],model:"Příští týden kupuji v obchodě novou pračku za 12 000 Kč, protože je nutná ihned.",hint:"Uveď cenu i důvod."},
+ {start:"Porovnávám ceny.",changes:["Přidej „na internetu“.","Doplň „dvou lednic“.","Přidej „v bazaru“.","Doplň „odpoledne“.","Vysvětli, že mám omezený rozpočet."],model:"Odpoledne na internetu porovnávám ceny dvou lednic a podobné možnosti v bazaru, protože mám omezený rozpočet.",hint:"Zachovej význam."},
+ {start:"Ptám se na záruku.",changes:["Přidej „prodavačku“.","Doplň „při nákupu sporáku“.","Přidej „časově“.","Doplň „na opravu“.","Vysvětli, že tohle mě zajímá."],model:"Při nákupu sporáku se ptám prodavačky na záruku, opravnou dobu a opravu, protože mě to zajímá.",hint:"Přidej konkrétní otázku."},
+ {start:"Máte to skladem?",changes:["Přidej pozdrav.","Doplň název pohovky.","Přidej barvu.","Doplň dobu dodání.","Vysvětli, že si to rozmyslíte."],model:"Dobrý den, máte skladem zelenou pohovku? Můžete mi říct dobu dodání? Ještě si to rozmyslím.",hint:"Použij zdvořilou řeč."},
+ {start:"Chci stůl.",changes:["Přidej „dřevěný“.","Doplň „do kuchyně“.","Přidej „čtvercový“.","Doplň „do dvou tisíc“.","Vysvětli, že mají omezený prostor."],model:"Chci dřevěný čtvercový stůl do kuchyně do dvou tisíc, protože máme omezený prostor.",hint:"Tvar musí být přesný."},
+ {start:"Možnost dopravy je důležitá.",changes:["Přidej „pro mě“.","Doplň „do nového bytu“.","Přidej „zadání týdne“.","Doplň „s montážní“.","Vysvětli, že nemám auto."],model:"Možnost dopravy do nového bytu včetně montáže je pro mě důležitá, protože nemám auto.",hint:"Uveď okolnosti."},
+ {start:"Nákup můžeme rozložit.",changes:["Přidej „postupně“.","Doplň „do dvou měsíců“.","Přidej „jako první lednice“.","Doplň „televizi až později“.","Vysvětli, že rozpočet je omezený."],model:"Rozpočet máme omezený, proto nákup rozložíme do dvou měsíců: jako první lednici a televizi až později.",hint:"Zachovej priority."},
+ {start:"V bazaru je levná postel.",changes:["Přidej „použitá“.","Doplň „dobrý stav“.","Přidej „vyměnit matraci“.","Doplň „do čtyřiceti minut“.","Vysvětli, že je to výhodné."],model:"V bazaru je použitá postel v dobrém stavu; můžeme ji koupit a přidat novou matraci, což je výhodné.",hint:"Nevymýšlej nerealistické bezpečí."},
+ {start:"Ptáme se na možnost vrácení.",changes:["Přidej „před nákupem“.","Doplň „přes internet“.","Přidej „14denní lhůta“.","Doplň „v obchodě“.","Vysvětli, že chceme jistotu."],model:"Před nákupem přes internet se ptáme na 14denní lhůtu vrácení v obchodě, protože chceme jistotu.",hint:"Zachovej jasnost."},
+ {start:"Máme omezený rozpočet.",changes:["Přidej „do 40 000 Kč“.","Doplň „koupit základní věci“.","Přidej „nejprve postel a lednici“.","Doplň „zbytek za rok“.","Vysvětli, že to je bezpečnější."],model:"Máme omezený rozpočet do 40 000 Kč, proto nejprve koupíme postel a lednici a zbytek vybavení až za rok.",hint:"Každá informace může zůstat čitelná."}
+ ],
+ practice:{title:"Role-play v obchodě",instructions:"Student zastává jednotlivě obě role nebo může jen trénovat otázky. Cílem je vybrat zboží podle rozpočtu.",
+ sections:[{title:"Požadavky",items:["Co už máš? Co musíš koupit hned a co může počkat?","Vyber 5 věcí a zdůvodni priority.","Kolik by věci mohly stát a odkud bys nakoupil/a?"]},{title:"Dialog",items:["Pozdrav, polož otázku na cenu nebo dostupnost.","Zeptej se na materiál, barvu, záruku nebo dopravu.","Doplň, jaký rozpočet máš, a zakonči dialog zdvořile."]},{title:"Porovnání",items:["Porovnej zboží z kamenného obchodu, internetu a bazaru.","Co je výhodou a nevýhodou?"]}],
+ phrases:["Je to pro mě důležité.","Tohle musím koupit jako první.","Tohle může počkat.","Kolik to stojí?","Máte to skladem?","Můžu to vrátit?","Potřebuju to dovézt."],
+ editorLabel:"Nákupní plán a dialog"},
+ homework:{title:"Nákup vybavení do bytu",prompt:"Napiš praktický nákupní plán, krátké shrnutí a dialog v obchodě. Celý úkol může být strukturovaný.",
+ outline:["Část 1: seznam položek, odhad ceny, priorita a zdůvodnění.","Část 2: doplň text o prioritách, rozpočtu a finančních možnostech.","Část 3: dialog 70 slov: pozdrav, cena/dostupnost, doplňující otázka a zakončení."],phrases:["Pračka – přibližně… – vysoká priorita – potřebuji ji hned.","Při plánování vybavení…","Dobrý den, hledám…","Kolik to stojí?","Máte to skladem?","Děkuji, ještě se rozmyslím."],wordCount:"plán + shrnutí + cca 70 slov dialogu",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"housingLessonApp");</script><script>B1LessonReview.mount("housingLessonApp");</script>
+</body>
+</html>

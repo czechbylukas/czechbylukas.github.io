@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 6 – Stěhování do nového bytu</title>
+  <meta name="description" content="Stěhování, kolaudačka a 6. pád v češtině B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/8_bydleni/6_stehovani.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Bydlení",number:6,title:"Stěhování do nového bytu",icon:"fa-box-open",notesKey:"czechB1.housing.lesson6.notes",homeworkKey:"b1:housing:6:homework",grammarTopic:"locative",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="housingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+ title:"Stěhování do nového bytu",modelTitle:"Modelový text: Nový život po stěhování",
+ modelInstructions:"Student čte nahlas. Označ předložky a tvary v 6. pádu. Potom odpověz na otázky.",
+ categories:[{id:"boxes",label:"Přesun a balení"},{id:"tasks",label:"Úřední a technické úkoly"},{id:"feelings",label:"Pocity"}],
+ vocab:[
+ ["stěhování","podstatné jméno (s)","moving","po stěhování","Po stěhování jsme unavení.","boxes"],
+ ["přestěhovat se","sloveso","to move house","přestěhovat se do","Přestěhovali jsme se do nového bytu.","boxes"],
+ ["krabice","podstatné jméno (ž)","box","v krabicích","V krabicích jsou knihy.","boxes"],
+ ["nábytek","podstatné jméno (m)","furniture","nábytek","Nábytek je už v ložnici.","boxes"],
+ ["balit","sloveso","to pack","balit","Teď balíme oblečení.","boxes"],
+ ["převážet","sloveso","to transport","převážet","Převáželi jsme spotřebiče.","boxes"],
+ ["přepis energií","podstatné jméno (m)","change of utility supplier","přepis energií","Přepis energií musíme rychle vyřídit.","tasks"],
+ ["internet","podstatné jméno (m)","internet","připojení k internetu","Připojení k internetu je potřeba na zítra.","tasks"],
+ ["pošta","podstatné jméno (ž)","post office","na poště","Na poště změním adresu.","tasks"],
+ ["adresa","podstatné jméno (ž)","address","nová adresa","Novou adresu oznámím práci.","tasks"],
+ ["kolaudačka","podstatné jméno (ž)","housewarming party","na kolaudačku","Na kolaudačku zveme kamarády.","feelings"],
+ ["pozvání","podstatné jméno (s)","invitation","pozvání na","Poslali jsme pozvání na kolaudačku.","feelings"],
+ ["dárky","podstatné jméno (m, mn.)","gifts","dárky","Kamarádka přinesla drobné dárky.","feelings"],
+ ["zařídit","sloveso","to furnish/arrange","zařídit byt","Zařídit byt trvá týdny.","tasks"],
+ ["nastěhovat se","sloveso","to move in","nastěhovat se","Kdy se nastěhováš?","tasks"],
+ ["unavený","přídavné jméno","tired","unavený","Po stěhování jsem unavený.","feelings"],
+ ["vyrovnaný","přídavné jméno","calm, balanced","v novém bydlení","Po pár týdnech se cítím vyrovnaně.","feelings"],
+ ["vzrušený","přídavné jméno","excited","vzrušený","Na nový domov jsem vzrušený.","feelings"],
+ ["spokojený","přídavné jméno","satisfied","spokojený","V novém bytě jsem spokojený.","feelings"],
+ ["pomoci","sloveso","to help","pomoci kamarádovi","Chci poprosit kamarády o pomoc.","tasks"],
+ ["vybalit","sloveso","to unpack","vybalit","Musíme všechny krabice vybalit.","boxes"]
+ ],
+ model:"Minulý týden jsem se přestěhoval/a do nového bytu. Teď jsou krabice v obýváku, nábytek je v ložnici a lednice je už v kuchyni. V předsíni máme boty a v koupelně musíme dokončit internet a topení. Stěhování bylo náročné, ale teď mám radost. V novém bytě se cítím spokojeně. Pozveme kamarády na kolaudačku, která bude na terase, a poprosím jednoho kamaráda o pomoc při přestěhování těžkého nábytku.",
+ marked:["v obýváku","v ložnici","v kuchyni","v předsíni","v koupelně","v novém bytě","na kolaudačku","na terase"],
+ markLabel:"slovních tvarů v 6. pádě",
+ quiz:[
+  {question:"Kde jsou teď krabice?",options:["V obýváku.","V ložnici.","Na balkóně.","Ve sklepě."],answer:0},
+  {question:"Co ještě není hotové?",options:["Internet a topení.","Postel a stůl.","Televize a gauč.","Skříň a lampa."],answer:0},
+  {question:"Kde bude kolaudačka?",options:["Na terase.","V kanceláři.","Na náměstí.","Ve sklepě."],answer:0}
+ ],
+ exA:[
+ ["Teď mám krabice v ___ (obývák).","obýváku"],
+ ["Nábytek je v ___ (ložnice).","ložnici"],
+ ["Lednice je už v ___ (kuchyň).","kuchyni"],
+ ["Postel je už v ___ (ložnice).","ložnici"],
+ ["Boty necháváme v ___ (předsíň).","předsíni"],
+ ["Internet nefunguje v ___ (nový byt).","novém bytě"],
+ ["Během ___ (stěhování) jsme unavení.","stěhování"],
+ ["Přemýšlím o ___ (nová adresa).","nové adrese"],
+ ["Na ___ (terasa) bude kolaudačka.","terase"],
+ ["Na ___ (pošta) musíme změnit adresu.","poště"],
+ ["Při ___ (přepis energií) se staráme o papíry.","přepisu energií"],
+ ["V ___ (koupelna) je pračka.","koupelně"],
+ ["Na ___ (stěna) visí obraz.","stěně"],
+ ["Pod ___ (stůl) leží krabice.","stolem"],
+ ["Před ___ (dům) stojí auto.","domem"],
+ ["Za ___ (zahrada) je parkoviště.","zahradou"],
+ ["V ___ (nový obývák) je televize.","novém obýváku"],
+ ["Mezi ___ (kuchyň) a ložnicí je chodba.","kuchyní"],
+ ["Po ___ (stěhování) chci odpočívat.","stěhování"],
+ ["O ___ (vysvětlivky kamarádovi) píšu hned.","pomoci kamarádovi"],
+ ["U ___ (náš nový stůl) se schází rodina.","našem novém stole",["našem novém stolu"]],
+ ["Na ___ (kolaudačka) pozveme sousedy.","kolaudačku"],
+ ["Při ___ (balení) jsou děti nápomocné.","balení"],
+ ["V ___ (malý kufr) máme dokumenty.","malém kufru"],
+ ["O ___ (nový život) jsme si rádi napsali.","novém životě"]
+ ],
+ exB:[
+ {start:"Stěhuji se.",changes:["Přidej „do nového bytu“.","Doplň „příští týden“.","Přidej „s kamarádem“.","Doplň „pomocníků“.","Vysvětli, proč jsi vzrušený."],model:"Příští týden se stěhuji s kamarádem do nového bytu s pomocí kamarádů, protože jsem vzrušený.",hint:"Nenech se zmást tím, že s sebou přejde na pracoviště."},
+ {start:"Balíme krabice.",changes:["Přidej „dnes“.","Doplň „v obýváku“.","Přidej „oblečení a knihy“.","Doplň „pomalu“.","Vysvětli, že stěhování je náročné."],model:"Dnes pomalu balíme v obýváku krabice s oblečením a knihami, protože je stěhování náročné.",hint:"Použij konkrétní předměty."},
+ {start:"Přepisujeme energie.",changes:["Přidej „internet“.","Doplň „přede dnešní“.","Přidej „v novém bytě“.","Doplň „telefonem“.","Vysvětli, že potřebujeme signál."],model:"Dnes přepisujeme telefonem internet a energie v novém bytě, protože potřebujeme rychlý signál.",hint:"Tato věta má být praktická."},
+ {start:"Kolaudačka bude v sobotu.",changes:["Přidej „na terase“.","Doplň „s kamarády“.","Přidej „drobné dárky“.","Doplň „ve večerních hodinách“.","Vysvětli, proč pozváme sousedy."],model:"Kolaudačka bude v sobotu na terase s kamarády ve večerních hodinách; pozveme sousedy, ať se seznámí.",hint:"Dárek není povinný."},
+ {start:"Cítíme se unavení.",changes:["Přidej „po stěhování“.","Doplň „v novém bytě“.","Přidej „ale spokojeni“.","Doplň „po těžkém dni“.","Vysvětli, že máme hotovo."],model:"Po těžkém dni se po stěhování v novém bytě cítíme unavení, ale spokojení, protože máme většinu hotovo.",hint:"Přídavné jméno se shoduje."},
+ {start:"Pomoc potřebujeme.",changes:["Přidej „kamarádi“.","Doplň „při balení“.","Přidej „a převážení nábytku“.","Doplň „v sobotu“.","Vysvětli, že bydlíme daleko."],model:"V sobotu potřebujeme kamarády při balení a převážení nábytku, protože bydlíme daleko.",hint:"Použij přirozený slovosled."},
+ {start:"Adresa se mění.",changes:["Přidej „nová“.","Doplň „na poště“.","Přidej „v bance“.","Doplň „u zaměstnavatele“.","Vysvětli, že je důležité změnit ji všude."],model:"Novou adresu měníme na poště, v bance i u zaměstnavatele, protože ji musíme změnit všude.",hint:"Doplň všechny instituce."},
+ {start:"Nábytek je v ložnici.",changes:["Přidej „postel a skříň“.","Doplň „na pravé straně“.","Přidej „stůl“.","Doplň „u okna“.","Vysvětli, že je pokoj útulný."],model:"V ložnici je na pravé straně postel a skříň, u okna stůl, takže je pokoj útulný.",hint:"Zachovej 6. pád."},
+ {start:"Pozvali jsme sousedy.",changes:["Přidej „na kolaudačku“.","Doplň „do nové kuchyně“.","Přidej „s dárky“.","Doplň „v pátek večer“.","Vysvětli, že chceme přátelské okolí."],model:"V pátek večer jsme pozvali sousedy na kolaudačku do nové kuchyně i s dárky, protože chceme přátelské okolí.",hint:"Použij přirozené spojení."},
+ {start:"Zařizujeme byt postupně.",changes:["Přidej „po stěhování“.","Doplň „postel“.","Přidej „lednici a pračku“.","Doplň „do měsíce“.","Vysvětli, že máme omezený rozpočet."],model:"Po stěhování postupně do měsíce zařizujeme postel, lednici a pračku, protože máme omezený rozpočet.",hint:"Použij pořadí věci."}
+ ],
+ practice:{title:"Stěhování a kolaudačka",instructions:"Pracuj samostatně. Odpovědi si zapiš a procvič 6. pád.",
+ sections:[{title:"Co zařizuješ?",items:["Co musíš udělat při přepisu energií, internetu a adresy?","Co balíš nebo převážíš? Co máš v obýváku, kuchyni a ložnici?"]},{title:"Role-play",items:["Potkej kamaráda. Řekni, kdy ses přestěhoval/a, kde bydlíš a co je ještě hotové.","Popiš pokoj a pozvi kamaráda na kolaudačku. Co má přinést?"]},{title:"Kolaudačka",items:["Koho pozveš? Kdy a kde? Co připravíš?","Jak dlouho budeš potřebovat pomoc a jakou konkrétně?"]}],
+ phrases:["Teď mám krabice v…","Musím změnit adresu na…","Ještě není hotový…","Cítím se…","Pozvánku na kolaudačku…"],
+ editorLabel:"Poznámky ke stěhování"},
+ homework:{title:"Dopis kamarádovi nebo kamarádce",prompt:"Napiš osobní dopis nebo e-mail kamarádovi/kamarádce o stěhování a kolaudačce (120–150 slov).",outline:["Stěhování a nová adresa.","Popis bytu nebo domu a momentální atmosféra.","Co se ti líbí, jak se cítíš a co ještě zařizuješ.","Prosba o pomoc a pozvánka na kolaudačku: kdy, kde, proč a co přinést."],phrases:["Ahoj! Přestěhoval/a jsem se…","Teď bydlím…","Nový byt je…","Ještě musím zařídit…","Přijď prosím na kolaudačku…","Můžeš přinést…"],wordCount:"120–150 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"housingLessonApp");</script><script>B1LessonReview.mount("housingLessonApp");</script>
+</body>
+</html>

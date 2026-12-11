@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 2 – Kde chci žít</title>
+  <meta name="description" content="Místo k životu, klima a kvalita života; interaktivní lekce češtiny B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/11_pocasi/2_kde_chci_zit.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Počasí",number:2,title:"Kde chci žít",icon:"fa-house-chimney",notesKey:"czechB1.weather.lesson2.notes",homeworkKey:"b1:weather:2:homework",grammarTopic:"future",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="weatherLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+title:"Kde chci žít",
+modelTitle:"Modelový text: Místo u moře",
+modelInstructions:"Student čte nahlas. Označ tvary budoucího času a odpověz na otázky.",
+categories:[{id:"mista",label:"Místa"},{id:"klima",label:"Klima"},{id:"zivot",label:"Život"}],
+vocabFormLabel:"Slovníkový tvar",
+vocab:[
+["pobřeží","podstatné jméno (s)","coast","pobřeží","Chtěl/a bych žít na pobřeží.","mista"],
+["venkov","podstatné jméno (m)","countryside","venkov","Venkov nabízí klidné prostředí.","mista"],
+["teplá oblast","podstatné jméno (ž)","warm region","teplá oblast","Uvažuju o životě v teplé oblasti.","mista"],
+["chladné podnebí","podstatné jméno (s)","cold climate","chladné podnebí","Chladné podnebí nemusí každému vyhovovat.","klima"],
+["mírné podnebí","podstatné jméno (s)","temperate climate","mírné podnebí","České klima je mírné.","klima"],
+["stabilní klima","podstatné jméno (s)","stable climate","stabilní klima","V této oblasti je stabilní klima.","klima"],
+["časté srážky","podstatné jméno (ž., mn.)","frequent precipitation","časté srážky","Na pobřeží mohou být časté srážky.","klima"],
+["dlouhá zima","podstatné jméno (ž)","long winter","dlouhá zima","Na severu může být dlouhá zima.","klima"],
+["horké léto","podstatné jméno (s)","hot summer","horké léto","V teplé oblasti mám ráda horká léta.","klima"],
+["vysoká vlhkost","podstatné jméno (ž)","high humidity","vysoká vlhkost","Vysoká vlhkost může být nepříjemná.","klima"],
+["kvalita života","podstatné jméno (ž)","quality of life","kvalita života","Kvalita života zahrnuje zdraví i bezpečí.","zivot"],
+["čistý vzduch","podstatné jméno (m)","clean air","čistý vzduch","Na venkově je často čistý vzduch.","zivot"],
+["dopravní spojení","podstatné jméno (s)","transport connection","dopravní spojení","Dobré dopravní spojení je výhodou.","zivot"],
+["pracovní příležitost","podstatné jméno (ž)","job opportunity","pracovní příležitosti","Ve městě je více pracovních příležitostí.","zivot"],
+["náklad na bydlení","podstatné jméno (m)","cost of housing","náklady na bydlení","Chci vědět náklady na bydlení.","zivot"],
+["výhoda","podstatné jméno (ž)","advantage","výhoda","Výhodou je blízkost přírody.","zivot"],
+["nevýhoda","podstatné jméno (ž)","disadvantage","nevýhoda","Nevýhodou mohou být velké vzdálenosti.","zivot"],
+["příjemný","přídavné jméno","pleasant","příjemný","Příjemné léto se mi líbí.","zivot"],
+["náročný","přídavné jméno","demanding","náročný","Dlouhá zima může být náročná.","zivot"],
+["vhodný","přídavné jméno","suitable","vhodný","Oblast je vhodná pro klidný život.","zivot"],
+["každodenní život","podstatné jméno (m)","daily life","každodenní život","Klima ovlivňuje každý můj každodenní život.","zivot"]
+],
+model:"Dlouhodobě bych chtěl/a žít na pobřeží. Budou tam příjemná léta i časté srážky, ale budu mít blízko moře. Výhodou bude příjemná kultura a čistý vzduch. Nevýhodou budou náklady na bydlení a vysoká vlhkost. Každý den budu jezdit do města, proto budu potřebovat dobré dopravní spojení.",
+marked:["budu mít","bude","budou","budu jezdit","potřebovat","budou","budu"],
+markLabel:"slov v budoucím čase",
+quiz:[
+{question:"Kde chce vypravěč/ka žít?",options:["Na pobřeží.","Ve městě.","V horách.","Na venkově."],answer:0},
+{question:"Jaká je hlavní výhoda?",options:["Blízkost moře.","Nízká vlhkost.","Mnoho sněhu.","Dlouhé zimy."],answer:0},
+{question:"Co je pro vypravěče/ku problém?",options:["Vysoká vlhkost a náklady.","Nedostatek přírody.","Žádná kultura.","Chladné léto."],answer:0}],
+exAInstructions:"Doplň budoucí tvar slovesa nebo vyjadřovací spojení podle věty.",
+exA:[
+["Na pobřeží ___ (být) časté srážky.","budou"],
+["Příští rok ___ (žít) v teplejší oblasti.","budu žít"],
+["Dlouhodobě ___ (chtít) žít na venkově.","budu chtít"],
+["V létě tam ___ (být) horké léto.","bude"],
+["Zimu ___ (prožít) v horách.","prožiju"],
+["Kvůli vlhkosti ___ (otevřít) okna jen ráno.","otevřu"],
+["Ráno ___ (jezdit) do města vlakem.","budu jezdit"],
+["Na nový byt ___ (potřebovat) více peněz.","budu potřebovat"],
+["Podnebí regionu ___ (ovlivnit) moji práci.","ovlivní"],
+["V tomto městě ___ (být) více pracovních příležitostí.","bude"],
+["Kvalita života ___ (záležet) na dopravě.","bude záležet"],
+["Náklady na bydlení ___ (můžu) ověřit už dnes.","mohu"],
+["Příští měsíc ___ (porovnat) dvě oblasti.","porovnám"],
+["Na venkově ___ (mít) blízko k přírodě.","budu mít"],
+["Ve městě ___ (využívat) veřejnou dopravu.","budu využívat"],
+["V zimě ___ (potřebovat) topit více.","budu potřebovat"],
+["Příští rok si ___ (zařídit) nový život.","zařídím"],
+["Oblast ___ (nabídnout) dobré služby.","nabídne"],
+["Díky klimatu ___ (být) léto příjemnější.","bude"],
+["Soused ___ (odporovat) nákladům na topení.","bude odporovat"],
+["Až se rozhodnu, ___ (říct) to rodině.","řeknu"],
+["Příští týden ___ (navštívit) oblast na jihu.","navštívím"],
+["Večer ___ (studovat) životní podmínky.","budu studovat"],
+["Po přestěhování ___ (hledat) nové přátele.","budu hledat"],
+["Na jaře ___ (sázet) květiny před domem.","budu sázet"]
+],
+exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+exB:[
+["Chci žít na venkově.",["Přidej „dlouhodobě“.","Upřesni „klidném“ venkově.","Doplň důvod: kvůli přírodě.","Přidej výhodu čistého vzduchu.","Přidej nevýhodu horšího spojení."],"Dlouhodobě chci žít na klidném venkově, protože mám rád/a přírodu a čistý vzduch, i když tam bude horší dopravní spojení."],
+["Vyberu si místo.",["Doplň „příští rok“.","Přidej „podle klimatu“.","Uveď, že porovnáš dvě oblasti.","Přidej náklady na bydlení.","Vysvětli, že jde o kvalitu života."],"Příští rok si podle klimatu vyberu místo, porovnám dvě oblasti i náklady na bydlení a rozhodnu se podle kvality života."],
+["Klima ovlivní život.",["Upřesni „mírné“ klima.","Doplň „každodenní“ život.","Přidej oblečení.","Přidej dopravu.","Vysvětli, že se ti tam bude pohodlně žít."],"Mírné klima bude ovlivňovat každý můj každodenní život, oblečení i dopravu, ale budu si myslet, že se mi tam bude pohodlně žít."],
+["Přestěhuji se.",["Přidej „do teplé oblasti“.","Doplň „za dva roky“.","Přidej příjemné léto.","Přidej výhodu pracovní příležitosti.","Přidej nevýhodu vysoké vlhkosti."],"Za dva roky se přestěhuju do teplé oblasti, protože tam budou příjemná léta a pracovní příležitosti, i když může být vysoká vlhkost."],
+["Porovnám výhody.",["Doplň „město a venkov“.","Přidej „dlouhodobě“.","Přidej čistý vzduch.","Přidej pracoviště.","Vysvětli svůj závěr."],"Dlouhodobě porovnám město a venkov podle čistého vzduchu i pracoviště a potom se rozhodnu podle svého životního stylu."],
+["Najdu si bydlení.",["Přidej „u moře“.","Doplň „příští měsíc“.","Přidej, že chceš malé náklady.","Přidej, že ověříš vlakové spojení.","Vysvětli, že chceš jezdit do města."],"Příští měsíc si u moře najdu bydlení s nízkými náklady, ověřím vlakové spojení a potom budu pravidelně jezdit do města."],
+["Změna klimatu mě zajímá.",["Přidej „stabilní“ klima.","Doplň „při výběru domu“.","Přidej budoucí léta.","Přidej náklady na chlazení.","Vysvětli, proč je to důležité."],"Stabilní klima mě zajímá při výběru domu, protože budoucí horká léta mohou zvýšit náklady na chlazení."],
+["Budu žít v horách.",["Přidej „příští rok“.","Doplň „blízko lesa“.","Přidej dlouhé zimy.","Přidej dobré turistické možnosti.","Vysvětli nevýhodu vzdálenosti od města."],"Příští rok budu žít blízko lesa v horách, dlouhé zimy nevadí kvůli turistice, ale vzdálenost od města může být nevýhoda."],
+["Navštívím oblast.",["Přidej „ještě tento rok“.","Doplň „na severu“.","Přidej předpověď počasí.","Přidej náklady na cestu.","Vysvětli účel návštěvy."],"Ještě tento rok navštívím oblast na severu, ověřím předpověď počasí i náklady na cestu a zjistím, zda se mi tam bude žít."],
+["Srovnám dvě možnosti.",["Upřesni město a pobřeží.","Přidej „pro tento rok“.","Přidej kvalitu života.","Přidej pracovní možnosti.","Přidej závěr."],"Pro tento rok srovnám město a pobřeží podle kvality života a pracovních možností, pak vyberu místo, které mi lépe vyhovuje."]
+].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+practice:{title:"Kde bych chtěl/a žít","instructions:"Vyber místo k životu a popiš jeho klima i dopady na každý den.","sections:[{title:"Osobní volba",items:["Vyber hory, moře, venkov nebo město.","Řekni, proč jsi místo vybral/a.","Popiš počasí během roku."]},{title:"Výhody a nevýhody",items:["Uveď alespoň jednu výhodu a jednu nevýhodu.","Porovnej dvě možnosti.","Použij stabilní, příjemné, náročné nebo nevhodné."]},{title:"Budoucí plán",items:["Popiš, co uděláš příští rok.","Co budeme sledovat, měřit nebo připravovat?"]}],phrases:["Výhodou je…","Nevýhodou může být…","Bude se mi líbit…","Příští rok budu…"],editorLabel:"Moje volba a plán"},
+homework:{title:"Kde bych chtěl/a dlouhodobě žít","prompt:"Napiš 150–180 slov o místě, kde bys chtěl/a dlouhodobě žít.","outline:["Popiš vybranou oblast.","Charakterizuj klima během roku.","Vysvětli výhody a nevýhody.","Zmiň problém, například sucho, zimu nebo vedro.","Vysvětli dopad klimatu na každodenní život."],phrases:["Kvůli tomu…","Proto…","Podle mého názoru…","Mým cílem je…"],wordCount:"150–180 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"weatherLessonApp");</script><script>B1LessonReview.mount("weatherLessonApp");</script>
+</body>
+</html>

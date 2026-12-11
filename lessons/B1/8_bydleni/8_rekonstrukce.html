@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 8 – Rekonstrukce bytu po deseti letech</title>
+  <meta name="description" content="Rekonstrukce bytu, opravy, priority a role-play stavební firmy v češtině B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/8_bydleni/8_rekonstrukce.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Bydlení",number:8,title:"Rekonstrukce bytu po deseti letech",icon:"fa-person-snowboarding",notesKey:"czechB1.housing.lesson8.notes",homeworkKey:"b1:housing:8:homework",grammarTopic:"locative",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="housingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+ title:"Rekonstrukce bytu po deseti letech",modelTitle:"Modelový text: Plánujeme opravu",
+ modelInstructions:"Student čte nahlas. Označ předložky a tvary v 6. pádu. Potom odpověz na otázky.",
+ categories:[{id:"work",label:"Práce a opravy"},{id:"areas",label:"Místnosti"},{id:"planning",label:"Plánování"}],
+ vocab:[
+ ["rekonstrukce","podstatné jméno (ž)","reconstruction","při rekonstrukci","Při rekonstrukci musí mít firma čas.","work"],
+ ["oprava","podstatné jméno (ž)","repair","při opravě","Při opravě změníme topení.","work"],
+ ["rozbitý","přídavné jméno","broken","rozbité okno","Rozbité okno musíme opravit.","work"],
+ ["nefunkční","přídavné jméno","out of order","nefunkční sporák","Nefunkční sporák potřebuje opravu.","work"],
+ ["zastaralý","přídavné jméno","outdated","zastaralá koupelna","Zastaralou koupelnu chceme změnit.","areas"],
+ ["podlaha","podstatné jméno (ž)","floor","nová podlaha","Na nové podlaze není nábytek.","areas"],
+ ["obklad","podstatné jméno (m)","wall tile","nové obklady","Nové obklady koupíme do koupelny.","areas"],
+ ["elektřina","podstatné jméno (ž)","electrics","stará elektřina","Stará elektřina je bezpečnostní problém.","work"],
+ ["okno","podstatné jméno (s)","window","nové okno","Nové okno je v obýváku.","areas"],
+ ["dveře","podstatné jméno (ž, mn.)","door","nové dveře","Nové dveře mají lepší izolaci.","areas"],
+ ["malování","podstatné jméno (s)","painting","malování stěn","Malování stěn uděláme sami.","work"],
+ ["firma","podstatné jméno (ž)","company","stavební firma","Stavební firma navrhne termín.","planning"],
+ ["řemeslník","podstatné jméno (m)","craftsman","řemeslník","Řemeslník opraví elektriku.","planning"],
+ ["rozpočet","podstatné jméno (m)","budget","omezený rozpočet","Rozpočet je omezený.","planning"],
+ ["priorita","podstatné jméno (ž)","priority","vysoká priorita","Vysokou prioritu má koupelna.","planning"],
+ ["postupně","příslovce","gradually","rekonstrukce postupně","Chci rekonstrukci postupně.","planning"],
+ ["nejdřív","příslovce","first","nejdřív nutné","Nejdřív je nutná oprava topení.","planning"],
+ ["potom","příslovce","then","nejprve a potom","Nejprve koupelna, potom kuchyň.","planning"],
+ ["hluk","podstatné jméno (m)","noise","při hluku","Při hluku těžko pracuji.","planning"],
+ ["nepořádek","podstatné jméno (m)","mess","v nepořádku","Během rekonstrukce je byt v nepořádku.","planning"],
+ ["s tím se smířit","slovesné spojení","to accept","smířit se s","Musím se smířit s několika týdny nepořádku.","planning"]
+ ],
+ model:"Bydlíme v tomto bytě už deset let. Byt je funkční, ale některé věci už nevyhovují. Nejdřív musíme opravit sprchu a staré topení. Potom se rekonstruuje koupelna a kuchyňská linka. V obýváku chceme novou podlahu a malování stěn, ale tyto práce mohou počkat. Během rekonstrukce by náš byt byl chvíli v nepořádku a jsme ochotní někde bydlet u rodičů.",
+ marked:["při rekonstrukci","v tomto bytě","v koupelně","v kuchyni","v obýváku","během rekonstrukce","v nepořádku","u rodičů"],
+ markLabel:"slovních tvarů v 6. pádě",
+ quiz:[
+  {question:"Jak dlouho už student/ka bydlí v bytě?",options:["Deset let.","Dva roky.","Pět let.","Dvacet let."],answer:0},
+  {question:"Co je nutné opravit nejdřív?",options:["Sprchu a staré topení.","Podlahu a dveře.","Obrazy a koberec.","Balíček a zahradu."],answer:0},
+  {question:"Kde by mohl/a bydlet během rekonstrukce?",options:["U rodičů.","V hotelu na vesnici.","Ve sklepě.","Na zahradě."],answer:0}
+ ],
+ exA:[
+ ["Bydlíme v ___ (starý byt) už deset let.","starém bytě"],
+ ["Nejdřív opravíme sprchu v ___ (koupelna).","koupelně"],
+ ["Potom rekonstruujeme kuchyň v ___ (nový byt).","novém bytě"],
+ ["Na ___ (staré topení) je nutná oprava.","starém topení"],
+ ["V ___ (obývák) chceme novou podlahu.","obýváku"],
+ ["Malování stěn uděláme při ___ (rekonstrukce).","rekonstrukci"],
+ ["Během ___ (oprava) je byt rozbitý.","opravy"],
+ ["Na ___ (podlaha) nechceme koberec.","podlaze"],
+ ["Pod ___ (okno) je starý radiátor.","oknem"],
+ ["Vedle ___ (dveře) bude světlo.","dveří",["dveřmi"]],
+ ["Při ___ (vysoký hluk) nemohu pracovat.","vysokém hluku"],
+ ["V ___ (nepořádek) se těžko vaří.","nepořádku"],
+ ["Firma pracuje na ___ (kuchyňská linka).","kuchyňské lince"],
+ ["Řemeslník je na ___ (místo opravy).","místě opravy"],
+ ["Rozpočet je omezený při ___ (rekonstrukce domu).","rekonstrukci domu"],
+ ["Postupně rekonstruujeme ___ (přízemí).","přízemí"],
+ ["V ___ (budoucí plán) máme měsíce práce.","budoucím plánu"],
+ ["O ___ (nové vybavení) diskutujeme.","novém vybavení"],
+ ["Před ___ (začátek práce) si domluvme termín.","začátkem práce"],
+ ["Po ___ (dokončení opravy) plánujeme srazy.","dokončení opravy"],
+ ["Základní práce budou na ___ (elektřina).","elektřině"],
+ ["Při ___ (malování) bych žil u rodičů.","malování"],
+ ["Na ___ (stará podlaha) je prasklina.","staré podlaze"],
+ ["V ___ (nová koupelna) bude sprcha.","nové koupelně"],
+ ["O ___ (rychlá oprava) rozhodne firma.","rychlé opravě"]
+ ],
+ exB:[
+ {start:"Rekonstrukce je nutná.",changes:["Přidej „po deseti letech“.","Doplň „v koupelně“.","Přidej „sprcha je rozbitá“.","Doplň „topení nefunguje“.","Vysvětli, proč je to prioritou."],model:"Po deseti letech je rekonstrukce nutná, protože v koupelně je rozbitá sprcha a topení nefunguje, proto je to prioritou.",hint:"Použij dva konkrétní problémy."},
+ {start:"Nejdřív opravujeme topení.",changes:["Přidej „ve starém bytě“.","Doplň „na podzim“.","Přidej „rychle“.","Doplň „s řemeslníkem“.","Vysvětli, že je zima."],model:"Na podzim ve starém bytě nejdřív rychle opravujeme topení s řemeslníkem, protože je zima.",hint:"Pořadí je jasné."},
+ {start:"Kuchyň může počkat.",changes:["Přidej „nová“.","Doplň „ale linka je stará“.","Přidej „na příští rok“.","Doplň „částky“.","Vysvětli, že rozpočet je omezený."],model:"Nová kuchyň může počkat na příští rok, i když je linka stará, protože je rozpočet omezený.",hint:"Zachovej srovnání."},
+ {start:"Domlouváme rekonstrukci.",changes:["Přidej „s firmou“.","Doplň „telefonem“.","Přidej „termín“.","Doplň „rozpočet“.","Vysvětli, že práce musí být postupné."],model:"Telefonem domlouváme s firmou termín i rozpočet rekonstrukce, protože práce musí být postupné.",hint:"Zahraj role jednotlivce."},
+ {start:"Během rekonstrukce bydlíme u rodičů.",changes:["Přidej „po měsíc“.","Doplň „kvůli hluku“.","Přidej „nepořádku“.","Doplň „a prachu“.","Vysvětli, že potřebujeme klid."],model:"Po měsíc bydlíme u rodičů kvůli hluku, nepořádku a prachu, protože potřebujeme klid.",hint:"Napiš realističtě."},
+ {start:"Malujeme sami.",changes:["Přidej „ložnici“.","Doplň „v létě“.","Přidej „světle zeleně“.","Doplň „rodinu“.","Vysvětli, že tím ušetříme."],model:"V létě malujeme ložnici spolu s rodinou světle zeleně, protože tím ušetříme.",hint:"Správná barva může být i jiná."},
+ {start:"Firma opravuje topení.",changes:["Přidej „dnes“.","Doplň „ve sklepě“.","Přidej „rychle“.","Doplň „a bezpečně“.","Vysvětli, že topení je nutné."],model:"Dnes firma rychle a bezpečně opravuje topení ve sklepě, protože je nutné.",hint:"Zachovej odborný tón."},
+ {start:"Podlaha je stará.",changes:["Přidej „dřevěná“.","Doplň „v obýváku“.","Přidej „rozbité prkno“.","Doplň „na hranici“.","Vysvětli, že chceme laminát."],model:"V obýváku je stará dřevěná podlaha s rozbitým prknem; chceme nový laminát.",hint:"Text musí být přirozený."},
+ {start:"Rozpočet je omezený.",changes:["Přidej „na 100 000 Kč“.","Doplň „rekonstrukci po částech“.","Přidej „nejdřív koupelna“.","Doplň „potom kuchyň“.","Vysvětli, co může počkat."],model:"Rozpočet je omezený na 100 000 Kč, proto plánujeme rekonstrukci po částech: nejdřív koupelnu, potom kuchyň.",hint:"Použij priority."},
+ {start:"Očekáváme nový byt.",changes:["Přidej „po rekonstrukci“.","Doplň „světlý“.","Přidej „funkční“.","Doplň „pohodlný“.","Vysvětli, že chceš v bytě zůstat."],model:"Po rekonstrukci očekáváme světlý, funkční a pohodlný byt, protože chceme v něm zůstat dlouho.",hint:"Závěr musí být optimistický."}
+ ],
+ practice:{title:"Plán rekonstrukce",instructions:"Student pracuje samostatně. Rozhoduj o prioritách, termínu, rozpočtu a způsobu bydlení během prací.",
+ sections:[{title:"Diagnostika",items:["Co už je rozbité nebo zastaralé? Kde je nutná oprava?","Co chceš změnit esteticky a co kvůli bezpečnosti?","Kdo může udělat práci a co uděláš sám/sama?"]},{title:"Plán",items:["Co nejdřív? Co může počkat? Rekonstruuješ postupně, nebo najednou?","Jak dlouho bude rekonstrukce trvat? Jaký je rozpočet?","Budeš bydlet u přátel, v hotelu nebo doma ve hluku?"]},{title:"Role-play",items:["Jsi majitel. Popiš stavební firmě problémy a ptej se na cenu, termín i možnosti.","Ptej se: Jak dlouho to trvá? Je možné to udělat postupně? Kolik to přibližně stojí?"]}],
+ phrases:["Potřeboval/a bych opravit…","Chtěl/a bych kompletní rekonstrukci…","Jak dlouho by to trvalo?","Je možné to udělat postupně?","Kolik to přibližně stojí?"],
+ editorLabel:"Můj plán rekonstrukce"},
+ homework:{title:"Plán rekonstrukce bytu nebo domu",prompt:"Napiš plán rekonstrukce svého bytu nebo domu (180–220 slov). Popiš důvod, místnosti, priority, finance, organizaci a očekávání.",outline:["Úvod: jak dlouho bydlíš a proč se rozhoduješ pro rekonstrukci.","Které místnosti a co konkrétně se mění; co je nutné a co může počkat.","Priority, pořadí, po částech nebo najednou.","Rozpočet, kdo práci udělá, jak dlouho bude trvat.","Závěr: vzhled po rekonstrukci, pocity a dlouhodobé bydlení."],phrases:["Bydlím zde už…","Nejdřív potřebuji opravit…","Můj rozpočet je přibližně…","Některé práce udělám sám/sama…","Po rekonstrukci budu chtít…"],wordCount:"180–220 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"housingLessonApp");</script><script>B1LessonReview.mount("housingLessonApp");</script>
+</body>
+</html>

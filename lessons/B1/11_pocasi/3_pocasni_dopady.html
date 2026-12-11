@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 3 – Počasí, klima a jeho dopady</title>
+  <meta name="description" content="Počasí, klima a společenské dopady; interaktivní lekce češtiny B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/11_pocasi/3_pocasni_dopady.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Počasí",number:3,title:"Počasí, klima a jeho dopady",icon:"fa-arrow-trend-up",notesKey:"czechB1.weather.lesson3.notes",homeworkKey:"b1:weather:3:homework",grammarTopic:"future",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="weatherLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+title:"Počasí, klima a jeho dopady",
+modelTitle:"Modelový text: Předpověď a dopady",
+modelInstructions:"Student čte nahlas. Označ tvary budoucího času a odpověz na otázky.",
+categories:[{id:"pojmy",label:"Počasí a klima"},{id:"jevy",label:"Jevy"},{id:"dopady",label:"Dopady"}],
+vocabFormLabel:"Slovníkový tvar",
+vocab:[
+["počasí","podstatné jméno (s)","weather","počasí","Dnes je počasí nestabilní.","pojmy"],
+["podnebí","podstatné jméno (s)","climate","podnebí","Podnebí je dlouhodobý charakter počasí.","pojmy"],
+["aktuální stav atmosféry","podstatné jméno (m)","current state of the atmosphere","aktuální stav atmosféry","Počasí popisuje aktuální stav atmosféry.","pojmy"],
+["mírné klima","podstatné jméno (s)","temperate climate","mírné klima","České klima je mírné.","pojmy"],
+["průměrná teplota","podstatné jméno (ž)","average temperature","průměrná teplota","Průměrná teplota se mění podle ročních období.","pojmy"],
+["čtyři roční období","podstatné jméno (mn.)","four seasons","čtyři roční období","V ČR máme čtyři roční období.","pojmy"],
+["výdatný déšť","podstatné jméno (m)","heavy rain","výdatný déšť","Výdatný déšť může přivést povodně.","jevy"],
+["sněhové srážky","podstatné jméno (ž., mn.)","snowfall","sněhové srážky","Sněhové srážky zpomalí dopravu.","jevy"],
+["tropické teploty","podstatné jméno (ž., mn.)","tropical temperatures","tropické teploty","Tropické teploty mohou ohrozit starší lidi.","jevy"],
+["hustá mlha","podstatné jméno (ž)","dense fog","hustá mlha","Hustá mlha zhorší viditelnost.","jevy"],
+["náledí","podstatné jméno (s)","black ice","náledí","Náledí komplikuje cestování.","jevy"],
+["sucho","podstatné jméno (s)","drought","sucho","Dlouhodobé sucho sníží úrodu.","dopady"],
+["povodeň","podstatné jméno (ž)","flood","povodeň","Povodeň může poškodit domy.","dopady"],
+["krupobití","podstatné jméno (s)","hail","krupobití","Krupobití může zničit ovoce.","dopady"],
+["klimatická změna","podstatné jméno (ž)","climate change","klimatická změna","Klimatická změna mění vzory počasí.","dopady"],
+["oteplování","podstatné jméno (s)","warming","oteplování","Oteplování zvyšuje riziko sucha.","dopady"],
+["skleníkový efekt","podstatné jméno (m)","greenhouse effect","skleníkový efekt","Skleníkový efekt ovlivňuje teploty.","dopady"],
+["zemědělství","podstatné jméno (s)","agriculture","zemědělství","Zemědělství je citlivé na počasí.","dopady"],
+["cena potravin","podstatné jméno (ž)","food price","ceny potravin","Neúroda může zvýšit ceny potravin.","dopady"],
+["cestování","podstatné jméno (s)","travel","cestování","Vichřice komplikuje cestování.","dopady"],
+["veřejná doprava","podstatné jméno (ž)","public transport","veřejná doprava","Veřejná doprava musí být připravená na extrémy.","dopady"]
+],
+model:"Příští týden bude počasí nestabilní. Očekáváme silný vítr a vydatný déšť, proto vláda zvýší připravenost měst. Kvůli dlouhodobému suchu bude slabší úroda. Pokud teploty stále rostou, ceny potravin mohou zvýšit. Cestování může být komplikované a veřejná doprava bude měnit jízdní řady.",
+marked:["bude","očekáváme","zvýší","bude","rostou","mohou zvýšit","bude","budou měnit"],
+markLabel:"slov v budoucím čase",
+quiz:[
+{question:"Co očekávají meteorologové příští týden?",options:["Silný vítr a vydatný déšť.","Tropické teploty každý den.","Dlouhé sucho.","Mnoho sněhu."],answer:0},
+{question:"Jak sucho ovlivní zemědělství?",options:["Sníží úrodu.","Zlepší kvalitu půdy.","Zastaví oteplování.","Zvýší dopravní spojení."],answer:0},
+{question:"Co může cestování komplikovat?",options:["Silný vítr.","Čistý vzduch.","Mírné klima.","Vytrvalé změny jízdních řad."],answer:0}],
+exAInstructions:"Doplň budoucí tvar slovesa podle významu věty.",
+exA:[
+["Příští týden ___ (být) počasí nestabilní.","bude"],
+["Po dešti ___ (přijít) povodeň.","přijde"],
+["V důsledku sucha ___ (klesnout) úroda.","klesne"],
+["Kvůli sněhu ___ (zpozdít se) vlaky.","se budou zpožďovat"],
+["Meteorologové ___ (měřit) průměrné teploty.","budou měřit"],
+["V horách ___ (být) silný vítr.","bude"],
+["Na silnicích ___ (vzniknout) náledí.","vznikne"],
+["Tropické teploty ___ (ohrozit) zdraví lidí.","ohrozí"],
+["Výroba potravin ___ (záviset) na počasí.","bude záviset"],
+["Ceny potravin ___ (vzrůst) kvůli neúrodě.","vzrostou"],
+["Ve městě ___ (zavést) nouzové opatření.","zavedou"],
+["Zítra ___ (sledovat) předpověď.","budu sledovat"],
+["Příští rok ___ (porovnat) data o srážkách.","porovnám"],
+["Klima ___ (ovlivnit) zemědělství.","ovlivní"],
+["Doprava ___ (zpožďovat se) kvůli mlze.","se bude zpožďovat"],
+["Povodeň ___ (způsobit) škody na majetku.","způsobí"],
+["Klimatická změna ___ (měnit) roční období.","bude měnit"],
+["Stát ___ (podpořit) obnovitelné zdroje.","podpoří"],
+["Lidé ___ (šetřit) vodou během sucha.","budou šetřit"],
+["Město ___ (investovat) do zábran.","bude investovat"],
+["Krupobití ___ (poškodit) ovoce.","poškodí"],
+["Vlak ___ (jezdit) bezpečně jen po kontrolě kolejí.","bude jezdit"],
+["Lékaři ___ (informovat) veřejnost o vedrech.","budou informovat"],
+["My ___ (připravit) plán proti povodním.","připravíme"],
+["Celá země ___ (řešit) klimatickou změnu.","bude řešit"]
+],
+exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+exB:[
+["Bude déšť.",["Přidej „příští týden“.","Upřesni „vydatný“ déšť.","Doplň důsledek povodně.","Přidej město.","Přidej opatření proti škodám."],"Příští týden bude vydatný déšť, může dojít k povodním a město proto připraví opatření proti škodám."],
+["Úroda bude slabší.",["Přidej „kvůli dlouhodobému suchu“.","Doplň „v našem regionu“.","Přidej cenu potravin.","Přidej zemědělce.","Vysvětli nutnost ochrany vody."],"Kvůli dlouhodobému suchu bude v našem regionu slabší úroda, potraviny zdraží a zemědělci budou více šetřit vodou."],
+["Cestování se komplikuje.",["Přidej „kvůli silnému větru“.","Doplň „tento víkend“.","Upřesni vlaky a silnice.","Přidej zpoždění.","Vysvětli kontrolu předpovědi."],"Tento víkend se kvůli silnému větru komplikuje cestování po vlacích i silnicích, proto mohou vzniknout zpoždění a lidé si ověří předpověď."],
+["Klima se mění.",["Přidej „podle vědců“.","Upřesni globální oteplování.","Přidej extrémní počasí.","Přidej důsledky pro zdraví.","Napiš názor na ochranu prostředí."],"Podle vědců se klima mění kvůli globálnímu oteplování, extrémní počasí ohrožuje zdraví a proto je důležitá ochrana životního prostředí."],
+["Město připraví plán.",["Přidej „prodloužené“ vedro.","Doplň „do příštího léta“.","Přidej studené vody.","Přidej stromy ve městě.","Přidej ochranu seniorů."],"Do příštího léta město připraví plán proti prodlouženému vedru, uvede studené vody, vysadí stromy a ochrání seniory."],
+["Povodeň poškodí domy.",["Přidej „po přívalovém dešti“.","Doplň „v údolí“.","Přidej zábrany.","Přidej evakuaci.","Vysvětli pomoc obyvatelům."],"Po přívalovém dešti může povodeň poškodit domy v údolí, proto město postaví zábrany, připraví evakuaci a pomůže obyvatelům."],
+["Vichřice zastaví dopravu.",["Přidej „zítra ráno“.","Upřesni vlakovou dopravu.","Přidej náhradní autobusy.","Přidej kontrolu stromů.","Vysvětli bezpečí cestujících."],"Zítra ráno může vichřice zastavit vlakovou dopravu, město proto nasadí náhradní autobusy a zkontroluje stromy kvůli bezpečí cestujících."],
+["Teploty budou stoupat.",["Přidej „podle dlouhodobých měření“.","Doplň „v létě“.","Přidej zdravotní rizika.","Přidej pitný režim.","Vysvětli, co bude stát dělat."],"Podle dlouhodobých měření budou teploty v létě stoupat, vzniknou zdravotní rizika a lidé budou potřebovat pitný režim i jasné informace od státu."],
+["Budeme diskutovat.",["Přidej „ve škole“.","Upřesni klimatickou změnu.","Přidej příklady dopadů.","Přidej řešení.","Vysvětli závěr."],"Ve škole budeme diskutovat o klimatické změně, uvedeme příklady dopadů na zemědělství i dopravu a navrhujeme možná řešení."],
+["Připravíme se.",["Přidej „na extrémní počasí“.","Doplň „příští rok“.","Přidej varovné systémy.","Přidej úpravu krajiny.","Přidej spolupráci mezi obcemi."],"Příští rok se připravíme na extrémní počasí pomocí varovných systémů, úpravy krajiny a lepší spolupráce mezi obcemi."]
+].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+practice:{title:"Počasí × klima","instructions:"Popisuj dnešní počasí konkrétně a potom vysvětluj rozdíl mezi počasím a klimatem.","sections:[{title:"Minulý týden",items:["Popiš oblačnost, vítr, teplotu, déšť nebo sníh.","Nepoužívej jen „hezky“ nebo „špatně“."]},{title:"Příčina a následek",items:["Kvůli…, proto…, takže…","Dokonči alespoň pět větných dvojic."]},{title:"Argumentace",items:["Na jedné straně…","Na druhé straně…","Podle mého názoru…"]}],phrases:["Počasí je…","Klima je dlouhodobý charakter…","Kvůli…","Proto…"],editorLabel:"Moje popisy a argumenty"},
+homework:{title:"Jak změna klimatu ovlivňuje každodenní život","prompt:"Napiš strukturovaný text 170–200 slov.","outline:["1–2 věty vysvětlují rozdíl počasí a klimatu.","Popiš alespoň dva jevy.","Použij dvě spojky příčiny a jednu větu důsledku.","Zmiň alespoň dvě oblasti: zemědělství, potraviny, zdraví, doprava nebo ekonomika.","Závěrem formuluj názor."],phrases:["proto","kvůli","v důsledku","oteplování","ochrana životního prostředí"],wordCount:"170–200 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"weatherLessonApp");</script><script>B1LessonReview.mount("weatherLessonApp");</script>
+</body>
+</html>

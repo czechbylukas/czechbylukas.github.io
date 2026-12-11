@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 4 – Krajina a přírodní prostředí</title>
+  <meta name="description" content="Popis krajiny, přírodního prostředí a lokalizace; lekce češtiny B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/11_pocasi/4_krajina_a_prirodni_prostredi.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Počasí",number:4,title:"Krajina a přírodní prostředí",icon:"fa-mountain-sun",notesKey:"czechB1.weather.lesson4.notes",homeworkKey:"b1:weather:4:homework",grammarTopic:"future",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="weatherLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+title:"Krajina a přírodní prostředí",
+modelTitle:"Modelový text: Krajina podél řeky",
+modelInstructions:"Student čte nahlas. Označ tvary budoucího času a odpověz na otázky.",
+categories:[{id:"prvky",label:"Geografické prvky"},{id:"lokalizace",label:"Lokalizace"},{id:"prostredi",label:"Přírodní prostředí"}],
+vocabFormLabel:"Slovníkový tvar",
+vocab:[
+["horská oblast","podstatné jméno (ž)","mountain region","horské oblasti","V horských oblastech budou lesy.","prvky"],
+["rovina","podstatné jméno (ž)","flatland","rovina","Na rovině se nacházejí pole.","prvky"],
+["údolí","podstatné jméno (s)","valley","údolí","Údolím protéká řeka.","prvky"],
+["krajina","podstatné jméno (ž)","landscape","krajina","Krajina je kopcovitá.","prvky"],
+["přírodní prostředí","podstatné jméno (s)","natural environment","přírodní prostředí","Přírodní prostředí chceme chránit.","prostredi"],
+["vegetace","podstatné jméno (ž)","vegetation","vegetace","V okolí rostou louky i lesy.","prostredi"],
+["louka","podstatné jméno (ž)","meadow","louka","Podél řeky se rozprostírá louka.","prvky"],
+["pole","podstatné jméno (s)","field","pole","Na rovině se nacházejí rozsáhlá pole.","prvky"],
+["lesnatý region","podstatné jméno (m)","forest region","lesnatý region","Lesnatý region nabízí čistý vzduch.","prvky"],
+["řeka","podstatné jméno (ž)","river","řeka","Řeka protéká údolím.","prvky"],
+["potok","podstatné jméno (m)","creek","potok","Malý potok teče lesem.","prvky"],
+["jezero","podstatné jméno (s)","lake","jezero","Kolem jezera rostou stromy.","prvky"],
+["nacházet se","sloveso","to be located","nacházet se","Region se nachází na severu.","lokalizace"],
+["protéká tudy","slovesné spojení","flows through here","protéká tudy","Údolím tudy protéká řeka.","lokalizace"],
+["obklopený","přídavné jméno","surrounded","obklopený","Město je obklopené horami.","lokalizace"],
+["typický pro","předložkové spojení","typical for","typický pro tuto oblast","Typická pro tuto oblast je lesnatá krajina.","lokalizace"],
+["podél","předložka","along","podél řeky","Podél řeky jsou louky.","lokalizace"],
+["v okolí","předložkové spojení","in the vicinity","v okolí","V okolí města je několik rybníků.","lokalizace"],
+["mezi","předložka","between","mezi horami","Mezi horami se rozkládá údolí.","lokalizace"],
+["severní část","podstatné jméno (ž)","northern part","severní část","Lesy leží v severní části regionu.","lokalizace"],
+["životní prostředí","podstatné jméno (s)","environment","životní prostředí","Čisté životní prostředí je důležité.","prostredi"]
+],
+model:"Naše město se nachází v oblasti podél řeky. Region je obklopen loukami a lesy. Údolím protéká řeka a v okolí jsou malé potoky. Příští rok budeme chránit mokřady a vysadíme nové stromy. Typické pro tuto krajinu jsou pole, lesy a rybník.",
+marked:["budeme chránit","vysadíme"],
+markLabel:"slov v budoucím čase",
+quiz:[
+{question:"Kde se město nachází?",options:["Podél řeky.","Na vrcholu hory.","U moře.","Ve městě."],answer:0},
+{question:"Co je typické pro krajinu?",options:["Pole, lesy a rybník.","Poušť a palmy.","Lávová pole.","Velké letiště."],answer:0},
+{question:"Co lidé plánují příští rok?",options:["Chránit mokřady a sázet stromy.","Postavit přehradu.","Ořezat všechno.","Zastavit řeku."],answer:0}],
+exAInstructions:"Doplň správný tvar nebo budoucí slovesný výraz podle věty.",
+exA:[
+["Region se ___ (nacházet) na severu.","nachází"],
+["Údolím ___ (protéká tudy) řeka.","protéká"],
+["Město je ___ (obklopený) horami.","obklopené"],
+["Typické ___ (být) pro tuto oblast jsou louky.","je"],
+["Příští rok ___ (chránit) mokřady.","budeme chránit"],
+["Lesy ___ (nacházet se) v severní části regionu.","se nacházejí"],
+["Podél řeky ___ (rostou) vrby.","rostou"],
+["V okolí města ___ (být) několik rybníků.","je"],
+["Mezi horami ___ (ležet) malé jezero.","leží"],
+["Na rovině ___ (být) rozsáhlá pole.","jsou"],
+["Příroda ___ (být) typická pro lesnatý region.","je"],
+["V krajině ___ (zůstat) mnoho zelených ploch.","zůstane"],
+["Kolem potoka ___ (vysadit) nové stromy.","vysadíme"],
+["Na jaře ___ (kvést) květiny na loukách.","budou kvést"],
+["Lidé ___ (chodit) do lesa na houby.","budou chodit"],
+["V létě ___ (budeme se koupat) v jezeře.","budeme se koupat"],
+["Vysoko ___ (být) horská oblast.","je"],
+["Na západě ___ (začínat) les.","začíná"],
+["Na jihu ___ (převládat) rovina.","převažuje"],
+["Řeka ___ (spojuje) město s okolními vesnicemi.","spojuje"],
+["Krajina ___ (změnit se) po obnově mokřadů.","se změní"],
+["O víkendu ___ (projít) lesní stezka.","projdu"],
+["Příští rok ___ (srovnat) dvě krajiny.","srovnáme"],
+["Zítra ___ (ukázat) cestu k jezeru.","ukážu"],
+["Na mapě ___ (najít) rybník a potok.","najdeme"]
+],
+exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+exB:[
+["Popíšu krajinu.",["Přidej „ideální“.","Doplň hory a řeku.","Přidej lesy.","Přidej čistý vzduch.","Vysvětli, proč je vhodná pro život."],"Popíšu ideální krajinu s horami a řekou, lesy i čistým vzduchem, protože je vhodná pro zdravý a klidný život."],
+["Krajina se změnila.",["Přidej „za dvacet let“.","Doplň vysazení stromů.","Přidej obnovu mokřadů.","Přidej čistou vodu.","Vysvětli přínos pro zvířata."],"Za dvacet let se krajina změnila díky vysazení stromů a obnově mokřadů, voda je čistější a zvířata mají nový domov."],
+["Město je obklopené lesy.",["Přidej „malé“ město.","Doplň „na severu“.","Přidej řeku.","Přidej louky.","Přidej výhodu čistého vzduchu."],"Malé město na severu je obklopené lesy a loukami, řeka vede kolem něj a obyvatelé mají čistý vzduch."],
+["Potok protéká lesem.",["Přidej „malý“ potok.","Doplň „podél turistické stezky“.","Přidej jezero.","Přidej rostliny.","Vysvětli význam pro zvířata."],"Malý potok protéká podél turistické stezky lesem k jezeru, kolem něj rostou rostliny a žijí tam zvířata."],
+["Porovnám město a venkov.",["Přidej „podle přírody“.","Doplň dopravu.","Přidej čistý vzduch.","Přidej pracovní možnosti.","Vysvětli svůj závěr."],"Podle přírody porovnám město a venkov, přihlédnu k dopravě i pracovním možnostem a ocením hlavně čistý vzduch."],
+["Region leží na jihu.",["Přidej „úrodný“ region.","Doplň „podél řeky“.","Přidej pole.","Přidej vinařství.","Vysvětli klimatickou výhodu."],"Úrodný region leží na jihu podél řeky, pole a vinařství využívají příjemné klima i dostatek slunce."],
+["Najdeme cestu k jezeru.",["Přidej „příští víkend“.","Doplň „po lesní stezce“.","Přidej mapu.","Přidej batoh.","Vysvětli bezpečí."],"Příští víkend najdeme po lesní stezce cestu k jezeru, vezeme si mapu a batoh a před cestou ověříme předpověď."],
+["V okolí budou nové stromy.",["Přidej „všechny“ okolní vesnice.","Doplň „příští rok“.","Přidej ochranu půdy.","Přidej živočichy.","Vysvětli ekologický význam."],"Příští rok vysadíme v okolí všech vesnic nové stromy, ochráníme půdu, vytvoříme domov živočichům a zlepšíme krajinu."],
+["Navštívím horu.",["Přidej „nejvyšší“ horu.","Doplň „v regionu“.","Přidej výstup.","Přidej krásný výhled.","Přidej podmínku dobrého počasí."],"V regionu navštívím nejvyšší horu, podniknu výstup a pokud bude dobré počasí, užiju si krásný výhled."],
+["Krajina ovlivňuje život.",["Přidej „místních“ obyvatel.","Doplň zemědělství.","Přidej dopravu.","Přidej turistiku.","Vysvětli přírodní zdroje."],"Krajina ovlivňuje místní obyvatele, podporuje zemědělství, turistiku i dopravu a poskytuje důležité přírodní zdroje."]
+].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+practice:{title:"Popis krajiny","instructions:"Vyber jednu krajinu a popiš ji 4–6 větami.","sections:[{title:"Geografické prvky",items:["Hory, kopce, rovina, řeka, potok, jezero, rybník, les, pole a louky.","Použij: nachází se, je obklopen/a, protéká tudy, typický pro tuto oblast je."]},{title:"Lokalizace",items:["Na severu, na jihu, v oblasti, v okolí, podél řeky, mezi horami.","Řekni, kde se prvky nacházejí."]},{title:"Město × venkov",items:["Výhodou je…","Nevýhodou může být…","Na jedné straně…","Na druhé straně…"]}],phrases:["V této oblasti se nachází…","Region je obklopen…","Podél řeky…","Typické pro tuto oblast je…"],editorLabel:"Můj popis krajiny"},
+homework:{title:"Popiš krajinu ve svém regionu","prompt:"Napiš strukturovaný text 120–150 slov.","outline:["Popiš typ krajiny: hory, rovina, lesy nebo řeky.","Vysvětli, kde se region nachází.","Zmiň typické přírodní prvky.","Krátce vysvětli, jak krajina ovlivňuje život lidí."],phrases:["nachází se","v oblasti","v okolí","podél řeky","je obklopen/a","protéká tudy"],wordCount:"120–150 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"weatherLessonApp");</script><script>B1LessonReview.mount("weatherLessonApp");</script>
+</body>
+</html>

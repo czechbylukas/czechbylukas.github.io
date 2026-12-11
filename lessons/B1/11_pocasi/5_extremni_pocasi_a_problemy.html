@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 5 – Extrémní počasí a problémy</title>
+  <meta name="description" content="Extrémní počasí, příčiny, následky a spojky; lekce češtiny B1+.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/11_pocasi/5_extremni_pocasi_a_problemy.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Počasí",number:5,title:"Extrémní počasí a problémy",icon:"fa-bolt",notesKey:"czechB1.weather.lesson5.notes",homeworkKey:"b1:weather:5:homework",grammarTopic:"future",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="weatherLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+title:"Extrémní počasí a problémy",
+modelTitle:"Modelový text: Příprava na bouřku",
+modelInstructions:"Student čte nahlas. Označ tvary budoucího času a odpověz na otázky.",
+categories:[{id:"jevy",label:"Extrémní jevy"},{id:"spojky",label:"Příčiny a následky"},{id:"ochrana",label:"Ochrana"}],
+vocabFormLabel:"Slovníkový tvar",
+vocab:[
+["extrémní počasí","podstatné jméno (s)","extreme weather","extrémní počasí","Extrémní počasí může ohrozit život lidí.","jevy"],
+["povodeň","podstatné jméno (ž)","flood","povodeň","Povodeň vzniká, když je příliš mnoho vody.","jevy"],
+["sucho","podstatné jméno (s)","drought","sucho","Když dlouho neprší, přijde sucho.","jevy"],
+["vichřice","podstatné jméno (ž)","windstorm","vichřice","Vichřice je velmi silný vítr.","jevy"],
+["krupobití","podstatné jméno (s)","hail","krupobití","Při krupobití padají z nebe kroupy.","jevy"],
+["bouřka","podstatné jméno (ž)","thunderstorm","bouřka","Silná bouřka může poškodit elektrické vedení.","jevy"],
+["náledí","podstatné jméno (s)","black ice","náledí","Náledí je velmi nebezpečné pro řidiče.","jevy"],
+["vedro","podstatné jméno (s)","extreme heat","vedro","Vedro ohrožuje zejména starší lidi.","jevy"],
+["klimatická změna","podstatné jméno (ž)","climate change","klimatická změna","Klimatická změna mění vzory počasí.","jevy"],
+["oteplování","podstatné jméno (s)","warming","oteplování","Oteplování zvyšuje teploty.","jevy"],
+["znečištění","podstatné jméno (s)","pollution","znečištění","Znečištění ovlivňuje životní prostředí.","ochrana"],
+["životní prostředí","podstatné jméno (s)","environment","životní prostředí","Chceme chránit životní prostředí.","ochrana"],
+["příčina","podstatné jméno (ž)","cause","příčina","Příčinou povodně může být dlouhodobý déšť.","spojky"],
+["následek","podstatné jméno (m)","consequence","následek","Následkem sucha je nedostatek vody.","spojky"],
+["proto","spojka důsledku","therefore","proto","Hodně pršelo, proto řeky vystoupily.","spojky"],
+["takže","spojka důsledku","so","takže","Bylo sucho, takže lidé šetřili vodou.","spojky"],
+["kvůli","předložka","because of","kvůli dešti","Kvůli dešti se silnice zaplavily.","spojky"],
+["v důsledku","předložkové spojení","as a result of","v důsledku oteplování","V důsledku oteplování se mění klima.","spojky"],
+["ochranná opatření","podstatné jméno (mn.)","protective measures","ochranná opatření","Města připravují ochranná opatření.","ochrana"],
+["varovný systém","podstatné jméno (m)","warning system","varovný systém","Varovný systém lidem umožní se připravit.","ochrana"],
+["bezpečí","podstatné jméno (s)","safety","bezpečí","Bezpečí obyvatel je prioritou.","ochrana"]
+],
+model:"Zítra přijde silná bouřka a možná také krupobití. Kvůli vydatnému dešti se řeky vylijí z břehů, proto mnoho domů bude ohrožených. V důsledku přílišného oteplování se bude více vyskytovat extrémní počasí. Město proto spustí varovný systém a lidé budou postupovat podle opatření.",
+marked:["přijde","bude ohroženo","budou","bude","budou","spustí","postupovat","budou"],
+markLabel:"slov v budoucím čase",
+quiz:[
+{question:"Jaké dvě extrémní jevy mohou přijít zítra?",options:["Bouřku a krupobití.","Sníh a mráz.","Mlha a mráz.","Sucho a náledí."],answer:0},
+{question:"Co může způsobit vydatný déšť?",options:["Povodeň.","Dlouhé sucho.","Klesající vodu.","Vysušení země."],answer:0},
+{question:"Jaké opatření město přijme?",options:["Spustí varovný systém.","Zavře školy na celý rok.","Zastaví všechny vlaky.","Zakáže cestování."],answer:0}],
+exAInstructions:"Doplň budoucí tvar nebo správnou spojku příčiny a důsledku.",
+exA:[
+["Zítra ___ (přijít) silná bouřka.","přijde"],
+["Řeky se ___ (vylít) z břehů kvůli dešti.","vylijí"],
+["___ (kvůli) suchu je málo vody.","Kvůli"],
+["V důsledku oteplování se ___ (měnit) klima.","mění"],
+["Hodně pršelo, ___ řeky vystoupily.","proto"],
+["Krupobití ___ (poškodit) úrodu.","poškodí"],
+["Vichřice ___ (přerušit) elektrické vedení.","přeruší"],
+["Město ___ (spustit) varovný systém.","spustí"],
+["Lidé ___ (postupovat) podle výstrahy.","budou postupovat"],
+["Následkem povodně ___ (být) škody na majetku.","budou"],
+["Sucho ___ (ovlivnit) zemědělství.","ovlivní"],
+["Vedro ___ (ohrozit) starší lidi.","ohrozí"],
+["Klimatická změna ___ (způsobit) častější extrémy.","bude způsobovat"],
+["Přijde náledí, ___ lidé budou opatrní.","takže"],
+["Kvůli vichřici ___ (zrušit) lety.","zruší"],
+["Příští týden ___ (sledovat) varovné zprávy.","budeme sledovat"],
+["V důsledku znečištění se ___ (horšit) zdraví lidí.","horší"],
+["Povodeň ___ (vyžadovat) evakuaci.","bude vyžadovat"],
+["Stát ___ (podpořit) ochranu životního prostředí.","podpoří"],
+["Obyvatelé ___ (připravit) záchranný plán.","připraví"],
+["V důsledku silných dešťů ___ (přijít) povodeň.","přijde"],
+["Náš region ___ (vysvětlit) preventivní opatření.","vysvětlí"],
+["Když bouřka skončí, ___ (zkontrolovat) škody.","zkontrolujeme"],
+["Až přijde led, ___ (zůstat) doma.","zůstanu"],
+["Lékaři ___ (informovat) veřejnost o vedrech.","budou informovat"]
+],
+exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+exB:[
+["Povodeň vzniká.",["Přidej „kvůli vydatným dešťům“.","Upřesni místo: podél řeky.","Přidej škody na majetku.","Přidej evakuaci.","Vysvětli úlohu varovného systému."],"Povodeň vzniká kvůli vydatným dešťům podél řeky, způsobí škody na majetku a lidé se budou muset evakuovat podle varovného systému."],
+["Je sucho.",["Přidej „dlouhodobé“ sucho.","Doplň „v zemědělské oblasti“.","Přidej nedostatek vody.","Přidej šetření vodou.","Vysvětli dopad na úrodu."],"Kvůli dlouhodobému suchu v zemědělské oblasti je nedostatek vody, lidé musí šetřit vodou a úroda může selhat."],
+["Vichřice poškodí les.",["Přidej „silná“ vichřice.","Doplň „zítra“.","Přidej zastavenou dopravu.","Přidej pád stromů.","Vysvětli bezpečné řešení."],"Zítra může silná vichřice poškodit les a zastavit dopravu kvůli padajícím stromům, proto lidé zůstanou doma."],
+["Město bude připravené.",["Přidej „na povodeň“.","Doplň „příští rok“.","Přidej zábrany.","Přidej varovný systém.","Přidej spolupráci s obyvateli."],"Příští rok bude město připravené na povodeň díky zábranám, varovnému systému a spolupráci s obyvateli."],
+["Oteplování mění klima.",["Přidej „globální“ oteplování.","Doplň příklad extrémního počasí.","Přidej dopad na zdraví.","Přidej dopad na zemědělství.","Vysvětli potřebu ochrany prostředí."],"Globální oteplování mění klima, vede k extrémnímu počasí i zdravotním rizikům a způsobuje problémy v zemědělství, proto musíme chránit prostředí."],
+["Připravíme se.",["Přidej „na led a náledí“.","Doplň zimní období.","Přidej posyp silnic.","Přidej kontrolu pneumatik.","Vysvětli bezpečí řidičů."],"Na led a náledí se budeme připravovat v zimě, posypeme silnice, zkontrolujeme pneumatiky a zvýšíme bezpečí řidičů."],
+["Vedro komplikuje práci.",["Přidej „silné“ vedro.","Doplň venkovní práci.","Přidej pití vody.","Přidej pauzy ve stínu.","Vysvětli ochranu zdraví."],"Silné vedro komplikuje venkovní práci, proto lidé budou pít více vody a dělat pauzy ve stínu, aby ochránili zdraví."],
+["Nastal problém.",["Přidej „kvůli krupobití“.","Doplň poškozené pole.","Přidej pojištění.","Přidej pomoc zemědělci.","Vysvětli následky."],"Kvůli krupobití vznikl problém na poškozeném poli, zemědělci využijí pojištění a dostanou pomoc při obnově sklizně."],
+["Přerušíme cestu.",["Přidej „kvůli husté mlze“.","Doplň „dnes večer“.","Přidej kontrolu silnic.","Přidej varování řidičům.","Vysvětli bezpečné rozhodnutí."],"Kvůli husté mlze dnes večer přerušíme cestu, zkontrolujeme silnice a dáme řidičům varování, aby byla cesta bezpečnější."],
+["Použijeme spojky.",["Doplň „protože“ ve větě.","Přidej „kvůli“.","Přidej „proto“.","Přidej „v důsledku“.","Napiš dva příklady příčiny a následku."],"Protože hodně pršelo, řeky vystoupily; kvůli suchu byla málo vody. V důsledku oteplování se mění klima, proto musíme zvýšit ochranu prostředí."]
+].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+practice:{title:"Extrémní počasí","instructions:"Diskutujte o nebezpečných jevech a použijte jednotlivé spojky příčiny a důsledku.","sections:[{title:"Zahřátí",items:["Jaké extrémní počasí znáš?","Zažil/a jsi povodeň, bouřku nebo silné sucho?","Je extrémní počasí častější než dříve?"]},{title:"Příčina × následek",items:["Protože","Kvůli","V důsledku","Proto","Takže"]},{title:"Mini monolog",items:["Mluv 1–2 minuty o dopadu na práci, bydlení, zemědělství, zdraví nebo dopravu.","Použij alespoň čtyři spojky."]}],phrases:["Povodně vznikají, protože…","Kvůli…","V důsledku…","Proto…","Takže…"],editorLabel:"Moje odpovědi o extrémním počasí"},
+homework:{title:"Jak extrémní počasí ovlivňuje život lidí","prompt:"Napiš 120–150 slov.","outline:["Popiš alespoň dva typy extrémního počasí.","Vysvětli jejich příčiny.","Popiš následky pro lidi.","Použij spojky protože, kvůli, proto a v důsledku."],phrases:["protože","kvůli","proto","v důsledku"],wordCount:"120–150 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"weatherLessonApp");</script><script>B1LessonReview.mount("weatherLessonApp");</script>
+</body>
+</html>

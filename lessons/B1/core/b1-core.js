@@ -233,7 +233,7 @@ window.B1Quiz = (() => {
 
   const setupAd = () => {
     const showAd = () => {
-      if (document.getElementById("b1Ad") || window.canShowAds === false ||
+      if (document.getElementById("b1Ad") || window.canShowAds === false || isAdFreeUser() ||
           localStorage.getItem("cookieConsent") !== "granted" ||
           (loginRequired && !document.body.classList.contains("logged-in"))) return;
       if (typeof window.loadAdSense !== "function") {

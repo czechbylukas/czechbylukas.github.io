@@ -206,6 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Other scripts (e.g. review UI) read the login state from here instead of using Firebase themselves.
             window.haczUser = user ? { email: user.email } : null;
             window.haczAuthReady = true;
+            syncAdFreeFlag(user);
             window.dispatchEvent(new CustomEvent('hacz-auth-changed', { detail: window.haczUser }));
             ensureAuthOverlay();
             // 3. Run your access logic (Checking paid status, etc.)
@@ -234,9 +235,20 @@ document.addEventListener('DOMContentLoaded', function() {
  */
 
 
+// Owner's account never sees ads. The flag is cached in localStorage so ad loaders can read it synchronously on page load.
+const AD_FREE_EMAIL = 'lukas@hackczech.com';
+function isAdFreeUser() {
+    return localStorage.getItem('haczAdFree') === '1';
+}
+function syncAdFreeFlag(user) {
+    if (user && user.email === AD_FREE_EMAIL) localStorage.setItem('haczAdFree', '1');
+    else localStorage.removeItem('haczAdFree');
+}
+
 // 0. FUNCTION TO LOAD ADSENSE
 function loadAdSense() {
     if (isReviewScan) return;
+    if (isAdFreeUser()) return;
     // 1. Strict block for specific pages (like your Dashboard)
     if (window.canShowAds === false) {
         console.log("Ads are disabled for this page.");

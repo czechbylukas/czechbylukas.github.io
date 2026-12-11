@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 2 – Popis domu a bytu</title>
+  <meta name="description" content="Popis domu, bytu, místností a vybavení v češtině B1; 6. pád.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/8_bydleni/2_popis_domu_byty.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Bydlení",number:2,title:"Popis domu a bytu",icon:"fa-house-chimney",notesKey:"czechB1.housing.lesson2.notes",homeworkKey:"b1:housing:2:homework",grammarTopic:"locative",review:true,tabs:{practice:"Procvičování"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="housingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+ title:"Popis domu a bytu",modelTitle:"Modelový text: Náš prostorný byt",
+ modelInstructions:"Student čte nahlas. Označ předložky a slovní tvary v 6. pádu. Potom odpověz na otázky.",
+ categories:[{id:"rooms",label:"Místnosti"},{id:"furniture",label:"Nábytek"},{id:"description",label:"Popis bytu"}],
+ vocab:[
+ ["obývací pokoj","podstatné jméno (m)","living room","v obývacím pokoji","Naše knihy jsou v obývacím pokoji.","rooms"],
+ ["ložnice","podstatné jméno (ž)","bedroom","v ložnici","V ložnici máme velkou postel.","rooms"],
+ ["předsíň","podstatné jméno (ž)","hallway","v předsíni","V předsíni máme botník.","rooms"],
+ ["podkroví","podstatné jméno (s)","attic","v podkroví","Dětský pokoj je v podkroví.","rooms"],
+ ["terasa","podstatné jméno (ž)","terrace","na terase","Na terase stojí stůl.","rooms"],
+ ["chodba","podstatné jméno (ž)","corridor","na chodbě","Na chodbě visí obrazy.","rooms"],
+ ["nábytek","podstatné jméno (m)","furniture","nábytek","Koupili jsme nový nábytek.","furniture"],
+ ["postel","podstatné jméno (ž)","bed","na posteli","Na posteli jsou čisté povlečení.","furniture"],
+ ["skříň","podstatné jméno (ž)","wardrobe","ve skříni","Ve skříni jsou zimní oblečení.","furniture"],
+ ["police","podstatné jméno (ž)","shelf","na polici","Na polici mám čajové hrníčky.","furniture"],
+ ["pohovka","podstatné jméno (ž)","sofa","na pohovce","Na pohovce sedí dvě děti.","furniture"],
+ ["koberec","podstatné jméno (m)","carpet","na koberci","Na koberci leží malý stůl.","furniture"],
+ ["prostorný","přídavné jméno","spacious","prostorný pokoj","V prostorném pokoji je světlo.","description"],
+ ["úzký","přídavné jméno","narrow","úzká chodba","V úzké chodbě je tmavý koberec.","description"],
+ ["moderní","přídavné jméno","modern","moderní kuchyně","Moderní kuchyně je na jihu.","description"],
+ ["starý","přídavné jméno","old","starý dům","Ve starém domě máme vysoké stropy.","description"],
+ ["světlý","přídavné jméno","light, bright","světlý pokoj","Ve světlém pokoji se mi líbí malovat.","description"],
+ ["tmavý","přídavné jméno","dark","tmavý pokoj","Tmavý pokoj nepotřebujeme.","description"],
+ ["pohodlný","přídavné jméno","comfortable","pohodlný gauč","Na pohodlném gauči sedíme.","description"],
+ ["najít","sloveso","to find","najít v + 6. pád","Obrazy najdete nad postelí.","description"],
+ ["vystavovat","sloveso","to display","vystavovat na + 6. pád","V obýváku vystavujeme fotografie.","description"]
+ ],
+ model:"Můj byt je ve třetím patře moderního domu. V obývacím pokoji máme pohodlnou pohovku, velký koberec a televizor. Vedle obýváku je malá kuchyň, kde je moderní kuchyňská linka. V ložnici stojí široká postel a u stěny je vysoká skříň. Předsíň je úzká, ale praktická. Nejvíc času trávím ve světlé pracovně, která má výhled na park.",
+ marked:["ve třetím patře","moderního domu","v obývacím pokoji","vedle obýváku","v malé kuchyni","v ložnici","v předsíni","ve světlé pracovně"],
+ markLabel:"slovních tvarů v 6. pádě",
+ quiz:[
+  {question:"Kde stojí televize?",options:["V obývácím pokoji.","V koupelně.","V ložnici.","Na balkonu."],answer:0},
+  {question:"Jaká je předsíň?",options:["Úzká, ale praktická.","Velká a moderní.","Tmavá a rozbitá.","Prostorná a světlá."],answer:0},
+  {question:"Kam je výhled z pracovny?",options:["Na park.","Do dvora.","Na ulici.","Do sklepa."],answer:0}
+ ],
+ exA:[
+ ["Obývací pokoj je ve ___ (prostorný byt).","prostorném bytě"],
+ ["V ___ (malá ložnice) máme postel.","malé ložnici"],
+ ["Vedle ___ (nový koberec) stojí skříň.","nového koberce"],
+ ["Nad ___ (postel) visí obraz.","postelí"],
+ ["V ___ (úzká předsíň) necháváme boty.","úzké předsíni"],
+ ["Na ___ (dřevěný stůl) máme vázu.","dřevěném stole",["dřevěném stolu"]],
+ ["Na ___ (velký balkon) je sedací souprava.","velkém balkoně",["velkém balkóně"]],
+ ["V ___ (moderní kuchyň) vaříme každý den.","moderní kuchyni"],
+ ["Pod ___ (koberec) je teplá podlaha.","kobercem"],
+ ["Vedle ___ (kuchyň) je koupelna.","kuchyně"],
+ ["Před ___ (dům) stojí strom.","domem"],
+ ["Za ___ (obývák) je malý pokoj.","obývákem"],
+ ["Mezi ___ (ložnice) a koupelnou je chodba.","ložnicí"],
+ ["Na ___ (strop) visí světlo.","stropě"],
+ ["Pod ___ (okno) máme radiátor.","oknem"],
+ ["V ___ (světlý pokoj) pracuji.","světlém pokoji"],
+ ["Na ___ (tmavá stěna) visí hodiny.","tmavé stěně"],
+ ["V ___ (dřeňová skříň) jsou knihy.","dřevěné skříni"],
+ ["Kolem ___ (nábytek) je hodně místa.","nábytku"],
+ ["Při ___ (popis pokoje) používáme barvy.","popisu pokoje"],
+ ["O ___ (náš pokoj) můžeme říct více.","našem pokoji"],
+ ["Na ___ (první patro) je dětský pokoj.","prvním patře"],
+ ["Ve ___ (starý dům) jsou vysoké stropy.","starém domě"],
+ ["V ___ (pohodlná koupelna) je vana.","pohodlné koupelně"],
+ ["Na ___ (malý stůl) je počítač.","malém stole",["malém stolu"]]
+ ],
+ exB:[
+ {start:"Popisujeme byt.",changes:["Přidej „moderní“.","Doplň „ve třetím patře“.","Přidej „svému kamarádovi“.","Doplň „v telefonu“.","Vysvětli, proč se ti byt líbí."],model:"Svému kamarádovi popisujeme ve telefonu moderní byt ve třetím patře, protože se nám líbí jeho dispozice.",hint:"Čtvrtý krok může být konkrétní."},
+ {start:"V obýváku je pohovka.",changes:["Přidej „velká“.","Doplň „uprostřed pokoje“.","Přidej „pohodlný koberec“.","Doplň „před televizí“.","Vysvětli, kde sedí rodina."],model:"Uprostřed obýváku je velká pohovka, pohodlný koberec a před televizí sedí rodina.",hint:"Zachovej popis místa."},
+ {start:"Ložnice je malá.",changes:["Přidej „ale útulná“.","Doplň „v pravém rohu“.","Přidej „velká postel“.","Doplň „bílá skříň“.","Vysvětli, proč je pokoj praktický."],model:"Ložnice je malá, ale útulná; v pravém rohu je velká postel a bílá skříň, protože pokoj je praktický.",hint:"Použij přídavná jména."},
+ {start:"Vaříme v kuchyni.",changes:["Upřesni „moderní“ kuchyň.","Přidej „každý den“.","Doplň „společně“.","Přidej „čistý stůl“.","Vysvětli, proč máme radost."],model:"Každý den vaříme společně v moderní kuchyni u čistého stolu, protože máme z jídla radost.",hint:"Zkontroluj lokativ."},
+ {start:"Dětský pokoj je světlý.",changes:["Přidej „velké okno“.","Doplň „vedle ložnice“.","Přidej „stůl a police“.","Doplň „barevný koberec“.","Vysvětli, proč je tu klid."],model:"Vedle ložnice je světlý dětský pokoj s velkým oknem, stolem, policemi a barevným kobercem, kde je klid.",hint:"Uspořádej větu přirozeně."},
+ {start:"Nad stolem visí obraz.",changes:["Přidej „velký“.","Doplň „v obýváku“.","Upřesni „barevný“ obraz.","Přidej „nad lampou“.","Vysvětli, že obraz je moderní."],model:"V obýváku nad lampou visí velký barevný obraz, který je moderní.",hint:"Místo musí být jasné."},
+ {start:"V předsíni máme botník.",changes:["Přidej „malý“.","Doplň „v levém rohu“.","Přidej „věšák“.","Doplň „na stěně“.","Vysvětli, kde ukládáme kabáty."],model:"V levém rohu malé předsíně máme malý botník a na stěně věšák, kam ukládáme kabáty.",hint:"Zachovej 6. pád."},
+ {start:"Podkroví je nefunkční.",changes:["Změň na „zařízené“.","Přidej „dětský pokoj“.","Doplň „škříň a psací stůl“.","Přidej „malé okno“.","Vysvětli, že se tu dobře učí."],model:"V podkroví je zařízený dětský pokoj se skříní, psacím stolem a malým oknem, kde se dobře učí.",hint:"Nevymýšlej nesmyslné tvary."},
+ {start:"Terasa je hezká.",changes:["Přidej „malá“.","Doplň „za domem“.","Přidej „dřevěný stůl“.","Doplň „květiny“.","Vysvětli, proč tam rádi sedíme."],model:"Za domem je malá hezká terasa s dřevěným stolem a květinami, kde rádi sedíme.",hint:"Použij vhodnou předložku."},
+ {start:"Můj oblíbený pokoj je světlý.",changes:["Přidej „pracovna“.","Doplň „při okně“.","Přidej „písací stůl“.","Doplň „polici s knihami“.","Vysvětli, že tu pracuješ."],model:"Můj oblíbený pokoj je světlá pracovna při okně s psacím stolem a polici s knihami, protože tu pracuji.",hint:"Udrž plynulost."}
+ ],
+ practice:{title:"Popis pokoje a bytu",instructions:"Vyber si vlastní pokoj nebo popis obrázku. Odpovídej celými větami a věnuj pozornost 6. pádu.",
+ sections:[
+  {title:"Popis místností",items:["Co je v obýváku, kuchyni, ložnici a koupelně?","Jak jsou pokoje velké, světlé, moderní nebo staré?","Je byt zařízený nebo nezařízený?"]},
+  {title:"Umístění nábytku",items:["Co je vlevo, vpravo, u stěny, nad, pod nebo vedle?","Kde trávíš nejvíc času? Co tam děláš?"]},
+  {title:"Co chybí?",items:["Učitel popíše pokoj. Doplň chybějící nábytek nebo spotřebič celou větou.","Porovnej pokoj s jiným pokojem. Co je lepší a proč?"]}
+ ],
+ phrases:["Vlevo je…","U stěny stojí…","Nad postelí visí…","V pokoji často…","Nejvíc se mi líbí…"],
+ editorLabel:"Popis mého pokoje"},
+ homework:{title:"Popis domu nebo bytu",prompt:"Napiš esej o domě nebo bytě (150–180 slov). Podle osnovy popiš místo, jednotlivé místnosti, svůj oblíbený pokoj a změny, které bys chtěl/a.",outline:["Kde bydlíš: typ bydlení, velikost, počet místností a lokalita.","Podrobný popis obýváku, kuchyně, ložnice a koupelny.","Tvůj oblíbený pokoj, co tam děláš a proč.","Co se ti líbí a nelíbí; co bys chtěl/a změnit."],phrases:["Můj byt se nachází…","V obýváku je…","Nejraději trávím čas…","Líbí se mi…","Ráda bych změnil/a…"],wordCount:"150–180 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"housingLessonApp");</script><script>B1LessonReview.mount("housingLessonApp");</script>
+</body>
+</html>

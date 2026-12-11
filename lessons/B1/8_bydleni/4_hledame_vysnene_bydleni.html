@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 4 – Hledáme vysněné bydlení</title>
+  <meta name="description" content="Role-play realitního makléře a klienta v češtině B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/8_bydleni/4_hledame_vysnene_bydleni.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Bydlení",number:4,title:"Hledáme vysněné bydlení",icon:"fa-key",notesKey:"czechB1.housing.lesson4.notes",homeworkKey:"b1:housing:4:homework",grammarTopic:"locative",review:true,tabs:{practice:"Role-play"}};</script>
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="housingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+ title:"Hledáme vysněné bydlení",modelTitle:"Modelový text: Hledám byt",
+ modelInstructions:"Student čte nahlas. Označ předložky a tvary v 6. pádu. Potom odpověz na otázky.",
+ categories:[{id:"search",label:"Hledání"},{id:"agent",label:"Makléř"},{id:"details",label:"Podmínky"}],
+ vocab:[
+ ["realitní makléř","podstatné jméno (m)","estate agent","realitní makléř","Realitní makléř nabízí dva byty.","agent"],
+ ["klient","podstatné jméno (m)","client","klient","Klient hledá větší bydlení.","agent"],
+ ["nabídka","podstatné jméno (ž)","offer","v nabídce","V nabídce máme dva podnájemní byty.","search"],
+ ["nemovitost","podstatné jméno (ž)","property","o nemovitosti","Mluvím o nemovitosti v centru.","search"],
+ ["prohlídka","podstatné jméno (ž)","viewing","na prohlídce","Na prohlídce se ptám na náklady.","search"],
+ ["rozpočet","podstatné jméno (m)","budget","v rozpočtu","V rozpočtu mám limit.","details"],
+ ["lokalita","podstatné jméno (ž)","location","v lokalitě","V lokalitě je dobrá doprava.","details"],
+ ["výhoda","podstatné jméno (ž)","advantage","výhodou je","Výhodou je blízkost metra.","details"],
+ ["nevýhoda","podstatné jméno (ž)","disadvantage","nevýhodou je","Nevýhodou je hluk.","details"],
+ ["kompromis","podstatné jméno (m)","compromise","o kompromisu","Přemýšlíme o kompromisu.","details"],
+ ["poplatky","podstatné jméno (ž, mn.)","fees","v poplatcích","V poplatcích je voda.","details"],
+ ["nájemné","podstatné jméno (s)","rent","v nájemném","V nájemném jsou služby.","details"],
+ ["zahrnovat","sloveso","to include","zahrnovat","Cena zahrnuje internet.","search"],
+ ["nabídnout","sloveso","to offer","nabídnout","Makléř může nabídnout byt.","agent"],
+ ["doporučit","sloveso","to recommend","doporučit","Doporučil/a bych návrat na sídliště.","agent"],
+ ["preferovat","sloveso","to prefer","preferovat","Preferuji byt na předměstí.","search"],
+ ["nastěhovat se","sloveso","to move in","nastěhovat se do","Chci se nastěhovat do nového bytu.","search"],
+ ["záloha","podstatné jméno (ž)","deposit","v záloze","Záloha je splatná při podpisu.","details"],
+ ["dostupný","přídavné jméno","available, accessible","dostupný","Byt je dostupný od října.","details"],
+ ["potřebný","přídavné jméno","needed, necessary","potřebné vybavení","Potřebné vybavení je v kuchyni.","details"],
+ ["realitní kancelář","podstatné jméno (ž)","estate agency","v realitní kanceláři","V kanceláři si domluvíme prohlídku.","agent"]
+ ],
+ model:"Hledám malý, ale vybavený byt v klidné části Prahy. Nejraději bych bydlel/a na předměstí, blízko zastávky metra. Cena s poplatky může být maximálně dvacet tisíc korun měsíčně. Můj rozpočet je omezený, proto mě zajímá i nižší nájem v novostavbě. Makléř mi ukázal dva byty: jeden v centru a druhý na sídlišti. V centru je vyšší nájemné, ale dobrá lokalita. Na sídlišti je větší pokoj a levnější pronájem.",
+ marked:["v klidné části Prahy","na předměstí","blízko zastávky metra","s poplatky","v rozpočtu","v novostavbě","v centru","na sídlišti"],
+ markLabel:"slovních tvarů v 6. pádě",
+ quiz:[
+  {question:"V jaké části Prahy klient hledá byt?",options:["V klidné části.","V rušném centru.","V tovární zóně.","V uzavřeném areálu."],answer:0},
+  {question:"Jaký je maximální rozpočet měsíčně?",options:["20 000 Kč.","10 000 Kč.","30 000 Kč.","50 000 Kč."],answer:0},
+  {question:"Co je výhodou bydlení na sídlišti?",options:["Větší pokoj a levnější pronájem.","Přímý výhled na most.","Luxusní restaurace.","Dvoupatrová garáž."],answer:0}
+ ],
+ exA:[
+ ["Hledám byt v ___ (klidná čtvrť).","klidné čtvrti"],
+ ["Makléř nabízí byty v ___ (centrum).","centru"],
+ ["Bydlení na ___ (předměstí) je levnější.","předměstí"],
+ ["Mluvím o ___ (nová lokalita).","nové lokalitě"],
+ ["Přemýšlím o ___ (dva možné kompromisy).","dvou možných kompromisech",["dvou možných kompromisech"]],
+ ["Nájemné je v ___ (nabídka).","nabídce"],
+ ["Cena zahrnuje poplatky za ___ (voda).","vodu"],
+ ["Výhodou je poloha v ___ (centrum města).","centru města"],
+ ["Nevýhodou je hluk na ___ (hlavní ulice).","hlavní ulici"],
+ ["Zájem o ___ (dostupný byt) je vysoký.","dostupném bytě"],
+ ["Na ___ (prohlídka) se ptám na cenu.","prohlídce"],
+ ["V ___ (realitní kancelář) domluvíme prohlídku.","realitní kanceláři"],
+ ["Je to kompromis mezi cenou a ___ (lokalita).","lokalitě",["lokalitou"]],
+ ["Poptávka po ___ (garsonka) je velká.","garsonce"],
+ ["Náš rozpočet je ve ___ (měsíční limit).","měsíčním limitu"],
+ ["Přemýšlíme o ___ (novostavba).","novostavbě"],
+ ["Na ___ (sídliště) je dobrá doprava.","sídlišti"],
+ ["V ___ (byt s balkonem) máme výhled.","bytě s balkonem"],
+ ["Budu se ptát na ___ (vysoké poplatky).","vysoké poplatky"],
+ ["Chci bydlet blízko ___ (škola).","školy"],
+ ["Nechci bydlet vedle ___ (rušná silnice).","rušné silnice"],
+ ["Rozhodneme se na ___ (další schůzka).","další schůzce"],
+ ["V ___ (nabízený byt) je nová kuchyň.","nabízeném bytě"],
+ ["S ___ (průběžný nájem) nesouhlasím.","průběžným nájemem"],
+ ["Přeji si kontaktovat makléře o ___ (příští týden).","příštím týdnu"]
+ ],
+ exB:[
+ {start:"Makléř nabízí byt.",changes:["Přidej „dva“.","Doplň „v centru“.","Přidej „s balkonem“.","Doplň „od října“.","Vysvětli, proč je výhodný."],model:"Makléř nabízí dva byty v centru s balkonem od října, protože mají dobré spojení.",hint:"Nejprve popiš nabídku."},
+ {start:"Hledám klidnou čtvrť.",changes:["Přidej „s partnerem“.","Doplň „na předměstí“.","Přidej „blízko metra“.","Doplň „do dvaceti tisíc“.","Vysvětli, co preferujeme."],model:"S partnerem hledáme na předměstí klidnou čtvrť blízko metra do dvaceti tisíc, protože preferujeme důležitou dostupnost.",hint:"Částka musí být přirozená."},
+ {start:"Makléř ukazuje nabídku.",changes:["Přidej „nám“.","Doplň „v kanceláři“.","Přidej „na prohlídce“.","Doplň „dnes“.","Vysvětli, že chceme rozhodnout."],model:"Dnes nám makléř ukazuje v kanceláři nabídku na prohlídce, protože chceme rychle rozhodnout.",hint:"Slovosled může být volný."},
+ {start:"Byt je drahý.",changes:["Přidej „nájemný“.","Doplň „v centru“.","Přidej „jeho cena“.","Doplň „vyšší než rozpočet“.","Vysvětli, že tohle je kompromis."],model:"Nájemný byt v centru je drahý, protože jeho cena je vyšší než rozpočet, a proto hledáme kompromis.",hint:"Použij přirozené spojení."},
+ {start:"Ptám se na výtah.",changes:["Přidej „na prohlídce“.","Doplň „ve čtvrtém patře“.","Přidej „na parkování“.","Doplň „na cenu služeb“.","Vysvětli, že je to důležité."],model:"Na prohlídce ve čtvrtém patře se ptám na výtah, parkování i cenu služeb, protože je to důležité.",hint:"Zkontroluj všechny informace."},
+ {start:"Rozumíme kompromisu.",changes:["Přidej „dobře“.","Doplň „mezi cenou a lokalitou“.","Přidej „při výběru“.","Doplň „nového bytu“.","Vysvětli, proč vybíráme sídliště."],model:"Dobře rozumíme kompromisu mezi cenou a lokalitou při výběru nového bytu, a proto vybíráme sídliště.",hint:"Použij 7. pád, pokud je vhodné."},
+ {start:"Byt se nachází na sídlišti.",changes:["Přidej „nový“.","Doplň „v klidném okolí“.","Přidej „blízko školy“.","Doplň „s parkem“.","Vysvětli, že je to výhodné pro rodinu."],model:"Nový byt se nachází na sídlišti v klidném okolí blízko školy s parkem, což je výhodné pro rodinu.",hint:"Udrž 6. pád."},
+ {start:"Domlouvám prohlídku.",changes:["Přidej „telefonem“.","Doplň „s makléřem“.","Přidej „zítra“.","Doplň „ve dvě odpoledne“.","Vysvětli, že chci vidět kuchyň."],model:"Zítra ve dvě odpoledne domlouvám telefonem s makléřem prohlídku, protože chci vidět kuchyň.",hint:"Věta musí být smysluplná."},
+ {start:"Cena nezahrnuje poplatky.",changes:["Přidej „měsíční“.","Doplň „za elektřinu“.","Přidej „za vodu“.","Doplň „za internet“.","Vysvětli, že rozpočet je omezený."],model:"Měsíční cena nezahrnuje poplatky za elektřinu, vodu a internet, proto je rozpočet omezený.",hint:"Přidej konkrétní náklady."},
+ {start:"Vybereme nejlepší nabídku.",changes:["Přidej „společně“.","Doplň „podle rozpočtu“.","Přidej „po prohlídce“.","Doplň „v novém bytě“.","Vysvětli, co je nejdůležitější."],model:"Společně po prohlídce vybereme podle rozpočtu nejlepší nabídku nového bytu, protože je pro nás důležitá lokalita.",hint:"Zachovej celý význam."}
+ ],
+ practice:{title:"Makléř a klient",instructions:"Jednáš jednotlivě. Makléři hraješ úlohu i ty; připrav požadavky a odpovědi. V role-playu můžeš zastupovat obě osoby.",
+ sections:[{title:"Příprava klienta",items:["Hledáš byt nebo dům? Kolik místností potřebuješ?","V jaké části města chceš bydlet? Co je důležité: cena, lokalita nebo velikost?","Jaký je tvůj rozpočet a termín stěhování?"]},{title:"Otázky makléře",items:["Jaký byt nabízíte? Kde se nachází?","Co je cena s poplatky? Je výtah, balkon nebo zahrada?","Kdy je možná prohlídka a kdy se lze nastěhovat?"]},{title:"Kompromisy",items:["Porovnej alespoň dvě nabídky. Co se ti líbí a co ne?","Vyber nabídku a zdůvodni rozhodnutí celou větou."]}],
+ phrases:["Hledám byt, který je…","Záleží mi hlavně na…","Chtěl/a bych bydlet v…","Můj rozpočet je…","Můžu vám nabídnout…","Výhodou je…","Nevýhodou je…"],
+ editorLabel:"Otázky a poznámky k role-playu"},
+ homework:{title:"Hledám vysněné bydlení",prompt:"Napiš dialog mezi realitním makléřem a klientem (minimálně 15 vět a reakcí). Ujasni požadavky, nabídky a další krok.",outline:["Makléř–klient: pozdrav a základní požadavky.","Popis bytu nebo domu: velikost, dispozice, patro a lokalita.","Otázky na cenu, poplatky, okolí a vybavení.","Domluva na prohlídku nebo další kontakt."],phrases:["Vítám vás v naší kanceláři.","Hledám byt, který…","Záleží mi hlavně na…","Můžu vám nabídnout…","Výhodou je…","Domluvme si prohlídku."],wordCount:"min. 15 vět a reakcí",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"housingLessonApp");</script><script>B1LessonReview.mount("housingLessonApp");</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 1 – Kde bydlím</title>
+  <meta name="description" content="Bydlení, místnosti a okolí domova: úvodní lekce češtiny B1 a šestý pád.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/8_bydleni/1_kde_bydlim.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic:"Bydlení", number:1, title:"Kde bydlím", icon:"fa-house", notesKey:"czechB1.housing.lesson1.notes", homeworkKey:"b1:housing:1:homework", grammarTopic:"locative", review:true, tabs:{practice:"Procvičování"} };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="housingLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Kde bydlím",
+  modelTitle:"Modelový text: Bydlení ve městě",
+  modelInstructions:"Student čte nahlas. Označ všechna slova v místních spojeních se 6. pádem včetně předložek. Potom odpověz na otázky.",
+  categories:[{id:"places",label:"Místa a okolí"},{id:"home",label:"Bydlení a vybavení"},{id:"description",label:"Popis a činnosti"}],
+  vocabFormLabel:"Slovníkový tvar nebo vazba",
+  vocab:[
+    ["čtvrť","podstatné jméno (ž)","district, neighbourhood","ve čtvrti","Bydlíme v klidné čtvrti.","places"],
+    ["předměstí","podstatné jméno (s)","suburb, outskirts","na předměstí","Na předměstí je více zeleně.","places"],
+    ["okolí","podstatné jméno (s)","surroundings","v okolí","V okolí našeho domu je park.","places"],
+    ["centrum","podstatné jméno (s)","centre","v centru","V centru je dobré spojení.","places"],
+    ["vesnice","podstatné jméno (ž)","village","na vesnici","Moji rodiče bydlí na vesnici.","places"],
+    ["sídliště","podstatné jméno (s)","housing estate","na sídlišti","Na sídlišti máme obchod i školu.","places"],
+    ["balkon","podstatné jméno (m)","balcony","na balkoně","Na balkoně pěstuji bylinky.","home"],
+    ["pracovna","podstatné jméno (ž)","study, home office","v pracovně","V pracovně mám stůl a počítač.","home"],
+    ["dispozice","podstatné jméno (ž)","layout","dispozice bytu","Dispozice bytu nám vyhovuje.","home"],
+    ["úložný prostor","podstatné jméno (m)","storage space","úložný prostor","V ložnici máme dost úložného prostoru.","home"],
+    ["vybavení","podstatné jméno (s)","equipment, furnishings","vybavení bytu","Vybavení bytu je jednoduché.","home"],
+    ["spolubydlící","podstatné jméno","flatmate","spolubydlící","Se spolubydlícími máme společnou kuchyň.","home"],
+    ["výhled","podstatné jméno (m)","view","výhled na + 4. pád","Z okna je výhled na park.","home"],
+    ["prostorný","přídavné jméno","spacious","prostorný","V prostorném pokoji je dost místa.","description"],
+    ["rušný","přídavné jméno","busy, noisy","rušný","Bydlíme v rušné ulici.","description"],
+    ["tichý","přídavné jméno","quiet","tichý","V tichém bytě se mi dobře pracuje.","description"],
+    ["útulný","přídavné jméno","cosy","útulný","V útulné kuchyni rádi snídáme.","description"],
+    ["dostupný","přídavné jméno","accessible","dostupný","Byt je dobře dostupný tramvají.","description"],
+    ["vyhovovat","sloveso","to suit","vyhovovat + 3. pád","Naše bydlení mi vyhovuje.","description"],
+    ["trávit čas","slovesné spojení","to spend time","trávit čas","Nejvíc času trávím v obýváku.","description"],
+    ["odpočívat","sloveso","to rest","odpočívat","Po práci {{rád|ráda}} odpočívám doma.","description"]
+  ],
+  model:"Bydlím v malém bytě 2+1 v novém domě. Bydlíme ve třetím patře, takže máme hezký výhled. Byt je zařízený – v obýváku máme gauč, televizi a knihovnu. Kuchyň je vybavená lednicí, sporákem a myčkou. Jediný problém je koupelna, protože sprcha je rozbitá. Jinak je byt světlý, tichý a velmi pohodlný.",
+  marked:["v malém bytě","v novém domě","ve třetím patře","v obýváku"],
+  markLabel:"slov v místních spojeních",
+  quiz:[
+    {question:"Ve kterém patře bydlí?",options:["Ve třetím.","V prvním.","Ve druhém.","Ve čtvrtém."],answer:0},
+    {question:"Který kus nábytku mají v obýváku?",options:["Gauč.","Postel.","Křeslo.","Skříň."],answer:0},
+    {question:"Co je rozbité?",options:["Sprcha.","Sporák.","Okno.","Výtah."],answer:0}
+  ],
+  exAInstructions:"Doplň výraz v závorce ve 6. pádě. Předložka je už uvedená.",
+  exA:[
+    ["Bydlím v ___ (malá garsonka).","malé garsonce"],
+    ["V našem ___ (obývák) máme pohodlný gauč.","obýváku",["obývacím pokoji"]],
+    ["V ___ (koupelna) máme vanu i sprchu.","koupelně"],
+    ["V ___ (kuchyň) je nová lednice.","kuchyni"],
+    ["Ve ___ (sklep) máme spoustu krabic.","sklepě",["sklepu"]],
+    ["V ___ (nový dům) bydlí několik rodin.","novém domě"],
+    ["Na ___ (schodiště) je deset schodů.","schodišti"],
+    ["Na ___ (balkon) máme květiny a malé křeslo.","balkoně",["balkóně"]],
+    ["Knihy mám v ___ (knihovna).","knihovně"],
+    ["Auto je zaparkované v ___ (garáž).","garáži"],
+    ["Děti si hrají na ___ (zahrada).","zahradě"],
+    ["Kamarád mi vyprávěl o ___ (víkend).","víkendu"],
+    ["Prádlo mám v ___ (pračka).","pračce"],
+    ["Boty necháváme v ___ (předsíň).","předsíni"],
+    ["Náš byt je ve ___ (třetí patro).","třetím patře"],
+    ["Ráno dělám kávu v ___ (kuchyňský kout).","kuchyňském koutě",["kuchyňském koutu"]],
+    ["Internet nefunguje v ___ (ložnice).","ložnici"],
+    ["Mluvíme často o ___ (studentská kolej).","studentské koleji"],
+    ["Na ___ (vesnice) je klid.","vesnici"],
+    ["V ___ (rušná čtvrť) je hodně obchodů.","rušné čtvrti"],
+    ["Na ___ (sídliště) mají sousedé dětské hřiště.","sídlišti"],
+    ["Při ___ (práce) doma potřebuji ticho.","práci"],
+    ["Na ___ (malý stůl) leží kniha.","malém stole",["malém stolu"]],
+    ["V ___ (naše okolí) je pěkný park.","našem okolí"],
+    ["Přemýšlím o ___ (nový byt).","novém bytě",["novém bytu"]]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+  exB:[
+    {start:"Bydlím v bytě.",changes:["Upřesni, že byt je malý.","Přidej, že je v novém domě.","Doplň třetí patro.","Přidej, že bydlíš s partnerem.","Vysvětli, že ti vyhovuje lokalita."],model:"Bydlím s partnerem v malém bytě ve třetím patře nového domu, protože mi vyhovuje lokalita.",hint:"Použij 6. pád po v."},
+    {start:"Odpočívám v obýváku.",changes:["Přidej večer.","Upřesni, že obývák je útulný.","Doplň, že sedíš na gauči.","Přidej po práci.","Vysvětli, že tam máš klid."],model:"Večer po práci odpočívám na gauči v útulném obýváku, protože tam mám klid.",hint:"Kde odpočíváš?"},
+    {start:"Vařím v kuchyni.",changes:["Upřesni, že kuchyň je světlá.","Přidej o víkendu.","Doplň, že vaříš s rodinou.","Přidej oběd.","Vysvětli, že rádi jíte společně."],model:"O víkendu vařím s rodinou oběd ve světlé kuchyni, protože rádi jíme společně.",hint:"Použij tvar ve světlé kuchyni."},
+    {start:"Mám knihy v knihovně.",changes:["Upřesni, že knihovna je velká.","Přidej, že stojí v pracovně.","Upřesni, že pracovna je malá.","Přidej české knihy.","Vysvětli, že se učíš česky."],model:"České knihy mám ve velké knihovně v malé pracovně, protože se učím česky.",hint:"Zkontroluj přídavná jména."},
+    {start:"Bydlím na sídlišti.",changes:["Upřesni, že sídliště je klidné.","Přidej, že je na okraji města.","Doplň, že bydlíš s rodinou.","Přidej, že máte byt.","Vysvětli, že je tam blízko škola."],model:"S rodinou bydlím v bytě na klidném sídlišti na okraji města, protože je tam blízko škola.",hint:"Kde je sídliště?"},
+    {start:"Piju kávu na balkoně.",changes:["Přidej ráno.","Upřesni, že balkon je malý.","Doplň o víkendu.","Přidej, že sedíš v křesle.","Vysvětli, že máš čas odpočívat."],model:"O víkendu ráno piju kávu v křesle na malém balkoně, protože mám čas odpočívat.",hint:"Použij na malém balkoně."},
+    {start:"Pracuji v pracovně.",changes:["Přidej doma.","Upřesni, že pracovna je tichá.","Doplň dopoledne.","Přidej, že pracuješ na počítači.","Vysvětli, že potřebuješ klid."],model:"Dopoledne pracuji doma na počítači v tiché pracovně, protože potřebuji klid.",hint:"Kde pracuješ?"},
+    {start:"Máme byt v centru.",changes:["Upřesni, že byt je světlý.","Doplň, že je ve starém domě.","Přidej druhé patro.","Upřesni, že centrum je v Praze.","Vysvětli, že chcete bydlet blízko práce."],model:"Máme světlý byt ve druhém patře starého domu v centru Prahy, protože chceme bydlet blízko práce.",hint:"Přidej informaci o patře."},
+    {start:"Mluvím o bydlení.",changes:["Upřesni, že jde o nové bydlení.","Přidej s kamarádkou.","Doplň večer.","Přidej v kavárně.","Vysvětli, že hledáš byt."],model:"Večer mluvím s kamarádkou v kavárně o novém bydlení, protože hledám byt.",hint:"Po o použij 6. pád."},
+    {start:"Děti si hrají na zahradě.",changes:["Upřesni, že zahrada je velká.","Přidej odpoledne.","Doplň, že si hrají s míčem.","Přidej po škole.","Vysvětli, že je hezké počasí."],model:"Odpoledne po škole si děti hrají s míčem na velké zahradě, protože je hezké počasí.",hint:"Použij na velké zahradě."}
+  ],
+  practice:{
+    title:"Mluvíme o bydlení",
+    instructions:"Odpovídej nahlas samostatně nebo s učitelem. Nápady a odpovědi si můžeš zapsat.",
+    sections:[
+      {title:"Zahřátí",items:["Kde teď bydlíš? Bydlíš {{sám|sama}}, nebo s někým? Jak dlouho tam bydlíš?","Je to ideální místo pro život? Proč?"]},
+      {title:"Brainstorming",items:["V čem může člověk bydlet? Vyjmenuj typy bydlení.","Jaké místnosti jsou v bytě nebo v domě? Jaký nábytek a jaké spotřebiče znáš?","Popiš okolí: v centru, na vesnici, v klidné čtvrti nebo na předměstí."]},
+      {title:"Co kde je?",items:["Co máš v kuchyni? Kde doma trávíš nejvíc času? Která místnost je pro tebe nejdůležitější?","Kde může být pračka, televize, auto nebo knihy? Odpověz celou větou.","Máš doma myčku, balkon, garáž, zahradu nebo sklep? Řekni, kde jsou, nebo co máš místo nich."]},
+      {title:"Popis místnosti",items:["Vyber si vlastní místnost nebo obrázek bytu. Co v místnosti vidíš? Je světlá a zařízená?","{{Chtěl bys|Chtěla bys}} tam bydlet? Vysvětli proč."]}
+    ],
+    phrases:["Bydlím v…","V okolí je…","V kuchyni máme…","Nejvíc času trávím v…","Líbí se mi…"],
+    editorLabel:"Moje poznámky o bydlení"
+  },
+  homework:{
+    title:"Kde bydlím",
+    prompt:"Napiš krátký text o svém bydlení (80–100 slov). Používej 6. pád pro místa, kde bydlíš a trávíš čas.",
+    outline:["Jaký typ bydlení máš a kde se nachází?","Jaké má místnosti a vybavení?","Co se ti doma líbí a nelíbí? Co je pro tebe důležité?"],
+    phrases:["Bydlím v…","V našem bytě je…","Nejvíc času trávím v…","Líbí se mi…","Doma je pro mě důležité…"],
+    wordCount:"80–100 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"housingLessonApp");</script><script>B1LessonReview.mount("housingLessonApp");</script>
+</body>
+</html>
