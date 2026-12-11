@@ -7,7 +7,7 @@ window.CzechSpeech = (() => {
     return (terms && available.find(voice => terms.test(voice.name))) ||
       available.find(voice => /^cs[-_]cz$/i.test(voice.lang)) || available[0];
   };
-  const VOICE_HELP = "\n\nWindows: Settings → Time & language → Language & region: add Czech and its text-to-speech voice.\nmacOS / iPhone / iPad: Settings → Accessibility → Spoken Content or Read & Speak → Voices: download a Czech voice.\nAndroid: Settings → Text-to-speech output → engine settings → Install voice data → Czech.\n\nSettings vary by device. Reopen the browser after installing, then try again.";
+  const VOICE_HELP = "\n\niPhone / iPad: Settings → Accessibility → Spoken Content → Voices → Čeština → download a voice.\nmacOS: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → Czech.\nWindows: Settings → Time & language → Language & region → add Czech (text-to-speech).\nAndroid: Settings → Text-to-speech output → Install voice data → Czech.\n\nAfter installing, close the browser completely, reopen the page and tap the button again.";
   const showUnavailable = unsupported => {
     alert(unsupported
       ? "Your browser does not support text-to-speech. Try a current browser on your device."
@@ -17,9 +17,11 @@ window.CzechSpeech = (() => {
     alert("Czech audio did not start. Check that the device is not muted or in silent mode, the volume is up, and a Czech text-to-speech voice is installed." + VOICE_HELP);
   };
   const START_TIMEOUT = 3000;
+  // iOS Safari may garbage-collect utterances that are not referenced, so their events never fire.
+  const live = new Set();
   const cancel = () => {
     generation++;
-    if (synth) synth.cancel();
+    if (synth && (synth.speaking || synth.pending)) synth.cancel();
   };
   const speak = async (texts, options = {}) => {
     if (options.cancel !== false) cancel();
@@ -40,6 +42,7 @@ window.CzechSpeech = (() => {
     const items = Array.isArray(texts) ? texts : [texts];
     const voice = selectVoice(czech, options.gender);
     let started = false;
+    if (synth.paused) synth.resume();
     const watchdog = setTimeout(() => {
       if (request === generation && !started) {
         synth.cancel();
@@ -48,18 +51,27 @@ window.CzechSpeech = (() => {
     }, START_TIMEOUT);
     for (const [index, text] of items.entries()) {
       const utterance = new SpeechSynthesisUtterance(text);
+      live.add(utterance);
+      const release = () => live.delete(utterance);
       utterance.lang = "cs-CZ";
       if (voice) utterance.voice = voice;
       if (options.rate !== undefined) utterance.rate = options.rate;
+      utterance.onboundary = () => {
+        started = true;
+        clearTimeout(watchdog);
+      };
       if (index === 0) utterance.onstart = event => {
         started = true;
         clearTimeout(watchdog);
         if (request === generation && options.onstart) options.onstart(event);
       };
-      if (index === items.length - 1 && options.onend) utterance.onend = event => {
-        if (request === generation) options.onend(event);
+      if (index === items.length - 1) utterance.onend = event => {
+        release();
+        if (request === generation && options.onend) options.onend(event);
       };
+      else utterance.onend = release;
       utterance.onerror = event => {
+        release();
         clearTimeout(watchdog);
         if (request !== generation) return;
         if (options.onerror) options.onerror(event);
@@ -71,6 +83,7 @@ window.CzechSpeech = (() => {
       try {
         synth.speak(utterance);
       } catch (error) {
+        live.delete(utterance);
         clearTimeout(watchdog);
         console.error("Czech speech playback failed:", error);
         alert("Czech audio could not be played. Check your device's voice settings and try again.");
