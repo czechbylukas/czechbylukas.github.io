@@ -274,11 +274,29 @@ html, body, .content-layout, main {
 }
 
 .grammar-rule {
-    background: #f0f6ff;
-    border-left: 4px solid #2d6cdf;
-    padding: 12px 16px;
-    border-radius: 6px;
-    margin: 15px 0;
+    box-sizing: border-box;
+    background: #f5f0df;
+    border: 1px solid #9d9278;
+    border-left: 4px solid #a68a4a;
+    padding: 18px 20px;
+    border-radius: 8px;
+    margin: 20px 0 24px;
+    box-shadow: 0 2px 6px rgba(88, 72, 42, 0.08);
+}
+
+.grammar-rule strong:first-child {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+.grammar-rule ul {
+    margin: 8px 0 0;
+    padding-left: 22px;
+}
+
+.grammar-rule li + li {
+    margin-top: 6px;
 }
 
 .topic-list {
