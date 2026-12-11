@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 3 – Popis obrázku: Denní rutina</title>
+  <meta name="description" content="Popis obrázku denní rutiny a přítomný čas pro studenty češtiny B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/3_denni_rezim/3_popis_obrazku.html"><link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic:"Denní režim", number:3, title:"Popis obrázku: Denní rutina", icon:"fa-image", notesKey:"czechB1.daily.lesson3.notes", homeworkKey:"b1:daily:3:homework", grammarTopic:"present", review:true, tabs:{practice:"Procvičování"} };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="dailyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Popis obrázku: Denní rutina",
+  modelTitle:"Modelový text: Co vidím na obrázku",
+  modelInstructions:"Student čte nahlas. Označ slovesa v přítomném čase; se a si neoznačuj. Potom odpověz na otázky.",
+  categories:[{id:"description",label:"Popis"},{id:"objects",label:"Předměty"},{id:"actions",label:"Činnosti"}],
+  vocabFormLabel:"Slovníkový tvar",
+  vocab:[
+    ["obrázek","podstatné jméno (m)","picture","obrázek","Na obrázku vidím člověka.","description"],
+    ["postava","podstatné jméno (ž)","figure / character","postava","Postava sedí u stolu.","description"],
+    ["činnost","podstatné jméno (ž)","activity","činnost","Popisuji každodenní činnost.","description"],
+    ["hodiny","podstatné jméno (pl.)","clock","hodiny","Na hodinách vidím sedm hodin.","objects"],
+    ["ručička","podstatné jméno (ž)","clock hand","ručička","Dlouhá ručička ukazuje na dvanáctku.","objects"],
+    ["hrnek","podstatné jméno (m)","mug","hrnek","Na stole stojí hrnek.","objects"],
+    ["talíř","podstatné jméno (m)","plate","talíř","Před mužem leží talíř.","objects"],
+    ["stůl","podstatné jméno (m)","table","stůl","Člověk sedí u stolu.","objects"],
+    ["tužka","podstatné jméno (ž)","pencil","tužka","V ruce drží tužku.","objects"],
+    ["papír","podstatné jméno (m)","paper","papír","Na stole je papír.","objects"],
+    ["lampa","podstatné jméno (ž)","lamp","lampa","Večer svítí lampa.","objects"],
+    ["kartáček","podstatné jméno (m)","toothbrush","kartáček","Člověk používá zubní kartáček.","objects"],
+    ["postel","podstatné jméno (ž)","bed","postel","Muž leží v posteli.","objects"],
+    ["držet","sloveso","to hold","držet","Postava drží hrnek.","actions"],
+    ["sedět","sloveso","to sit","sedět","Muž sedí u stolu.","actions"],
+    ["psát","sloveso","to write","psát","Odpoledne píše tužkou.","actions"],
+    ["ukazovat","sloveso","to show / point","ukazovat","Hodiny ukazují osm.","actions"],
+    ["nejdřív","příslovce","first","nejdřív","Nejdřív vstává, potom snídá.","description"],
+    ["potom","příslovce","then","potom","Potom odchází z domu.","description"],
+    ["podle mě","výraz","in my opinion","podle mě","Podle mě je na obrázku ráno.","description"],
+    ["možná","příslovce","perhaps","možná","Možná člověk píše domácí úkol.","description"]
+  ],
+  model:"Na obrázku vidím muže a jeho denní činnosti. V půl sedmé vstává. V sedm drží hrnek a v půl osmé sedí u stolu s talířem. V osm odchází z domu. Odpoledne píše tužkou. Večer si čistí zuby a ve dvacet hodin leží v posteli. Některé obrázky nejsou jasné, proto o nich jen přemýšlím.",
+  marked:["vidím","vstává","drží","sedí","odchází","píše","čistí","leží","nejsou","přemýšlím"],
+  markLabel:"sloves v přítomném čase",
+  quiz:[
+    {question:"Co muž drží v sedm hodin?",options:["Hrnek.","Tužku.","Knihu.","Kartáček."],answer:0},
+    {question:"Čím muž odpoledne píše?",options:["Tužkou.","Perem.","Křídou.","Na počítači."],answer:0},
+    {question:"Kde muž leží ve dvacet hodin?",options:["V posteli.","Na zahradě.","Ve vlaku.","V kanceláři."],answer:0}
+  ],
+  exAInstructions:"Doplň správný tvar slovesa v přítomném čase.",
+  exA:[
+    ["Na obrázku já ___ (vidět) muže.","vidím"],
+    ["Muž ráno ___ (vstávat) v půl sedmé.","vstává"],
+    ["V sedm muž ___ (držet) hrnek.","drží"],
+    ["V půl osmé muž ___ (sedět) u stolu.","sedí"],
+    ["V osm muž ___ (odcházet) z domu.","odchází"],
+    ["Odpoledne muž ___ (psát) tužkou.","píše"],
+    ["Večer si muž ___ (čistit) zuby.","čistí"],
+    ["Ve dvacet hodin muž ___ (ležet) v posteli.","leží"],
+    ["Hodiny ___ (ukazovat) sedm.","ukazují",["ukazujou"]],
+    ["Co ___ (dělat) člověk na obrázku?","dělá"],
+    ["Na stole ___ (stát) hrnek.","stojí"],
+    ["Muž ___ (mít) před sebou talíř.","má"],
+    ["Co muž ___ (používat) při psaní?","používá"],
+    ["Já ___ (popisovat) jeden obrázek.","popisuji",["popisuju"]],
+    ["My ___ (porovnávat) obrázek se svým dnem.","porovnáváme"],
+    ["Ty se ___ (dívat se) na hodiny.","díváš"],
+    ["Postava ___ (pít) z hrnku.","pije"],
+    ["Co podle tebe ___ (být) na stole?","je"],
+    ["Některé obrázky ___ (být) nejasné.","jsou"],
+    ["O obrázku ___ (přemýšlet) společně.","přemýšlíme"],
+    ["Děti ___ (kreslit) obrázky.","kreslí"],
+    ["Žena ___ (číst) knihu.","čte"],
+    ["Lidé večer ___ (odpočívat) doma.","odpočívají"],
+    ["Kdy ___ (začínat) tvůj den?","začíná"],
+    ["Já často ___ (používat) tužku.","používám"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Napiš jednu výslednou větu; model není jediné správné řešení.",
+  exB:[
+    ["Vidím muže.",["Přidej „na obrázku“.","Popiš muže jako mladého.","Doplň „ráno“.","Přidej, že sedí u stolu.","Vysvětli, že snídá."],"Ráno vidím na obrázku mladého muže, který sedí u stolu a snídá."],
+    ["Muž drží hrnek.",["Přidej „v sedm hodin“.","Popiš hrnek jako bílý.","Doplň „v ruce“.","Přidej „na obrázku“.","Připoj domněnku, že pije čaj."],"Na obrázku muž v sedm hodin drží v ruce bílý hrnek a možná pije čaj."],
+    ["Člověk píše.",["Přidej „odpoledne“.","Doplň „u stolu“.","Přidej „tužkou“.","Doplň „na papír“.","Připoj domněnku, že píše úkol."],"Odpoledne člověk píše tužkou na papír u stolu a možná píše úkol."],
+    ["Lampa svítí.",["Přidej „večer“.","Popiš lampu jako stolní.","Doplň „na obrázku“.","Přidej, že je u stolu.","Připoj domněnku, že muž čte."],"Na obrázku večer u stolu svítí stolní lampa a muž možná čte."],
+    ["Muž leží.",["Doplň „v posteli“.","Přidej „večer“.","Doplň čas „ve dvacet hodin“.","Přidej „na obrázku“.","Připoj domněnku, že spí."],"Na obrázku muž večer ve dvacet hodin leží v posteli a možná spí."],
+    ["Hodiny ukazují čas.",["Přidej „na obrázku“.","Upřesni čas na „sedm hodin“.","Přidej „ráno“.","Připoj, že muž drží hrnek.","Přidej domněnku, že snídá."],"Na obrázku hodiny ráno ukazují sedm hodin a muž drží hrnek, takže možná snídá."],
+    ["Vidím talíř.",["Přidej „na obrázku“.","Doplň „na stole“.","Popiš talíř jako bílý.","Přidej, že u stolu sedí muž.","Připoj domněnku, že obědvá."],"Na obrázku vidím na stole bílý talíř a u stolu sedí muž, který možná obědvá."],
+    ["Čistím si zuby.",["Přidej „večer“.","Doplň „v koupelně“.","Přidej „obvykle“.","Doplň „kartáčkem“.","Připoj, že potom odpočíváš."],"Večer si obvykle čistím zuby kartáčkem v koupelně a potom odpočívám."],
+    ["Popisuji obrázek.",["Přidej „nejdřív“.","Doplň „nahlas“.","Upřesni, že jde o obrázek denní rutiny.","Přidej, že popisuješ předměty.","Připoj, že potom porovnáváš svůj den."],"Nejdřív nahlas popisuji obrázek denní rutiny a předměty, potom porovnávám svůj den."],
+    ["Muž odchází.",["Doplň „z domu“.","Přidej „v osm hodin“.","Přidej „ráno“.","Doplň „na obrázku“.","Připoj domněnku, že jde do práce."],"Na obrázku muž ráno v osm hodin odchází z domu a možná jde do práce."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn a slovosled."})),
+  practice:{
+    title:"Popis obrázku – Denní rutina",
+    instructions:"Prohlédni si ilustraci a odpověz nahlas nebo písemně. Některé situace jsou nejasné: co nevidíš jistě, označ jako svůj odhad.",
+    image:{src:"denni-rutina.png?v=1",alt:"Ilustrace denního režimu: člověk v různých situacích během dne, doplněná hodinami a časy.",caption:"Obrázek je pouze ilustrativní; některé činnosti lze vyložit více způsoby."},
+    sections:[{title:"Otázky pro popis",items:["Co na obrázku vidíš?","Kdy podle tebe obrázek vznikl – ráno, večer, o víkendu?","Co ten člověk dělá? Jaké předměty používá?","Děláš to taky tak každý den?","Co děláš jinak?"]}],
+    phrases:["Na obrázku vidím…","Podle mě…","Možná…","Nejdřív…, potom…","Já to dělám jinak: …"],
+    editorLabel:"Můj popis a poznámky"
+  },
+  homework:{
+    title:"Popis denní rutiny na obrázku",
+    prompt:"Napiš 100–120 slov v přítomném čase. Popiš několik jasně viditelných činností na obrázku a porovnej je se svým dnem. Nejisté detaily uveď jako odhad.",
+    outline:["Co a koho na obrázku vidíš?","Jaké činnosti a předměty poznáváš?","Co děláš stejně a co jinak?"],
+    phrases:["Na obrázku vidím…","Člověk podle mě…","Možná…","Já obvykle…","Na rozdíl od něj…"],
+    wordCount:"100–120 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba odeslat samostatně."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"dailyLessonApp");</script><script>B1LessonReview.mount("dailyLessonApp");</script>
+</body>
+</html>

@@ -70,6 +70,16 @@ containing `___` gaps for open-ended practice. Answers are saved locally under
 the lesson's notes key with the `:practice-passages` suffix; they are not
 automatically graded or included in homework emails.
 
+For a structured Exercise A sentence with multiple gaps, use an array of
+answers as its second entry, in the same order as the `___` placeholders.
+Single-gap entries continue to use a string answer. An optional third entry
+lists accepted alternatives: an array of strings for a single gap, or an array
+of string arrays (one per gap) for a sentence with multiple gaps.
+Structured practice activities can provide `practice.image` with `src`, `alt`
+and `caption`; its source and alternative text are included in the review
+fingerprint. When replacing an image at the same path, increment its `src`
+query-string version so its approval becomes pending again.
+
 B1 model texts support `\n` for line breaks inside JavaScript strings. In the
 older lessons whose model text is written directly in HTML, use `\n` in the
 text itself; existing paragraph tags can also separate paragraphs.

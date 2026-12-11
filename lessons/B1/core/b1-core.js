@@ -554,6 +554,7 @@ window.B1Quiz = (() => {
         <article ${reviewAttr("practice")} class="glass-card space-y-4 rounded-2xl p-5">
           <h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>${genderText(data.practice.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.practice.instructions)}</p>
+          ${data.practice.image ? `<figure class="space-y-2"><img data-review-image src="${esc(data.practice.image.src)}" alt="${esc(data.practice.image.alt)}" class="h-auto max-w-full rounded-xl"><figcaption class="text-sm text-slate-400">${genderText(data.practice.image.caption)}</figcaption></figure>` : ""}
           ${data.practice.sort ? `
           <div class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
             <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold text-sky-200">${esc(data.practice.sort.title || "Roztřiď bubliny do kategorií")}</h3><span id="structuredSortProgress" class="text-sm text-slate-400" aria-live="polite"></span></div>
@@ -654,13 +655,26 @@ window.B1Quiz = (() => {
       get("structuredExBProgress").textContent = `Zpracováno ${inputsB.filter(input => input.value.trim()).length} z ${inputsB.length}`;
     };
     const renderExercises = (preserve = false) => {
-      const previousGapAnswers = preserve ? new Map([...app.querySelectorAll(".structured-exA-input")].map(input => [input.closest("article").dataset.exerciseIndex, input.value])) : new Map();
+      const previousGapAnswers = preserve ? new Map([...app.querySelectorAll(".structured-exA-input")].map(input => [`${input.closest("article").dataset.exerciseIndex}:${input.dataset.gapIndex || 0}`, input.value])) : new Map();
       const previousAnswers = preserve ? new Map([...app.querySelectorAll(".structured-exB-input")].map(input => [input.closest("article").dataset.exerciseIndex, input.value])) : new Map();
       get("structuredExAList").innerHTML = data.exA.map((exercise, index) => {
+        if (Array.isArray(exercise[1])) {
+          const parts = exercise[0].split("___");
+          if (parts.length !== exercise[1].length + 1) throw new Error(`Nesprávný počet odpovědí ve cvičení A, věta ${index + 1}.`);
+          const sentence = parts.map((part, gap) => {
+            if (gap === exercise[1].length) return esc(part);
+            const answer = exercise[1][gap];
+            const width = Math.min(360, Math.max(100, [...answer].length * 11 + 24));
+            const alternatives = (exercise[2] || [])[gap] || [];
+            return `${esc(part)}<input type="text" class="structured-exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}" data-alternatives="${esc(JSON.stringify(alternatives))}" data-gap-index="${gap}" aria-label="Odpověď ${index + 1}, mezera ${gap + 1}">`;
+          }).join("");
+          return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${sentence}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
+        }
         const [before, after] = exercise[0].split("___");
         const answer = exercise[1];
         const width = Math.min(360, Math.max(100, [...answer].length * 11 + 24));
-        return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${esc(before)}<input type="text" class="structured-exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}" aria-label="Odpověď ${index + 1}">${esc(after)}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
+        const alternatives = exercise[2] ? ` data-alternatives="${esc(JSON.stringify(exercise[2]))}"` : "";
+        return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${esc(before)}<input type="text" class="structured-exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}"${alternatives} aria-label="Odpověď ${index + 1}">${esc(after)}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
       }).join("");
       get("structuredExBList").innerHTML = data.exB.map((task, index) => `
         <article ${reviewAttr(`exB-${index + 1}`)} data-exercise-index="${index}" class="glass-card space-y-3 rounded-xl p-4">
@@ -673,7 +687,7 @@ window.B1Quiz = (() => {
           <p class="structured-model-answer hidden rounded-lg border border-emerald-800/60 bg-emerald-950/30 p-3 leading-6"><b>Modelová odpověď:</b> ${esc(B1Gender.t(task.model))}</p>
         </article>`).join("");
       if (preserve) {
-        app.querySelectorAll(".structured-exA-input").forEach(input => { input.value = previousGapAnswers.get(input.closest("article").dataset.exerciseIndex) || ""; });
+        app.querySelectorAll(".structured-exA-input").forEach(input => { input.value = previousGapAnswers.get(`${input.closest("article").dataset.exerciseIndex}:${input.dataset.gapIndex || 0}`) || ""; });
         app.querySelectorAll(".structured-exB-input").forEach(input => { input.value = previousAnswers.get(input.closest("article").dataset.exerciseIndex) || ""; });
       }
       updateProgress();
@@ -722,16 +736,22 @@ window.B1Quiz = (() => {
     get("structuredExAList").addEventListener("input", updateProgress);
     get("checkStructuredExA").addEventListener("click", () => {
       let correct = 0;
-      app.querySelectorAll(".structured-exA-input").forEach(input => {
-        const ok = normalize(input.value) === normalize(input.dataset.answer);
-        input.classList.toggle("answer-correct", ok);
-        input.classList.toggle("answer-incorrect", !ok);
-        const result = input.closest("article").querySelector(".structured-exA-result");
-        result.textContent = ok ? "Správně." : "Zkontroluj tvar a větu.";
-        result.className = `structured-exA-result mt-2 text-sm ${ok ? "text-emerald-300" : "text-rose-300"}`;
-        if (ok) correct++;
+      const inputs = app.querySelectorAll(".structured-exA-input");
+      app.querySelectorAll("#structuredExAList article").forEach(article => {
+        let allCorrect = true;
+        article.querySelectorAll(".structured-exA-input").forEach(input => {
+          const alternatives = input.dataset.alternatives ? JSON.parse(input.dataset.alternatives) : [];
+          const ok = [input.dataset.answer, ...alternatives].some(answer => normalize(input.value) === normalize(answer));
+          input.classList.toggle("answer-correct", ok);
+          input.classList.toggle("answer-incorrect", !ok);
+          if (ok) correct++;
+          else allCorrect = false;
+        });
+        const result = article.querySelector(".structured-exA-result");
+        result.textContent = allCorrect ? "Správně." : "Zkontroluj tvar a větu.";
+        result.className = `structured-exA-result mt-2 text-sm ${allCorrect ? "text-emerald-300" : "text-rose-300"}`;
       });
-      get("structuredExAFeedback").textContent = `Správně: ${correct} z ${data.exA.length}.`;
+      get("structuredExAFeedback").textContent = `Správně: ${correct} z ${inputs.length}.`;
     });
     get("revealStructuredExA").addEventListener("click", () => {
       app.querySelectorAll(".structured-exA-input").forEach(input => { input.value = input.dataset.answer; input.classList.remove("answer-incorrect"); input.classList.add("answer-correct"); });

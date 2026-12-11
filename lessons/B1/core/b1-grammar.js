@@ -1,6 +1,16 @@
 window.B1Grammar = (() => {
   const baseUrl = document.currentScript.src;
   const topics = {
+    dative: {
+      title: "Stručně ke gramatice: 3. pád (dativ)",
+      summary: "Třetí pád odpovídá na otázky komu, čemu? Používáme ho například po slovesech věnovat se, pomáhat, rozumět a po předložkách k/ke a díky: věnuji se hudbě, pomáhám kamarádovi, jdu ke kamarádce, díky sportu odpočívám. Ve 3. pádě se mění i přídavná jména a zájmena: svému koníčku, nové kamarádce, jim. Koncovky závisejí na rodě, čísle a vzoru.",
+      url: null
+    },
+    present: {
+      title: "Stručně ke gramatice: přítomný čas",
+      summary: "Přítomný čas vyjadřuje, co se děje teď nebo opakovaně. Tvar slovesa se mění podle osoby a čísla: já pracuji, ty pracuješ, on pracuje, my pracujeme, vy pracujete, oni pracují. U zvratných sloves používáme také se nebo si: vstávám, ale probouzím se; čistím si zuby. U sloves pohybu rozlišujeme například právě probíhající cestu (teď jdu do práce) a opakovaný děj (každý den chodím do práce).",
+      url: null
+    },
     past: {
       title: "Stručně ke gramatice: minulý čas",
       summary: "V minulém čase se příčestí shoduje s podmětem v rodě a čísle: psal, psala, psalo; psali, psaly. V 1. a 2. osobě přidáme pomocné sloveso být (já jsem psal, ty jsi psala, my jsme psali); ve 3. osobě se běžně nepoužívá (on psal, oni psali). Zápor tvoříme předponou ne-: nepsal, nepsala.",

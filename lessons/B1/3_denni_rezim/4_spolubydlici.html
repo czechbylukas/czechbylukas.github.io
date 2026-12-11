@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 4 – Já, ty a náš den</title>
+  <meta name="description" content="Role play o denním režimu spolubydlících v přítomném čase.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/3_denni_rezim/4_spolubydlici.html"><link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = {topic:"Denní režim",number:4,title:"Já, ty a náš den",icon:"fa-house",notesKey:"czechB1.daily.lesson4.notes",homeworkKey:"b1:daily:4:homework",grammarTopic:"present",review:true,tabs:{practice:"Procvičování"}};</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="dailyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Já, ty a náš den",
+  modelTitle:"Modelový dialog: Domlouváme se doma",
+  modelInstructions:"Student čte nahlas obě role. Označ slovesa v přítomném čase; se a si neoznačuj. Potom odpověz na otázky.",
+  categories:[{id:"people",label:"Společné bydlení"},{id:"agreement",label:"Domluva"},{id:"habits",label:"Návyky"}],vocabFormLabel:"Slovníkový tvar",
+  vocab:[
+    ["spolubydlící","podstatné jméno (m/ž)","flatmate","spolubydlící","Můj spolubydlící pracuje doma.","people"],
+    ["společná domácnost","podstatné jméno (ž)","shared household","společná domácnost","Ve společné domácnosti potřebujeme pravidla.","people"],
+    ["soukromí","podstatné jméno (s)","privacy","soukromí","Každý potřebuje trochu soukromí.","people"],
+    ["hluk","podstatné jméno (m)","noise","hluk","Večer mi vadí hluk.","people"],
+    ["klid","podstatné jméno (m)","quiet","klid","Dopoledne potřebuji klid.","people"],
+    ["ticho","podstatné jméno (s)","silence","ticho","V noci doma dodržujeme ticho.","people"],
+    ["sluchátka","podstatné jméno (pl.)","headphones","sluchátka","Při hraní používám sluchátka.","people"],
+    ["domlouvat se","sloveso","to agree / arrange","domlouvat se","Domlouváme se na pravidlech.","agreement"],
+    ["dohoda","podstatné jméno (ž)","agreement","dohoda","Naše dohoda funguje.","agreement"],
+    ["kompromis","podstatné jméno (m)","compromise","kompromis","Hledáme kompromis.","agreement"],
+    ["respektovat","sloveso","to respect","respektovat","Respektuji potřeby druhých.","agreement"],
+    ["rušit","sloveso","to disturb","rušit","Hlasitá hudba mě při práci ruší.","agreement"],
+    ["vadit","sloveso","to bother","vadit + 3. pád","Vadí ti hlasitá hudba?","agreement"],
+    ["vyhovovat","sloveso","to suit","vyhovovat + 3. pád","Večerní ticho mi vyhovuje.","agreement"],
+    ["navrhovat","sloveso","to suggest","navrhovat","Navrhuji společná pravidla.","agreement"],
+    ["souhlasit","sloveso","to agree","souhlasit s + 7. pád","Souhlasím s tímto návrhem.","agreement"],
+    ["pracovat z domova","slovesné spojení","to work from home","pracovat z domova","V pondělí pracuji z domova.","habits"],
+    ["poslouchat hudbu","slovesné spojení","to listen to music","poslouchat hudbu","Večer poslouchám hudbu.","habits"],
+    ["hrát hry","slovesné spojení","to play games","hrát hry","Po večeři hraji hry.","habits"],
+    ["nahlas","příslovce","aloud / loudly","nahlas","Nepouštím hudbu nahlas.","habits"],
+    ["potichu","příslovce","quietly","potichu","Ráno se pohybuji potichu.","habits"]
+  ],
+  model:"Alex: Pracuji z domova a dopoledne potřebuji klid. Kdy vstáváš?\nDana: Vstávám později, ale večer hraji hry. Vadí ti hluk?\nAlex: Ano, večer odpočívám a někdy sleduji film.\nDana: Při hraní používám sluchátka. Ráno si připravuji snídani potichu.\nAlex: Děkuji. Já zase večer nepouštím film nahlas. Naše dohoda funguje.",
+  marked:["pracuji","potřebuji","vstáváš","vstávám","hraji","vadí","odpočívám","sleduji","používám","připravuji","děkuji","nepouštím","funguje"],markLabel:"sloves v přítomném čase",
+  quiz:[
+    {question:"Co Alex potřebuje dopoledne?",options:["Klid.","Hlasitou hudbu.","Návštěvu.","Zapnutou televizi."],answer:0},
+    {question:"Co Dana používá večer při hraní?",options:["Sluchátka.","Reproduktor.","Budík.","Televizi."],answer:0},
+    {question:"Jak Dana připravuje ráno snídani?",options:["Potichu.","Velmi hlasitě.","Venku.","Společně s Alexem."],answer:0}
+  ],
+  exAInstructions:"Doplň správný tvar slovesa v přítomném čase.",
+  exA:[
+    ["Já ___ (pracovat) z domova.","pracuji",["pracuju"]],
+    ["Já dopoledne ___ (potřebovat) klid.","potřebuji",["potřebuju"]],
+    ["Kdy ___ (vstávat) ty?","vstáváš"],
+    ["Můj spolubydlící ___ (spát) déle.","spí"],
+    ["Já večer ___ (hrát) hry.","hraji",["hraju"]],
+    ["Hudba mě někdy ___ (rušit).","ruší"],
+    ["___ (vadit) ti hluk?","vadí"],
+    ["My se ___ (domlouvat se) na pravidlech.","domlouváme"],
+    ["Ty ___ (používat) sluchátka.","používáš"],
+    ["Ona ___ (poslouchat) hudbu potichu.","poslouchá"],
+    ["Večer my společně ___ (sledovat) film.","sledujeme"],
+    ["Já si ráno ___ (připravovat) snídani.","připravuji",["připravuju"]],
+    ["My ___ (hledat) kompromis.","hledáme"],
+    ["Co ___ (navrhovat) ty?","navrhuješ"],
+    ["Já s tebou ___ (souhlasit).","souhlasím"],
+    ["Naše dohoda dobře ___ (fungovat).","funguje"],
+    ["Oni ___ (respektovat) soukromí druhých.","respektují",["respektujou"]],
+    ["Kdy ty ___ (být) doma?","jsi"],
+    ["My oba ___ (uklízet) kuchyň.","uklízíme"],
+    ["Večer já ___ (nepouštět) hudbu nahlas.","nepouštím"],
+    ["Tento čas nám ___ (vyhovovat).","vyhovuje"],
+    ["O víkendu my ___ (mít) návštěvu.","máme"],
+    ["Jak často ty ___ (telefonovat) večer?","telefonuješ"],
+    ["Můj soused ___ (chodit) spát brzy.","chodí"],
+    ["My ___ (chtít) bydlet bez problémů.","chceme"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Napiš jednu výslednou větu; model není jediné správné řešení.",
+  exB:[
+    ["Pracuji.",["Doplň „z domova“.","Přidej „dopoledne“.","Doplň „obvykle“.","Přidej „v pokoji“.","Připoj, že potřebuješ klid."],"Dopoledne obvykle pracuji z domova v pokoji a potřebuji klid."],
+    ["Hraji hry.",["Přidej „večer“.","Doplň „doma“.","Přidej „často“.","Doplň „se sluchátky“.","Připoj důvod, že nechceš rušit spolubydlícího."],"Večer doma často hraji hry se sluchátky, protože nechci rušit spolubydlícího."],
+    ["Poslouchám hudbu.",["Přidej „po práci“.","Doplň „v pokoji“.","Přidej „potichu“.","Doplň „každý večer“.","Připoj důvod, že spolubydlící spí."],"Každý večer po práci poslouchám v pokoji hudbu potichu, protože spolubydlící spí."],
+    ["Připravuji snídani.",["Přidej „ráno“.","Doplň „v kuchyni“.","Přidej „později“.","Doplň „potichu“.","Připoj důvod, že spolubydlící pracuje."],"Ráno připravuji snídani v kuchyni později a potichu, protože spolubydlící pracuje."],
+    ["Domlouváme se.",["Přidej „společně“.","Doplň „doma“.","Přidej „na pravidlech“.","Doplň „každý týden“.","Připoj důvod, že chceme klid."],"Doma se každý týden společně domlouváme na pravidlech, protože chceme klid."],
+    ["Vadí mi hluk.",["Přidej „dopoledne“.","Doplň „při práci“.","Upřesni hluk jako „hlasitá hudba“.","Přidej „doma“.","Připoj, že potřebuji ticho."],"Doma mi dopoledne při práci vadí hlasitá hudba a potřebuji ticho."],
+    ["Navrhuji dohodu.",["Popiš dohodu jako jednoduchou.","Přidej „spolubydlícímu“.","Doplň „dnes“.","Přidej „o večerním klidu“.","Připoj důvod, že vstáváš brzy."],"Dnes navrhuji spolubydlícímu jednoduchou dohodu o večerním klidu, protože vstávám brzy."],
+    ["Sleduji film.",["Přidej „večer“.","Doplň „v pokoji“.","Přidej „obvykle“.","Doplň „se sluchátky“.","Připoj důvod, že spolubydlící odpočívá."],"Večer obvykle sleduji v pokoji film se sluchátky, protože spolubydlící odpočívá."],
+    ["Uklízíme kuchyň.",["Přidej „společně“.","Doplň „po večeři“.","Přidej „pravidelně“.","Upřesni, že jde o vaši kuchyň.","Připoj důvod, že chceme pořádek."],"Po večeři pravidelně společně uklízíme naši kuchyň, protože chceme mít pořádek."],
+    ["Souhlasím s návrhem.",["Přidej „dnes“.","Popiš návrh jako nový.","Doplň „od spolubydlícího“.","Přidej „rád“ nebo „ráda“.","Připoj důvod, že návrh vyhovuje oběma."],"Dnes {{rád|ráda}} souhlasím s novým návrhem od spolubydlícího, protože vyhovuje oběma."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn a slovosled."})),
+  practice:{
+    title:"Role play – Já, ty a náš den",
+    instructions:"Představ si dva nové spolubydlící. Napiš dialog obou rolí nebo si ho zahraj s učitelem. Domluvte se na režimu tak, abyste se navzájem nerušili. Při samostatné práci napiš repliky obou osob.",
+    sections:[
+      {title:"Role A",items:["Vstáváš velmi brzy a pracuješ z domova.","Dopoledne potřebuješ klid.","Večer se {{rád|ráda}} díváš na filmy."]},
+      {title:"Role B",items:["Vstáváš později, ale večer hraješ hry nebo posloucháš hudbu.","Přes den jsi mimo domov.","Ráno si {{rád|ráda}} děláš hlasité snídaně."]},
+      {title:"Cíl",items:["Řekněte si, co každému vyhovuje a co mu vadí.","Navrhněte kompromis pro ráno, dopoledne a večer."]}
+    ],
+    phrases:["Potřebuji klid, protože…","Vadí ti, když…?","Co navrhuješ?","Můžeme se domluvit takto: …","To mi vyhovuje."],editorLabel:"Dialog obou spolubydlících"
+  },
+  homework:{
+    title:"Dohoda spolubydlících",
+    prompt:"Napiš dialog dvou nových spolubydlících (cca 100–140 slov). V přítomném čase popište své návyky a navrhněte řešení, která vyhovují oběma.",
+    outline:["Představte své denní režimy.","Řekněte, co vám vadí a co potřebujete.","Dohodněte se na ránu, práci a večeru."],
+    phrases:["Dopoledne potřebuji…","Večer obvykle…","Vadí ti, když…?","Navrhuji…","Souhlasím, protože…"],
+    wordCount:"100–140 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba odeslat samostatně."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"dailyLessonApp");</script><script>B1LessonReview.mount("dailyLessonApp");</script>
+</body>
+</html>

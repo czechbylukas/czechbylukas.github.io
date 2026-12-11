@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 2 – Můj volný čas a rutina</title>
+  <meta name="description" content="Rozhovor o volném čase, četnosti a zvycích; třetí pád v češtině B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/7_volny_cas/2_volny_cas_a_rutina.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic:"Volný čas, zájmy a koníčky", number:2, title:"Můj volný čas a rutina", icon:"fa-calendar", notesKey:"czechB1.leisure.lesson2.notes", homeworkKey:"b1:leisure:2:homework", grammarTopic:"dative", review:true, tabs:{practice:"Procvičování"} };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="leisureLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Můj volný čas a rutina", modelTitle:"Modelový dialog: Jak často?",
+  modelInstructions:"Student čte nahlas obě role. Označ všechna slova ve 3. pádě. Potom odpověz na otázky.",
+  categories:[{id:"frequency",label:"Četnost"},{id:"routine",label:"Volný čas a rutina"},{id:"expressions",label:"Slovesa a výrazy"}],
+  vocabFormLabel:"Slovníkový tvar nebo vazba",
+  vocab:[
+    ["vždy","příslovce","always","vždy","V sobotu vždy snídám později.","frequency"],
+    ["často","příslovce","often","často","Po práci často chodím ven.","frequency"],
+    ["někdy","příslovce","sometimes","někdy","Někdy se věnuji keramice.","frequency"],
+    ["občas","příslovce","occasionally","občas","Občas navštěvuji přátele.","frequency"],
+    ["málokdy","příslovce","rarely","málokdy","Málokdy vstávám o víkendu brzy.","frequency"],
+    ["nikdy","příslovce","never","nikdy","Večer nikdy nepracuji.","frequency"],
+    ["každý den","časový výraz","every day","každý den","Každý den chvíli čtu.","frequency"],
+    ["dvakrát týdně","časový výraz","twice a week","dvakrát týdně","Dvakrát týdně se věnuji józe.","frequency"],
+    ["jednou za měsíc","časový výraz","once a month","jednou za měsíc","Jednou za měsíc jdu do divadla.","frequency"],
+    ["všední den","podstatné jméno (m)","weekday","všední den","Ve všední den mám méně času.","routine"],
+    ["víkendový rituál","podstatné jméno (m)","weekend ritual","víkendový rituál","Mým víkendovým rituálem je dlouhá snídaně.","routine"],
+    ["odpočinek","podstatné jméno (m)","rest","odpočinek","Díky odpočinku mám víc energie.","routine"],
+    ["volno","podstatné jméno (s)","time off","volno","Když mám volno, jdu na procházku.","routine"],
+    ["zvyk","podstatné jméno (m)","habit","zvyk","Mám nový zvyk: čtu před spaním.","routine"],
+    ["prázdniny","podstatné jméno (množné číslo)","school holidays","prázdniny","O prázdninách navštěvujeme rodinu.","routine"],
+    ["dovolená","podstatné jméno (ž)","holiday / leave","dovolená","Na dovolené rádi poznáváme nová místa.","routine"],
+    ["relaxovat","sloveso","to relax","relaxovat","Nejlépe relaxuji u knihy.","expressions"],
+    ["dávat přednost","slovesné spojení","to prefer","dávat přednost + 3. pád","Dávám přednost klidnému večeru.","expressions"],
+    ["vyhovovat","sloveso","to suit","vyhovovat + 3. pád","Víkendový kurz mi vyhovuje.","expressions"],
+    ["stíhat","sloveso","to have time to manage","stíhat","Ve všední dny nestíhám plavat.","expressions"],
+    ["mít chuť na","slovesné spojení","to feel like","mít chuť na + 4. pád","Dnes mám chuť na klidný večer.","expressions"]
+  ],
+  model:"Lenka: Co děláš po práci, Tomáši?\nTomáš: Obvykle jdu na procházku. Dvakrát týdně se věnuji józe.\nLenka: A co děláš o víkendu?\nTomáš: V sobotu dopoledne často pomáhám babičce na zahradě. V neděli dávám přednost odpočinku doma.\nLenka: Mně vyhovuje aktivní víkend. V sobotu jezdím na kole a v neděli čtu.",
+  marked:["józe","babičce","odpočinku","Mně"], markLabel:"slov ve 3. pádě",
+  quiz:[
+    {question:"Čemu se Tomáš věnuje dvakrát týdně?",options:["Józe.","Fotografování.","Plavání.","Tanci."],answer:0},
+    {question:"Komu Tomáš často pomáhá v sobotu?",options:["Babičce.","Sousedovi.","Kamarádovi.","Sestře."],answer:0},
+    {question:"Co Lenka dělá v neděli?",options:["Čte.","Jede na kole.","Pracuje na zahradě.","Jde na jógu."],answer:0}
+  ],
+  exAInstructions:"Doplň výraz v závorce ve 3. pádě.",
+  exA:[
+    ["Po práci se často věnuji ___ (jóga).","józe"],
+    ["O víkendu dávám přednost ___ (klidný odpočinek).","klidnému odpočinku"],
+    ["Dvakrát týdně pomáhám ___ (babička).","babičce"],
+    ["Večer se věnujeme ___ (česká literatura).","české literatuře"],
+    ["Díky ___ (dlouhá procházka) lépe spím.","dlouhé procházce"],
+    ["V sobotu jdu k ___ (dobrý kamarád).","dobrému kamarádovi",["dobrému kamarádu"]],
+    ["Každý den věnuji půl hodiny ___ (četba).","četbě"],
+    ["Tento čas vyhovuje ___ (moje sestra).","mojí sestře",["mé sestře"]],
+    ["O dovolené se věnujeme ___ (cyklistika).","cyklistice"],
+    ["Díky ___ (volný víkend) si odpočinu.","volnému víkendu"],
+    ["V neděli pomáhám ___ (rodič; množné číslo).","rodičům"],
+    ["K ___ (nový zvyk) potřebuji čas.","novému zvyku"],
+    ["Večer dávám přednost ___ (dobrá kniha).","dobré knize"],
+    ["V sobotu přijdu ke ___ (svá kamarádka).","své kamarádce",["svojí kamarádce"]],
+    ["Díky ___ (pravidelný pohyb) mám více energie.","pravidelnému pohybu"],
+    ["Každé ráno se věnuji ___ (cvičení).","cvičení"],
+    ["K ___ (rodinný oběd) připravujeme salát.","rodinnému obědu"],
+    ["O prázdninách pomáháme ___ (dědeček).","dědečkovi",["dědečku"]],
+    ["Večer rozumím ___ (film; množné číslo) lépe s titulky.","filmům"],
+    ["Který čas vyhovuje ___ (ty)?","tobě"],
+    ["Díky ___ (rodinná tradice) máme víkendový rituál.","rodinné tradici"],
+    ["Pomáhám ___ (starší kamarádka) s playlistem.","starší kamarádce"],
+    ["Dávám přednost ___ (tichý odpolední čas).","tichému odpolednímu času"],
+    ["Rozumím ___ (vlastní zvyk).","vlastnímu zvyku"],
+    ["K ___ (nový víkendový kurz) půjdu vlakem.","novému víkendovému kurzu"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+  exB:[
+    ["Věnuji se józe.",["Přidej „dvakrát týdně“.","Doplň „večer“.","Přidej „doma“.","Doplň „po práci“.","Vysvětli, že ti pomáhá odpočívat."],"Po práci se dvakrát týdně večer doma věnuji józe, protože mi pomáhá odpočívat."],
+    ["Dávám přednost odpočinku.",["Upřesni „klidnému“ odpočinku.","Přidej „v neděli“.","Doplň „doma“.","Přidej „obvykle“.","Vysvětli, že máš náročný týden."],"V neděli obvykle dávám přednost klidnému odpočinku doma, protože mám náročný týden."],
+    ["Pomáhám babičce.",["Přidej „v sobotu“.","Doplň „dopoledne“.","Přidej „na zahradě“.","Doplň „často“.","Vysvětli, že má hodně práce."],"V sobotu dopoledne často pomáhám babičce na zahradě, protože má hodně práce."],
+    ["Chodím na procházku.",["Přidej „každý den“.","Doplň „večer“.","Přidej „s kamarádem“.","Doplň „do parku“.","Vysvětli, že chceš odpočívat."],"Každý den chodím večer s kamarádem na procházku do parku, protože chci odpočívat."],
+    ["Čtu knihu.",["Přidej „někdy“.","Doplň „v neděli“.","Upřesni „českou“ knihu.","Přidej „doma“.","Vysvětli, že se učíš nová slova."],"V neděli někdy doma čtu českou knihu, protože se učím nová slova."],
+    ["Jdu ke kamarádovi.",["Přidej „jednou za měsíc“.","Doplň „v pátek“.","Upřesni „dobrému“ kamarádovi.","Přidej „na večeři“.","Vysvětli, že spolu rádi hrajete hry."],"Jednou za měsíc jdu v pátek ke svému dobrému kamarádovi na večeři, protože spolu rádi hrajeme hry."],
+    ["Věnuji se fotografování.",["Přidej „občas“.","Doplň „o víkendu“.","Přidej „venku“.","Upřesni, že fotografuješ přírodu.","Vysvětli, že tě příroda inspiruje."],"O víkendu se občas venku věnuji fotografování přírody, protože mě příroda inspiruje."],
+    ["Jezdím na kole.",["Přidej „v létě“.","Doplň „často“.","Přidej „s rodinou“.","Doplň „kolem řeky“.","Vysvětli, že máte rádi pohyb."],"V létě často jezdím s rodinou na kole kolem řeky, protože máme rádi pohyb."],
+    ["Víkend mi vyhovuje.",["Upřesni „volný“ víkend.","Přidej „v červnu“.","Doplň „nejvíc“.","Přidej, že chceš jet na výlet.","Vysvětli, že máš čas na přátele."],"Volný víkend v červnu mi nejvíc vyhovuje na výlet, protože mám čas na přátele."],
+    ["Odpočívám.",["Přidej „málokdy“.","Doplň „během týdne“.","Přidej „doma“.","Doplň „odpoledne“.","Vysvětli, že máš hodně práce."],"Během týdne málokdy odpočívám odpoledne doma, protože mám hodně práce."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+  practice:{
+    title:"Rozhovor: Můj volný čas a rutina",
+    instructions:"Odpověz nahlas nebo písemně. Otázky můžeš probrat s učitelem, nebo na ně odpovědět samostatně. Ve větách o četnosti vybírej podle vlastní zkušenosti: správných odpovědí je více.",
+    sections:[
+      {title:"Všední dny a odpočinek",items:["Co obvykle děláš po práci nebo po škole?","Co děláš večer, když máš volno?","Jak často máš čas na odpočinek? Kdy máš nejvíc volného času?"]},
+      {title:"Víkend",items:["Co obvykle děláš o víkendu?","Chodíš často ven, nebo raději zůstáváš doma?","Co děláš v sobotu ráno? Máš víkendový rituál?"]},
+      {title:"Zájmy",items:["Jaký je tvůj nejoblíbenější koníček? Kdy a jak často se mu věnuješ?","S kým ho obvykle děláš?","Existuje koníček, který bys {{chtěl|chtěla}} začít dělat?"]},
+      {title:"Jak často?",items:["Doplň podle sebe: Každý den…; občas…; nikdy…; někdy…","Použij vždy, často, občas, málokdy nebo nikdy: … chodím do posilovny; … se večer dívám na televizi; … čtu knihy v češtině; … jezdím v létě na dovolenou; … vstávám o víkendu brzy."]}
+    ],
+    phrases:["Každý den…","Občas…","Nikdy…","Ve volném čase se věnuji…","Dávám přednost…"],
+    editorLabel:"Moje odpovědi"
+  },
+  homework:{
+    title:"Můj volný čas, víkend a koníčky",
+    prompt:"Napiš souvislý text (150–180 slov) o tom, jak trávíš volný čas, víkendy a prázdniny nebo dovolenou. Popiš kdy, kde, s kým a proč se aktivitám věnuješ.",
+    outline:["Úvod: kdy máš volno a proč je pro tebe důležité.","Hlavní část: všední dny, víkend a dovolená; oblíbené a neoblíbené činnosti, společnost a místo.","Co děláš za hezkého počasí a když prší; jak často odpočíváš a jakému zájmu se věnuješ.","Závěr: máš dost volného času? Co bys {{změnil|změnila}} nebo {{dělal|dělala}} s více časem?"],
+    phrases:["Po práci obvykle…","O víkendu dávám přednost…","Když prší…","Svému koníčku se věnuji…","{{Chtěl bych|Chtěla bych}} vyzkoušet…"],
+    wordCount:"150–180 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"leisureLessonApp");</script><script>B1LessonReview.mount("leisureLessonApp");</script>
+</body>
+</html>

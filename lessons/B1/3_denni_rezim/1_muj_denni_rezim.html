@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 1 – Můj denní režim: první kroky</title>
+  <meta name="description" content="Denní režim, každodenní činnosti a přítomný čas v interaktivní lekci češtiny B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/3_denni_rezim/1_muj_denni_rezim.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic: "Denní režim", number: 1, title: "Můj denní režim: první kroky", icon: "fa-clock", notesKey: "czechB1.daily.lesson1.notes", homeworkKey: "b1:daily:1:homework", grammarTopic: "present", review: true, tabs: { practice: "Procvičování" } };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script>
+  <script src="../core/b1-grammar.js"></script>
+  <script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script>
+  <script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script>
+  <main id="dailyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title: "Můj denní režim: první kroky",
+  modelTitle: "Modelový text: Můj běžný den",
+  modelInstructions: "Student čte nahlas. Označ slovesa v přítomném čase; slova se a si neoznačuj. Potom odpověz na otázky.",
+  categories: [
+    { id: "morning", label: "Ráno" },
+    { id: "day", label: "Během dne" },
+    { id: "home", label: "Doma a večer" }
+  ],
+  vocabFormLabel: "Slovníkový tvar",
+  vocab: [
+    ["vstávat", "sloveso", "to get up", "vstávat", "Ve všední den vstávám v šest hodin.", "morning"],
+    ["probouzet se", "sloveso", "to wake up", "probouzet se", "O víkendu se probouzím bez budíku.", "morning"],
+    ["budík", "podstatné jméno (m)", "alarm clock", "budík", "Budík zvoní v půl sedmé.", "morning"],
+    ["ležet", "sloveso", "to lie down / be lying", "ležet", "Po probuzení ještě chvíli ležím v posteli.", "morning"],
+    ["čistit si zuby", "slovesné spojení", "to brush one's teeth", "čistit si zuby", "Každé ráno si čistím zuby.", "morning"],
+    ["sprchovat se", "sloveso", "to shower", "sprchovat se", "Obvykle se sprchuji ráno.", "morning"],
+    ["oblékat se", "sloveso", "to get dressed", "oblékat se", "Po snídani se oblékám.", "morning"],
+    ["odcházet", "sloveso", "to leave", "odcházet", "Z domu odcházím v sedm hodin.", "morning"],
+    ["dojíždět", "sloveso", "to commute", "dojíždět", "Do práce dojíždím autobusem.", "day"],
+    ["všední den", "podstatné jméno (m)", "weekday", "všední den", "Ve všední den pracuji z domova.", "day"],
+    ["dopoledne", "příslovce", "in the morning", "dopoledne", "Dopoledne pracuji a odpovídám na zprávy.", "day"],
+    ["poledne", "podstatné jméno (s)", "noon", "poledne", "V poledne mám oběd.", "day"],
+    ["přestávka", "podstatné jméno (ž)", "break", "přestávka", "Po obědě mám krátkou přestávku.", "day"],
+    ["povinnost", "podstatné jméno (ž)", "responsibility", "povinnost", "Každý den mám několik povinností.", "day"],
+    ["vracet se", "sloveso", "to return", "vracet se", "Domů se vracím kolem šesté.", "day"],
+    ["domácí práce", "slovní spojení", "household chores", "domácí práce", "Večer dělám domácí práce.", "home"],
+    ["luxovat", "sloveso", "to vacuum", "luxovat", "V sobotu luxuji celý byt.", "home"],
+    ["mýt nádobí", "slovesné spojení", "to wash the dishes", "mýt nádobí", "Po večeři myji nádobí.", "home"],
+    ["prát", "sloveso", "to do laundry", "prát", "Prádlo peru dvakrát týdně.", "home"],
+    ["žehlit", "sloveso", "to iron", "žehlit", "Košile žehlím večer.", "home"],
+    ["chodit spát", "slovesné spojení", "to go to bed regularly", "chodit spát", "Obvykle chodím spát kolem jedenácté.", "home"]
+  ],
+  model: "Ve všední den vstávám v půl sedmé. Nejdřív se sprchuji a čistím si zuby. K snídani jím chleba a piji čaj. V půl osmé odcházím z domu a do práce jedu autobusem. V poledne obědvám s kolegy. Odpoledne nakupuji a domů se vracím kolem šesté. Doma vařím večeři a myji nádobí. Večer čtu knihu, protože mě čtení uklidňuje. Spát chodím v půl jedenácté.",
+  marked: ["vstávám", "sprchuji", "čistím", "jím", "piji", "odcházím", "jedu", "obědvám", "nakupuji", "vracím", "vařím", "myji", "čtu", "uklidňuje", "chodím"],
+  markLabel: "sloves v přítomném čase",
+  quiz: [
+    { question: "V kolik člověk vstává?", options: ["V půl sedmé.", "V šest.", "V sedm.", "V půl osmé."], answer: 0 },
+    { question: "Jak jede do práce?", options: ["Autobusem.", "Vlakem.", "Na kole.", "Autem."], answer: 0 },
+    { question: "Co dělá večer?", options: ["Čte knihu.", "Sportuje.", "Pracuje v kanceláři.", "Navštěvuje kolegy."], answer: 0 }
+  ],
+  exAInstructions: "Doplň správný tvar slovesa v přítomném čase. Dávej pozor na opakované a jednorázové děje (chodím × jdu apod.).",
+  exA: [
+    ["Každý den ___ (vstávat) v 6:30.", "vstávám"],
+    ["Po zazvonění budíku ___ (probouzet se), ale často ještě 10 minut ___ (ležet) v posteli.", ["probouzím se", "ležím"]],
+    ["Potom ___ (jít) do koupelny, kde ___ (čistit si zuby) a ___ (umývat se).", ["jdu", "si čistím zuby", "umývám se"]],
+    ["Někdy ___ (sprchovat se), když mám více času.", "se sprchuji", ["se sprchuju"]],
+    ["___ (oblékat se), pak ___ (jít) do kuchyně.", ["oblékám se", "jdu"]],
+    ["K snídani obvykle ___ (jíst) chleba s máslem a ___ (pít) čaj.", ["jím", "piji"], [[], ["piju"]]],
+    ["V 7:30 ___ (odcházet) z domu a ___ (jet) autobusem do práce.", ["odcházím", "jedu"]],
+    ["V práci ___ (pracovat) od 8 (osmi) do 16 (šestnácti).", "pracuji", ["pracuju"]],
+    ["V poledne ___ (mít) oběd s kolegy.", "mám"],
+    ["Po práci často ___ (nakupovat) nebo ___ (chodit) do fitka.", ["nakupuji", "chodím"], [["nakupuju"], []]],
+    ["Domů ___ (vracet se) kolem 18:00 (šesti / osmnácti).", "se vracím"],
+    ["Doma ___ (dělat) domácí práce – např. ___ (luxovat), ___ (mýt nádobí) nebo ___ (prát).", ["dělám", "luxuji", "myji nádobí", "peru"], [[], ["luxuju"], ["myju nádobí"], []]],
+    ["Když je potřeba, ___ (žehlit) oblečení nebo ___ (uklízet) celý byt.", ["žehlím", "uklízím"]],
+    ["Večer ___ (vařit) večeři, ___ (koukat se) na seriál nebo ___ (číst) knihu.", ["vařím", "koukám se", "čtu"]],
+    ["Před spaním ___ (čistit si zuby), ___ (umývat se) a ___ (chodit spát) kolem 22:30 (deseti třiceti / půl jedenácté).", ["si čistím zuby", "umývám se", "chodím spát"]],
+    ["V noci obvykle dobře ___ (spát), ale někdy ___ (budit se), když ___ (být) venku hluk.", ["spím", "se budím", "je"]]
+  ],
+  exBInstructions: "V každém úkolu postupně proveď všech pět změn a napiš výslednou větu. Modelová odpověď je jen jednou z možností.",
+  exB: [
+    { start: "Vstávám.", changes: ["Přidej „ve všední dny“.", "Doplň čas „v šest hodin“.", "Přidej „doma“.", "Přidej „obvykle“.", "Připoj důvod: začínáš brzy pracovat."], hint: "Použij protože.", model: "Ve všední dny obvykle vstávám doma v šest hodin, protože začínám brzy pracovat." },
+    { start: "Piju čaj.", changes: ["Přidej „ráno“.", "Přidej „teplý“ k čaji.", "Doplň „v kuchyni“.", "Přidej „pomalu“.", "Připoj důvod: máš čas."], hint: "Čaj je ve 4. pádě.", model: "Ráno piju v kuchyni pomalu teplý čaj, protože mám čas." },
+    { start: "Jdu do práce.", changes: ["Přidej „dnes“.", "Doplň „pěšky“.", "Přidej „s kolegyní“.", "Doplň čas „v osm hodin“.", "Připoj důvod: kancelář je blízko."], hint: "Jde o dnešní cestu.", model: "Dnes jdu v osm hodin pěšky do práce s kolegyní, protože kancelář je blízko." },
+    { start: "Pracuji.", changes: ["Přidej „dopoledne“.", "Doplň „doma“.", "Přidej „obvykle“.", "Doplň „na počítači“.", "Připoj důvod: máš důležitý úkol."], hint: "Důvod začíná protože.", model: "Dopoledne obvykle pracuji doma na počítači, protože mám důležitý úkol." },
+    { start: "Obědvám.", changes: ["Doplň „v poledne“.", "Přidej „s kolegy“.", "Doplň „v jídelně“.", "Přidej „často“.", "Připoj důvod: jídelna je blízko práce."], hint: "Dbej na pořadí slov.", model: "V poledne často obědvám s kolegy v jídelně, protože je blízko práce." },
+    { start: "Nakupuji.", changes: ["Přidej „po práci“.", "Doplň „v obchodě“.", "Přidej „čerstvé ovoce“.", "Doplň „dvakrát týdně“.", "Připoj důvod: doma připravuješ svačiny."], hint: "Ovoce je předmětem slovesa.", model: "Po práci dvakrát týdně nakupuji v obchodě čerstvé ovoce, protože doma připravuji svačiny." },
+    { start: "Vracím se domů.", changes: ["Přidej „obvykle“.", "Doplň „v šest hodin“.", "Přidej „autobusem“.", "Doplň „po práci“.", "Připoj důvod: autobus jede přímo."], hint: "Zvratné se zůstává u slovesa.", model: "Po práci se obvykle vracím domů v šest hodin autobusem, protože jede přímo." },
+    { start: "Myji nádobí.", changes: ["Přidej „po večeři“.", "Doplň „v kuchyni“.", "Přidej „společně s partnerem“.", "Doplň „každý večer“.", "Připoj důvod: chceš mít čistou kuchyň."], hint: "Důvod může začínat protože.", model: "Každý večer po večeři myji v kuchyni nádobí společně s partnerem, protože chci mít čistou kuchyň." },
+    { start: "Čtu knihu.", changes: ["Přidej „večer“.", "Doplň „v posteli“.", "Přidej „zajímavou“ ke knize.", "Doplň „často“.", "Připoj důvod: čtení tě uklidňuje."], hint: "Kniha a přídavné jméno jsou ve 4. pádě.", model: "Večer často čtu v posteli zajímavou knihu, protože mě čtení uklidňuje." },
+    { start: "Chodím spát.", changes: ["Přidej „ve všední dny“.", "Doplň „kolem desáté“.", "Přidej „obvykle“.", "Doplň „po čtení“.", "Připoj důvod: ráno brzy vstáváš."], hint: "Použij tvar pro opakovaný děj.", model: "Ve všední dny chodím obvykle spát po čtení kolem desáté, protože ráno brzy vstávám." }
+  ],
+  practice: {
+    title: "Co dělám během dne?",
+    instructions: "Přemýšlej o svém běžném dni. Ke každé části dne řekni nebo napiš několik činností v přítomném čase.",
+    sections: [
+      { title: "Ráno", items: ["Kdy vstáváš a co děláš po probuzení?", "Co snídáš a jak se připravuješ na den?"] },
+      { title: "Dopoledne a odpoledne", items: ["Kam chodíš nebo jezdíš?", "Jaké máš povinnosti a kdy odpočíváš?"] },
+      { title: "Večer", items: ["Jaké domácí práce děláš?", "Jak trávíš večer a kdy chodíš spát?"] }
+    ],
+    phrases: ["Nejdřív…", "Potom obvykle…", "Po práci nebo po škole…", "Večer někdy…"]
+  },
+  homework: {
+    title: "Můj denní režim",
+    prompt: "Napiš esej v přítomném čase (cca 150–180 slov). Popiš svůj běžný den: ráno, dopoledne, odpoledne i večer. Zmiň povinnosti, domácí práce, nákupy a odpočinek.",
+    outline: [
+      "Úvod: kdy vstáváš, co děláš jako první a kdy a kam chodíš do školy nebo do práce.",
+      "Ranní rutina: koupelna, snídaně, oblékání a příprava.",
+      "Dopoledne a odpoledne: práce nebo škola, domácí práce, nákupy, cestování a volný čas.",
+      "Večer: co děláš doma, jak odpočíváš a kdy chodíš spát.",
+      "Závěr: vyhovuje ti tvůj režim? Co bys {{chtěl|chtěla}} změnit?"
+    ],
+    phrases: [
+      "Můj den obvykle začíná v…",
+      "Vstávám v šest hodin, protože…",
+      "Každý den dělám podobné věci…",
+      "Nejprve si čistím zuby a sprchuji se.",
+      "Používám zubní pastu, ručník a hřeben.",
+      "Snídám většinou…",
+      "Potom se oblékám a jdu do práce nebo do školy.",
+      "Pracuji / studuji od… do…",
+      "Každý den nakupuji čerstvé potraviny.",
+      "Někdy uklízím nebo peru prádlo.",
+      "Ve volném čase se dívám na seriály, sportuji nebo čtu knihy.",
+      "Večer vařím večeři a uklízím kuchyň.",
+      "{{Rád|Ráda}} odpočívám s knihou nebo filmem.",
+      "Chodím spát kolem desáté hodiny.",
+      "Můj denní režim je pravidelný / nepravidelný.",
+      "{{Chtěl|Chtěla}} bych vstávat dříve nebo mít víc času na sebe.",
+      "Tento režim mi vyhovuje, protože…"
+    ],
+    target: "150–180 slov",
+    submission: "Napiš text níže. Tlačítko otevře e-mailový program; zprávu je potřeba odeslat samostatně."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "dailyLessonApp");</script>
+  <script>B1LessonReview.mount("dailyLessonApp");</script>
+</body>
+</html>

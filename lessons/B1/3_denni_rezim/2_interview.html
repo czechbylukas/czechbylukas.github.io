@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 2 – Interview: Můj denní režim</title>
+  <meta name="description" content="Otázky a odpovědi o denním režimu v přítomném čase.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/3_denni_rezim/2_interview.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic: "Denní režim", number: 2, title: "Interview: Můj denní režim", icon: "fa-comments", notesKey: "czechB1.daily.lesson2.notes", homeworkKey: "b1:daily:2:homework", grammarTopic: "present", review: true, tabs: { practice: "Procvičování" } };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="dailyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title: "Interview: Můj denní režim",
+  modelTitle: "Modelový dialog: Rozhovor o dni",
+  modelInstructions: "Student čte nahlas obě role. Označ slovesa v přítomném čase; se a si neoznačuj. Potom odpověz na otázky.",
+  categories: [{id:"time",label:"Čas a četnost"},{id:"questions",label:"Otázky a odpovědi"},{id:"activities",label:"Činnosti"}],
+  vocabFormLabel: "Slovníkový tvar",
+  vocab: [
+    ["v kolik hodin", "tázací výraz", "at what time", "v kolik hodin", "V kolik hodin začínáš pracovat?", "questions"],
+    ["jak často", "tázací výraz", "how often", "jak často", "Jak často chodíš do knihovny?", "questions"],
+    ["obvykle", "příslovce", "usually", "obvykle", "Obvykle obědvám v poledne.", "time"],
+    ["pravidelně", "příslovce", "regularly", "pravidelně", "Pravidelně telefonuji rodině.", "time"],
+    ["zřídka", "příslovce", "rarely", "zřídka", "Ve všední dny zřídka sleduji televizi.", "time"],
+    ["několikrát týdně", "časový výraz", "several times a week", "několikrát týdně", "Několikrát týdně jezdím na kole.", "time"],
+    ["každé ráno", "časový výraz", "every morning", "každé ráno", "Každé ráno poslouchám zprávy.", "time"],
+    ["během týdne", "časový výraz", "during the week", "během týdne", "Během týdne mám málo volného času.", "time"],
+    ["pracovní den", "podstatné jméno (m)", "working day", "pracovní den", "Můj pracovní den začíná v osm.", "time"],
+    ["školní den", "podstatné jméno (m)", "school day", "školní den", "Školní den končí odpoledne.", "time"],
+    ["odpovídat", "sloveso", "to answer", "odpovídat", "Odpovídám na otázky celou větou.", "questions"],
+    ["ptát se", "sloveso", "to ask", "ptát se", "Ptám se kamarádky na její koníčky.", "questions"],
+    ["zajímat se o", "slovesné spojení", "to be interested in", "zajímat se o + 4. pád", "Zajímám se o hudbu.", "questions"],
+    ["trávit čas", "slovesné spojení", "to spend time", "trávit čas", "Večer trávím čas s rodinou.", "activities"],
+    ["připravovat se", "sloveso", "to get ready", "připravovat se", "Ráno se připravuji do školy.", "activities"],
+    ["obědvat", "sloveso", "to have lunch", "obědvat", "V poledne obědvám s kolegy.", "activities"],
+    ["končit", "sloveso", "to finish", "končit", "Práce mi končí v pět.", "activities"],
+    ["věnovat se", "sloveso", "to devote oneself to", "věnovat se + 3. pád", "Večer se věnuji svému koníčku.", "activities"],
+    ["odpočívat", "sloveso", "to rest", "odpočívat", "Po práci odpočívám doma.", "activities"],
+    ["koníček", "podstatné jméno (m)", "hobby", "koníček", "Mým koníčkem je fotografování.", "activities"],
+    ["spokojenost", "podstatné jméno (ž)", "satisfaction", "spokojenost", "Mluvím o své spokojenosti s denním režimem.", "questions"]
+  ],
+  model: "Eva: V kolik obvykle vstáváš?\nPavel: Vstávám v sedm. Do práce jezdím tramvají a začínám v devět.\nEva: Kde obědváš?\nPavel: Obědvám v jídelně s kolegy. Po práci dvakrát týdně plavu.\nEva: Co děláš večer?\nPavel: Večer čtu nebo poslouchám hudbu. Spát chodím kolem jedenácté.",
+  marked: ["vstáváš", "vstávám", "jezdím", "začínám", "obědváš", "obědvám", "plavu", "děláš", "čtu", "poslouchám", "chodím"],
+  markLabel: "sloves v přítomném čase",
+  quiz: [
+    {question:"V kolik Pavel vstává?",options:["V sedm.","V šest.","V osm.","V devět."],answer:0},
+    {question:"Kde Pavel obědvá?",options:["V jídelně.","Doma.","V parku.","Ve vlaku."],answer:0},
+    {question:"Co Pavel dělá dvakrát týdně?",options:["Plave.","Běhá.","Vaří.","Tančí."],answer:0}
+  ],
+  exAInstructions: "Doplň správný tvar slovesa v přítomném čase.",
+  exA: [
+    ["V kolik hodin ty obvykle ___ (vstávat)?","vstáváš"],
+    ["Kdy se ty ráno ___ (budit se)?","budíš"],
+    ["Co ty ___ (dělat) po probuzení?","děláš"],
+    ["Jak často ty ___ (snídat) doma?","snídáš"],
+    ["Co ty obvykle ___ (jíst) k snídani?","jíš"],
+    ["Jak se ty ___ (připravovat se) do práce?","připravuješ"],
+    ["V kolik ty ___ (odcházet) z domu?","odcházíš"],
+    ["Jak ty ___ (jezdit) do školy?","jezdíš"],
+    ["Kdy ___ (začínat) tvůj pracovní den?","začíná"],
+    ["Co vy ___ (dělat) dopoledne?","děláte"],
+    ["Kde ty ___ (obědvat)?","obědváš"],
+    ["Co vy po obědě ___ (pít)?","pijete"],
+    ["V kolik ___ (končit) tvoje práce?","končí"],
+    ["Kdy ty ___ (přicházet) domů?","přicházíš"],
+    ["Jaké domácí práce ty ___ (dělat) pravidelně?","děláš"],
+    ["Kdo doma ___ (vařit)?","vaří"],
+    ["Ty se ___ (dívat se) večer na televizi?","díváš"],
+    ["Jak často ty ___ (mít) čas na koníčky?","máš"],
+    ["Kolik hodin denně ty ___ (spát)?","spíš"],
+    ["Kdy ty ___ (chodit) spát?","chodíš"],
+    ["O víkendu já ___ (odpočívat) doma.","odpočívám"],
+    ["Moje sestra ___ (pracovat) z domova.","pracuje"],
+    ["My často ___ (trávit) večer společně.","trávíme"],
+    ["Rodiče se ___ (věnovat se) zahradě.","věnují",["věnujou"]],
+    ["Na otázky já ___ (odpovídat) celou větou.","odpovídám"]
+  ],
+  exBInstructions: "V každém úkolu proveď všech pět změn a napiš výslednou větu. Model je jen jednou z možných odpovědí.",
+  exB: [
+    ["Vstáváš?",["Doplň „kdy“.","Přidej „obvykle“.","Doplň „ve všední dny“.","Přidej „doma“.","Připoj otázku, jestli používáš budík."],"Kdy obvykle vstáváš doma ve všední dny a používáš budík?"],
+    ["Snídáš?",["Přidej „co“.","Doplň „obvykle“.","Přidej „ráno“.","Doplň „doma“.","Připoj otázku, co piješ."],"Co ráno obvykle snídáš doma a co piješ?"],
+    ["Jezdíš do práce?",["Změň otázku tak, aby se ptala „jak“.","Přidej „obvykle“.","Doplň „ráno“.","Přidej „ve všední dny“.","Připoj otázku, kdy odcházíš."],"Jak ráno ve všední dny obvykle jezdíš do práce a kdy odcházíš?"],
+    ["Obědváš?",["Přidej „kde“.","Doplň „obvykle“.","Přidej „v poledne“.","Doplň „s kolegy“.","Připoj otázku, co jíš."],"Kde obvykle v poledne obědváš s kolegy a co jíš?"],
+    ["Pracuješ?",["Přidej „kde“.","Doplň „obvykle“.","Přidej „dopoledne“.","Doplň „během týdne“.","Připoj otázku, kdy máš přestávku."],"Kde obvykle dopoledne během týdne pracuješ a kdy máš přestávku?"],
+    ["Končíš?",["Upřesni, že jde o práci.","Přidej „v kolik hodin“.","Doplň „obvykle“.","Přidej „v pátek“.","Připoj otázku, co děláš potom."],"V kolik hodin v pátek obvykle končíš v práci a co děláš potom?"],
+    ["Nakupuješ?",["Přidej „jak často“.","Doplň „potraviny“.","Přidej „po práci“.","Doplň „v obchodě“.","Připoj otázku, jestli nakupuješ bez doprovodu."],"Jak často po práci nakupuješ potraviny v obchodě a nakupuješ {{sám|sama}}?"],
+    ["Odpočíváš?",["Přidej „jak“.","Doplň „obvykle“.","Přidej „večer“.","Doplň „doma“.","Připoj otázku, jestli čteš."],"Jak obvykle večer doma odpočíváš a čteš?"],
+    ["Sportuješ?",["Přidej „jak často“.","Doplň „během týdne“.","Přidej „s přáteli“.","Doplň „venku“.","Připoj otázku, jaký sport děláš."],"Jak často během týdne sportuješ venku s přáteli a jaký sport děláš?"],
+    ["Chodíš spát?",["Přidej „kdy“.","Doplň „obvykle“.","Přidej „o víkendu“.","Doplň „po filmu“.","Připoj otázku, kolik hodin spíš."],"Kdy obvykle o víkendu chodíš po filmu spát a kolik hodin spíš?"]
+  ].map(([start,changes,model]) => ({start,changes,model,hint:"Zkontroluj všech pět změn a slovosled."})),
+  practice: {
+    title:"Interview – Můj denní režim",
+    instructions:"Odpověz na otázky nahlas nebo písemně. S učitelem se můžete ptát navzájem; při samostatné práci si odpovědi zapiš a pak je přečti.",
+    sections:[{title:"20 otázek",items:[
+      "1. V kolik obvykle vstáváš?","2. Používáš budík, nebo se budíš {{sám|sama}}?","3. Co děláš jako první po probuzení?","4. Snídáš každý den? Co obvykle jíš?","5. Jak se připravuješ do školy nebo do práce?",
+      "6. V kolik hodin odcházíš z domu?","7. Jezdíš autem, MHD nebo chodíš pěšky?","8. V kolik hodin začíná tvůj pracovní nebo školní den?","9. Co obvykle děláš dopoledne?","10. Kde a co obvykle obědváš?",
+      "11. Co děláš po obědě?","12. V kolik hodin končí tvůj pracovní nebo školní den?","13. Co děláš, když přijdeš domů?","14. Jaké domácí práce děláš pravidelně?","15. Díváš se večer na televizi?",
+      "16. Máš čas na koníčky během týdne?","17. Co děláš o víkendu jinak?","18. Kdy chodíš obvykle spát?","19. Kolik hodin denně spíš?","20. {{Chtěl|Chtěla}} bys něco změnit ve svém denním režimu?"
+    ]}],
+    phrases:["Obvykle…","Několikrát týdně…","Po práci…","O víkendu naopak…"],
+    editorLabel:"Moje odpovědi a poznámky"
+  },
+  homework:{
+    title:"Odpovědi na interview",
+    prompt:"Vyber si alespoň osm otázek z interview a odpověz na ně celými větami v přítomném čase. Napiš přibližně 100–120 slov.",
+    outline:["Ráno a cesta do práce nebo školy.","Dopoledne, oběd a odpoledne.","Večer, koníčky a spánek."],
+    phrases:["Obvykle vstávám…","Do práce nebo do školy jezdím…","Po práci…","Večer mám čas na…"],
+    wordCount:"100–120 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba odeslat samostatně."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"dailyLessonApp");</script><script>B1LessonReview.mount("dailyLessonApp");</script>
+</body>
+</html>

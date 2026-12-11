@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 6 – Můj den v práci nebo ve škole</title>
+  <meta name="description" content="Každodenní práce, studium a přítomný čas pro studenty češtiny B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/3_denni_rezim/6_den_v_praci_nebo_ve_skole.html"><link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = {topic:"Denní režim",number:6,title:"Můj den v práci nebo ve škole",icon:"fa-briefcase",notesKey:"czechB1.daily.lesson6.notes",homeworkKey:"b1:daily:6:homework",grammarTopic:"present",review:true,tabs:{practice:"Procvičování"}};</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="dailyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Můj den v práci nebo ve škole",modelTitle:"Modelový text: Martinův pracovní den",
+  modelInstructions:"Student čte nahlas. Označ slovesa v přítomném čase; se a si neoznačuj. Potom odpověz na otázky.",
+  categories:[{id:"work",label:"Práce a škola"},{id:"tasks",label:"Úkoly"},{id:"people",label:"Lidé a komunikace"}],vocabFormLabel:"Slovníkový tvar",
+  vocab:[
+    ["pracoviště","podstatné jméno (s)","workplace","pracoviště","Na pracoviště přijíždím v osm.","work"],
+    ["učebna","podstatné jméno (ž)","classroom","učebna","Vyučování začíná v učebně.","work"],
+    ["rozvrh","podstatné jméno (m)","timetable","rozvrh","V rozvrhu mám češtinu.","work"],
+    ["směna","podstatné jméno (ž)","shift","směna","Ranní směna končí ve dvě.","work"],
+    ["schůzka","podstatné jméno (ž)","meeting","schůzka","V deset máme schůzku.","work"],
+    ["porada","podstatné jméno (ž)","work meeting","porada","Na poradě mluvíme o úkolech.","work"],
+    ["vyučování","podstatné jméno (s)","classes / instruction","vyučování","Vyučování začíná v devět.","work"],
+    ["úkol","podstatné jméno (m)","task","úkol","Dopoledne řeším jeden úkol.","tasks"],
+    ["projekt","podstatné jméno (m)","project","projekt","S kolegy pracujeme na projektu.","tasks"],
+    ["termín","podstatné jméno (m)","deadline / date","termín","Kontroluji termín úkolu.","tasks"],
+    ["poznámka","podstatné jméno (ž)","note","poznámka","Na hodině si píšu poznámky.","tasks"],
+    ["zadání","podstatné jméno (s)","assignment / instructions","zadání","Nejdřív si čtu zadání.","tasks"],
+    ["řešit","sloveso","to deal with / solve","řešit","Společně řešíme problém.","tasks"],
+    ["kontrolovat","sloveso","to check","kontrolovat","Před schůzkou kontroluji dokumenty.","tasks"],
+    ["plánovat","sloveso","to plan","plánovat","Ráno plánuji svůj den.","tasks"],
+    ["soustředit se","sloveso","to concentrate","soustředit se","Dopoledne se soustředím na práci.","tasks"],
+    ["spolupracovat","sloveso","to cooperate","spolupracovat","Na projektu spolupracuji s kolegyní.","people"],
+    ["kolega","podstatné jméno (m)","colleague","kolega","Kolega mi vysvětluje úkol.","people"],
+    ["spolužák","podstatné jméno (m)","classmate","spolužák","Se spolužákem mluvím o škole.","people"],
+    ["vysvětlovat","sloveso","to explain","vysvětlovat","Učitel vysvětluje zadání.","people"],
+    ["ptát se na","slovesné spojení","to ask about","ptát se na + 4. pád","Ptám se na termín schůzky.","people"]
+  ],
+  model:"Martin pracuje v kanceláři. V osm kontroluje zprávy a plánuje den. V deset má s kolegy poradu. Dopoledne řeší úkoly a spolupracuje na projektu. V poledne obědvá v jídelně. Po obědě se soustředí na práci a v pět odchází domů.",
+  marked:["pracuje","kontroluje","plánuje","má","řeší","spolupracuje","obědvá","soustředí","odchází"],markLabel:"sloves v přítomném čase",
+  quiz:[
+    {question:"Kde Martin pracuje?",options:["V kanceláři.","Ve škole.","V knihovně.","V restauraci."],answer:0},
+    {question:"V kolik má poradu?",options:["V deset.","V osm.","V poledne.","V pět."],answer:0},
+    {question:"Kde Martin obědvá?",options:["V jídelně.","Doma.","V parku.","Ve vlaku."],answer:0}
+  ],
+  exAInstructions:"Doplň správný tvar slovesa v přítomném čase.",
+  exA:[
+    ["Já ráno ___ (plánovat) svůj den.","plánuji",["plánuju"]],
+    ["Eva v osm ___ (přicházet) do školy.","přichází"],
+    ["My ___ (kontrolovat) zprávy.","kontrolujeme"],
+    ["V kolik ti ___ (začínat) vyučování?","začíná"],
+    ["Kolega mi ___ (vysvětlovat) zadání.","vysvětluje"],
+    ["Já se ___ (ptát se) na termín.","ptám"],
+    ["Studenti ___ (psát) poznámky.","píší",["píšou"]],
+    ["My ___ (řešit) pracovní úkol.","řešíme"],
+    ["Ty se ___ (soustředit se) na práci.","soustředíš"],
+    ["Moje sestra ___ (studovat) češtinu.","studuje"],
+    ["Kolegové ___ (spolupracovat) na projektu.","spolupracují",["spolupracujou"]],
+    ["V deset já ___ (mít) poradu.","mám"],
+    ["Vy ___ (chodit) na oběd do jídelny?","chodíte"],
+    ["Učitel ___ (odpovídat) na otázky.","odpovídá"],
+    ["My si ___ (číst) zadání.","čteme"],
+    ["Kdy ti ___ (končit) směna?","končí"],
+    ["Spolužák ___ (potřebovat) pomoc.","potřebuje"],
+    ["Já ___ (pracovat) na počítači.","pracuji",["pracuju"]],
+    ["My si o přestávce ___ (povídat).","povídáme"],
+    ["Ona ___ (používat) rozvrh.","používá"],
+    ["Po škole já ___ (odcházet) domů.","odcházím"],
+    ["Kde vy ___ (obědvat)?","obědváte"],
+    ["Můj pracovní den ___ (být) pestrý.","je"],
+    ["Co ty ___ (dělat) odpoledne?","děláš"],
+    ["Kolega a já ___ (mluvit) o projektu.","mluvíme"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Napiš jednu výslednou větu; model není jediné správné řešení.",
+  exB:[
+    ["Plánuji den.",["Přidej „ráno“.","Doplň „v kanceláři“.","Přidej „obvykle“.","Doplň „s kolegyní“.","Připoj důvod, že máte poradu."],"Ráno obvykle plánuji den v kanceláři s kolegyní, protože máme poradu."],
+    ["Kontroluji zprávy.",["Přidej „v osm hodin“.","Doplň „v práci“.","Přidej „každé ráno“.","Upřesni zprávy jako pracovní.","Připoj, že potom plánuji den."],"Každé ráno v osm hodin kontroluji v práci pracovní zprávy a potom plánuji den."],
+    ["Řeším úkol.",["Přidej „dopoledne“.","Doplň „s kolegou“.","Popiš úkol jako důležitý.","Doplň „v kanceláři“.","Připoj důvod, že máte termín."],"Dopoledne řeším s kolegou v kanceláři důležitý úkol, protože máme termín."],
+    ["Máme poradu.",["Přidej „v deset“.","Doplň „s kolegy“.","Přidej „obvykle“.","Doplň „v kanceláři“.","Připoj, že mluvíte o projektu."],"V deset máme obvykle s kolegy v kanceláři poradu a mluvíme o projektu."],
+    ["Píšu poznámky.",["Přidej „na hodině“.","Doplň „do sešitu“.","Přidej „pravidelně“.","Popiš poznámky jako krátké.","Připoj důvod, že si chci látku pamatovat."],"Na hodině si pravidelně píšu do sešitu krátké poznámky, protože si chci látku pamatovat."],
+    ["Ptám se učitele.",["Doplň „na zadání“.","Přidej „po hodině“.","Doplň „ve škole“.","Přidej „obvykle“.","Připoj důvod, že zadání nerozumíš."],"Po hodině se ve škole obvykle ptám učitele na zadání, protože mu nerozumím."],
+    ["Spolupracujeme.",["Přidej „s kolegy“.","Doplň „na projektu“.","Přidej „během týdne“.","Doplň „v kanceláři“.","Připoj důvod, že máme společný úkol."],"Během týdne spolupracujeme s kolegy v kanceláři na projektu, protože máme společný úkol."],
+    ["Obědvám.",["Přidej „v poledne“.","Doplň „v jídelně“.","Přidej „s kolegyní“.","Doplň „obvykle“.","Připoj, že si potom povídáte."],"V poledne obvykle obědvám s kolegyní v jídelně a potom si povídáme."],
+    ["Studuji češtinu.",["Přidej „dvakrát týdně“.","Doplň „ve škole“.","Přidej „s ostatními studenty“.","Doplň „odpoledne“.","Připoj důvod, že chci lépe mluvit."],"Dvakrát týdně odpoledne studuji češtinu ve škole s ostatními studenty, protože chci lépe mluvit."],
+    ["Končím práci.",["Přidej „v pět“.","Doplň „obvykle“.","Přidej „v kanceláři“.","Doplň „po poradě“.","Připoj, že potom jedeš domů."],"Po poradě obvykle končím práci v kanceláři v pět a potom jedu domů."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn a slovosled."})),
+  practice:{
+    title:"Můj den v práci nebo ve škole",
+    instructions:"Vyber si práci, školu nebo jinou pravidelnou činnost. Popiš svůj běžný den nahlas nebo písemně; uveď úkoly, přestávky a kontakt s ostatními.",
+    sections:[{title:"Čas a úkoly",items:["Kdy začínáš a končíš?","Jaké činnosti děláš dopoledne a odpoledne?","Kdy máš přestávku?"]},{title:"Lidé",items:["S kým spolupracuješ nebo studuješ?","Na co se ptáš a o čem mluvíte?"]}],
+    phrases:["Nejdřív kontroluji…","Dopoledne se věnuji…","O přestávce…","S kolegy nebo spolužáky…"],editorLabel:"Můj den a pravidelné úkoly"
+  },
+  homework:{
+    title:"Můj běžný pracovní nebo školní den",
+    prompt:"Napiš 120–150 slov v přítomném čase o svém obvyklém dni v práci, ve škole nebo při jiné pravidelné činnosti.",
+    outline:["Kdy a kde začínáš?","Jaké úkoly děláš a kdy máš přestávku?","S kým spolupracuješ nebo studuješ?","Jak den končí a co ti vyhovuje?"],
+    phrases:["Můj den začíná…","Dopoledne obvykle…","Spolupracuji s…","O přestávce…","Na svém dni oceňuji…"],
+    wordCount:"120–150 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba odeslat samostatně."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"dailyLessonApp");</script><script>B1LessonReview.mount("dailyLessonApp");</script>
+</body>
+</html>

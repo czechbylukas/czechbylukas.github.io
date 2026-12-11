@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 1 – Volný čas a koníčky</title>
+  <meta name="description" content="Volný čas, zájmy a koníčky: úvodní lekce češtiny B1 a třetí pád.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/7_volny_cas/1_volny_cas_a_konicky.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic:"Volný čas, zájmy a koníčky", number:1, title:"Volný čas a koníčky", icon:"fa-heart", notesKey:"czechB1.leisure.lesson1.notes", homeworkKey:"b1:leisure:1:homework", grammarTopic:"dative", review:true, tabs:{practice:"Procvičování"} };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="leisureLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Volný čas a koníčky",
+  modelTitle:"Modelový text: Volný čas po práci",
+  modelInstructions:"Student čte nahlas. Označ všechna slova ve 3. pádě. Potom odpověz na otázky.",
+  categories:[{id:"activities",label:"Činnosti"},{id:"people",label:"Lidé a místa"},{id:"phrases",label:"Užitečné výrazy"}],
+  vocabFormLabel:"Slovníkový tvar nebo vazba",
+  vocab:[
+    ["volný čas","podstatné jméno (m)","free time","volný čas","Ve volném čase se věnuji hudbě.","phrases"],
+    ["koníček","podstatné jméno (m)","hobby","koníček","Svému koníčku se věnuji o víkendu.","phrases"],
+    ["zájem","podstatné jméno (m)","interest","zájem","Můj zájem o fotografování začal na výletě.","phrases"],
+    ["věnovat se","sloveso","to devote oneself to","věnovat se + 3. pád","Každý týden se věnuji tanci.","phrases"],
+    ["odpočívat","sloveso","to rest","odpočívat","Po práci {{rád|ráda}} odpočívám.","activities"],
+    ["trávit čas","slovesné spojení","to spend time","trávit čas","Trávím čas s rodinou.","phrases"],
+    ["hudba","podstatné jméno (ž)","music","hudba","Večer poslouchám hudbu.","activities"],
+    ["tanec","podstatné jméno (m)","dance","tanec","Moje sestra se věnuje tanci.","activities"],
+    ["turistika","podstatné jméno (ž)","hiking","turistika","Díky turistice poznávám nová místa.","activities"],
+    ["zahradničení","podstatné jméno (s)","gardening","zahradničení","O víkendu se věnuji zahradničení.","activities"],
+    ["fotografování","podstatné jméno (s)","photography","fotografování","Fotografování mě baví.","activities"],
+    ["čtení","podstatné jméno (s)","reading","čtení","Ke čtení potřebuji klid.","activities"],
+    ["výlet","podstatné jméno (m)","trip","výlet","V létě jezdíme na výlety.","activities"],
+    ["procházka","podstatné jméno (ž)","walk","procházka","Po večeři chodíme na procházku.","activities"],
+    ["klub","podstatné jméno (m)","club","klub","V našem klubu se setkávají sousedé.","people"],
+    ["kurz","podstatné jméno (m)","course","kurz","Chodím na kurz malování.","people"],
+    ["kamarádka","podstatné jméno (ž)","female friend","kamarádka","O víkendu jdu ke kamarádce.","people"],
+    ["příroda","podstatné jméno (ž)","nature","příroda","Často trávíme čas v přírodě.","people"],
+    ["pravidelně","příslovce","regularly","pravidelně","Pravidelně pomáhám sousedce na zahradě.","phrases"],
+    ["bavit","sloveso","to entertain / be enjoyable","bavit + 4. pád","Baví mě tančit.","phrases"],
+    ["díky","předložka","thanks to","díky + 3. pád","Díky koníčkům poznávám nové lidi.","phrases"]
+  ],
+  model:"Po práci se Eva věnuje hudbě. Každé úterý chodí na kurz zpěvu a o víkendu zpívá s přáteli. Díky hudbě lépe odpočívá. V sobotu dopoledne jde ke kamarádce Janě a pomáhá jí na zahradě. Odpoledne spolu čtou v parku. V zimě se Eva věnuje malování doma.",
+  marked:["hudbě","kamarádce","Janě","jí","malování"],
+  markLabel:"slov ve 3. pádě",
+  quiz:[
+    {question:"Kdy Eva chodí na kurz zpěvu?",options:["V úterý.","V pondělí.","Ve středu.","V pátek."],answer:0},
+    {question:"Kde spolu Eva a Jana odpoledne čtou?",options:["V parku.","V knihovně.","V kavárně.","Ve škole."],answer:0},
+    {question:"Čemu se Eva věnuje v zimě?",options:["Malování.","Plavání.","Tanci.","Fotografování."],answer:0}
+  ],
+  exAInstructions:"Doplň výraz v závorce ve 3. pádě.",
+  exA:[
+    ["Večer se věnuji ___ (hudba).","hudbě"],
+    ["O víkendu se věnujeme ___ (turistika).","turistice"],
+    ["Díky ___ (tanec) poznávám nové lidi.","tanci"],
+    ["Po škole pomáhám ___ (kamarádka).","kamarádce"],
+    ["V sobotu jdu ke ___ (starší sousedka).","starší sousedce"],
+    ["Díky ___ (dobrý kurz) rozumím fotografování lépe.","dobrému kurzu"],
+    ["Každý den věnuji chvíli ___ (svůj koníček).","svému koníčku"],
+    ["Děti se věnují ___ (kreslení).","kreslení"],
+    ["Díky ___ (nová kniha) poznávám českou kulturu.","nové knize"],
+    ["Pavel pomáhá ___ (mladší bratr) s kytarou.","mladšímu bratrovi",["mladšímu bratru"]],
+    ["V neděli jdeme k ___ (babička).","babičce"],
+    ["Tento klub pomáhá ___ (dítě; množné číslo) najít nové zájmy.","dětem"],
+    ["Po práci se věnuji ___ (zahrada).","zahradě"],
+    ["Díky ___ (plavání) si dobře odpočinu.","plavání"],
+    ["Rozumíš ___ (moderní umění)?","modernímu umění"],
+    ["Dávám vstupenku ___ (dobrý přítel).","dobrému příteli"],
+    ["Ke ___ (společná procházka) zveme sousedy.","společné procházce"],
+    ["Díky ___ (sport; množné číslo) mám více energie.","sportům"],
+    ["V létě se věnuji ___ (oblíbená činnost).","oblíbené činnosti"],
+    ["K ___ (nový koníček) potřebuji čas.","novému koníčku"],
+    ["Díky ___ (čistý vzduch) se cítím lépe.","čistému vzduchu"],
+    ["Pomáhám ___ (nová sousedka) přenést květiny.","nové sousedce"],
+    ["Dávám přednost ___ (rodinný výlet).","rodinnému výletu"],
+    ["Rozumím ___ (mladý hudebník).","mladému hudebníkovi",["mladému hudebníku"]],
+    ["K ___ (domácí práce; množné číslo) se věnujeme večer.","domácím pracím"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+  exB:[
+    ["Věnuji se hudbě.",["Přidej „rád“ nebo „ráda“.","Přidej „večer“.","Doplň „doma“.","Přidej „po práci“.","Vysvětli, že ti hudba pomáhá odpočívat."],"Po práci se {{rád|ráda}} večer doma věnuji hudbě, protože mi pomáhá odpočívat."],
+    ["Jdu ke kamarádce.",["Přidej „v sobotu“.","Upřesni „dobré“ kamarádce.","Doplň „odpoledne“.","Přidej „pěšky“.","Vysvětli, že spolu chcete malovat."],"V sobotu odpoledne jdu pěšky ke své dobré kamarádce, protože chceme spolu malovat."],
+    ["Věnuji se čtení.",["Přidej „pravidelně“.","Doplň „večer“.","Přidej „doma“.","Upřesni, že čteš české knihy.","Vysvětli, že se učíš nová slova."],"Večer se doma pravidelně věnuji čtení českých knih, protože se učím nová slova."],
+    ["Pomáhám sousedce.",["Upřesni „starší“ sousedce.","Přidej „v neděli“.","Doplň „na zahradě“.","Přidej „rád“ nebo „ráda“.","Vysvětli, že má hodně práce."],"V neděli {{rád|ráda}} pomáhám starší sousedce na zahradě, protože má hodně práce."],
+    ["Díky sportu odpočívám.",["Upřesni „pravidelnému“ sportu.","Přidej „lépe“.","Doplň „po práci“.","Přidej, že sportuješ venku.","Vysvětli, že máš potom lepší náladu."],"Díky pravidelnému sportu venku po práci lépe odpočívám, protože mám potom lepší náladu."],
+    ["Chodím na kurz.",["Upřesni „kurz tance“.","Přidej „každý čtvrtek“.","Doplň „s kamarádkou“.","Přidej „do centra“.","Vysvětli, že se chceš věnovat novému koníčku."],"Každý čtvrtek chodím s kamarádkou do centra na kurz tance, protože se chci věnovat novému koníčku."],
+    ["Věnuji se zahradničení.",["Přidej „v létě“.","Doplň „na zahradě“.","Přidej „o víkendu“.","Doplň „s rodinou“.","Vysvětli, že máš radost z květin."],"V létě se o víkendu věnuji s rodinou zahradničení, protože mám radost z květin na zahradě."],
+    ["Rozumím hudbě.",["Upřesni „klasické“ hudbě.","Přidej „lépe“.","Doplň „díky kurzu“.","Přidej „teď“.","Vysvětli, že o ní čteš."],"Teď díky kurzu lépe rozumím klasické hudbě, protože o ní čtu."],
+    ["Jdeme k příteli.",["Upřesni „starému“ příteli.","Přidej „v pátek“.","Doplň „večer“.","Přidej „na návštěvu“.","Vysvětli, že chce ukázat fotografie."],"V pátek večer jdeme na návštěvu ke starému příteli, protože nám chce ukázat fotografie."],
+    ["Věnuji se malování.",["Přidej „někdy“.","Doplň „v zimě“.","Přidej „doma“.","Upřesni, že maluješ krajiny.","Vysvětli, že tě malování uklidňuje."],"V zimě se někdy doma věnuji malování krajiny, protože mě malování uklidňuje."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+  practice:{
+    title:"Co děláš ve volném čase?",
+    instructions:"Zapiš své nápady do poznámek. Odpovídej nahlas samostatně nebo si otázky pokládej s učitelem. Některé činnosti mohou patřit do více skupin.",
+    sections:[
+      {title:"1. Brainstorming",items:["Co {{rád|ráda}} děláš, když máš volno? Co děláš o víkendu?","Díváš se na televizi nebo posloucháš hudbu? Chodíš ven, nebo jsi doma?","Napiš také místa a lidi, které si spojuješ se svým volným časem."]},
+      {title:"2. Kategorie",items:["Hudba a tanec: zpívat, tančit, hrát na kytaru, poslouchat hudbu, chodit na koncerty.","Sport: běhat, plavat, lyžovat, hrát fotbal, jezdit na kole. Které sporty jsou zimní a které letní?","Zimní sporty: lyžování, snowboarding, bruslení. Letní sporty: plavání, cyklistika, turistika, běh.","Kultura a umění: číst, chodit do kina nebo divadla, malovat, psát poezii.","Cestování a příroda: jezdit na výlety, chodit na procházky, stanovat.","Technologie a média: hrát hry, surfovat na internetu, psát blog, sledovat seriály.","Sociální život: setkávat se s přáteli, chodit na párty, navštěvovat rodinu.","Domácí činnosti: vařit, péct, zahradničit, dělat domácí práce. Přidej vlastní příklady."]},
+      {title:"3. Četnost a roční doba",items:["Které aktivity děláš často a které jen občas?","Co děláš hlavně v létě a co v zimě?","Co můžeš dělat doma a co venku?"]},
+      {title:"4. Minirozhovor",items:["Co děláš ve volném čase? Jak často?","Děláš to s někým, nebo {{sám|sama}}? Proč tě to baví?"]}
+    ],
+    phrases:["Baví mě…","Zajímám se o…","{{Rád|Ráda}} chodím…","Nejraději mám…","Nemám {{rád|ráda}}, když…","Věnuji se…"],
+    editorLabel:"Moje myšlenková mapa a odpovědi"
+  },
+  homework:{
+    title:"Koníčky a volný čas",
+    prompt:"Napiš esej o volném čase a koníčcích (150–180 slov). Popiš, jak lidé tráví volno, proč jsou koníčky důležité a jak odpočívají. Na konci přidej krátký odstavec o sobě.",
+    outline:["Úvod: kdy mají lidé volno a proč jsou zájmy důležité.","Hlavní část: druhy aktivit, kde a s kým se jim lidé věnují, jak často a co by chtěli vyzkoušet.","Osobní část: co děláš ty, proč, kde a s kým; co bys {{dělal|dělala}} s více časem.","Závěr: význam koníčků a doporučení ostatním."],
+    phrases:["Ve volném čase lidé často…","Mezi oblíbené koníčky patří…","Někteří lidé tráví čas v přírodě, jiní doma.","Já osobně se věnuji…","{{Kdybych měl|Kdybych měla}} víc času, {{chtěl bych|chtěla bych}}…","Díky koníčkům…"],
+    wordCount:"150–180 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"leisureLessonApp");</script><script>B1LessonReview.mount("leisureLessonApp");</script>
+</body>
+</html>

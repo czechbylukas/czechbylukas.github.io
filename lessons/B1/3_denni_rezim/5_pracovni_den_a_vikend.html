@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 5 – Můj pracovní den a víkend</title>
+  <meta name="description" content="Srovnání pracovního dne a víkendu v přítomném čase.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/3_denni_rezim/5_pracovni_den_a_vikend.html"><link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = {topic:"Denní režim",number:5,title:"Můj pracovní den a víkend",icon:"fa-calendar-week",notesKey:"czechB1.daily.lesson5.notes",homeworkKey:"b1:daily:5:homework",grammarTopic:"present",review:true,tabs:{practice:"Procvičování"}};</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="dailyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Můj pracovní den a víkend",modelTitle:"Modelový text: Dva různé dny",
+  modelInstructions:"Student čte nahlas. Označ slovesa v přítomném čase; se a si neoznačuj. Potom odpověz na otázky.",
+  categories:[{id:"time",label:"Čas"},{id:"activities",label:"Volný čas"},{id:"comparison",label:"Srovnání"}],vocabFormLabel:"Slovníkový tvar",
+  vocab:[
+    ["všední dny","časový výraz","weekdays","všední den","Ve všední dny pracuji.","time"],
+    ["víkend","podstatné jméno (m)","weekend","víkend","O víkendu mám volno.","time"],
+    ["volno","podstatné jméno (s)","time off","volno","V neděli mám volno.","time"],
+    ["pátek","podstatné jméno (m)","Friday","pátek","V pátek končím práci dříve.","time"],
+    ["sobota","podstatné jméno (ž)","Saturday","sobota","V sobotu jedeme na výlet.","time"],
+    ["neděle","podstatné jméno (ž)","Sunday","neděle","V neděli navštěvuji rodinu.","time"],
+    ["později","příslovce","later","později","O víkendu vstávám později.","comparison"],
+    ["dříve","příslovce","earlier","dříve","Ve všední den vstávám dříve.","comparison"],
+    ["déle","příslovce","longer","déle","V sobotu spím déle.","comparison"],
+    ["méně","příslovce","less","méně","O víkendu pracuji méně.","comparison"],
+    ["více","příslovce","more","více","O víkendu mám více času.","comparison"],
+    ["na rozdíl od","předložkový výraz","unlike","na rozdíl od + 2. pád","Na rozdíl od pátku mám v sobotu volno.","comparison"],
+    ["zatímco","spojka","whereas / while","zatímco","V sobotu odpočívám, zatímco v pondělí pracuji.","comparison"],
+    ["výlet","podstatné jméno (m)","trip","výlet","V sobotu chodíme na výlet.","activities"],
+    ["procházka","podstatné jméno (ž)","walk","procházka","Po obědě jdeme na procházku.","activities"],
+    ["návštěva","podstatné jméno (ž)","visit","návštěva","V neděli máme návštěvu.","activities"],
+    ["setkávat se","sloveso","to meet regularly","setkávat se","O víkendu se setkávám s přáteli.","activities"],
+    ["vyrážet","sloveso","to set off regularly","vyrážet","V sobotu vyrážím na výlet.","activities"],
+    ["relaxovat","sloveso","to relax","relaxovat","Večer relaxuji s knihou.","activities"],
+    ["plán","podstatné jméno (m)","plan","plán","Na víkend nemám pevný plán.","activities"],
+    ["společně","příslovce","together","společně","V neděli společně vaříme.","activities"]
+  ],
+  model:"Ve všední dny vstávám v šest a pracuji v kanceláři. Po práci nakupuji a večer vařím. V sobotu vstávám později a s rodinou chodím na procházku. V neděli navštěvuji přátele nebo čtu doma. Víkend mám raději, protože mám více času na odpočinek.",
+  marked:["vstávám","pracuji","nakupuji","vařím","chodím","navštěvuji","čtu","mám"],markLabel:"sloves v přítomném čase",
+  quiz:[
+    {question:"Kde člověk pracuje ve všední dny?",options:["V kanceláři.","V obchodě.","Ve škole.","V knihovně."],answer:0},
+    {question:"S kým chodí v sobotu na procházku?",options:["S rodinou.","S kolegy.","Se sousedy.","{{Sám|Sama}}."],answer:0},
+    {question:"Proč má raději víkend?",options:["Má více času na odpočinek.","Pracuje v kanceláři.","Vstává dříve.","Má více schůzek."],answer:0}
+  ],
+  exAInstructions:"Doplň správný tvar slovesa v přítomném čase.",
+  exA:[
+    ["Ve všední dny já ___ (vstávat) brzy.","vstávám"],
+    ["O víkendu já ___ (spát) déle.","spím"],
+    ["V pondělí Eva ___ (pracovat) v kanceláři.","pracuje"],
+    ["V sobotu my ___ (chodit) na výlety.","chodíme"],
+    ["V neděli já ___ (navštěvovat) rodinu.","navštěvuji",["navštěvuju"]],
+    ["Po práci já ___ (nakupovat) potraviny.","nakupuji",["nakupuju"]],
+    ["O víkendu my ___ (mít) více času.","máme"],
+    ["Večer Tomáš ___ (vařit) večeři.","vaří"],
+    ["V pátek ty ___ (končit) v práci dříve.","končíš"],
+    ["V sobotu já ___ (odpočívat) doma.","odpočívám"],
+    ["O víkendu se oni ___ (setkávat se) s přáteli.","setkávají"],
+    ["V neděli my společně ___ (obědvat).","obědváme"],
+    ["Ráno vy ___ (pít) čaj nebo kávu?","pijete"],
+    ["O víkendu já ___ (číst) knihu.","čtu"],
+    ["V neděli Eva ___ (dělat) domácí práce.","dělá"],
+    ["Ve všední dny my ___ (jezdit) do práce autobusem.","jezdíme"],
+    ["O víkendu já ___ (chodit) spát později.","chodím"],
+    ["Kdy ty ___ (začínat) v pondělí?","začínáš"],
+    ["Co vy ___ (dělat) v sobotu večer?","děláte"],
+    ["Na výlet my ___ (vyrážet) po snídani.","vyrážíme"],
+    ["Moji rodiče ___ (trávit) víkend na chatě.","tráví"],
+    ["Moje sestra v sobotu ___ (relaxovat).","relaxuje"],
+    ["Ve všední den já ___ (mít) méně volna.","mám"],
+    ["O víkendu ty ___ (uklízet) celý byt?","uklízíš"],
+    ["V neděli my ___ (plánovat) další týden.","plánujeme"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Napiš jednu výslednou větu; model není jediné správné řešení.",
+  exB:[
+    ["Vstávám.",["Přidej „v sobotu“.","Doplň „později“.","Přidej „obvykle“.","Doplň „v osm hodin“.","Připoj důvod, že máš volno."],"V sobotu obvykle vstávám později, v osm hodin, protože mám volno."],
+    ["Pracuji.",["Přidej „ve všední dny“.","Doplň „v kanceláři“.","Přidej „od osmi do čtyř“.","Doplň „s kolegy“.","Připoj, že potom odcházíš domů."],"Ve všední dny pracuji s kolegy v kanceláři od osmi do čtyř a potom odcházím domů."],
+    ["Jdu na procházku.",["Přidej „v neděli“.","Doplň „s rodinou“.","Přidej „po obědě“.","Doplň „do parku“.","Připoj důvod, že je hezky."],"V neděli po obědě jdu s rodinou na procházku do parku, protože je hezky."],
+    ["Odpočívám.",["Přidej „o víkendu“.","Doplň „doma“.","Přidej „často“.","Doplň „s knihou“.","Připoj důvod, že mám čas."],"O víkendu doma často odpočívám s knihou, protože mám čas."],
+    ["Navštěvuji přátele.",["Přidej „v sobotu“.","Doplň „odpoledne“.","Přidej „pravidelně“.","Doplň „v centru“.","Připoj, že potom společně večeříte."],"V sobotu odpoledne pravidelně navštěvuji přátele v centru a potom společně večeříme."],
+    ["Nakupuji.",["Přidej „v pátek“.","Doplň „po práci“.","Přidej „potraviny“.","Doplň „na víkend“.","Připoj důvod, že v sobotu nepracuješ."],"V pátek po práci nakupuji potraviny na víkend, protože v sobotu nepracuji."],
+    ["Vaříme.",["Přidej „v neděli“.","Doplň „společně“.","Přidej „oběd“.","Doplň „doma“.","Připoj, že potom navštěvujete rodinu."],"V neděli společně doma vaříme oběd a potom navštěvujeme rodinu."],
+    ["Spím.",["Přidej „o víkendu“.","Doplň „déle“.","Přidej „obvykle“.","Doplň „než ve všední dny“.","Připoj důvod, že ráno nemáš práci."],"O víkendu obvykle spím déle než ve všední dny, protože ráno nemám práci."],
+    ["Mám volno.",["Přidej „v sobotu“.","Doplň „celý den“.","Přidej „obvykle“.","Doplň, že máš čas na přátele.","Připoj, že s nimi chodíš ven."],"V sobotu mám obvykle celý den volno a čas na přátele, se kterými chodím ven."],
+    ["Mám raději víkend.",["Přidej „osobně“.","Doplň „než pracovní dny“.","Připoj důvod pomocí protože.","Řekni, že máš více času.","Upřesni, že čas věnuješ rodině."],"Osobně mám raději víkend než pracovní dny, protože mám více času na rodinu."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn a slovosled."})),
+  practice:{
+    title:"Porovnáváme dva dny",
+    instructions:"Porovnej svůj pracovní nebo školní den s víkendem. Řekni nebo napiš, co děláš stejně a co jinak; použij přítomný čas.",
+    sections:[{title:"Ve všední den",items:["Kdy vstáváš a co děláš před prací nebo školou?","Co děláš po práci a večer?"]},{title:"O víkendu",items:["Kdy odpočíváš a s kým trávíš čas?","Jaký den máš raději a proč?"]}],
+    phrases:["Ve všední dny…, zatímco o víkendu…","O víkendu mám více času na…","Raději… protože…"],editorLabel:"Poznámky ke srovnání"
+  },
+  homework:{
+    title:"Můj pracovní den vs. víkend",
+    prompt:"Napiš esej (cca 120–150 slov) v přítomném čase. Popiš svůj běžný pracovní den a víkend. Co děláš jinak? Kdy vstáváš, co děláš ráno a jak trávíš den a večer? Který den máš raději a proč?",
+    outline:["Úvod: kdy vstáváš ve všední den a o víkendu a co děláš jako první.","Pracovní den: práce nebo škola, domácí práce, nákupy a večerní program.","Víkend: spánek, odpočinek, výlety, aktivity, přátelé a rodina.","Závěr: co máš raději a proč? {{Chtěl|Chtěla}} bys něco změnit?"],
+    phrases:["Ve všední den obvykle vstávám v…","Můj den je plný povinností…","O víkendu mám víc času na…","{{Rád|Ráda}} spím déle…","Víkend je pro mě čas na odpočinek…","Kdybych {{mohl|mohla}}, {{chtěl|chtěla}} bych…"],
+    wordCount:"120–150 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba odeslat samostatně."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"dailyLessonApp");</script><script>B1LessonReview.mount("dailyLessonApp");</script>
+</body>
+</html>

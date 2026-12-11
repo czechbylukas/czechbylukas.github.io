@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 3 – Sport</title>
+  <meta name="description" content="Sportovní návyky, vybavení a plánování sportovního dne; třetí pád v češtině B1.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/7_volny_cas/3_sport.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic:"Volný čas, zájmy a koníčky", number:3, title:"Sport", icon:"fa-person-running", notesKey:"czechB1.leisure.lesson3.notes", homeworkKey:"b1:leisure:3:homework", grammarTopic:"dative", review:true, tabs:{practice:"Procvičování"} };</script>
+  <!-- Review: replace the complete script immediately below with the exported approval script. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="leisureLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Sport",modelTitle:"Modelový text: Sportovní sobota",
+  modelInstructions:"Student čte nahlas. Označ všechna slova ve 3. pádě. Potom odpověz na otázky.",
+  categories:[{id:"sports",label:"Sporty"},{id:"equipment",label:"Vybavení a místa"},{id:"training",label:"Trénink a motivace"}],
+  vocabFormLabel:"Slovníkový tvar nebo vazba",
+  vocab:[
+    ["běh","podstatné jméno (m)","running","běh","Díky běhu mám lepší kondici.","sports"],
+    ["plavání","podstatné jméno (s)","swimming","plavání","V zimě se věnuji plavání.","sports"],
+    ["lyžování","podstatné jméno (s)","skiing","lyžování","K lyžování potřebuji teplé oblečení.","sports"],
+    ["cyklistika","podstatné jméno (ž)","cycling","cyklistika","Cyklistice se věnuji rekreačně.","sports"],
+    ["týmový sport","podstatné jméno (m)","team sport","týmový sport","Fotbal je týmový sport.","sports"],
+    ["individuální sport","podstatné jméno (m)","individual sport","individuální sport","Plavání může být individuální sport.","sports"],
+    ["výstroj","podstatné jméno (ž)","sports equipment / kit","výstroj","Před zápasem kontroluji výstroj.","equipment"],
+    ["přilba","podstatné jméno (ž)","helmet","přilba","Na kole nosím přilbu.","equipment"],
+    ["tenisky","podstatné jméno (množné číslo)","trainers","tenisky","K běhu potřebuji pohodlné tenisky.","equipment"],
+    ["hřiště","podstatné jméno (s)","sports field","hřiště","K hřišti jdeme pěšky.","equipment"],
+    ["bazén","podstatné jméno (m)","swimming pool","bazén","Ve čtvrtek jdeme do bazénu.","equipment"],
+    ["posilovna","podstatné jméno (ž)","gym","posilovna","Do posilovny chodím po práci.","equipment"],
+    ["kondice","podstatné jméno (ž)","fitness","kondice","Díky tréninku mám lepší kondici.","training"],
+    ["trénink","podstatné jméno (m)","training","trénink","Po tréninku piju vodu.","training"],
+    ["rekreačně","příslovce","recreationally","rekreačně","Sportuji rekreačně, ne závodně.","training"],
+    ["závodně","příslovce","competitively","závodně","Moje sestra plave závodně.","training"],
+    ["vytrvalost","podstatné jméno (ž)","endurance","vytrvalost","Běh pomáhá rozvíjet vytrvalost.","training"],
+    ["náročný","přídavné jméno","demanding","náročný","Dnešní trénink je náročný.","training"],
+    ["motivace","podstatné jméno (ž)","motivation","motivace","Moje motivace je dobrá nálada.","training"],
+    ["zlepšovat se","sloveso","to improve","zlepšovat se","Díky trenérovi se postupně zlepšuji.","training"],
+    ["uvolnit stres","slovesné spojení","to relieve stress","uvolnit stres","Pohyb mi pomáhá uvolnit stres.","training"]
+  ],
+  model:"V sobotu se Adam věnuje plavání. Do bazénu chodí v devět hodin se sestrou. Díky pravidelnému tréninku má lepší kondici. Po plavání pomáhá mladší sestře s domácím úkolem. Odpoledne jdou na procházku do parku, protože dávají přednost pohybu venku. Adamovi sport pomáhá odpočívat.",
+  marked:["~věnuje plavání","pravidelnému tréninku","mladší sestře","pohybu","Adamovi"],markLabel:"slov ve 3. pádě",
+  quiz:[
+    {question:"Kdy Adam chodí do bazénu?",options:["V devět hodin.","V osm hodin.","V deset hodin.","V poledne."],answer:0},
+    {question:"S kým Adam chodí plavat?",options:["Se sestrou.","S trenérem.","S kamarádem.","S babičkou."],answer:0},
+    {question:"Co Adam a jeho sestra dělají odpoledne?",options:["Jdou na procházku.","Hrají tenis.","Jedou na kole.","Navštíví kino."],answer:0}
+  ],
+  exAInstructions:"Doplň výraz v závorce ve 3. pádě.",
+  exA:[
+    ["V létě se věnuji ___ (cyklistika).","cyklistice"],
+    ["Díky ___ (pravidelný trénink) mám lepší kondici.","pravidelnému tréninku"],
+    ["K ___ (běh) potřebuji tenisky.","běhu"],
+    ["Trenér pomáhá ___ (mladý sportovec).","mladému sportovci"],
+    ["Dávám přednost ___ (týmový sport).","týmovému sportu"],
+    ["Po tréninku jdu k ___ (kamarád).","kamarádovi",["kamarádu"]],
+    ["Díky ___ (plavání) se cítím dobře.","plavání"],
+    ["V zimě se věnujeme ___ (lyžování).","lyžování"],
+    ["K ___ (nové hřiště) dojdeme za deset minut.","novému hřišti"],
+    ["Sport pomáhá ___ (moje dcera) zvládat stres.","mojí dceři",["mé dceři"]],
+    ["Díky ___ (dobrá výstroj) se na kole cítím bezpečněji.","dobré výstroji"],
+    ["V sobotu pomáháme ___ (hráč; množné číslo) s přípravou.","hráčům"],
+    ["K ___ (dlouhý výlet) potřebujeme vodu.","dlouhému výletu"],
+    ["Ráno dávám přednost ___ (krátký běh).","krátkému běhu"],
+    ["Pravidelně se věnuji ___ (oblíbený sport).","oblíbenému sportu"],
+    ["Díky ___ (zkušená trenérka) se učím lépe plavat.","zkušené trenérce"],
+    ["Jaký čas vyhovuje ___ (vy)?","vám"],
+    ["Ke ___ (společný trénink) zveme sousedy.","společnému tréninku"],
+    ["Trenér věnuje čas ___ (začátečník; množné číslo).","začátečníkům"],
+    ["Rozumím ___ (pravidlo; množné číslo) této hry.","pravidlům"],
+    ["Díky ___ (dlouhý výlet) poznávám přírodu.","dlouhému výletu"],
+    ["Pomáhám ___ (mladší kamarád).","mladšímu kamarádovi",["mladšímu kamarádu"]],
+    ["Dávám přednost ___ (odpolední plavání).","odpolednímu plavání"],
+    ["K ___ (nový sportovní klub) chodím autobusem.","novému sportovnímu klubu"],
+    ["Rozumím ___ (můj trenér).","svému trenérovi"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Model je jen jedna z možných správných odpovědí.",
+  exB:[
+    ["Věnuji se plavání.",["Přidej „pravidelně“.","Doplň „v bazénu“.","Přidej „v sobotu“.","Doplň „ráno“.","Vysvětli, že ti pohyb dělá dobře."],"V sobotu ráno se pravidelně věnuji plavání v bazénu, protože mi pohyb dělá dobře."],
+    ["Běhám.",["Přidej „dvakrát týdně“.","Doplň „po práci“.","Přidej „v parku“.","Doplň „s kamarádkou“.","Vysvětli, že chceš zlepšit kondici."],"Po práci dvakrát týdně běhám v parku s kamarádkou, protože chci zlepšit kondici."],
+    ["Dávám přednost sportu.",["Upřesni „týmovému“ sportu.","Přidej „obvykle“.","Doplň „o víkendu“.","Přidej „s přáteli“.","Vysvětli, že tě baví spolupráce."],"O víkendu obvykle dávám přednost týmovému sportu s přáteli, protože mě baví spolupráce."],
+    ["Jdu k hřišti.",["Přidej „v sobotu“.","Doplň „ráno“.","Přidej „pěšky“.","Upřesni „novému“ hřišti.","Vysvětli, že se tam sejdeš s týmem."],"V sobotu ráno jdu pěšky k novému hřišti, protože se tam sejdu s týmem."],
+    ["Pomáhám sestře.",["Upřesni „mladší“ sestře.","Přidej „v neděli“.","Doplň „na hřišti“.","Přidej, že trénuje fotbal.","Vysvětli, že chce zlepšit přihrávky."],"V neděli pomáhám mladší sestře trénovat fotbal na hřišti, protože chce zlepšit přihrávky."],
+    ["Sportuji.",["Přidej „rekreačně“.","Doplň „třikrát týdně“.","Přidej „venku“.","Doplň „s přáteli“.","Vysvětli, že tě pohyb baví."],"Třikrát týdně sportuji rekreačně venku s přáteli, protože mě pohyb baví."],
+    ["Věnuji se cyklistice.",["Přidej „v létě“.","Doplň „každý víkend“.","Přidej „s rodinou“.","Doplň „v okolí města“.","Vysvětli, že rádi poznáváte nová místa."],"V létě se každý víkend věnuji s rodinou cyklistice v okolí města, protože rádi poznáváme nová místa."],
+    ["Jdeme plavat.",["Přidej „v neděli“.","Doplň „dopoledne“.","Přidej „do bazénu“.","Doplň „s kolegy“.","Vysvětli, že nechcete cvičit venku v dešti."],"V neděli dopoledne jdeme s kolegy plavat do bazénu, protože nechceme cvičit venku v dešti."],
+    ["Díky tréninku se zlepšuji.",["Upřesni „pravidelnému“ tréninku.","Přidej „pomalu“.","Doplň „v běhu“.","Přidej „v posledních měsících“.","Vysvětli, že běháš každý týden."],"V posledních měsících se díky pravidelnému tréninku pomalu zlepšuji v běhu, protože běhám každý týden."],
+    ["Trénink mi vyhovuje.",["Upřesni „ranní“ trénink.","Přidej „v pondělí“.","Doplň „v posilovně“.","Přidej „nejvíc“.","Vysvětli, že večer pracuješ."],"Ranní trénink v pondělí v posilovně mi vyhovuje nejvíc, protože večer pracuji."]
+  ].map(([start,changes,model])=>({start,changes,model,hint:"Zkontroluj všech pět změn."})),
+  practice:{
+    title:"Sport: návyky a sportovní den",
+    instructions:"Odpověz nahlas nebo do poznámek. Role-play si můžeš zahrát s učitelem, nebo při samostatné práci napiš obě role.",
+    sections:[
+      {title:"Zahřátí",items:["Jaké sporty znáš, které jsi {{zkusil|zkusila}} a které chceš vyzkoušet?","Rozděl je podle prostředí, roční doby, intenzity a toho, zda je děláš {{sám|sama}} nebo ve skupině. Jaké vybavení potřebuješ?"]},
+      {title:"Moje sportovní návyky",items:["Jak často sportuješ a proč? Dáváš přednost individuálním nebo týmovým sportům?","Kdy sportuješ, co tě motivuje nebo demotivuje a co pro tebe znamená být v kondici?","Který sport je nejnáročnější? Co jsi {{dělal|dělala}} v dětství a děláš to ještě dnes?"]},
+      {title:"Popis jednoho sportu",items:["Kdy a proč jsi {{začal|začala}}? Jaké vybavení a místo potřebuješ?","Jak často se sportu věnuješ, jak se cítíš a co je nejtěžší?","Co ti sport dává? Je drahý nebo rizikový? {{Doporučil|Doporučila}} bys ho?"]},
+      {title:"Role-play: sportovní den",items:["Navrhni bazén, cyklistiku, turistiku nebo posilovnu; porovnej výhody a nevýhody.","Domluvte se co, kde, kdy, jak dlouho a s kým. Při samostatné práci napiš návrhy a odpovědi za obě osoby."]},
+      {title:"Spojky a závěr",items:["Doplň protože, přestože nebo takže: Sportuji pravidelně, … mám náročnou práci. Běhám, … mi to pomáhá vyčistit hlavu. Neměl jsem čas, … jsem nešel plavat.","Jaký sport chceš vyzkoušet a jaký bys nikdy {{nedělal|nedělala}}? Má být sport pro děti povinný? Co ti sport dává?"]}
+    ],
+    phrases:["Co kdybychom šli…?","Mně by vyhovovalo…, co tobě?","Raději bych…, protože…","To zní dobře, ale…","Díky sportu…"],
+    editorLabel:"Moje odpovědi a plán sportovního dne"
+  },
+  homework:{
+    title:"Proč je pro mě sport důležitý",
+    prompt:"Napiš esej o roli sportu ve svém životě (150–180 slov). Můžeš také vysvětlit, proč se sportu nevěnuješ nebo co ti vyhovuje místo něj.",
+    outline:["Úvod: tvůj vztah ke sportu.","Hlavní část: jaké sporty děláš a jak často, proč jsou důležité, jak se po nich cítíš a jak ses ke sportu {{dostal|dostala}}.","Závěr: který sport bys {{chtěl|chtěla}} vyzkoušet a zda je sport důležitý pro každého."],
+    phrases:["Sportu se věnuji…","Díky pohybu…","Po sportu se cítím…","{{Chtěl bych|Chtěla bych}} vyzkoušet…","Podle mě…"],
+    wordCount:"150–180 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba samostatně odeslat."
+  }
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"leisureLessonApp");</script><script>B1LessonReview.mount("leisureLessonApp");</script>
+</body>
+</html>
