@@ -654,7 +654,7 @@ window.B1Quiz = (() => {
     };
     const updateProgress = () => {
       const inputsA = [...app.querySelectorAll(".structured-exA-input")];
-      const inputsB = [...app.querySelectorAll(".structured-exB-input")];
+      const inputsB = [...app.querySelectorAll(data.sharedSentenceBuilding ? ".sentence-input" : ".structured-exB-input")];
       get("structuredExAProgress").textContent = `Vyplněno ${inputsA.filter(input => input.value.trim()).length} z ${inputsA.length}`;
       get("structuredExBProgress").textContent = `Zpracováno ${inputsB.filter(input => input.value.trim()).length} z ${inputsB.length}`;
     };
@@ -680,7 +680,12 @@ window.B1Quiz = (() => {
         const alternatives = exercise[2] ? ` data-alternatives="${esc(JSON.stringify(exercise[2]))}"` : "";
         return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${esc(before)}<input type="text" class="structured-exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}"${alternatives} aria-label="Odpověď ${index + 1}">${esc(after)}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
       }).join("");
-      get("structuredExBList").innerHTML = data.exB.map((task, index) => `
+      if (data.sharedSentenceBuilding) {
+        if (!get("structuredExBList").querySelector("[data-sentence-index]")) {
+          mountSentenceBuilding(data.exB, "structuredExBList");
+        }
+      } else {
+        get("structuredExBList").innerHTML = data.exB.map((task, index) => `
         <article ${reviewAttr(`exB-${index + 1}`)} data-exercise-index="${index}" class="glass-card space-y-3 rounded-xl p-4">
           <h3 class="font-bold text-sky-300">Úkol ${index + 1}</h3>
           <p class="rounded-lg bg-slate-950 p-3"><b>Původní věta:</b> ${esc(B1Gender.t(task.start))}</p>
@@ -690,6 +695,7 @@ window.B1Quiz = (() => {
           <p class="structured-hint hidden text-amber-200"><b>Nápověda:</b> ${esc(task.hint)}${task.success ? ` ${esc(task.success)}` : ""}</p>
           <p class="structured-model-answer hidden rounded-lg border border-emerald-800/60 bg-emerald-950/30 p-3 leading-6"><b>Modelová odpověď:</b> ${esc(B1Gender.t(task.model))}</p>
         </article>`).join("");
+      }
       if (preserve) {
         app.querySelectorAll(".structured-exA-input").forEach(input => { input.value = previousGapAnswers.get(`${input.closest("article").dataset.exerciseIndex}:${input.dataset.gapIndex || 0}`) || ""; });
         app.querySelectorAll(".structured-exB-input").forEach(input => { input.value = previousAnswers.get(input.closest("article").dataset.exerciseIndex) || ""; });

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 4 – Média a ověřování</title>
+  <meta name="description" content="Porovnejte zdroje, ověřte datum a rozlišujte zprávu a názor.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/14_aktualni_udalosti/4_media_a_overovani.html">
+  <meta property="og:type" content="article"><meta property="og:title" content="Média a ověřování | Czech B1 Mastery"><meta property="og:description" content="Praktické ověřování informací ve zprávách."><meta property="og:url" content="https://www.hackczech.com/lessons/B1/14_aktualni_udalosti/4_media_a_overovani.html"><link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON={topic:"Aktuální události a svět kolem nás",number:4,title:"Média a ověřování",icon:"fa-newspaper",notesKey:"b1:news:4:notes",homeworkKey:"b1:news:4:homework",grammarTopic:"genitive",review:true,tabs:{practice:"Procvičování"}};</script>
+  <!-- Replace this script with the teacher overview export after review. -->
+  <script>window.B1_LESSON_REVIEW={};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="newsLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA={
+  title:"Média a ověřování",vocabFormLabel:"Základní tvar nebo spojení",sharedSentenceBuilding:true,
+  categories:[{id:"sources",label:"Zdroje a obsah"},{id:"checking",label:"Ověřování"},{id:"quality",label:"Kvalita informace"}],
+  vocab:[
+    ["zdroj","podstatné jméno (m)","source","zdroj","U informace hledám původní zdroj.","sources"],
+    ["titulek","podstatné jméno (m)","headline","titulek","Titulek nemusí obsahovat celý kontext.","sources"],
+    ["autor","podstatné jméno (m, živ.)","author","autor","Autor článku uvedl své jméno.","sources"],
+    ["datum zveřejnění","podstatné jméno (s)","publication date","datum zveřejnění","Datum zveřejnění může ukázat stáří zprávy.","sources"],
+    ["původ","podstatné jméno (m)","origin","původ","Původ fotografie není jasný.","sources"],
+    ["tvrzení","podstatné jméno (s)","claim","tvrzení","Tvrzení potřebuje ověření.","sources"],
+    ["důkaz","podstatné jméno (m)","evidence","důkaz","Jeden obrázek nemusí být dostatečný důkaz.","checking"],
+    ["odkaz","podstatné jméno (m)","link, reference","odkaz","Odkaz vede k původnímu dokumentu.","sources"],
+    ["oprava","podstatné jméno (ž)","correction","oprava","Redakce doplnila opravu nepřesné informace.","sources"],
+    ["kontext","podstatné jméno (m)","context","kontext","Bez kontextu může výrok působit jinak.","quality"],
+    ["spolehlivý","přídavné jméno","reliable","spolehlivý","Spolehlivý zdroj své chyby opravuje.","quality"],
+    ["nezávislý","přídavné jméno","independent","nezávislý","Hledám další nezávislé potvrzení.","quality"],
+    ["zastaralý","přídavné jméno","outdated","zastaralý","Zastaralý článek nemusí popisovat dnešní situaci.","quality"],
+    ["zavádějící","přídavné jméno","misleading","zavádějící","Zavádějící titulek může vzbudit chybný dojem.","quality"],
+    ["nepotvrzený","přídavné jméno","unconfirmed","nepotvrzený","Nepotvrzenou informaci neposílám dál jako fakt.","quality"],
+    ["ověřovat","sloveso","to check, verify","ověřovat","Před sdílením ověřuji datum a původ.","checking"],
+    ["porovnat","sloveso","to compare","porovnat","Můžeme porovnat zprávy z různých zdrojů.","checking"],
+    ["dohledat","sloveso","to trace, find","dohledat","Zkus dohledat původní dokument.","checking"],
+    ["vyvrátit","sloveso","to disprove","vyvrátit","Další informace mohou tvrzení vyvrátit.","checking"],
+    ["rozlišit","sloveso","to distinguish","rozlišit","Je důležité rozlišit fakt a názor.","checking"],
+    ["převzít","sloveso","to take over, reproduce","převzít","Web převzal fotografii od agentury.","checking"]
+  ],
+  modelTitle:"Modelový text: Starý příspěvek",
+  modelInstructions:"Student čte nahlas. Označ 9 slov ve spojeních s předložkami z, podle a bez: předložky i všechna slova ve 2. pádě. Příběh je smyšlený.",
+  model:"Klára našla na síti zprávu o mostě. Nadpis tvrdil, že se most zavře zítra. Informaci ale převzala z původního článku a zjistila, že byl zveřejněn před rokem. Podle městského úřadu zůstává most otevřený. Klára proto příspěvek bez uvedeného data neposlala dál. Hledala ještě další nezávislé potvrzení.",
+  marked:["z původního článku","podle městského úřadu","bez uvedeného data"],markLabel:"slov ve 2. pádě včetně předložek",
+  quiz:[
+    {question:"Čeho se týkal příspěvek?",options:["Mostu.","Nemocnice.","Knihovny.","Nádraží."],answer:0},
+    {question:"Kdy byl původní článek zveřejněn?",options:["Před rokem.","Včera.","Před týdnem.","Dnes ráno."],answer:0},
+    {question:"Co Klára udělala s příspěvkem bez data?",options:["Neposlala ho dál.","Poslala ho všem přátelům.","Vytiskla ho pro sousedy.","Zveřejnila ho jako vlastní článek."],answer:0}
+  ],
+  exAInstructions:"Doplň správný tvar podle kontextu. V závorce je základní tvar.",
+  exA:[
+    ["Informace pochází z ___ (původní článek).","původního článku"],
+    ["Podle ___ (městský úřad) je most otevřený.","městského úřadu"],
+    ["Bez ___ (uvedené datum) není stáří zprávy jasné.","uvedeného data"],
+    ["Hledám jméno ___ (autor).","autora"],
+    ["Porovnej tvrzení s ___ (jiný zdroj).","jiným zdrojem"],
+    ["Na webu najdu odkaz na ___ (původní dokument).","původní dokument"],
+    ["Redakce včera ___ (opravit) nepřesný titulek.","opravila"],
+    ["Než příspěvek pošlu dál, ___ (dohledat) jeho původ.","dohledám"],
+    ["Článek je starý, proto může být ___ (zastaralý).","zastaralý"],
+    ["Dvě ___ (nezávislá redakce, množné číslo) informaci potvrdily.","nezávislé redakce"],
+    ["Mluvíme o ___ (tato fotografie).","této fotografii"],
+    ["Klára příspěvek včera dál ___ (neposlat).","neposlala"]
+  ],
+  exBInstructions:"Postupně proveď všech pět změn. Model je jedna z možných odpovědí; přirozené varianty jsou také správné.",
+  exB:[
+    {start:"Klára čte příspěvek.",changes:["Přidej čas: ráno.","Uveď místo: na sociální síti.","Doplň téma: uzavření mostu.","Přidej, že hledá datum.","Uveď důvod: chce znát stáří zprávy."],model:"Klára ráno čte na sociální síti příspěvek o uzavření mostu a hledá datum, protože chce znát stáří zprávy."},
+    {start:"Čtenář porovná zdroje.",changes:["Přidej čas: před sdílením.","Upřesni počet: dva.","Doplň téma: změnu jízdního řádu.","Uveď, že hledá původní oznámení.","Připoj účel: ověřit tvrzení."],model:"Před sdílením čtenář porovná dva zdroje o změně jízdního řádu a hledá původní oznámení, aby tvrzení ověřil."},
+    {start:"Titulek vzbudil pozornost.",changes:["Přidej čas: včera.","Upřesni, že titulek byl zavádějící.","Uveď téma: most.","Doplň, že článek byl rok starý.","Připoj, že jeho datum bylo důležité."],model:"Zavádějící titulek o mostě včera vzbudil pozornost, ale článek byl rok starý, takže bylo důležité jeho datum."},
+    {start:"Redakce opravila chybu.",changes:["Přidej čas: dnes.","Upřesni chybu: nepřesný údaj.","Uveď místo: v článku o škole.","Doplň, že opravu zveřejnila na webu.","Připoj, že čtenáři změnu vidí."],model:"Redakce dnes opravila nepřesný údaj v článku o škole a opravu zveřejnila na webu, takže čtenáři změnu vidí."},
+    {start:"Hledám původ fotografie.",changes:["Přidej čas: před sdílením.","Upřesni fotografii: u článku.","Doplň téma článku: povodeň.","Uveď, že kontroluji datum.","Připoj, že fotografie může být starší."],model:"Před sdílením hledám původ fotografie u článku o povodni a kontroluji datum, protože fotografie může být starší."},
+    {start:"Úřad vydal oznámení.",changes:["Přidej čas: v pondělí.","Upřesni oznámení: o opravě mostu.","Uveď místo zveřejnění: svůj web.","Doplň datum zahájení: příští týden.","Připoj, že čtenář může dokument ověřit."],model:"Úřad v pondělí na svém webu vydal oznámení o opravě mostu, která začne příští týden, a čtenář může dokument ověřit."},
+    {start:"Autor uvedl odkaz.",changes:["Přidej čas: v novém článku.","Upřesni odkaz: na původní dokument.","Uveď téma: místní dopravu.","Doplň, že čtenář může informace porovnat.","Připoj účel: lépe rozumět kontextu."],model:"Autor v novém článku o místní dopravě uvedl odkaz na původní dokument, aby čtenář mohl informace porovnat a lépe rozumět kontextu."},
+    {start:"Informace není potvrzená.",changes:["Upřesni informaci: o uzavření parku.","Přidej čas: zatím.","Uveď, že původní zdroj chybí.","Doplň, že hledáš další informace.","Připoj, že ji zatím nebudeš sdílet jako fakt."],model:"Informace o uzavření parku zatím není potvrzená a původní zdroj chybí, proto hledám další informace a nebudu ji sdílet jako fakt."},
+    {start:"Čtenářka rozlišuje fakta a názory.",changes:["Přidej čas: při čtení.","Upřesni text: komentář o dopravě.","Doplň, že hledá důkazy.","Uveď, že kontroluje autora.","Připoj, že si vytvoří vlastní názor."],model:"Čtenářka při čtení komentáře o dopravě rozlišuje fakta a názory, hledá důkazy, kontroluje autora a vytvoří si vlastní názor."},
+    {start:"Další zdroj potvrdil údaj.",changes:["Přidej čas: dnes.","Upřesni údaj: datum otevření.","Uveď místo: městský web.","Doplň, že zdroj je nezávislý.","Připoj, že obě informace souhlasí."],model:"Dnes další nezávislý zdroj potvrdil údaj o datu otevření z městského webu a obě informace souhlasí."}
+  ],
+  practice:{title:"Ověř konkrétní tvrzení",instructions:"Vyber krátký skutečný článek nebo použij smyšlený příběh o mostě. Samostatně zkontroluj jedno konkrétní tvrzení. Samotné jméno média ani shodné převzaté texty nejsou důkazem nezávislého potvrzení.",sections:[{title:"Postup",items:["Jaké přesné tvrzení ověřuješ?","Kdo a kdy ho zveřejnil? Kde je původní zdroj?","Co uvádí původní dokument nebo přímý účastník?","Existuje další nezávislý zdroj a potvrzuje stejné tvrzení?","Co zatím nelze zjistit?"]}],phrases:["Původní zdroj uvádí…","Článek byl zveřejněn…","Další nezávislý zdroj…","Toto tvrzení zatím nemohu ověřit."],editorLabel:"Můj postup ověření",placeholder:"Zapiš tvrzení, zdroje, datum a výsledek ověření."},
+  homework:{title:"Jak ověřit zprávu",prompt:"Popiš, jak bys {{ověřil|ověřila}} jedno konkrétní tvrzení ze skutečné zprávy, nebo použij smyšlený příklad. U skutečných zdrojů uveď názvy a data; nevymýšlej potvrzení.",outline:["Uveď tvrzení a jeho původ.","Vysvětli, jak zkontroluješ datum a kontext.","Popiš hledání dalšího nezávislého zdroje.","Shrň, co je potvrzené a co zůstává nejisté."],phrases:["Podle původního zdroje…","Datum zveřejnění je…","Další zdroj uvádí…","Zatím nelze potvrdit…"],wordCount:"130–160 slov",submission:"Po dokončení otevři připravený e-mail tlačítkem níže a odešli ho ve své poštovní aplikaci."}
+};
+  </script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA,"newsLessonApp");B1LessonReview.mount("newsLessonApp");</script>
+</body>
+</html>

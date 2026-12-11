@@ -80,6 +80,10 @@ and `caption`; its source and alternative text are included in the review
 fingerprint. When replacing an image at the same path, increment its `src`
 query-string version so its approval becomes pending again.
 
+Structured lessons can set `sharedSentenceBuilding: true` to use the shared
+five-step sentence-building activity in Exercise B. Its answers remain in place
+when the speaker gender changes; existing structured lessons keep their renderer.
+
 B1 model texts support `\n` for line breaks inside JavaScript strings. In the
 older lessons whose model text is written directly in HTML, use `\n` in the
 text itself; existing paragraph tags can also separate paragraphs.

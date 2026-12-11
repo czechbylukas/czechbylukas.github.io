@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 1 – Co se stalo?</title>
+  <meta name="description" content="Mluvte česky o aktuálních událostech: co se stalo, kde a kdy.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/14_aktualni_udalosti/1_co_se_stalo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Co se stalo? | Czech B1 Mastery">
+  <meta property="og:description" content="Popisujte aktuální události a procvičujte slovesný vid.">
+  <meta property="og:url" content="https://www.hackczech.com/lessons/B1/14_aktualni_udalosti/1_co_se_stalo.html">
+  <link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = { topic: "Aktuální události a svět kolem nás", number: 1, title: "Co se stalo?", icon: "fa-newspaper", notesKey: "b1:news:1:notes", homeworkKey: "b1:news:1:homework", grammarTopic: "aspect", review: true, tabs: { practice: "Procvičování" } };</script>
+  <!-- Replace this script with the teacher overview export after review. -->
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script>
+  <script src="../core/b1-grammar.js"></script>
+  <script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/js/czech-speech.js"></script>
+  <script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script>
+  <main id="newsLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title: "Co se stalo?",
+  vocabFormLabel: "Základní tvar nebo spojení",
+  categories: [
+    { id: "events", label: "Události" },
+    { id: "reporting", label: "Informování" },
+    { id: "time", label: "Čas a průběh" }
+  ],
+  vocab: [
+    ["událost", "podstatné jméno (ž)", "event", "událost", "Místní noviny popsaly zajímavou událost.", "events"],
+    ["oznámení", "podstatné jméno (s)", "announcement", "oznámení", "Oznámení města vysvětluje změnu dopravy.", "reporting"],
+    ["svědek", "podstatné jméno (m, živ.)", "witness", "svědek", "Svědek popsal, co viděl na náměstí.", "events"],
+    ["obyvatel", "podstatné jméno (m, živ.)", "resident", "obyvatel", "Obyvatel města se ptal na plán opravy.", "events"],
+    ["reportáž", "podstatné jméno (ž)", "news report", "reportáž", "Reportáž ukazuje průběh místní akce.", "reporting"],
+    ["rozhovor", "podstatné jméno (m)", "interview", "rozhovor", "V rozhovoru starostka vysvětlila svůj plán.", "reporting"],
+    ["údaj", "podstatné jméno (m)", "piece of information, figure", "údaj", "Novinářka zkontrolovala údaj o počtu návštěvníků.", "reporting"],
+    ["průběh", "podstatné jméno (m)", "course of an event", "průběh", "Článek popisuje průběh celého setkání.", "events"],
+    ["výsledek", "podstatné jméno (m)", "result", "výsledek", "Výsledek jednání město oznámí zítra.", "events"],
+    ["konat se", "sloveso", "to take place", "konat se", "Setkání se konalo v knihovně.", "events"],
+    ["probíhat", "sloveso", "to be in progress", "probíhat", "Oprava silnice probíhala celé léto.", "events"],
+    ["skončit", "sloveso", "to end", "skončit", "Veřejná debata skončila v šest hodin.", "events"],
+    ["oznámit", "sloveso", "to announce", "oznámit", "Město oznámilo datum otevření parku.", "reporting"],
+    ["popsat", "sloveso", "to describe", "popsat", "Svědkyně popsala situaci vlastními slovy.", "reporting"],
+    ["potvrdit", "sloveso", "to confirm", "potvrdit", "Úřad potvrdil termín jednání.", "reporting"],
+    ["zúčastnit se", "sloveso", "to take part", "zúčastnit se", "Setkání se zúčastnilo padesát lidí.", "events"],
+    ["nedávno", "příslovce", "recently", "nedávno", "Nedávno město otevřelo nové hřiště.", "time"],
+    ["nejprve", "příslovce", "first, initially", "nejprve", "Nejprve starostka představila návrh.", "time"],
+    ["potom", "příslovce", "then, afterwards", "potom", "Potom lidé položili své otázky.", "time"],
+    ["během", "předložka + 2. pád", "during", "během", "Během setkání zaznělo několik nápadů.", "time"],
+    ["zatím", "příslovce", "so far, for now", "zatím", "Přesné datum zatím není známé.", "time"]
+  ],
+  modelTitle: "Modelový text: Nový park pro město",
+  modelInstructions: "Student čte nahlas. Označ 7 slov v minulém čase: příčestí a pomocná slovesa, ale ne se ani si. Pak odpověz na otázky. Příběh je smyšlený.",
+  model: "Včera město otevřelo nový park u řeky. Na otevření přišlo asi sto lidí. Starostka představila plán dalších úprav a obyvatelé se ptali na nové lavičky. Novinářka napsala krátkou reportáž a místní škola připravila hudební program. Park je teď otevřený každý den. Město zatím neoznámilo termín dalších prací.",
+  marked: ["otevřelo", "přišlo", "představila", "ptali", "napsala", "připravila", "neoznámilo"],
+  markLabel: "slov v minulém čase",
+  quiz: [
+    { question: "Kde je nový park?", options: ["U řeky.", "U nádraží.", "Vedle nemocnice.", "Za školou."], answer: 0 },
+    { question: "Na co se obyvatelé ptali?", options: ["Na nové lavičky.", "Na cenu vstupného.", "Na parkování.", "Na otevírací dobu školy."], answer: 0 },
+    { question: "Kdo připravil hudební program?", options: ["Místní škola.", "Městský úřad.", "Novinářka.", "Sportovní klub."], answer: 0 }
+  ],
+  exAInstructions: "Doplň správný tvar podle kontextu. V závorce je základní tvar.",
+  exA: [
+    ["Včera město ___ (otevřít) nový park.", "otevřelo"],
+    ["Každý týden redakce ___ (psát) o místních událostech.", "píše"],
+    ["Novinářka včera ___ (popsat) průběh setkání.", "popsala"],
+    ["Oprava silnice ___ (probíhat) celé léto.", "probíhala"],
+    ["Zítra město ___ (oznámit) výsledek jednání.", "oznámí"],
+    ["Lidé se zajímají o ___ (nový park).", "nový park"],
+    ["Reportáž začala rozhovorem se ___ (svědek).", "svědkem"],
+    ["Během ___ (veřejné setkání) zaznělo několik otázek.", "veřejného setkání"],
+    ["Na akci přišlo padesát ___ (obyvatel, množné číslo).", "obyvatel"],
+    ["Starostka odpověděla na otázky ___ (místní novinářka).", "místní novinářky"],
+    ["Podle ___ (městský úřad) bude park otevřený každý den.", "městského úřadu"],
+    ["Než zprávu pošlu dál, ___ (ověřit) její datum.", "ověřím"]
+  ],
+  exBInstructions: "Postupně proveď všech pět změn a napiš celou větu nebo souvětí. Model je jen jedna z možných odpovědí.",
+  exB: [
+    { start: "Město otevřelo park.", changes: ["Přidej čas „včera“.", "Upřesni, že park je nový.", "Doplň místo „u řeky“.", "Přidej, že na otevření přišli obyvatelé.", "Doplň, proč se těšili: chtěli tam odpočívat."], model: "Město včera otevřelo nový park u řeky a na otevření přišli obyvatelé, kteří se těšili, že tam budou odpočívat." },
+    { start: "Novinářka napsala reportáž.", changes: ["Přidej čas „po setkání“.", "Upřesni, že reportáž je krátká.", "Doplň téma „o opravě mostu“.", "Přidej, že mluvila se svědkem.", "Vysvětli, že chtěla zjistit podrobnosti."], model: "Po setkání novinářka napsala krátkou reportáž o opravě mostu a mluvila se svědkem, protože chtěla zjistit podrobnosti." },
+    { start: "Obyvatelé položili otázky.", changes: ["Přidej čas „během debaty“.", "Upřesni, že otázek bylo několik.", "Doplň, komu je položili: starostce.", "Uveď téma „o nové zastávce“.", "Přidej, že starostka odpověděla."], model: "Během debaty obyvatelé položili starostce několik otázek o nové zastávce a ona jim odpověděla." },
+    { start: "Knihovna uspořádala setkání.", changes: ["Přidej čas „minulý týden“.", "Doplň, že šlo o veřejné setkání.", "Uveď místo „v centru města“.", "Přidej, že přišlo třicet lidí.", "Doplň účel: diskutovat o dopravě."], model: "Knihovna minulý týden uspořádala v centru města veřejné setkání, na které přišlo třicet lidí diskutovat o dopravě." },
+    { start: "Škola připravila program.", changes: ["Přidej čas „na sobotu“.", "Upřesni, že program je hudební.", "Doplň, že je pro návštěvníky parku.", "Přidej, že vystoupí děti.", "Uveď důvod: slaví se otevření parku."], model: "Škola připravila na sobotu hudební program pro návštěvníky parku, ve kterém vystoupí děti, protože se slaví jeho otevření." },
+    { start: "Úřad oznámil změnu.", changes: ["Přidej čas „dnes ráno“.", "Upřesni, že jde o změnu jízdního řádu.", "Doplň místo zveřejnění „na svém webu“.", "Přidej, kdy změna začne platit: v pondělí.", "Uveď důvod: opravu silnice."], model: "Úřad dnes ráno na svém webu oznámil změnu jízdního řádu, která začne platit v pondělí kvůli opravě silnice." },
+    { start: "Debata skončila.", changes: ["Přidej čas „v šest hodin“.", "Upřesni, že byla veřejná.", "Doplň místo „v knihovně“.", "Přidej, že trvala dvě hodiny.", "Uveď, že účastníci navrhli další setkání."], model: "Veřejná debata v knihovně skončila v šest hodin po dvou hodinách a účastníci navrhli další setkání." },
+    { start: "Svědkyně popsala událost.", changes: ["Přidej čas „včera“.", "Doplň místo „na náměstí“.", "Uveď, komu to řekla: reportérce.", "Přidej, že popsala průběh akce.", "Doplň, že reportérka její údaje ověřila."], model: "Svědkyně včera reportérce popsala, jak probíhala událost na náměstí, a reportérka pak její údaje ověřila." },
+    { start: "Lidé čekali na výsledek.", changes: ["Přidej čas „celé odpoledne“.", "Doplň místo „před radnicí“.", "Upřesni, že šlo o výsledek jednání.", "Přidej, že potom starostka vyšla ven.", "Doplň, že jim výsledek oznámila."], model: "Lidé celé odpoledne čekali před radnicí na výsledek jednání a potom starostka vyšla ven a oznámila jim ho." },
+    { start: "Město opravuje most.", changes: ["Přidej čas „od jara“.", "Upřesni, že most je starý.", "Doplň místo „přes řeku“.", "Přidej, že práce zatím pokračují.", "Uveď očekávaný výsledek: bezpečnější cestu."], model: "Město od jara opravuje starý most přes řeku; práce zatím pokračují a výsledkem má být bezpečnější cesta." }
+  ],
+  practice: {
+    title: "Představ jednu zprávu",
+    instructions: "Vyber skutečnou aktuální zprávu nebo použij smyšlený příběh o parku. Samostatně si připrav krátké ústní shrnutí. Pokud používáš skutečný článek, zkontroluj jeho datum a zdroj; pokud něco nevíš, řekni to.",
+    sections: [{ title: "Otázky pro přípravu", items: ["Co se stalo a kde?", "Kdy se to stalo a koho se to týká?", "Jak událost probíhala a jaký je zatím výsledek?", "Odkud informaci znáš a co ještě není potvrzené?"] }],
+    phrases: ["Podle zprávy se včera…", "Událost se stala v…", "Nejprve…, potom…", "Zatím není jasné, zda…", "O této zprávě jsem {{četl|četla}} na…"],
+    editorLabel: "Moje příprava na ústní shrnutí",
+    placeholder: "Zapiš si několik bodů. Potom zprávu shrň vlastními slovy nahlas."
+  },
+  homework: {
+    title: "Krátká zpráva o události",
+    prompt: "Napiš krátkou zprávu o skutečné nebo smyšlené události. U skutečné zprávy uveď zdroj a datum; smyšlenou událost označ jako vymyšlenou. Odděl ověřené informace od toho, co zatím nevíš.",
+    outline: ["Představ událost: co se stalo, kde a kdy.", "Popiš průběh a kdo se události zúčastnil.", "Uveď výsledek nebo co zatím není známé.", "Napiš zdroj, případně vysvětli, že je příběh smyšlený."],
+    phrases: ["Podle zprávy…", "Událost se konala…", "Nejprve…, potom…", "Zatím není jasné…"],
+    wordCount: "120–150 slov",
+    submission: "Po dokončení otevři připravený e-mail tlačítkem níže a odešli ho ve své poštovní aplikaci."
+  }
+};
+window.B1_LESSON_DATA.exB.forEach(task => { task.hint = "Zkontroluj, zda věta obsahuje všech pět změn."; });
+  </script>
+  <script>
+    B1Lesson.mountStructured(window.B1_LESSON_DATA, "newsLessonApp");
+    B1LessonReview.mount("newsLessonApp");
+  </script>
+</body>
+</html>
