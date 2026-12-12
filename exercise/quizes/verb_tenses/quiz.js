@@ -71,9 +71,9 @@ function sentence(verb, subject, answer) {
 }
 
 function openVerbDetails(verb) {
-    document.getElementById('modalVerbTitle').textContent = verb.infinitive;
-    document.getElementById('modalVerbTranslation').textContent = verb.english;
-    const image = document.getElementById('modalVerbImage');
+    document.getElementById('modalWordTitle').textContent = verb.infinitive;
+    document.getElementById('modalWordTranslation').textContent = verb.english;
+    const image = document.getElementById('modalWordImage');
     image.src = verb.image;
     image.alt = verb.infinitive;
     const list = document.createElement('ul');
@@ -83,8 +83,8 @@ function openVerbDetails(verb) {
         item.textContent = forms.map(form => sentence(verb, index, form)).join(' / ');
         list.appendChild(item);
     });
-    document.getElementById('modalVerbForms').replaceChildren(list);
-    document.getElementById('verbDetailsModal').showModal();
+    document.getElementById('modalWordForms').replaceChildren(list);
+    document.getElementById('wordDetailsModal').showModal();
 }
 
 function setAppGameMode(mode) {
@@ -139,7 +139,7 @@ function loadNextQuestion() {
     workspace.replaceChildren();
     document.getElementById('levelName').textContent = `${levelNames[selectedLevel - 1]} · ${tenseLabel} · ${appGameMode === 'grammar' ? 'Časování' : 'Slovíčka'} ${exerciseModeLevel}/4`;
     document.getElementById('streakCounter').textContent = `🔥 Série: ${successStreak}/5`;
-    const image = document.getElementById('verbImage');
+    const image = document.getElementById('wordImage');
     image.src = verb.image;
     image.alt = verb.english;
     const aspectHint = tense === 'future'
@@ -233,7 +233,7 @@ document.getElementById('backBtn').addEventListener('click', QuizUI.resetLevelSe
 document.getElementById('startPracticeButton').addEventListener('click', startPractice);
 document.getElementById('homeBtn').addEventListener('click', showLevelSelection);
 document.getElementById('nextBtn').addEventListener('click', loadNextQuestion);
-document.getElementById('closeDetailsBtn').addEventListener('click', () => document.getElementById('verbDetailsModal').close());
+document.getElementById('closeDetailsBtn').addEventListener('click', () => document.getElementById('wordDetailsModal').close());
 window.addEventListener('practiceSelectionsChanged', () => {
     document.getElementById('gameScreen').classList.add('hidden');
     document.getElementById('demoModal').classList.remove('hidden');

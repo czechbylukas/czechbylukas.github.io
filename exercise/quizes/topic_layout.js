@@ -32,15 +32,15 @@ document.body.insertAdjacentHTML('afterbegin', `
                 </div>
             </div>
         </section>
-        <dialog id="verbDetailsModal" class="word-dialog" aria-labelledby="modalVerbTitle">
+        <dialog id="wordDetailsModal" class="word-dialog" aria-labelledby="modalWordTitle">
             <div class="word-dialog-panel">
                 <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-3">
-                    <h2 id="modalVerbTitle" class="text-lg font-bold text-amber-400"></h2>
+                    <h2 id="modalWordTitle" class="text-lg font-bold text-amber-400"></h2>
                     <button type="button" id="closeDetailsBtn" aria-label="Zavřít" class="text-slate-400 hover:text-white text-xl px-2">✕</button>
                 </div>
                 <div class="word-dialog-body">
-                    <img id="modalVerbImage" class="word-dialog-image" alt="">
-                    <div class="word-dialog-details"><p id="modalVerbTranslation" class="text-amber-300 mb-3"></p><div id="modalVerbForms"></div></div>
+                    <img id="modalWordImage" class="word-dialog-image" alt="">
+                    <div class="word-dialog-details"><p id="modalWordTranslation" class="text-amber-300 mb-3"></p><div id="modalWordForms"></div></div>
                 </div>
             </div>
         </dialog>
@@ -55,7 +55,7 @@ document.body.insertAdjacentHTML('afterbegin', `
             </div>
             <div class="flex-1 my-3 flex flex-col justify-center gap-3 overflow-hidden">
                 <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 sm:p-4 min-h-[170px] flex items-center gap-4 text-center">
-                    <img id="verbImage" alt="" class="w-28 h-28 sm:w-36 sm:h-36 object-cover rounded-lg border border-slate-700 shrink-0 bg-slate-800">
+                    <img id="wordImage" alt="" class="w-28 h-28 sm:w-36 sm:h-36 object-cover rounded-lg border border-slate-700 shrink-0 bg-slate-800">
                     <div class="flex-1"><div id="questionInstruction" class="text-xs uppercase tracking-wider text-slate-400 mb-3"></div>
                         <div id="englishPrompt" class="text-xl sm:text-3xl font-extrabold text-amber-300"></div>
                         <div id="stageHint" class="text-sm text-slate-400 mt-2"></div></div>

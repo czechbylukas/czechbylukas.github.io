@@ -1,0 +1,1 @@
+window.TOPIC_REVIEW_APPROVALS = {};

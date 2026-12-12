@@ -53,7 +53,7 @@
                 badge.textContent = 'Připravuje se';
             } else {
                 badge.textContent = 'Načítání stavu revize…';
-                scanReview(topic.url).then(result => {
+                scanReview(topic.scanUrl || topic.url).then(result => {
                     if (result.state === 'done') {
                         badge.hidden = true;
                     } else if (result.state === 'pending') {

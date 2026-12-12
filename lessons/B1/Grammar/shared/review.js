@@ -271,6 +271,7 @@ function buildCode() {
     });
     const json = JSON.stringify(selected, null, 2).replace(/</g, "\\u003c");
     if (session.format === "json") return `"review": ${json}`;
+    if (session.format === "js") return `window.${session.variable} = ${json};`;
     return `<script>window.${session.variable} = ${json};<\/script>`;
 }
 
@@ -288,6 +289,8 @@ function mountPanel() {
     const where = document.createElement("p");
     if (session.format === "json" && session.fileName) {
         where.textContent = `Kód vložte do souboru episodes/${session.fileName} jako klíč "review" na nejvyšší úrovni JSON, a to hned za první řádek { (před "title"). Pokud tam už klíč "review" je, nahraďte ho celý. Soubor uložte a stránku zveřejněte.`;
+    } else if ((session.format === "inline" || session.format === "js") && session.fileName) {
+        where.textContent = `Kód vložte do souboru ${session.fileName} za inicializaci schválení. Nahraďte pouze přiřazení pro toto téma, ostatní témata ponechte. Soubor uložte a stránku zveřejněte.`;
     }
 
     const actions = document.createElement("div");
@@ -397,10 +400,10 @@ export function initHeadingReview(root = document.querySelector("main") || docum
 }
 
 // Quiz pages: every object inside the named global databases is a reviewable item.
-export function initDatabaseReview(names) {
+export function initDatabaseReview(names, { approved = window.REVIEW_APPROVALS, variable = "REVIEW_APPROVALS", fileName, format = "inline" } = {}) {
     const items = [];
     names.forEach(name => collect(window[name], name, items, true));
-    return start({ items: dedupe(items), approved: window.REVIEW_APPROVALS, format: "inline" });
+    return start({ items: dedupe(items), approved, format, variable, fileName });
 }
 
 // B1 pages: every element with data-review-key is an item. Items are read from the DOM on each refresh,

@@ -264,7 +264,7 @@
         ]);
         const sources = [
             ...topics.filter(t => t.status === 'review').map(t => ({ id: 'grammar_' + t.id, title: 'Gramatika: ' + t.title, url: '../lessons/B1/Grammar/' + t.href })),
-            ...window.QUIZ_TOPICS.filter(t => t.status === 'review').map(t => ({ id: 'quiz_' + t.id, title: 'Kvíz: ' + t.title, url: t.url }))
+            ...window.QUIZ_TOPICS.filter(t => t.status === 'review').map(t => ({ id: 'quiz_' + t.id, title: 'Kvíz: ' + t.title, url: t.url, scanUrl: t.scanUrl }))
         ];
         reviewSourceErrors = [];
         await Promise.all([
@@ -312,7 +312,7 @@
         await Promise.all(Array.from({ length: Math.min(6, sources.length) }, async () => {
             while (next < sources.length) {
                 const source = sources[next++];
-                const result = await scanReview(source.url, 20000);
+                const result = await scanReview(source.scanUrl || source.url, 20000);
                 reviewPagesData[source.id] = { ...source, state: result.state, text: result.text };
                 renderReviewPages();
             }

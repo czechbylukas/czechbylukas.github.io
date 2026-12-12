@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="UTF-8"><title>Stav revize kvízu</title></head>
+<body>
+    <p data-review-status role="status">Načítání stavu revize…</p>
+    <script src="approvals.js"></script>
+    <script src="../image_urls.js"></script>
+    <script src="bootstrap.js?v=20261212"></script>
+    <script type="module">
+        const topic = new URLSearchParams(location.search).get('topic');
+        const marker = document.querySelector('[data-review-status]');
+        try {
+            await window.loadTopicData(topic);
+            const { initDatabaseReview } = await import("/lessons/B1/Grammar/shared/review.js?v=20261212-2");
+            initDatabaseReview(["TOPIC_DATABASE"], {
+                approved: window.TOPIC_REVIEW_APPROVALS[topic] || {},
+                variable: `TOPIC_REVIEW_APPROVALS.${topic}`,
+                fileName: 'exercise/quizes/thematic/approvals.js',
+                format: 'js'
+            });
+        } catch (error) {
+            console.error('Unable to scan vocabulary quiz:', error);
+            marker.dataset.reviewState = 'error';
+            marker.textContent = 'Stav revize není dostupný.';
+        }
+    </script>
+</body>
+</html>
