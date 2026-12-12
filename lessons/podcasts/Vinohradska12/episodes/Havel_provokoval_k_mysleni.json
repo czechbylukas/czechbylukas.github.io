@@ -1,5 +1,38 @@
 {
-  "review": {},
+  "review": {
+  "levels.C1.exercises[0].items[0]": "6gbt9n3zjv",
+  "levels.C1.exercises[0].items[1]": "6xdql2icfg",
+  "levels.C1.exercises[0].items[2]": "1q3mflckjd3",
+  "levels.C1.exercises[0].items[3]": "287lze054nd",
+  "levels.C1.exercises[0].items[4]": "nc5jb7j2zj",
+  "levels.C1.exercises[0].items[5]": "9lmhwgomcs",
+  "levels.C1.exercises[0].items[6]": "9tger1e8tg",
+  "levels.C1.exercises[0].items[7]": "8uz8j6f37p",
+  "levels.C1.exercises[1].items[0]": "ffes2cv1bg",
+  "levels.C1.exercises[1].items[1]": "1cpwew0mpf",
+  "levels.C1.exercises[1].items[2]": "6w6a33jtjj",
+  "levels.C1.exercises[1].items[3]": "pfpk1s2pzd",
+  "levels.C1.exercises[1].items[4]": "d32di6mzl9",
+  "levels.C1.exercises[1].items[5]": "yoi2piu27b",
+  "levels.C1.exercises[1].items[6]": "1zfat8haab4",
+  "levels.C1.exercises[1].items[7]": "8hn8n6bs8",
+  "levels.C1.exercises[3].items[0]": "2bnnzs7ic6f",
+  "levels.C1.exercises[3].items[1]": "rew8zmnzgi",
+  "levels.C1.exercises[3].items[2]": "bf0b1y2dzk",
+  "levels.C1.exercises[3].items[3]": "1hvwoackq7v",
+  "levels.C1.exercises[3].items[4]": "2f8j2p7nduh",
+  "levels.C1.exercises[3].items[5]": "19dwq5pfutr",
+  "levels.C1.exercises[3].items[6]": "1bvujoj83ka",
+  "levels.C1.exercises[3].items[7]": "1cgn52u3s2e",
+  "levels.C1.vocabulary[0]": "5cbds76uyc",
+  "levels.C1.vocabulary[1]": "28d1gmh8wjh",
+  "levels.C1.vocabulary[2]": "27wbh4g64qp",
+  "levels.C1.vocabulary[3]": "pi8o9muiz7",
+  "levels.C1.vocabulary[4]": "278xjda9qxq",
+  "levels.C1.vocabulary[5]": "1gzjsm7hpvl",
+  "levels.C1.vocabulary[6]": "jdymnd95xn",
+  "levels.C1.vocabulary[7]": "1dp93htqilp"
+},
   "title": "Havel provokoval k myšlení. Žít v pravdě znamená nevytěsňovat problémy, soudí filozofka",
   "description": "Práce s textem – úrovně B1, B2, C1",
   "audioUrl": "",
@@ -1019,14 +1052,14 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: stimulovat, zhmotnit, devalvovat, reinterpretovat, vytěsňovat, transformovat, participovat, rozklíčovat",
+          "instructions": "Doplňte vhodné slovo.\nSlova: stimulovat, zhmotnit, devalvovat, reinterpretovat, vytěsňovat, transformoval, participovat, rozklíčovat",
           "optionsList": [
             "stimulovat",
             "zhmotnit",
             "devalvovat",
             "reinterpretovat",
             "vytěsňovat",
-            "transformovat",
+            "transformoval",
             "participovat",
             "rozklíčovat"
           ],
@@ -1040,7 +1073,7 @@
             },
             {
               "section_title": "",
-              "prompt": "Havel podle filozofky nechtěl, aby lidé pouze opakovali jeho slogany; chtěl je ______ k vlastnímu přemýšlení.",
+              "prompt": "Havel podle filozofky nechtěl, aby lidé pouze opakovali jeho slogany. Chtěl je ______ k vlastnímu přemýšlení.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1095,116 +1128,116 @@
         {
           "title": "Cvičení 3 – Gramatika",
           "type": "standard",
-          "instructions": "Část A – Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+          "instructions": "",
           "optionsList": [],
           "items": [
             {
-              "section_title": "",
-              "prompt": "Koubová upozornila na nebezpečí, které vyplývají z vytěsňování problémů.",
+              "section_title": "Část A – Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Koubová upozornila na nebezpečí, které vyplývat z vytěsňování problémů.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
-              "prompt": "Havel se podle filozofky nesoustředil pouze na jediný žánr, ale také na možnosti tvořivého myšlení.",
+              "section_title": "Část A – Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Havel se podle filozofky nesoustředil pouze na jediných žánr, ale také na možnosti tvořivého myšlení.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část A – Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
               "prompt": "Život v pravdě podle Koubové neznamenají vlastnění pravdy, nýbrž ochotu klást si otázky.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
-              "prompt": "Havlovy texty mohou čtenáře přimět, aby kriticky přemýšleli o vlastních postojích.",
+              "section_title": "Část A – Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Havlovy texty mohou čtenáře (mn.č.) přimět, aby kriticky přemýšlet o vlastních postojích.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
               "section_title": "",
-              "prompt": "Jazyk svobody může být využita k obhajobě nesvobody.",
+              "prompt": "Jazyk svobody může být použita k obhajobě nesvobody.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
-              "prompt": "Koubová zdůrazňuje, že demokracie není hotový projekt, ale něco, co stále vzniká.",
+              "section_title": "Část A – Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Koubová zdůrazňuje, že demokracie není hotová projekt, ale něco, co stále vzniká.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
-              "prompt": "Interpretace Havlova myšlení mají vliv nejen na současnost, ale i na budoucnost.",
+              "section_title": "Část A – Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Interpretace Havlových myšlení mají vliv nejen na současnost, ale i na budoucnost.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
-              "prompt": "Havel podle filozofky dokázal integrovat protiklady, aniž by jeden z nich musel zcela odstranit. Část B – Doplňte vhodný tvar",
+              "section_title": "Část A – Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Havel podle filozofky dokázal integroval protiklady, aniž by jeden z nich musel zcela odstranit.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část B – Doplňte vhodný tvar",
               "prompt": "Kdybychom Havlovo dílo redukovali na soubor známých sloganů, ______ (přehlédnout) bychom jeho vnitřní složitost.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část B – Doplňte vhodný tvar",
               "prompt": "Koubová upozorňuje, že jazyk svobody může ______ (sloužit) také k obhajobě nesvobody.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část B – Doplňte vhodný tvar",
               "prompt": "Kdybychom si chtěli zachovat kontakt s pravdou, ______ (muset) bychom zpochybňovat i vlastní pocit nevinnosti.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část B – Doplňte vhodný tvar",
               "prompt": "Jestliže člověk přehlíží problémy, může ______ (participovat) na procesech, které poškozují jeho okolí.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část B – Doplňte vhodný tvar",
               "prompt": "Kdyby se Havel spokojil s akademickými formami myšlení, jeho texty by možná čtenáře méně ______ (provokovat).",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část B – Doplňte vhodný tvar",
               "prompt": "Koubová odmítá představu, že by demokracie ______ (být) jednou provždy dokončeným projektem.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část B – Doplňte vhodný tvar",
               "prompt": "Kdybychom chtěli porozumět manipulativnímu jazyku, ______ (muset) bychom zkoumat vztah mezi slovy a činy.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
-              "section_title": "",
+              "section_title": "Část B – Doplňte vhodný tvar",
               "prompt": "Pokud společnost přestane chránit důvěru, její schopnost společného jednání se může ______ (oslabit).",
               "type": "single",
               "is_multiselect": false,
@@ -1218,16 +1251,16 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: vůči, v rámci, na úkor, mezi, o, před, v, bez předložky",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: vůči, v, na úkor, mezi, o, tím, k, na",
           "optionsList": [
             "vůči",
-            "v rámci",
+            "v",
             "na úkor",
             "mezi",
             "o",
-            "před",
-            "v",
-            "bez předložky"
+            "na",
+            "tím",
+            "k"
           ],
           "items": [
             {
@@ -1547,14 +1580,14 @@
         "reinterpretovat"
       ],
       "Cvičení 3": [
-        "vyplývají",
-        "správně",
-        "znamená",
-        "správně",
+        "vyplývá",
+        "jediný",
+        "neznamená",
+        "přemýšleli",
         "použit",
-        "správně",
-        "správně",
-        "správně",
+        "hotový",
+        "Havlova",
+        "integrovat",
         "přehlédli",
         "sloužit",
         "museli",
@@ -1567,8 +1600,8 @@
       "Cvičení 4": [
         "mezi",
         "o",
-        "v",
-        "v",
+        "tím",
+        "na",
         "na úkor",
         "vůči",
         "v",
