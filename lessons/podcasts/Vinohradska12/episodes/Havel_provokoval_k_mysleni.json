@@ -1279,7 +1279,7 @@
             },
             {
               "section_title": "",
-              "prompt": "Člověk se může uklidňovat ______ toho, že za nic nemůže.",
+              "prompt": "Člověk se může uklidňovat ______, že za nic nemůže.",
               "type": "single",
               "is_multiselect": false,
               "options": []
