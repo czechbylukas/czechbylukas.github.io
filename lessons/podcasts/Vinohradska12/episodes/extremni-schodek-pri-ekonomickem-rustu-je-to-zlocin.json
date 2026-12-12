@@ -123,7 +123,7 @@
         },
         {
           "title": "Cvičení 2 – Doplňte do věty (ve správném tvaru)",
-          "instructions": "Slova: daně, ekonomika, schodek, rozpočet, půjčovat, důchody, úroky, investice",
+          "instructions": "",
           "optionsList": [
             "rozpočet",
             "schodek",
@@ -258,7 +258,7 @@
         },
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
-          "instructions": "Doplňte správnou předložku.\nSlova: od, do, na, o, za, bez předložky",
+          "instructions": "Doplňte správnou předložku.",
           "optionsList": [
             "o",
             "o",
@@ -690,7 +690,7 @@
         },
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
-          "instructions": "Doplňte správnou předložku.\nSlova: do, k, na, s, bez předložky",
+          "instructions": "Doplňte správnou předložku.",
           "optionsList": [
             "na",
             "bez předložky",
@@ -1178,7 +1178,7 @@
         },
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
-          "instructions": "Doplňte správnou předložku nebo vazbu.\nSlova: z, s, na, k, bez předložky",
+          "instructions": "Doplňte správnou předložku nebo vazbu.",
           "optionsList": [
             "určité úrovně",
             "k",

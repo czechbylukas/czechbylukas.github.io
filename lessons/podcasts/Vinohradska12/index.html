@@ -389,6 +389,7 @@
         selectedEpisodeFile = filename;
         document.getElementById('dropdown-selected').querySelector('span').innerText = title;
         document.getElementById('dropdown-menu').classList.remove('show');
+        history.replaceState(null, '', `?episode=${encodeURIComponent(filename)}`);
         loadSelectedEpisode();
     }
 
@@ -455,20 +456,28 @@
         renderLevelExercises(level);
     }
 
-    function formatInstructions(instructions) {
-        if (!instructions) return '';
-        if (instructions.includes('Slova:') || instructions.includes('Výrazy:')) {
-            const splitKey = instructions.includes('Slova:') ? 'Slova:' : 'Výrazy:';
-            const parts = instructions.split(splitKey);
-            const words = parts[1].split(',').map(w => w.trim());
-            for (let i = words.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [words[i], words[j]] = [words[j], words[i]];
-            }
-            let badges = '<div class="word-bank-container">' + words.map(w => `<span class="word-badge" aria-pressed="false">${w}</span>`).join('') + '</div>';
-            return `<p style="font-size: 0.95rem; color: #4a5568;"><em>${parts[0]}</em></p>${badges}`;
+    // Word bank: prefer optionsList (new episodes); older episodes keep the bank as a "Slova:" line in instructions.
+    function formatInstructions(instructions, optionsList) {
+        let text = instructions || '';
+        let words = null;
+        const splitKey = text.includes('Slova:') ? 'Slova:' : (text.includes('Výrazy:') ? 'Výrazy:' : null);
+        if (splitKey) {
+            const parts = text.split(splitKey);
+            text = parts[0].trim();
+            words = parts[1].split(',').map(w => w.trim());
         }
-        return `<p style="font-size: 0.95rem; color: #4a5568;"><em>${instructions}</em></p>`;
+        if (Array.isArray(optionsList) && optionsList.length > 0) {
+            words = optionsList.slice();
+        }
+        if (!text && !words) return '';
+        const sentence = text ? `<p style="font-size: 0.95rem; color: #4a5568;"><em>${text}</em></p>` : '';
+        if (!words) return sentence;
+        for (let i = words.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [words[i], words[j]] = [words[j], words[i]];
+        }
+        const badges = '<div class="word-bank-container">' + words.map(w => `<span class="word-badge" aria-pressed="false">${w}</span>`).join('') + '</div>';
+        return sentence + badges;
     }
 
     // Native <select> popups are not captured by screen sharing, so each select is replaced by an in-page dropdown.
@@ -563,7 +572,7 @@
             let html = `<h3 class="exercise-title">${ex.title}</h3>`;
             
             if (ex.instructions && (!ex.sections || ex.sections.length === 0)) {
-                html += formatInstructions(ex.instructions);
+                html += formatInstructions(ex.instructions, ex.optionsList);
             }
 
             const items = ex.items || [];

@@ -125,7 +125,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: audit, dotace, firma, chléb, inovace, Německo, soud, technologie",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "audit",
             "dotace",
@@ -268,7 +268,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: během, bez předložky, do, kvůli, na, o, podle, z",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "během",
             "bez předložky",
@@ -578,7 +578,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: audit, dohoda, koncern, krytí, ministerstvo, obžaloba, posudek, sebereflexe",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "audit",
             "dohoda",
@@ -721,7 +721,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: bez předložky, během, kvůli, mezi, o, od, pro, vůči",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "bez předložky",
             "během",
@@ -1039,7 +1039,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: auditor, doložit, financování, formulace, inovativní, kontext, podnět, rozpor",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "auditor",
             "doložit",
@@ -1238,7 +1238,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: bez předložky, navzdory, na základě, ohledně, prostřednictvím, v důsledku, v rámci, vůči",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "bez předložky",
             "navzdory",

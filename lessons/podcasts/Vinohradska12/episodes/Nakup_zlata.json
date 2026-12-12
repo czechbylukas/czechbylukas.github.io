@@ -137,7 +137,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo ve správném tvaru.\nSlova: banka, důvěra, inflace, mince, peněženka, poklad, stvrzenka, váha",
+          "instructions": "Doplňte vhodné slovo ve správném tvaru.",
           "optionsList": [
             "banka",
             "důvěra",
@@ -280,7 +280,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: do, k, na, od, po, pro, před, za",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "do",
             "k",
@@ -590,7 +590,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo ve správném tvaru.\nSlova: akceptovat, devalvovat, důchod, emitovat, fixovat, kontrolovat, obchodovat, tolerovat",
+          "instructions": "Doplňte vhodné slovo ve správném tvaru.",
           "optionsList": [
             "akceptovat",
             "devalvovat",
@@ -733,7 +733,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: během, kvůli, mezi, nad, na, o, proti, ve",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "během",
             "kvůli",
@@ -1047,7 +1047,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo ve správném tvaru.\nSlova: aktivum, blahobyt, devalvovat, diverzifikovat, kotva, predikce, symbolický, tolerovat",
+          "instructions": "Doplňte vhodné slovo ve správném tvaru.",
           "optionsList": [
             "aktivum",
             "blahobyt",
@@ -1246,7 +1246,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: díky, do, kvůli, mezi, na, o, vůči, za",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "díky",
             "do",

@@ -128,7 +128,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: být, dostat, fungovat, najít, napsat, předat, přihlásit se, zjistit",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "být",
             "dostat",
@@ -271,7 +271,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: do, na, od, o, po, pro, s, v",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "do",
             "na",
@@ -585,7 +585,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: důvěřovat, fungovat, konfrontovat, nabídnout, odhalit, předpokládat, prošetřovat, zveřejnit",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "důvěřovat",
             "fungovat",
@@ -728,7 +728,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: během, kvůli, mezi, na, od, podle, proti, v",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "během",
             "kvůli",
@@ -1042,7 +1042,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: důvěryhodnost, indicie, konspirace, legitimita, narativ, prověřování, transparentnost, zodpovědnost",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "důvěryhodnost",
             "indicie",
@@ -1241,7 +1241,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: navzdory, ohledně, prostřednictvím, vůči, v rámci, v souvislosti s, z hlediska, za účelem",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "navzdory",
             "ohledně",

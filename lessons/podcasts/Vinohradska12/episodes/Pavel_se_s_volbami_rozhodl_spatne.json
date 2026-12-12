@@ -121,7 +121,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: rozhodnout se, kritizovat, odpočívat, volit, podepsat, přesvědčit, plánovat, omluvit",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "kritizovat",
             "odpočívat",
@@ -264,7 +264,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: do, o, na, za, bez předložky, s, v, od",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "do",
             "na",
@@ -570,7 +570,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: vyhodnotit, vyčítat, prosazovat, zmírnit, ignorovat, zúčastnit se, podmiňovat, vytěžit",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "ignorovat",
             "podmiňovat",
@@ -713,7 +713,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: kvůli, vůči, na, o, bez předložky, mezi, z, s",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "kvůli",
             "mezi",
@@ -1019,7 +1019,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: legitimita, zpochybnit, vyvinit se, zápolení, shovívavost, svébytný, peripetie, vytěžit",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "legitimita",
             "peripetie",
@@ -1218,7 +1218,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: z hlediska, vůči, kvůli, o, bez předložky, v, na, s",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "kvůli",
             "na",

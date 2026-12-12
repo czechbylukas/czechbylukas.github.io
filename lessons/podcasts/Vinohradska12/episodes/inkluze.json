@@ -158,7 +158,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: asistent, diagnostikovat, financování, inkluze, kapacita, doporučení, rodič, spolupráce",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "asistent",
             "diagnostikovat",
@@ -301,7 +301,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: do, mezi, na, od, podle, pro, s, bez předložky",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "do",
             "mezi",
@@ -607,7 +607,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: aglomerace, anamnéza, byrokracie, diagnóza, důsledek, koeficient, novela, poradenský",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "aglomerace",
             "anamnéza",
@@ -750,7 +750,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: během, do, kvůli, mezi, na, podle, prostřednictvím, s",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "během",
             "do",
@@ -1056,7 +1056,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: aprobační, diskriminační, efektivní, explicitní, flexibilní, kontinuální, personální, systémový",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "aprobační",
             "diskriminační",
@@ -1255,7 +1255,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: aniž, na, mezi, v, z, ze",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "aniž",
             "ze",

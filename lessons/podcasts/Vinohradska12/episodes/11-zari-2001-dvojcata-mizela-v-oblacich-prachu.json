@@ -115,7 +115,7 @@
         },
         {
           "title": "Cvičení 2 – Doplň do věty",
-          "instructions": "Doplňte vhodné slovo.\nSlova: most, telefon, prach, manažer, kouř, rádio, bahno, schodiště",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "most",
             "telefon",
@@ -250,7 +250,7 @@
         },
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
-          "instructions": "Doplňte správnou předložku. Z vybraných možnosti: …..\nSlova: do, na, přes, s, v",
+          "instructions": "Doplňte správnou předložku. Z vybraných možnosti: …..",
           "optionsList": [
             "na",
             "do",
@@ -539,7 +539,7 @@
         },
         {
           "title": "Cvičení 2 – Doplňte vhodné slovo (ve správném tvaru)",
-          "instructions": "Slova: evakuace, přetížený, sesunout, konstrukce, přeživší, trosky, vyztužený, katarze",
+          "instructions": "",
           "optionsList": [
             "evakuace",
             "přetížené",
@@ -674,7 +674,7 @@
         },
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
-          "instructions": "Doplňte vhodnou předložku.\nSlova: k, na, o, s/se, z, za, bez předložky",
+          "instructions": "Doplňte vhodnou předložku.",
           "optionsList": [
             "za",
             "o",
@@ -1140,7 +1140,7 @@
         },
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: na, k, s, bez předložky",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "na organizaci",
             "k postupnému kolapsu",

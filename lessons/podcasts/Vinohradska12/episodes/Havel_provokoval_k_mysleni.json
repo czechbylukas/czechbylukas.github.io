@@ -154,7 +154,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: připustit, napsat, varovat, překonat, oslavit, hrát, připomínat, zkoumat",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "připustit",
             "napsat",
@@ -297,7 +297,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: s, o, pro, v, proti, na, bez předložky, před",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "s",
             "o",
@@ -603,7 +603,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo ve správném tvaru.\nSlova: integrovat, upozornit, používat, zhmotnit, transformovat, připouštět, překonat, varovat",
+          "instructions": "Doplňte vhodné slovo ve správném tvaru.",
           "optionsList": [
             "integrovat",
             "upozornit",
@@ -746,7 +746,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: vůči, mezi, na základě, v důsledku, o, na, na, před",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "vůči",
             "mezi",
@@ -1052,7 +1052,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
-          "instructions": "Doplňte vhodné slovo.\nSlova: stimulovat, zhmotnit, devalvovat, reinterpretovat, vytěsňovat, transformoval, participovat, rozklíčovat",
+          "instructions": "Doplňte vhodné slovo.",
           "optionsList": [
             "stimulovat",
             "zhmotnit",
@@ -1251,7 +1251,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.\nSlova: vůči, v, na úkor, mezi, o, tím, k, na",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "vůči",
             "v",
