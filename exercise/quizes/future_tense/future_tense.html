@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Czech Future Tense Practice</title>
+    <script>window.REVIEW_APPROVALS = {};</script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script>window.canShowAds = false;</script>
+    <script src="/js/czech-speech.js"></script>
+    <script src="../../../scripts-header.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../exercise_layout.css">
+</head>
+<body data-tense="future" class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
+    <script src="../verb_tenses/layout.js"></script>
+    <script src="../known_words.js"></script>
+    <script src="../image_urls.js"></script>
+    <script src="../past_tense/combinations.js"></script>
+    <script src="../verb_tenses/data.js"></script>
+    <script src="../quiz_ui.js?v=20261212"></script>
+    <script src="../verb_tenses/quiz.js"></script>
+    <script type="module">
+        import { initDatabaseReview, refreshReview } from "/lessons/B1/Grammar/shared/review.js?v=20261212";
+        window.refreshQuizReview = refreshReview;
+        initDatabaseReview(["VERB_DATABASE"]);
+    </script>
+</body>
+</html>

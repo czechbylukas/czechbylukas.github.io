@@ -33,10 +33,9 @@
     <div class="exercise-shell relative w-full bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
         <div id="demoModal" class="absolute inset-0 bg-slate-900/95 backdrop-blur-md z-40 p-6 flex flex-col justify-between overflow-y-auto rounded-2xl">
             <div id="levelSelectStep" class="flex flex-col h-full justify-between items-center text-center overflow-y-auto">
-                <div class="w-full h-24 rounded-xl overflow-hidden border border-slate-700 relative shrink-0 mb-2">
-                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" alt="" class="w-full h-full object-cover opacity-60">
-                    <div class="absolute inset-0 flex items-center justify-center bg-slate-900/40">
-                        <span class="text-2xl font-extrabold text-amber-400 tracking-wider">🇨🇿 ⏳</span>
+                <div class="quiz-level-hero">
+                    <div>
+                        <span>🇨🇿 ⏳</span>
                     </div>
                 </div>
                 <div>
@@ -55,21 +54,21 @@
                     <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-3 shrink-0">
                         <h2 id="demoTitle" class="text-lg font-bold text-amber-400"></h2>
                     </div>
-                    <div class="w-full bg-slate-900/80 p-1.5 rounded-xl border border-slate-700 flex gap-1 mb-3 shrink-0">
-                        <button id="modeVocabBtn" onclick="setAppGameMode('vocab')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition">
+                    <div class="quiz-mode-selector">
+                        <button type="button" id="modeVocabBtn" onclick="setAppGameMode('vocab')" class="quiz-mode-button" aria-pressed="true">
                             🌱 Slovíčka (Lehká)
                         </button>
-                        <button id="modeGrammarBtn" onclick="setAppGameMode('grammar')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition">
+                        <button type="button" id="modeGrammarBtn" onclick="setAppGameMode('grammar')" class="quiz-mode-button" aria-pressed="false">
                             🧠 Časování (Pokročilá)
                         </button>
                     </div>
                     <div id="demoCardsGrid" class="grid grid-cols-2 gap-3 overflow-y-auto pr-1 pb-2"></div>
                 </div>
-                <div class="pt-3 border-t border-slate-700 flex gap-2 shrink-0">
-                    <button onclick="resetLevelSelection()" class="w-1/3 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold py-2.5 rounded-xl text-sm transition">
+                <div class="quiz-preview-actions">
+                    <button onclick="resetLevelSelection()" class="quiz-preview-back">
                         Zpět
                     </button>
-                    <button id="startPracticeButton" onclick="startPracticeApp()" class="w-2/3 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                    <button id="startPracticeButton" onclick="startPracticeApp()" class="quiz-preview-start">
                         Start
                     </button>
                 </div>
@@ -104,7 +103,7 @@
                     <span id="levelName" class="text-xs sm:text-sm font-bold tracking-wider text-amber-400 uppercase truncate"></span>
                 </div>
                 <div class="flex items-center space-x-2 text-[11px] sm:text-xs font-semibold text-slate-300 shrink-0">
-                    <span id="scoreCounter" class="bg-slate-900 border border-slate-700 px-2 py-1 rounded-md text-blue-300">⭐ Skóre: 0/0</span>
+                    <span id="scoreCounter" class="quiz-score" aria-live="polite">⭐ Skóre: 0/0</span>
                     <span id="streakCounter" class="bg-slate-900 border border-slate-700 px-2 py-1 rounded-md text-amber-400">🔥 Streak: 0/5</span>
                 </div>
             </div>
@@ -129,7 +128,7 @@
             </div>
 
             <div class="shrink-0 flex flex-col justify-end space-y-2 border-t border-slate-700/50 pt-2 mt-auto">
-                <div id="feedbackBox" class="min-h-[36px] py-1 rounded-xl border text-sm font-bold flex items-center justify-center px-4 transition-all opacity-0 invisible text-center"></div>
+                <div id="feedbackBox" role="status" aria-live="polite" class="min-h-[36px] py-1 rounded-xl border text-sm font-bold flex items-center justify-center px-4 transition-all opacity-0 invisible text-center"></div>
                 <button id="nextBtn" class="w-full h-10 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition invisible active:scale-[0.99]">
                     Další
                 </button>
@@ -148,57 +147,27 @@
     <script src="../known_words.js"></script>
     <script src="combinations.js"></script>
     <script src="../image_zoom.js"></script>
+    <script src="../quiz_ui.js"></script>
     <script>
         let selectedLevel = 1;
         let exerciseModeLevel = 1;
-        let correctCount = 0;
-        let answeredCount = 0;
         let successStreak = 0;
         let errorStreak = 0;
         let currentQuestion = null;
         let appGameMode = 'vocab';
 
-        const levelNames = {
-            1: { icon: '🌱', name: 'Začátečník' },
-            2: { icon: '🌿', name: 'Mírně pokročilý' },
-            3: { icon: '🌳', name: 'Středně pokročilý' },
-            4: { icon: '🦅', name: 'Vyšší střední' },
-            5: { icon: '👑', name: 'Pokročilý' },
-            6: { icon: '🐉', name: 'Mistr' }
-        };
+        const levelNames = QuizUI.levelNames;
         const availableLevels = Object.keys(levelNames).map(Number);
         const inputWorkspace = document.getElementById('inputWorkspace');
         const feedbackBox = document.getElementById('feedbackBox');
         const nextBtn = document.getElementById('nextBtn');
+        const score = QuizUI.createScore(document.getElementById('scoreCounter'));
 
         function renderLevelCards() {
-            const grid = document.getElementById('levelCards');
-            grid.replaceChildren();
-
-            // Get list of unique levels that actually contain at least one verb
-            const verbs = (window.CZECH_GRAMMAR_DB && window.CZECH_GRAMMAR_DB.verbs) ? window.CZECH_GRAMMAR_DB.verbs : [];
+            const verbs = window.CZECH_GRAMMAR_DB.verbs;
             const levelsWithVerbs = [...new Set(verbs.map(verb => verb.level))];
-
-            // Filter available levels to only those present in the database
             const activeLevels = availableLevels.filter(level => levelsWithVerbs.includes(level));
-
-            // Fallback if no levels have verbs loaded
-            if (activeLevels.length === 0) {
-                const emptyMsg = document.createElement('div');
-                emptyMsg.className = 'col-span-2 text-center text-slate-400 text-sm py-4';
-                emptyMsg.textContent = 'Žádné dostupné úrovně. Přidejte slovesa do databáze.';
-                grid.appendChild(emptyMsg);
-                return;
-            }
-
-            activeLevels.forEach(level => {
-                const levelInfo = levelNames[level] || { icon: '📚', name: `Level ${level}` };
-                const button = document.createElement('button');
-                button.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 p-3 rounded-xl flex flex-col items-center justify-center space-y-1 transition active:scale-95';
-                button.innerHTML = `<span class="text-2xl">${levelInfo.icon}</span><span class="font-bold text-amber-400 text-xs">${levelInfo.name}</span>`;
-                button.onclick = () => selectStartingLevel(level);
-                grid.appendChild(button);
-            });
+            QuizUI.renderLevelCards(activeLevels, 'Žádné dostupné úrovně. Přidejte slovesa do databáze.', selectStartingLevel);
         }
 
         function selectStartingLevel(level, isMistakeRecall = false) {
@@ -226,97 +195,20 @@
             }
 
             verbs.forEach(verb => {
-                const isKnown = window.isPracticeWordKnown('verb', verb.infinitive, true);
-                const card = document.createElement('div');
-                card.dataset.reviewKey = `CZECH_GRAMMAR_DB.verbs[${window.CZECH_GRAMMAR_DB.verbs.indexOf(verb)}]`;
-                card.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer transition active:scale-95 group';
-                card.onclick = () => openVerbFormsModal(verb);
-                card.tabIndex = 0;
-                card.onkeydown = event => {
-                    if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
-                        event.preventDefault();
-                        openVerbFormsModal(verb);
-                    }
-                };
-                card.dataset.known = String(isKnown);
-                updateKnownCardStyle(card, isKnown);
-
-                const details = document.createElement('div');
-                details.className = 'flex items-center space-x-3 overflow-hidden';
-                const image = document.createElement('img');
-                image.src = verb.image;
-                image.alt = verb.infinitive;
-                image.className = 'w-12 h-12 rounded-lg object-cover border border-slate-600 shrink-0';
-                const text = document.createElement('div');
-                text.className = 'overflow-hidden';
-                const infinitive = document.createElement('div');
-                infinitive.className = 'font-bold text-slate-100 text-sm truncate';
-                infinitive.textContent = verb.infinitive;
-                const translation = document.createElement('div');
-                translation.className = 'text-xs text-amber-400';
-                translation.textContent = verb.translation;
-                text.append(infinitive, translation);
-                details.append(image, text);
-
-                const checkbox = document.createElement('input');
-                checkbox.type = 'checkbox';
-                checkbox.checked = isKnown;
-                checkbox.disabled = !window.isPracticeSelectionsReady();
-                checkbox.setAttribute('aria-label', `Znám sloveso ${verb.infinitive}`);
-                checkbox.className = 'h-5 w-5 shrink-0 accent-amber-500 cursor-pointer';
-                checkbox.onclick = event => event.stopPropagation();
-                checkbox.onchange = () => {
-                    window.setPracticeWordKnown('verb', verb.infinitive, checkbox.checked);
-                    card.dataset.known = String(checkbox.checked);
-                    updateKnownCardStyle(card, checkbox.checked);
-                    sortKnownCards(grid);
-                    updateStartPracticeButton();
-                };
-
-                const knownLabel = document.createElement('label');
-                knownLabel.className = 'inline-flex items-center gap-1 shrink-0 text-[10px] text-slate-400';
-                knownLabel.onclick = event => event.stopPropagation();
-                knownLabel.append(checkbox, document.createTextNode('Znám'));
-
-                const audioButton = document.createElement('button');
-                audioButton.type = 'button';
-                audioButton.title = 'Přehrát výslovnost';
-                audioButton.setAttribute('aria-label', `Přehrát ${verb.infinitive}`);
-                audioButton.className = 'p-2 ml-2 rounded-lg bg-slate-900/60 hover:bg-amber-500 hover:text-slate-900 text-slate-300 border border-slate-700 transition flex items-center justify-center shrink-0';
-                audioButton.textContent = '🔊';
-                audioButton.onclick = event => {
-                    event.stopPropagation();
-                    speakCzech(verb.infinitive.toLocaleLowerCase('cs'), event);
-                };
-                card.append(knownLabel, details, audioButton);
-                grid.appendChild(card);
+                grid.appendChild(QuizUI.createWordCard({
+                    type: 'verb', id: verb.infinitive, word: verb.infinitive, translation: verb.translation,
+                    image: verb.image, defaultKnown: true, spokenWord: verb.infinitive.toLocaleLowerCase('cs'),
+                    reviewKey: `CZECH_GRAMMAR_DB.verbs[${window.CZECH_GRAMMAR_DB.verbs.indexOf(verb)}]`,
+                    onOpen: () => openVerbFormsModal(verb), onChange: updateStartPracticeButton
+                }));
             });
-            sortKnownCards(grid);
+            QuizUI.sortKnownCards(grid);
             window.refreshQuizReview?.();
         }
 
-        function updateKnownCardStyle(card, isKnown) {
-            card.classList.toggle('opacity-40', !isKnown);
-            card.classList.toggle('grayscale', !isKnown);
-            card.classList.toggle('translate-y-1', !isKnown);
-            card.classList.toggle('opacity-100', isKnown);
-            card.classList.toggle('grayscale-0', isKnown);
-            card.classList.toggle('translate-y-0', isKnown);
-        }
-
-        function sortKnownCards(grid) {
-            [...grid.children]
-                .sort((a, b) => Number(b.dataset.known === 'true') - Number(a.dataset.known === 'true'))
-                .forEach(card => grid.appendChild(card));
-        }
-
         function updateStartPracticeButton() {
-            const startButton = document.getElementById('startPracticeButton');
             const hasVerbs = window.isPracticeSelectionsReady() && window.getKnownVerbsThroughLevel(selectedLevel).length > 0;
-            startButton.disabled = !hasVerbs;
-            startButton.textContent = hasVerbs ? 'Start' : 'Zaškrtněte alespoň jedno sloveso';
-            startButton.classList.toggle('opacity-50', !hasVerbs);
-            startButton.classList.toggle('cursor-not-allowed', !hasVerbs);
+            QuizUI.updateStartButton(hasVerbs, 'Zaškrtněte alespoň jedno sloveso');
         }
 
         function openVerbFormsModal(verb) {
@@ -342,7 +234,7 @@
                 audioButton.title = `Přehrát ${conjugatedPhrase}`;
                 audioButton.className = 'text-amber-400 bg-slate-800 hover:bg-slate-700 p-1.5 rounded-lg border border-slate-700 text-xs transition shrink-0';
                 audioButton.textContent = '🔊';
-                audioButton.onclick = event => speakCzech(conjugatedPhrase, event);
+                audioButton.onclick = event => QuizUI.speakCzech(conjugatedPhrase, event);
                 value.append(word, audioButton);
                 row.append(label, value);
                 formsGrid.appendChild(row);
@@ -356,21 +248,16 @@
 
         function setAppGameMode(mode) {
             appGameMode = mode;
-            const active = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500 text-slate-900 shadow-md';
-            const inactive = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold transition bg-slate-800 text-slate-400 hover:text-slate-200';
-            document.getElementById('modeVocabBtn').className = mode === 'vocab' ? active : inactive;
-            document.getElementById('modeGrammarBtn').className = mode === 'grammar' ? active : inactive;
+            QuizUI.updateModeButtons(mode);
         }
 
         function resetLevelSelection() {
-            document.getElementById('demoVocabStep').classList.add('hidden');
-            document.getElementById('levelSelectStep').classList.remove('hidden');
+            QuizUI.resetLevelSelection();
         }
 
         function startPracticeApp() {
             if (!window.isPracticeSelectionsReady() || window.getKnownVerbsThroughLevel(selectedLevel).length === 0) return;
-            correctCount = 0;
-            answeredCount = 0;
+            score.reset();
             successStreak = 0;
             errorStreak = 0;
             exerciseModeLevel = 1;
@@ -396,11 +283,9 @@
         }
 
         function loadNextQuestion() {
-            feedbackBox.className = 'min-h-[40px] py-1.5 rounded-xl border text-sm font-bold flex items-center justify-center px-4 transition-all opacity-0 invisible text-center';
-            nextBtn.classList.add('invisible');
+            QuizUI.resetFeedback(feedbackBox, nextBtn);
             const levelInfo = levelNames[selectedLevel] || { icon: '📚', name: `Level ${selectedLevel}` };
             levelName.textContent = `${levelInfo.icon} ${levelInfo.name} · ${appGameMode === 'vocab' ? `Slovíčka ${exerciseModeLevel}/4` : `Časování ${exerciseModeLevel}/4`}`;
-            document.getElementById('scoreCounter').textContent = `⭐ Skóre: ${correctCount}/${answeredCount}`;
             document.getElementById('streakCounter').textContent = `🔥 Streak: ${successStreak}/5`;
             currentQuestion = window.generateCombinationQuestion(selectedLevel, false, appGameMode);
             renderUI();
@@ -423,72 +308,50 @@
             const stage = exerciseModeLevel;
             if (stage === 1) {
                 sentenceDisplay.textContent = currentQuestion.sentenceTemplate.replace('[___]', '___');
-                const grid = document.createElement('div');
-                grid.className = 'grid grid-cols-2 gap-2.5 w-full';
-                const letters = ['A', 'B', 'C', 'D'];
-                currentQuestion.options.forEach((option, index) => {
-                    const button = document.createElement('button');
-                    button.className = 'bg-slate-900 hover:bg-blue-600/30 border-2 border-slate-700 hover:border-blue-500 font-bold py-2 px-3 rounded-xl text-sm transition active:scale-95 text-slate-100 flex items-center space-x-2 justify-start';
-                    button.innerHTML = `<span class="bg-slate-800 text-amber-400 border border-slate-600 text-xs px-2 py-0.5 rounded-md font-extrabold shrink-0">${letters[index]}</span><span class="truncate">${option || '—'}</span>`;
-                    button.onclick = () => handleAnswer(option === currentQuestion.correctPastForm);
-                    grid.appendChild(button);
-                });
-                inputWorkspace.appendChild(grid);
+                QuizUI.renderChoices(inputWorkspace, currentQuestion.options, option => handleAnswer(option === currentQuestion.correctPastForm));
             } else if (stage === 2) {
                 const isSentenceCorrect = Math.random() > 0.5;
                 const displayedForm = isSentenceCorrect ? currentQuestion.correctPastForm : getDistractor(currentQuestion);
                 sentenceDisplay.textContent = currentQuestion.sentenceTemplate.replace('[___]', displayedForm);
-                const grid = document.createElement('div');
-                grid.className = 'grid grid-cols-2 gap-3 w-full';
-                const yesButton = document.createElement('button');
-                yesButton.className = 'bg-green-900/40 hover:bg-green-600 border-2 border-green-600 text-green-100 font-bold py-3 rounded-xl text-base transition active:scale-95';
-                yesButton.textContent = 'Správně';
-                yesButton.onclick = () => handleAnswer(isSentenceCorrect);
-                const noButton = document.createElement('button');
-                noButton.className = 'bg-red-900/40 hover:bg-red-600 border-2 border-red-600 text-red-100 font-bold py-3 rounded-xl text-base transition active:scale-95';
-                noButton.textContent = 'Špatně';
-                noButton.onclick = () => handleAnswer(!isSentenceCorrect);
-                grid.append(yesButton, noButton);
-                inputWorkspace.appendChild(grid);
+                QuizUI.renderTrueFalse(inputWorkspace, answer => handleAnswer(answer === isSentenceCorrect));
             } else if (stage === 3) {
                 const isAuxiliaryError = !isVocabularyQuiz && Boolean(currentQuestion.auxiliary) && Math.random() > 0.5;
                 const expectedAnswer = isAuxiliaryError ? currentQuestion.auxiliary : currentQuestion.correctPastForm;
                 const displayedSentence = isAuxiliaryError
                     ? `${currentQuestion.timeMarker} ${currentQuestion.wrongAuxiliary} ${currentQuestion.actualPastVerb} ${currentQuestion.targetItem}.`
                     : currentQuestion.sentenceTemplate.replace('[___]', getDistractor(currentQuestion));
-                sentenceDisplay.textContent = displayedSentence.replace(/\s+/g, ' ').trim();
                 const options = isAuxiliaryError ? currentQuestion.auxiliaryOptions : currentQuestion.options;
-                const grid = document.createElement('div');
-                grid.className = 'grid grid-cols-2 gap-2.5 w-full';
-                const letters = ['A', 'B', 'C', 'D'];
-                options.forEach((option, index) => {
-                    const button = document.createElement('button');
-                    button.className = 'bg-slate-900 hover:bg-blue-600/30 border-2 border-slate-700 hover:border-blue-500 font-bold py-2 px-3 rounded-xl text-sm transition active:scale-95 text-slate-100 flex items-center space-x-2 justify-start';
-                    button.innerHTML = `<span class="bg-slate-800 text-amber-400 border border-slate-600 text-xs px-2 py-0.5 rounded-md font-extrabold shrink-0">${letters[index]}</span><span class="truncate">${option || '—'}</span>`;
-                    button.onclick = () => handleAnswer(option === expectedAnswer);
-                    grid.appendChild(button);
-                });
-                inputWorkspace.appendChild(grid);
+                QuizUI.renderCorrection(inputWorkspace, displayedSentence.replace(/\s+/g, ' ').trim(), options, option => handleAnswer(option === expectedAnswer));
             } else {
                 sentenceDisplay.textContent = currentQuestion.sentenceTemplate.replace('[___]', '___');
-                const wrapper = document.createElement('form');
-                wrapper.className = 'flex space-x-2 w-full';
-                const input = document.createElement('input');
-                input.type = 'text';
-                input.id = 'typeInput';
+                const { wrapper, input } = QuizUI.createTypingControls(
+                    isVocabularyQuiz ? 'Doplňte správné sloveso…' : `Tvar slovesa (${currentQuestion.firstTwoChars}…)`,
+                    'Zkontrolovat', true
+                );
                 input.autocomplete = 'off';
-                input.placeholder = isVocabularyQuiz ? 'Doplňte správné sloveso…' : `Tvar slovesa (${currentQuestion.firstTwoChars}…)`;
-                input.className = 'w-full bg-slate-900 border-2 border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-slate-100 font-bold outline-none text-center text-lg';
-                const submitButton = document.createElement('button');
-                submitButton.type = 'submit';
-                submitButton.className = 'bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold px-5 rounded-xl text-base transition active:scale-95 shrink-0';
-                submitButton.textContent = 'Zkontrolovat';
                 wrapper.onsubmit = event => {
                     event.preventDefault();
-                    const answer = input.value.trim().toLocaleLowerCase('cs');
-                    if (answer) handleAnswer(answer === currentQuestion.correctPastForm.toLocaleLowerCase('cs'));
+                    const answer = QuizUI.normalizeAnswer(input.value);
+                    if (!answer) return;
+                    if (answer === QuizUI.normalizeAnswer(currentQuestion.correctPastForm)) {
+                        handleAnswer(true);
+                        return;
+                    }
+                    if (!currentQuestion.isAuxQuestion) {
+                        const infinitive = QuizUI.normalizeAnswer(currentQuestion.verbInfinitive);
+                        const reflexive = currentQuestion.reflexive;
+                        const bareInfinitive = reflexive && infinitive.endsWith(` ${reflexive}`)
+                            ? infinitive.slice(0, -(reflexive.length + 1))
+                            : infinitive;
+                        const baseForms = [infinitive, bareInfinitive];
+                        if (reflexive) baseForms.push(`${reflexive} ${bareInfinitive}`);
+                        if (baseForms.includes(answer)) {
+                            QuizUI.showFormRetry(input, 'Správné sloveso, ale nesprávný tvar. Zkus to znovu.');
+                            return;
+                        }
+                    }
+                    handleAnswer(false);
                 };
-                wrapper.append(input, submitButton);
                 inputWorkspace.appendChild(wrapper);
                 setTimeout(() => input.focus(), 50);
             }
@@ -497,10 +360,9 @@
         function handleAnswer(isCorrect) {
             if (nextBtn.classList.contains('invisible') === false) return;
             inputWorkspace.querySelectorAll('button, input').forEach(element => element.disabled = true);
-            answeredCount++;
+            score.record(isCorrect);
 
             if (isCorrect) {
-                correctCount++;
                 successStreak++;
                 errorStreak = 0;
                 if (successStreak >= 5) {
@@ -519,27 +381,14 @@
                 }
             }
 
-            document.getElementById('scoreCounter').textContent = `⭐ Skóre: ${correctCount}/${answeredCount}`;
             document.getElementById('streakCounter').textContent = `🔥 Streak: ${successStreak}/5`;
-            feedbackBox.className = 'min-h-[40px] py-1.5 rounded-xl border text-sm font-bold flex items-center justify-center px-4 transition-all opacity-100 visible text-center';
-            if (isCorrect) {
-                feedbackBox.classList.add('bg-green-950/80', 'border-green-600', 'text-green-200');
-                feedbackBox.textContent = '✔ Správně!';
-            } else {
-                feedbackBox.classList.add('bg-red-950/80', 'border-red-600', 'text-red-200');
-                feedbackBox.textContent = `✖ Špatně. Správná věta: ${currentQuestion.fullCorrectSentence}`;
-            }
-            nextBtn.classList.remove('invisible');
+            QuizUI.showFeedback(feedbackBox, isCorrect, `✖ Špatně. Správná věta: ${currentQuestion.fullCorrectSentence}`);
+            QuizUI.showNextButton(nextBtn, document.getElementById('demoModal').classList.contains('hidden'));
         }
 
         function getDistractor(question) {
             const incorrectOptions = question.options.filter(option => option.trim().toLocaleLowerCase('cs') !== question.correctPastForm.trim().toLocaleLowerCase('cs'));
             return incorrectOptions.length > 0 ? incorrectOptions[Math.floor(Math.random() * incorrectOptions.length)] : `${question.correctPastForm}i`;
-        }
-
-        function speakCzech(text, event) {
-            if (event) event.stopPropagation();
-            CzechSpeech.speak(text, { rate: 0.9 });
         }
 
         renderLevelCards();

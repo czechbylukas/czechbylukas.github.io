@@ -31,6 +31,8 @@ there. The overview loads the site's existing analytics and consent script;
 individual lessons require login and their content may not be visible to search
 engines. Their titles, descriptions, canonical URLs and sitemap entries are
 maintained in the HTML and `sitemap.xml`.
+The shared lesson header links both to all topics and to the current topic's
+lesson list. The overview opens a topic directly with `?topic=<number>`.
 Reading-comprehension questions mark the selected wrong answer and reveal the
 correct answer; the text labels make the result clear without relying on color.
 
@@ -69,6 +71,10 @@ Structured lessons may define `practice.passages` with a title and text
 containing `___` gaps for open-ended practice. Answers are saved locally under
 the lesson's notes key with the `:practice-passages` suffix; they are not
 automatically graded or included in homework emails.
+
+Structured lessons without a `marked` list display their model text as reading
+comprehension without grammar-marking controls. The shared hide-text and
+speaker-gender controls remain available.
 
 For a structured Exercise A sentence with multiple gaps, use an array of
 answers as its second entry, in the same order as the `___` placeholders.

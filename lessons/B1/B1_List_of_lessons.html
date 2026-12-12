@@ -867,9 +867,16 @@
   (() => {
     const menu = document.getElementById("topic-menu");
     const panels = [...document.querySelectorAll("[data-topic-panel]")];
+    const setTopicUrl = id => {
+      const url = new URL(window.location.href);
+      if (id) url.searchParams.set("topic", id);
+      else url.searchParams.delete("topic");
+      window.history.replaceState(null, "", url);
+    };
     const showMenu = () => {
       menu.hidden = false;
       panels.forEach(panel => { panel.hidden = true; });
+      setTopicUrl(null);
       window.scrollTo({ top: 0 });
     };
     const showTopic = id => {
@@ -877,6 +884,7 @@
       if (!selected) return;
       menu.hidden = true;
       panels.forEach(panel => { panel.hidden = panel !== selected; });
+      setTopicUrl(id);
       window.scrollTo({ top: 0 });
     };
     document.querySelectorAll("[data-open-topic]").forEach(button => button.addEventListener("click", () => showTopic(button.dataset.openTopic)));
@@ -888,6 +896,8 @@
       back.addEventListener("click", showMenu);
       panel.prepend(back);
     });
+    const requestedTopic = new URLSearchParams(window.location.search).get("topic");
+    if (requestedTopic) showTopic(requestedTopic);
   })();
 </script>
 </body>

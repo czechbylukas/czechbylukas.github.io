@@ -71,6 +71,8 @@ window.B1Quiz = (() => {
   const scriptUrl = document.currentScript.src;
   const coreBase = scriptUrl.replace(/[^/]*$/, "");
   const indexUrl = new URL("../B1_List_of_lessons.html", coreBase).href;
+  const topicMatch = window.location.pathname.match(/\/B1\/(\d+)_[^/]+\/[^/]+$/);
+  const topicUrl = topicMatch ? `${indexUrl}?topic=${encodeURIComponent(topicMatch[1])}` : "";
   const loginRequired = cfg.login !== false;
 
   // ---- Head resources: added dynamically so a slow CDN never blocks parsing ----
@@ -138,13 +140,16 @@ window.B1Quiz = (() => {
           <p class="text-sm font-medium text-sky-400">${lessonTitle}</p>
         </div>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-3">
         <div id="b1Gender" role="group" aria-label="Mluvčí">
           <span>Mluvčí:</span>
           <button type="button" data-gender="M" aria-pressed="true">Muž</button>
           <button type="button" data-gender="F" aria-pressed="false">Žena</button>
         </div>
-        <a href="${indexUrl}" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">← Přehled lekcí</a>
+        <div class="flex flex-wrap gap-2">
+          ${topicUrl ? `<a href="${topicUrl}" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">← Lekce v tomto okruhu</a>` : ""}
+          <a href="${indexUrl}" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">Všechny okruhy</a>
+        </div>
         <div id="auth-status-container" class="flex items-center"></div>
       </div>
     </div>
@@ -705,7 +710,11 @@ window.B1Quiz = (() => {
 
     const model = get("structuredModelText");
     model.textContent = data.model.replace(/\*\*/g, "");
-    B1Marking.setup("structuredModelText", "structuredMarkCount", data.marked, data.markLabel || "slov ve 4. pádě");
+    if (data.marked === undefined) {
+      B1Marking.setupReading("structuredModelText", "structuredMarkCount");
+    } else {
+      B1Marking.setup("structuredModelText", "structuredMarkCount", data.marked, data.markLabel || "slov ve 4. pádě");
+    }
     renderVocabulary();
     renderQuiz();
     renderExercises();
@@ -1324,6 +1333,34 @@ window.B1Marking = (() => {
     });
   };
 
+  const addHideControl = (container, row) => {
+    const hide = document.createElement("button");
+    hide.type = "button";
+    hide.className = "rounded-lg border border-slate-600 px-3 py-1.5 text-slate-300 hover:bg-slate-800";
+    hide.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Skrýt text (čte učitel)';
+    const placeholder = document.createElement("div");
+    placeholder.className = "hidden rounded-xl border border-dashed border-slate-600 bg-slate-900/60 p-6 text-center text-slate-300";
+    placeholder.textContent = "Text je skrytý. Učitel čte nahlas, student poslouchá.";
+    container.parentElement.insertBefore(placeholder, container);
+    hide.addEventListener("click", () => {
+      const hidden = container.classList.toggle("hidden");
+      placeholder.classList.toggle("hidden", !hidden);
+      hide.innerHTML = hidden ? '<i class="fa-solid fa-eye"></i> Zobrazit text' : '<i class="fa-solid fa-eye-slash"></i> Skrýt text (čte učitel)';
+    });
+    row.append(hide);
+  };
+
+  const setupReading = (containerId, controlsId) => {
+    const container = document.getElementById(containerId);
+    const controls = document.getElementById(controlsId);
+    if (!container || !controls) return;
+    const source = container.textContent;
+    const render = () => { container.textContent = window.B1Gender.t(source); };
+    render();
+    window.B1Gender.onChange(render);
+    addHideControl(container, controls.parentElement);
+  };
+
   const buildControls = (countEl, container) => {
     const row = countEl.parentElement;
     if (row.dataset.markControls) return;
@@ -1341,22 +1378,7 @@ window.B1Marking = (() => {
     clear.className = "rounded-lg bg-slate-800 px-3 py-1.5 text-slate-200 hover:bg-slate-700";
     clear.textContent = "Zrušit označení";
     row.append(countEl, check, clear);
-
-    // Teacher-read texts: hide the text so a student does not see it on a shared screen
-    const hide = document.createElement("button");
-    hide.type = "button";
-    hide.className = "rounded-lg border border-slate-600 px-3 py-1.5 text-slate-300 hover:bg-slate-800";
-    hide.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Skrýt text (čte učitel)';
-    const placeholder = document.createElement("div");
-    placeholder.className = "hidden rounded-xl border border-dashed border-slate-600 bg-slate-900/60 p-6 text-center text-slate-300";
-    placeholder.textContent = "Text je skrytý. Učitel čte nahlas, student poslouchá.";
-    container.parentElement.insertBefore(placeholder, container);
-    hide.addEventListener("click", () => {
-      const hidden = container.classList.toggle("hidden");
-      placeholder.classList.toggle("hidden", !hidden);
-      hide.innerHTML = hidden ? '<i class="fa-solid fa-eye"></i> Zobrazit text' : '<i class="fa-solid fa-eye-slash"></i> Skrýt text (čte učitel)';
-    });
-    row.append(hide);
+    addHideControl(container, row);
 
     const extras = document.createElement("div");
     extras.className = "space-y-2 text-sm";
@@ -1455,7 +1477,7 @@ window.B1Marking = (() => {
     refresh();
   };
 
-  return { setup };
+  return { setup, setupReading };
 })();
 
 window.B1LessonReview = (() => {
