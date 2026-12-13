@@ -302,18 +302,16 @@
               <p class="text-sm text-slate-400 mt-1">Doplňte správný tvar země, města nebo výrazu v 2. pádě.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="checkAllExA()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
-              <button onclick="revealAllExA()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Odkrýt vše</button>
-              <button onclick="resetExA()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
+              <button id="checkExA" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
+              <button id="revealExA" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Odkrýt vše</button>
+              <button id="resetExA" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
             </div>
           </div>
 
-          <!-- Progress Bar -->
-          <div class="glass-card rounded-xl p-3 border border-slate-800 flex items-center gap-4">
-            <div class="flex-1 bg-slate-900 h-3 rounded-full overflow-hidden border border-slate-800">
-              <div id="exAProgressBar" class="bg-sky-500 h-full w-0 transition-all duration-300"></div>
-            </div>
-            <span id="exAScoreText" class="text-xs font-mono font-bold text-sky-400 whitespace-nowrap">0 / 25 správně</span>
+          <!-- Feedback and progress -->
+          <div class="glass-card rounded-xl p-3 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span id="exAFeedback" class="text-sm font-bold text-slate-300"></span>
+            <span id="exAProgress" class="text-xs font-mono font-bold text-sky-400 whitespace-nowrap"></span>
           </div>
 
           <!-- DRILLS LIST -->
@@ -454,31 +452,31 @@
        ========================================================================== */
 
     const DRILLS_EX_A = [
-      { prompt: "Pojedu do ____ (Brno).", ans: "Brna", hint: "Brno" },
-      { prompt: "Během ____ (výlet) jsme navštívili Krakov.", ans: "výletu", hint: "výlet" },
-      { prompt: "Město Vídeň je hlavní město ____ (Rakousko).", ans: "Rakouska", hint: "Rakousko" },
-      { prompt: "Uprostřed ____ (Polsko) je Varšava.", ans: "Polska", hint: "Polsko" },
-      { prompt: "Bez ____ (dálnice) by cesta do Maďarska byla delší.", ans: "dálnice", hint: "2. pád" },
-      { prompt: "Turisté se často bojí dopravy v centru ____ (Istanbul).", ans: "Istanbulu", hint: "Istanbul" },
-      { prompt: "Eiffelova věž je symbolem ____ (Paříž).", ans: "Paříže", hint: "Paříž" },
-      { prompt: "Vzdálenost Budapešti od ____ (Vídeň) je asi 250 km.", ans: "Vídně", hint: "Vídeň" },
-      { prompt: "Pojedu do severní části ____ (Itálie).", ans: "Itálie", hint: "2. pád" },
-      { prompt: "Příští rok bych {{chtěl|chtěla}} navštívit některé z památek ____ (Řím).", ans: "Říma", hint: "Řím" },
-      { prompt: "Učím se jazyk obyvatel ____ (Španělsko).", ans: "Španělska", hint: "Španělsko" },
-      { prompt: "Během cesty do ____ (Německo) jsme potkali hodně zajímavých lidí.", ans: "Německa", hint: "Německo" },
-      { prompt: "Většina památek ____ (Atény) pochází z antiky.", ans: "Atén", hint: "2. pád" },
-      { prompt: "Po návratu z ____ (Japonsko) jsem si koupil suvenýr.", ans: "Japonska", hint: "Japonsko" },
-      { prompt: "Turisté často navštěvují sever ____ (Norsko).", ans: "Norska", hint: "Norsko" },
-      { prompt: "Během léta se chystáme do hor na severu ____ (Švýcarsko).", ans: "Švýcarska", hint: "Švýcarsko" },
-      { prompt: "Hlavní město ____ (Kanada) je Ottawa.", ans: "Kanady", hint: "Kanada" },
-      { prompt: "Pláže ____ (Chorvatsko) jsou velmi populární.", ans: "Chorvatska", hint: "Chorvatsko" },
-      { prompt: "Nejznámější část ____ (Barcelona) je čtvrť s chrámem Sagrada Familia.", ans: "Barcelony", hint: "Barcelona" },
-      { prompt: "V okolí ____ (Petrohrad) je spousta historických paláců.", ans: "Petrohradu", hint: "Petrohrad" },
-      { prompt: "Pocházím z ____ (Čechy), ale teď žiju na Moravě.", ans: "Čech", hint: "2. pád (oblast)" },
-      { prompt: "Po návratu ze ____ (Spojené státy americké) jsem vyprávěl o cestě.", ans: "Spojených států amerických", hint: "2. pád množného čísla" },
-      { prompt: "Včera jsem se vrátil z ____ (Malta).", ans: "Malty", hint: "z + 2. pád" },
-      { prompt: "Přijela z ____ (Austrálie) před týdnem.", ans: "Austrálie", hint: "z + 2. pád" },
-      { prompt: "Přijel jsem ze ____ (Slovensko) v neděli.", ans: "Slovenska", hint: "ze + 2. pád" }
+      ["Pojedu do ___ (Brno).", "Brna"],
+      ["Během ___ (výlet) jsme navštívili Krakov.", "výletu"],
+      ["Město Vídeň je hlavní město ___ (Rakousko).", "Rakouska"],
+      ["Uprostřed ___ (Polsko) je Varšava.", "Polska"],
+      ["Bez ___ (dálnice) by cesta do Maďarska byla delší.", "dálnice"],
+      ["Turisté se často bojí dopravy v centru ___ (Istanbul).", "Istanbulu"],
+      ["Eiffelova věž je symbolem ___ (Paříž).", "Paříže"],
+      ["Vzdálenost Budapešti od ___ (Vídeň) je asi 250 km.", "Vídně"],
+      ["Pojedu do severní části ___ (Itálie).", "Itálie"],
+      ["Příští rok chci navštívit některé z památek ___ (Řím).", "Říma"],
+      ["Učím se jazyk obyvatel ___ (Španělsko).", "Španělska"],
+      ["Během cesty do ___ (Německo) jsme potkali hodně zajímavých lidí.", "Německa"],
+      ["Většina památek ___ (Atény) pochází z antiky.", "Atén"],
+      ["Po návratu z ___ (Japonsko) jsem si koupil suvenýr.", "Japonska"],
+      ["Turisté často navštěvují sever ___ (Norsko).", "Norska"],
+      ["Během léta se chystáme do hor na severu ___ (Švýcarsko).", "Švýcarska"],
+      ["Hlavní město ___ (Kanada) je Ottawa.", "Kanady"],
+      ["Pláže ___ (Chorvatsko) jsou velmi populární.", "Chorvatska"],
+      ["Nejznámější část ___ (Barcelona) je čtvrť s chrámem Sagrada Familia.", "Barcelony"],
+      ["V okolí ___ (Petrohrad) je spousta historických paláců.", "Petrohradu"],
+      ["Pocházím z ___ (Čechy), ale teď žiju na Moravě.", "Čech"],
+      ["Po návratu ze ___ (Spojené státy americké) jsem vyprávěl o cestě.", "Spojených států amerických"],
+      ["Včera jsem se vrátil z ___ (Malta).", "Malty"],
+      ["Přijela z ___ (Austrálie) před týdnem.", "Austrálie"],
+      ["Přijel jsem ze ___ (Slovensko) v neděli.", "Slovenska"]
     ];
 
     const SCENARIOS_EX_B = [
@@ -823,65 +821,7 @@
 
     /* EXERCISE A DRILLS RENDER */
     function renderExerciseA() {
-      const container = document.getElementById('exAList');
-      container.innerHTML = DRILLS_EX_A.map((item, idx) => {
-        const parts = item.prompt.split('____');
-        const cleanAudio = parts.join(item.ans).replace(/\s*\([^)]*\)/g, '');
-        const dynamicWidth = Math.max(120, item.ans.length * 11);
-
-        return `
-          <div class="glass-card rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="text-sm sm:text-base text-slate-100 leading-relaxed flex-1">
-              <span class="font-bold text-sky-400 mr-2 text-base sm:text-lg">${idx + 1}.</span>
-              ${parts[0]}
-              <input type="text" id="exA_input_${idx}" data-ans="${item.ans}" 
-                    style="width: ${dynamicWidth}px;" 
-                    class="exA-field bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm sm:text-base text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500 max-w-[280px] shadow-inner my-1" 
-                    placeholder="...">
-              ${parts[1] || ''}
-            </div>
-            <div class="flex items-center gap-3 self-end sm:self-center flex-shrink-0">
-              <button onclick="speakText('${cleanAudio.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center">
-                <i class="fa-solid fa-volume-high text-sm"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function checkAllExA() {
-      let correct = 0;
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        const ok = (inp.value.trim().toLowerCase() === item.ans.toLowerCase());
-        inp.className = ok ? "exA-field bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center" : "exA-field bg-rose-950 border border-rose-500 text-rose-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center";
-        if (ok) correct++;
-      });
-
-      const pct = Math.round((correct / DRILLS_EX_A.length) * 100);
-      document.getElementById('exAProgressBar').style.width = pct + '%';
-      document.getElementById('exAScoreText').innerText = `${correct} / ${DRILLS_EX_A.length} Správně (${pct}%)`;
-    }
-
-    function revealAllExA() {
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        inp.value = item.ans;
-        inp.className = "exA-field bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center";
-      });
-      document.getElementById('exAProgressBar').style.width = '100%';
-      document.getElementById('exAScoreText').innerText = `${DRILLS_EX_A.length} / ${DRILLS_EX_A.length} Správně (100%)`;
-    }
-
-    function resetExA() {
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        inp.value = '';
-        inp.className = "exA-field bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500";
-      });
-      document.getElementById('exAProgressBar').style.width = '0%';
-      document.getElementById('exAScoreText').innerText = `0 / ${DRILLS_EX_A.length} Správně`;
+      B1Lesson.mountExA(DRILLS_EX_A);
     }
 
     /* EXERCISE B: OPEN-ENDED SENTENCE BUILDING */

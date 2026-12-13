@@ -137,24 +137,22 @@
 
           <!-- Controls -->
           <div class="flex items-center gap-2">
-            <button onclick="checkAllExA()" class="px-3 py-1.5 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-300 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <button id="checkExA" class="px-3 py-1.5 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-300 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
               <i class="fa-solid fa-check-double"></i> Check All
             </button>
-            <button onclick="revealAllExA()" class="px-3 py-1.5 bg-sky-600/30 hover:bg-sky-600/50 border border-sky-500/40 text-sky-300 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <button id="revealExA" class="px-3 py-1.5 bg-sky-600/30 hover:bg-sky-600/50 border border-sky-500/40 text-sky-300 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
               <i class="fa-solid fa-eye"></i> Fill / Reveal All
             </button>
-            <button onclick="resetExA()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <button id="resetExA" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
               <i class="fa-solid fa-rotate-left"></i> Reset
             </button>
           </div>
         </div>
 
-        <!-- Score Bar -->
-        <div class="flex items-center gap-4 bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-          <div class="flex-1 bg-slate-800 h-2.5 rounded-full overflow-hidden">
-            <div id="exAProgressBar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full w-0 transition-all duration-300"></div>
-          </div>
-          <span id="exAScoreText" class="text-xs font-bold text-emerald-400 whitespace-nowrap">0 / 25 Correct</span>
+        <!-- Feedback and progress -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+          <span id="exAFeedback" class="text-sm font-bold text-slate-300"></span>
+          <span id="exAProgress" class="text-xs font-bold text-emerald-400 whitespace-nowrap"></span>
         </div>
           </div>
 
@@ -488,31 +486,31 @@
     }
 
     const DRILLS_EX_A = [
-      { id: 1, prompt: "Minulý rok v létě jsme jeli na dovolenou do ____ (Itálie).", base: "Itálie", ans: "Itálie", hint: "fem" },
-      { id: 2, prompt: "Odjeli jsme brzy ráno z ____ (Praha) bez ____ (zpoždění).", base: "Praha / zpoždění", ans: "Prahy / zpoždění", isDouble: true, ans1: "Prahy", ans2: "zpoždění", hint: "fem / neuter" },
-      { id: 3, prompt: "Po několika hodinách cesty jsme konečně dorazili do ____ (hotel).", base: "hotel", ans: "hotelu", hint: "masc. inanim" },
-      { id: 4, prompt: "Cesta z ____ (Brno) do ____ (Vídeň) trvala jen dvě hodiny.", base: "Brno / Vídeň", ans: "Brna / Vídně", isDouble: true, ans1: "Brna", ans2: "Vídně", hint: "neuter / fem" },
-      { id: 5, prompt: "Ubytovali jsme se v malém penzionu kousek od ____ (moře).", base: "moře", ans: "moře", hint: "neuter" },
-      { id: 6, prompt: "Během našeho ____ (pobyt) v Chorvatsku bylo svítilo slunce.", base: "pobyt", ans: "pobytu", hint: "masc. inanim after během" },
-      { id: 7, prompt: "Museli jsme vyrazit bez mého ____ (bratr), protože onemocněl.", base: "bratr", ans: "bratra", hint: "masc. anim" },
-      { id: 8, prompt: "Koupili jsme si zpáteční lístky do ____ (Španělsko).", base: "Španělsko", ans: "Španělska", hint: "neuter" },
-      { id: 9, prompt: "Vystoupili jsme z ____ (vlak) na hlavním nádraží.", base: "vlak", ans: "vlaku", hint: "masc. inanim" },
-      { id: 10, prompt: "Místo původně plánovaného ____ (výlet) jsme zůstali na pláži.", base: "výlet", ans: "výletu", hint: "masc. inanim" },
-      { id: 11, prompt: "Procházeli jsme se dlouho kolem ____ (centrum) starého města.", base: "centrum", ans: "centra", hint: "neuter" },
-      { id: 12, prompt: "Vrátili jsme se z ____ (dovolená) teprve včera večer.", base: "dovolená", ans: "dovolené", hint: "fem adj form" },
-      { id: 13, prompt: "Zapomněl jsem si vzít kufry z ____ (auto).", base: "auto", ans: "auta", hint: "neuter" },
-      { id: 14, prompt: "Na letišti jsme museli čekat u ____ (brána) číslo 12.", base: "brána", ans: "brány", hint: "fem" },
-      { id: 15, prompt: "Cestovali jsme bez cestovního ____ (pojištění), což byla chyba.", base: "pojištění", ans: "pojištění", hint: "neuter" },
-      { id: 16, prompt: "Půjčili jsme si skútr z ____ (půjčovna) na tři dny.", base: "půjčovna", ans: "půjčovny", hint: "fem" },
-      { id: 17, prompt: "Dostali jsme užitečné tipy od místního ____ (průvodce).", base: "průvodce", ans: "průvodce", hint: "masc. anim" },
-      { id: 18, prompt: "Před odjezdem z ____ (Paříž) jsme navštívili Eiffelovu věž.", base: "Paříž", ans: "Paříže", hint: "fem" },
-      { id: 19, prompt: "Během celé ____ (cesta) zpět nám hrála dobrá hudba.", base: "cesta", ans: "cesty", hint: "fem" },
-      { id: 20, prompt: "Jeli jsme autobusem až do ____ (místo) určení.", base: "místo", ans: "místa", hint: "neuter" },
-      { id: 21, prompt: "Z řady ____ (důvod - pl.) jsme zvolili cestu vlakem.", base: "důvod - pl.", ans: "důvodů", hint: "masc plural genitive" },
-      { id: 22, prompt: "Letadlo odletělo bez jakéhokoli ____ (problém).", base: "problém", ans: "problému", hint: "masc. inanim" },
-      { id: 23, prompt: "Máme plno nádherných vzpomínek z ____ (Řecko).", base: "Řecko", ans: "Řecka", hint: "neuter" },
-      { id: 24, prompt: "Přenocovali jsme v kempu nedaleko ____ (jezero).", base: "jezero", ans: "jezera", hint: "neuter" },
-      { id: 25, prompt: "Nastoupili jsme do ____ (autobus) hned po kontrole lístků.", base: "autobus", ans: "autobusu", hint: "masc. inanim" }
+      ["Minulý rok v létě jsme jeli na dovolenou do ___ (Itálie).", "Itálie"],
+      ["Odjeli jsme brzy ráno z ___ (Praha) bez ___ (zpoždění).", ["Prahy", "zpoždění"]],
+      ["Po několika hodinách cesty jsme konečně dorazili do ___ (hotel).", "hotelu"],
+      ["Cesta z ___ (Brno) do ___ (Vídeň) trvala jen dvě hodiny.", ["Brna", "Vídně"]],
+      ["Ubytovali jsme se v malém penzionu kousek od ___ (moře).", "moře"],
+      ["Během našeho ___ (pobyt) v Chorvatsku svítilo slunce.", "pobytu"],
+      ["Museli jsme vyrazit bez mého ___ (bratr), protože onemocněl.", "bratra"],
+      ["Koupili jsme si zpáteční lístky do ___ (Španělsko).", "Španělska"],
+      ["Vystoupili jsme z ___ (vlak) na hlavním nádraží.", "vlaku"],
+      ["Místo původně plánovaného ___ (výlet) jsme zůstali na pláži.", "výletu"],
+      ["Procházeli jsme se dlouho kolem ___ (centrum) starého města.", "centra"],
+      ["Vrátili jsme se z ___ (dovolená) teprve včera večer.", "dovolené"],
+      ["Zapomněl jsem si vzít kufry z ___ (auto).", "auta"],
+      ["Na letišti jsme museli čekat u ___ (brána) číslo 12.", "brány"],
+      ["Cestovali jsme bez cestovního ___ (pojištění), což byla chyba.", "pojištění"],
+      ["Půjčili jsme si skútr z ___ (půjčovna) na tři dny.", "půjčovny"],
+      ["Dostali jsme užitečné tipy od místního ___ (průvodce).", "průvodce"],
+      ["Před odjezdem z ___ (Paříž) jsme navštívili Eiffelovu věž.", "Paříže"],
+      ["Během celé ___ (cesta) zpět nám hrála dobrá hudba.", "cesty"],
+      ["Jeli jsme autobusem až do ___ (místo) určení.", "místa"],
+      ["Z řady ___ (důvod - pl.) jsme zvolili cestu vlakem.", "důvodů"],
+      ["Letadlo odletělo bez jakéhokoli ___ (problém).", "problému"],
+      ["Máme plno nádherných vzpomínek z ___ (Řecko).", "Řecka"],
+      ["Přenocovali jsme v kempu nedaleko ___ (jezero).", "jezera"],
+      ["Nastoupili jsme do ___ (autobus) hned po kontrole lístků.", "autobusu"]
     ];
 
     const SCENARIOS_EX_B = [
@@ -792,128 +790,7 @@
        TAB 2: EXERCISE A (25 DRILLS) LOGIC
        ========================================================================== */
     function renderExA() {
-      const container = document.getElementById('exAList');
-      container.innerHTML = DRILLS_EX_A.map((item, idx) => `
-        <div id="exA-card-${item.id}" class="glass-card rounded-xl p-4 border border-slate-800 space-y-3 transition">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3 flex-1">
-              <span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 text-slate-400 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
-                ${idx + 1}
-              </span>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                ${formatDrillPrompt(item)}
-              </p>
-            </div>
-
-            <!-- Single or Double Input -->
-            <div class="flex items-center gap-2 self-end sm:self-auto">
-              ${item.isDouble ? `
-                <input type="text" id="exA-input-${item.id}-1" placeholder="Part 1" onkeyup="checkExAItem(${item.id})" class="w-24 bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">
-                <span class="text-slate-500 text-xs">/</span>
-                <input type="text" id="exA-input-${item.id}-2" placeholder="Part 2" onkeyup="checkExAItem(${item.id})" class="w-24 bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">
-              ` : `
-                <input type="text" id="exA-input-${item.id}" placeholder="Your answer" onkeyup="checkExAItem(${item.id})" class="w-36 sm:w-44 bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">
-              `}
-            </div>
-          </div>
-
-          <!-- Hint / Status -->
-          <div id="exA-feedback-${item.id}" class="hidden text-xs flex items-center justify-end pt-2 border-t border-slate-800/60">
-            <span id="exA-statusText-${item.id}" class="font-bold"></span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function formatDrillPrompt(item) {
-      return item.prompt.replace('____', '<span class="text-emerald-400 font-bold underline px-1">____</span>');
-    }
-
-    function checkExAItem(id) {
-      const item = DRILLS_EX_A.find(d => d.id === id);
-      const feedback = document.getElementById(`exA-feedback-${id}`);
-      const statusText = document.getElementById(`exA-statusText-${id}`);
-      const card = document.getElementById(`exA-card-${id}`);
-
-      let isCorrect = false;
-
-      if (item.isDouble) {
-        const val1 = document.getElementById(`exA-input-${id}-1`).value.trim().toLowerCase();
-        const val2 = document.getElementById(`exA-input-${id}-2`).value.trim().toLowerCase();
-        isCorrect = (val1 === item.ans1.toLowerCase()) && (val2 === item.ans2.toLowerCase());
-      } else {
-        const val = document.getElementById(`exA-input-${id}`).value.trim().toLowerCase();
-        isCorrect = (val === item.ans.toLowerCase());
-      }
-
-      feedback.classList.remove('hidden');
-
-      if (isCorrect) {
-        statusText.className = 'text-emerald-400 font-bold text-xs flex items-center gap-1';
-        statusText.innerHTML = '<i class="fa-solid fa-circle-check"></i> Correct!';
-        card.classList.add('border-emerald-500/40', 'bg-emerald-950/10');
-      } else {
-        statusText.className = 'text-slate-400 text-xs';
-        statusText.innerHTML = 'Keep typing...';
-        card.classList.remove('border-emerald-500/40', 'bg-emerald-950/10');
-      }
-
-      updateExAScore();
-    }
-
-    function toggleExAHint(id) {
-      const feedback = document.getElementById(`exA-feedback-${id}`);
-      feedback.classList.toggle('hidden');
-    }
-
-    function updateExAScore() {
-      let correctCount = 0;
-      DRILLS_EX_A.forEach(item => {
-        if (item.isDouble) {
-          const val1 = (document.getElementById(`exA-input-${item.id}-1`)?.value || '').trim().toLowerCase();
-          const val2 = (document.getElementById(`exA-input-${item.id}-2`)?.value || '').trim().toLowerCase();
-          if (val1 === item.ans1.toLowerCase() && val2 === item.ans2.toLowerCase()) correctCount++;
-        } else {
-          const val = (document.getElementById(`exA-input-${item.id}`)?.value || '').trim().toLowerCase();
-          if (val === item.ans.toLowerCase()) correctCount++;
-        }
-      });
-
-      const pct = (correctCount / 25) * 100;
-      document.getElementById('exAProgressBar').style.width = pct + '%';
-      document.getElementById('exAScoreText').innerText = `${correctCount} / 25 Correct`;
-    }
-
-    function checkAllExA() {
-      DRILLS_EX_A.forEach(item => checkExAItem(item.id));
-    }
-
-    function revealAllExA() {
-      DRILLS_EX_A.forEach(item => {
-        if (item.isDouble) {
-          document.getElementById(`exA-input-${item.id}-1`).value = item.ans1;
-          document.getElementById(`exA-input-${item.id}-2`).value = item.ans2;
-        } else {
-          document.getElementById(`exA-input-${item.id}`).value = item.ans;
-        }
-        checkExAItem(item.id);
-      });
-    }
-
-    function resetExA() {
-      DRILLS_EX_A.forEach(item => {
-        if (item.isDouble) {
-          document.getElementById(`exA-input-${item.id}-1`).value = '';
-          document.getElementById(`exA-input-${item.id}-2`).value = '';
-        } else {
-          document.getElementById(`exA-input-${item.id}`).value = '';
-        }
-        const card = document.getElementById(`exA-card-${item.id}`);
-        const feedback = document.getElementById(`exA-feedback-${item.id}`);
-        card.classList.remove('border-emerald-500/40', 'bg-emerald-950/10');
-        feedback.classList.add('hidden');
-      });
-      updateExAScore();
+      B1Lesson.mountExA(DRILLS_EX_A);
     }
 
     /* ==========================================================================

@@ -147,17 +147,15 @@
               <p class="text-sm text-slate-400 mt-1">Fill in the missing Genitive forms for travel contexts.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="checkAllExA()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Check Answers</button>
-              <button onclick="revealAllExA()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Reveal All</button>
-              <button onclick="resetExA()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
+              <button id="checkExA" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Check Answers</button>
+              <button id="revealExA" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Reveal All</button>
+              <button id="resetExA" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
             </div>
           </div>
 
-          <div class="glass-card rounded-xl p-3 border border-slate-800 flex items-center gap-4">
-            <div class="flex-1 bg-slate-900 h-3 rounded-full overflow-hidden border border-slate-800">
-              <div id="exAProgressBar" class="bg-sky-500 h-full w-0 transition-all duration-300"></div>
-            </div>
-            <span id="exAScoreText" class="text-xs font-mono font-bold text-sky-400 whitespace-nowrap">0 / 25 Correct</span>
+          <div class="glass-card rounded-xl p-3 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span id="exAFeedback" class="text-sm font-bold text-slate-300"></span>
+            <span id="exAProgress" class="text-xs font-mono font-bold text-sky-400 whitespace-nowrap"></span>
           </div>
 
           <!-- Drills List Container -->
@@ -464,32 +462,32 @@
     }
 
     const DRILLS_EX_A = [
-    { prompt: "Náš vlak odjíždí přesně podle ____ (letový řád).", ans: "letového řádu", hint: "podle + 2. pád (mladý hrad)" },
-    { prompt: "Informace se nacházejí uprostřed ____ (odletová hala).", ans: "odletové haly", hint: "uprostřed + 2. pád (mladá žena)" },
-    { prompt: "Koupil jsem na cestu dvě láhve ____ (čistá voda).", ans: "čisté vody", hint: "partitiv + 2. pád (mladá žena)" },
-    { prompt: "Nesu těžké zavazadlo ____ (můj mladší bratr).", ans: "mého mladšího bratra", hint: "posesivní (můj jarní muž)" },
-    { prompt: "U odbavovací přepážky stojí skupina ____ (pět nový pasažér - pl.).", ans: "pěti nových pasažérů", hint: "partitive, genitiv plurál pro 5+ (mladý muž)" },
-    { prompt: "Odbavení probíhá vedle ____ (bezpečnostní prohlídka).", ans: "bezpečnostní prohlídky", hint: "vedle + 2. pád (jarní žena)" },
-    { prompt: "Nepustí vás ke gatu bez ____ (palubní lístek).", ans: "palubního lístku", hint: "bez + 2. pád (jarní hrad)" },
-    { prompt: "Kromě ____ (mé příruční zavazadlo) mám ještě batoh.", ans: "mého příručního zavazadla", hint: "kromě + 2. pád (moje jarní město)" },
-    { prompt: "Během dlouhého zpoždění z důvodu ____ (špatné počasí) jsme čekali v kavárně.", ans: "špatného počasí", hint: "partitive + 2. pád (mladé stavení)" },
-    { prompt: "Bydlíme v hotelu blízko ____ (Hlavní nádraží).", ans: "Hlavního nádraží", hint: "blízko + 2. pád (jarní stavení)" },
-    { prompt: "Procházeli jsme kolem vstupu do ____ (první gate).", ans: "prvního gatu", hint: "do + 2. pád (jarní hrad)" },
-    { prompt: "Všichni cestující kromě ____ (můj nejlepší kamarád) měli jízdenku.", ans: "mého nejlepšího kamaráda", hint: "kromě + 2. pád (můj jarní pán)" },
-    { prompt: "Místo ____ (osobní vlak) musíme jet rychlíkem.", ans: "osobního vlaku", hint: "místo + 2. pád (jarní hrad)" },
-    { prompt: "Informace jsme dostali od pracovnice ____ (zákaznická přepážka).", ans: "zákaznické přepážky", hint: "partitive + 2. pád (mladá žena)" },
-    { prompt: "Stanice metra se nachází uprostřed ____ (staré město).", ans: "starého města", hint: "uprostřed + 2. pád (mladé město)" },
-    { prompt: "Vyzvedl jsem si kufr z úschovny ____ (ztracená zavazadla - pl.).", ans: "ztracených zavazadel", hint: "z + 2. pád plural (mladé město, pl)" },
-    { prompt: "Vlak přijel bez ____ (jakékoli zpoždění).", ans: "jakéhokoli zpoždění", hint: "bez + 2. pád (mladé stavení)" },
-    { prompt: "Jedeme na dovolenou do ____ (slunná Itálie).", ans: "slunné Itálie", hint: "do + 2. pád (mladá růže)" },
-    { prompt: "Vrátili jsme se z dovolené ze ____ (severní Německo).", ans: "severního Německa", hint: "z + 2. pád (jarní město)" },
-    { prompt: "Na letišti bylo více než deset ____ (velké letadlo - pl.).", ans: "velkých letadel", hint: "genitiv plural pro 5+ (mladé město)" },
-    { prompt: "Mám v tašce pět ____ (velké jablko - pl.).", ans: "velkých jablek", hint: "genitiv plural pro 5+ (mladé město)" },
-    { prompt: "Autobus odjíždí z ____ (autobusové nádraží).", ans: "autobusového nádraží", hint: "z + 2. pád (mladé stavení)" },
-    { prompt: "Přestoupili jsme do ____ (druhý rychlík) směrem do Vídně.", ans: "druhého rychlíku", hint: "do + 2. pád (mladý hrad)" },
-    { prompt: "Odbavení probíhá u ____ (odbavovací přepážka) číslo pět.", ans: "odbavovací přepážky", hint: "u + 2. pád (jarní žena)" },
-    { prompt: "Cestujeme bez ____ (zpáteční jízdenka).", ans: "zpáteční jízdenky", hint: "bez + 2. pád (jarní žena)" }
-  ];
+      ["Náš vlak odjíždí přesně podle ___ (letový řád).", "letového řádu"],
+      ["Informace se nacházejí uprostřed ___ (odletová hala).", "odletové haly"],
+      ["Koupil jsem na cestu dvě láhve ___ (čistá voda).", "čisté vody"],
+      ["Nesu těžké zavazadlo ___ (můj mladší bratr).", "mého mladšího bratra"],
+      ["U odbavovací přepážky stojí skupina ___ (pět nový pasažér - pl.).", "pěti nových pasažérů"],
+      ["Odbavení probíhá vedle ___ (bezpečnostní prohlídka).", "bezpečnostní prohlídky"],
+      ["Nepustí vás ke gatu bez ___ (palubní lístek).", "palubního lístku"],
+      ["Kromě ___ (mé příruční zavazadlo) mám ještě batoh.", "mého příručního zavazadla"],
+      ["Během dlouhého zpoždění z důvodu ___ (špatné počasí) jsme čekali v kavárně.", "špatného počasí"],
+      ["Bydlíme v hotelu blízko ___ (Hlavní nádraží).", "Hlavního nádraží"],
+      ["Procházeli jsme kolem vstupu do ___ (první gate).", "prvního gatu"],
+      ["Všichni cestující kromě ___ (můj nejlepší kamarád) měli jízdenku.", "mého nejlepšího kamaráda"],
+      ["Místo ___ (osobní vlak) musíme jet rychlíkem.", "osobního vlaku"],
+      ["Informace jsme dostali od pracovnice ___ (zákaznická přepážka).", "zákaznické přepážky"],
+      ["Stanice metra se nachází uprostřed ___ (staré město).", "starého města"],
+      ["Vyzvedl jsem si kufr z úschovny ___ (ztracená zavazadla - pl.).", "ztracených zavazadel"],
+      ["Vlak přijel bez ___ (jakékoli zpoždění).", "jakéhokoli zpoždění"],
+      ["Jedeme na dovolenou do ___ (slunná Itálie).", "slunné Itálie"],
+      ["Vrátili jsme se z dovolené ze ___ (severní Německo).", "severního Německa"],
+      ["Na letišti bylo více než deset ___ (velké letadlo - pl.).", "velkých letadel"],
+      ["Mám v tašce pět ___ (velké jablko - pl.).", "velkých jablek"],
+      ["Autobus odjíždí z ___ (autobusové nádraží).", "autobusového nádraží"],
+      ["Přestoupili jsme do ___ (druhý rychlík) směrem do Vídně.", "druhého rychlíku"],
+      ["Odbavení probíhá u ___ (odbavovací přepážka) číslo pět.", "odbavovací přepážky"],
+      ["Cestujeme bez ___ (zpáteční jízdenka).", "zpáteční jízdenky"]
+    ];
 
     const SCENARIOS_EX_B = [
       {
@@ -699,68 +697,7 @@
 
     /* EXERCISE A DRILLS */
     function renderExerciseA() {
-      const list = document.getElementById('exAList');
-      list.innerHTML = DRILLS_EX_A.map((item, idx) => {
-        const parts = item.prompt.split('____');
-        const cleanAudioSentence = parts[0] + item.ans + parts[1].replace(/\s*\([^)]*\)/, '');
-        
-        // Výpočet šířky pole s větším pínem (dynamická šířka)
-        const dynamicWidth = Math.max(160, item.ans.length * 11);
-
-        return `
-          <div class="glass-card rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="text-sm sm:text-base text-slate-100 leading-relaxed flex-1">
-              <span class="font-bold text-sky-400 mr-2 text-base sm:text-lg">${idx + 1}.</span>
-              ${parts[0]}
-              <input type="text" id="exA_input_${idx}" data-ans="${item.ans}" 
-                    style="width: ${dynamicWidth}px;" 
-                    class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm sm:text-base text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500 max-w-[320px] shadow-inner my-1" 
-                    placeholder="...">
-              ${parts[1]}
-            </div>
-            <div class="flex items-center gap-3 self-end sm:self-center flex-shrink-0">
-              <button onclick="speakText('${cleanAudioSentence.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center" title="Přehrát celou větu">
-                <i class="fa-solid fa-volume-high text-sm"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function checkAllExA() {
-      let correct = 0;
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        const ok = (inp.value.trim().toLowerCase() === item.ans.toLowerCase());
-        inp.className = ok ? "bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-lg px-2.5 py-1 text-xs font-bold w-32 text-center" : "bg-rose-950 border border-rose-500 text-rose-300 rounded-lg px-2.5 py-1 text-xs font-bold w-32 text-center";
-        if (ok) correct++;
-      });
-
-      const total = DRILLS_EX_A.length;
-      const pct = Math.round((correct / total) * 100);
-      document.getElementById('exAProgressBar').style.width = pct + '%';
-      document.getElementById('exAScoreText').innerText = `${correct} / ${total} Correct (${pct}%)`;
-    }
-
-    function revealAllExA() {
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        inp.value = item.ans;
-        inp.className = "bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-lg px-2.5 py-1 text-xs font-bold w-32 text-center";
-      });
-      document.getElementById('exAProgressBar').style.width = '100%';
-      document.getElementById('exAScoreText').innerText = `25 / 25 Correct (100%)`;
-    }
-
-    function resetExA() {
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        inp.value = '';
-        inp.className = "bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-sky-300 font-bold w-32 text-center focus:outline-none focus:border-sky-500";
-      });
-      document.getElementById('exAProgressBar').style.width = '0%';
-      document.getElementById('exAScoreText').innerText = `0 / 25 Correct`;
+      B1Lesson.mountExA(DRILLS_EX_A);
     }
 
     /* EXERCISE B SCENARIOS */

@@ -109,14 +109,16 @@
         <h2 class="text-xl font-bold"><i class="fa-solid fa-pen-to-square mr-2 text-sky-400"></i>Cvičení A: Genitiv ve vzpomínkách na cestu (25 vět)</h2>
         <p class="mt-1 text-sm text-slate-400">Doplňte genitiv do vět o cestě do Barcelony, kterou jste naplánovali v minulé lekci. Základní tvar najdete v závorce.</p>
       </div>
-      <div class="glass-card flex items-center gap-3 rounded-xl p-3">
-        <div class="h-3 flex-1 overflow-hidden rounded-full bg-slate-900"><div id="progressBar" class="h-full w-0 bg-sky-500 transition-all"></div></div>
-        <span id="progressText" class="whitespace-nowrap text-xs font-bold text-sky-300">0 / 25 správně</span>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="checkDrills()" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold hover:bg-sky-500">Zkontrolovat</button>
-        <button type="button" onclick="revealDrills()" class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold hover:bg-slate-600">Odkrýt vše</button>
-        <button type="button" onclick="resetDrills()" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold hover:bg-slate-800">Resetovat</button>
+      <div class="glass-card flex flex-wrap items-center justify-between gap-3 rounded-xl p-3">
+        <div class="flex flex-wrap gap-2">
+          <button id="checkExA" type="button" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold hover:bg-sky-500">Zkontrolovat</button>
+          <button id="revealExA" type="button" class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold hover:bg-slate-600">Odkrýt vše</button>
+          <button id="resetExA" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold hover:bg-slate-800">Resetovat</button>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-bold text-sky-300">
+          <span id="exAProgress">Vyplněno 0 z 25</span>
+          <span id="exAFeedback"></span>
+        </div>
       </div>
       <div id="drillList" class="space-y-3"></div>
     </section>
@@ -231,31 +233,31 @@
     ];
 
     const DRILLS = [
-      { before: "Po návratu z ", after: " jsme si prohlédli fotografie. (Barcelona)", answer: "Barcelony", hint: "z + 2. pád" },
-      { before: "Výhled z ", after: " na město byl nádherný. (vyhlídková věž)", answer: "vyhlídkové věže", hint: "z + 2. pád" },
-      { before: "Během ", after: " jsme se dozvěděli mnoho zajímavostí. (komentovaná prohlídka)", answer: "komentované prohlídky", hint: "během + 2. pád" },
-      { before: "Po návštěvě ", after: " jsme šli k moři. (přístavní čtvrť)", answer: "přístavní čtvrti", hint: "návštěva čeho?" },
-      { before: "Na konci ", after: " jsme potkali další turisty. (dlouhá fronta)", answer: "dlouhé fronty", hint: "konec čeho?" },
-      { before: "Bez ", after: " bychom se na ostrov nedostali. (velký trajekt)", answer: "velkého trajektu", hint: "bez + 2. pád" },
-      { before: "Vůně ", after: " nás přilákala ke stánku. (městská tržnice)", answer: "městské tržnice", hint: "vůně čeho?" },
-      { before: "Pro rodinu jsme koupili několik ", after: ". (hezký suvenýr, plurál)", answer: "hezkých suvenýrů", hint: "několik + 2. pád množného čísla" },
-      { before: "Z balkonu jsme sledovali barvy ", after: ". (západ slunce)", answer: "západu slunce", hint: "barvy čeho?" },
-      { before: "Cena ", after: " do akvária byla zahrnuta v lístku. (vstupné)", answer: "vstupného", hint: "cena čeho?" },
-      { before: "Po návštěvě ", after: " jsme se prošli po pobřeží. (městské akvárium)", answer: "městského akvária", hint: "návštěva čeho?" },
-      { before: "Před odjezdem jsme poslali pohlednici z ", after: ". (Barcelona)", answer: "Barcelony", hint: "z + 2. pád" },
-      { before: "Krátký déšť nás zastihl bez ", after: ". (deštník)", answer: "deštníku", hint: "bez + 2. pád" },
-      { before: "Uprostřed ", after: " hráli pouliční hudebníci. (pěší zóna)", answer: "pěší zóny", hint: "uprostřed + 2. pád" },
-      { before: "Na konci ", after: " jsme objevili malou kavárnu. (úzká ulička)", answer: "úzké uličky", hint: "na konci + 2. pád" },
-      { before: "Vystoupení ", after: " přilákalo mnoho posluchačů. (pouliční hudebník)", answer: "pouličního hudebníka", hint: "vystoupení koho?" },
-      { before: "Okolí ", after: " bylo večer plné lidí. (kašna)", answer: "kašny", hint: "okolí čeho?" },
-      { before: "Po obědě jsme si dali porci ", after: ". (zmrzlina)", answer: "zmrzliny", hint: "porce čeho?" },
-      { before: "Večer jsme přidali zápis do ", after: ". (cestovní deník)", answer: "cestovního deníku", hint: "do + 2. pád" },
-      { before: "Ráno nás probudila vůně ", after: ". (čerstvé pečivo)", answer: "čerstvého pečiva", hint: "vůně čeho?" },
-      { before: "Procházka podél ", after: " nám zabrala celé dopoledne. (pobřežní promenáda)", answer: "pobřežní promenády", hint: "podél + 2. pád" },
-      { before: "Z vrcholu ", after: " jsme viděli celý přístav. (vyhlídková věž)", answer: "vyhlídkové věže", hint: "z vrcholu čeho?" },
-      { before: "Poslali jsme několik ", after: " prarodičům. (pohlednice, plurál)", answer: "pohlednic", hint: "několik + 2. pád množného čísla" },
-      { before: "Na konec ", after: " jsme se postavili po obědě. (fronta)", answer: "fronty", hint: "na konec + 2. pád" },
-      { before: "Vrátili jsme se ze ", after: " do Prahy po dvou týdnech. (Španělsko)", answer: "Španělska", hint: "ze + 2. pád" }
+      ["Po návratu z ___ jsme si prohlédli fotografie. (Barcelona)", "Barcelony"],
+      ["Výhled z ___ na město byl nádherný. (vyhlídková věž)", "vyhlídkové věže"],
+      ["Během ___ jsme se dozvěděli mnoho zajímavostí. (komentovaná prohlídka)", "komentované prohlídky"],
+      ["Po návštěvě ___ jsme šli k moři. (přístavní čtvrť)", "přístavní čtvrti"],
+      ["Na konci ___ jsme potkali další turisty. (dlouhá fronta)", "dlouhé fronty"],
+      ["Bez ___ bychom se na ostrov nedostali. (velký trajekt)", "velkého trajektu"],
+      ["Vůně ___ nás přilákala ke stánku. (městská tržnice)", "městské tržnice"],
+      ["Pro rodinu jsme koupili několik ___. (hezký suvenýr, plurál)", "hezkých suvenýrů"],
+      ["Z balkonu jsme sledovali barvy ___. (západ slunce)", "západu slunce"],
+      ["Cena ___ do akvária byla zahrnuta v lístku. (vstupné)", "vstupného"],
+      ["Po návštěvě ___ jsme se prošli po pobřeží. (městské akvárium)", "městského akvária"],
+      ["Před odjezdem jsme poslali pohlednici z ___. (Barcelona)", "Barcelony"],
+      ["Krátký déšť nás zastihl bez ___. (deštník)", "deštníku"],
+      ["Uprostřed ___ hráli pouliční hudebníci. (pěší zóna)", "pěší zóny"],
+      ["Na konci ___ jsme objevili malou kavárnu. (úzká ulička)", "úzké uličky"],
+      ["Vystoupení ___ přilákalo mnoho posluchačů. (pouliční hudebník)", "pouličního hudebníka"],
+      ["Okolí ___ bylo večer plné lidí. (kašna)", "kašny"],
+      ["Po obědě jsme si dali porci ___. (zmrzlina)", "zmrzliny"],
+      ["Večer jsme přidali zápis do ___. (cestovní deník)", "cestovního deníku"],
+      ["Ráno nás probudila vůně ___. (čerstvé pečivo)", "čerstvého pečiva"],
+      ["Procházka podél ___ nám zabrala celé dopoledne. (pobřežní promenáda)", "pobřežní promenády"],
+      ["Z vrcholu ___ jsme viděli celý přístav. (vyhlídková věž)", "vyhlídkové věže"],
+      ["Poslali jsme několik ___ prarodičům. (pohlednice, plurál)", "pohlednic"],
+      ["Na konec ___ jsme se postavili po obědě. (fronta)", "fronty"],
+      ["Vrátili jsme se ze ___ do Prahy po dvou týdnech. (Španělsko)", "Španělska"]
     ];
 
     const UPGRADES = [
@@ -374,7 +376,6 @@
     let friendGender = "M";
     let writerGender = B1Gender.get();
     let letterSpeaking = false;
-    const normalize = value => value.trim().toLocaleLowerCase("cs").replace(/[.!?]+$/, "").replace(/\s+/g, " ");
     const countWords = value => value.trim() ? value.trim().split(/\s+/).length : 0;
 
     function renderVocab() {
@@ -418,55 +419,6 @@
       button.classList.add(button.dataset.correct === "true" ? "border-emerald-500" : "border-rose-500", button.dataset.correct === "true" ? "bg-emerald-950/50" : "bg-rose-950/50");
       if (button.dataset.correct !== "true") group.querySelector('[data-correct="true"]').classList.add("border-emerald-500", "bg-emerald-950/50");
       B1Quiz.buttons(group.querySelectorAll("button"), button, group.querySelector('[data-correct="true"]'));
-    }
-
-    function renderDrills() {
-      document.getElementById("drillList").innerHTML = DRILLS.map((item, index) => `<div data-review-key="exA-${index + 1}" class="glass-card flex flex-wrap items-center gap-2 rounded-xl p-4">
-        <span class="text-xs font-bold text-slate-500">${index + 1}.</span><p class="flex flex-wrap items-center gap-1 text-sm text-slate-200">${item.before}<input id="drill${index}" type="text" autocomplete="off" style="--answer-length:${item.answer.length}" class="drill-input rounded-md border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sm text-white focus:border-sky-500 focus:outline-none" aria-label="Odpověď ${index + 1}">${item.after}<button type="button" onclick="speakDrill(${index})" aria-label="Přehrát větu ${index + 1}" class="rounded-lg bg-slate-800 px-2 py-1 text-sky-300 hover:bg-slate-700"><i class="fa-solid fa-volume-high"></i></button></p><span id="drillResult${index}" class="text-xs font-bold" aria-live="polite"></span>
-      </div>`).join("");
-    }
-
-    function speakDrill(index) {
-      const item = DRILLS[index];
-      speakText(`${item.before}${item.answer}${item.after}`);
-    }
-
-    function checkDrills() {
-      let correctCount = 0;
-      DRILLS.forEach((item, index) => {
-        const input = document.getElementById(`drill${index}`);
-        const correct = (item.accepted || [item.answer]).some(answer => normalize(input.value) === normalize(answer));
-        const result = document.getElementById(`drillResult${index}`);
-        result.textContent = correct ? "Správně" : "Zkuste to znovu";
-        result.className = `text-xs font-bold ${correct ? "text-emerald-400" : "text-rose-400"}`;
-        input.classList.toggle("border-emerald-500", correct);
-        input.classList.toggle("border-rose-500", !correct);
-        if (correct) correctCount++;
-      });
-      document.getElementById("progressBar").style.width = `${correctCount / DRILLS.length * 100}%`;
-      document.getElementById("progressText").textContent = `${correctCount} / ${DRILLS.length} správně`;
-    }
-
-    function revealDrills() {
-      DRILLS.forEach((item, index) => {
-        document.getElementById(`drill${index}`).value = item.answer;
-        const result = document.getElementById(`drillResult${index}`);
-        result.textContent = item.answer;
-        result.className = "text-xs font-bold text-amber-300";
-      });
-      document.getElementById("progressBar").style.width = "100%";
-      document.getElementById("progressText").textContent = `Řešení zobrazena (${DRILLS.length} / ${DRILLS.length})`;
-    }
-
-    function resetDrills() {
-      DRILLS.forEach((_, index) => {
-        const input = document.getElementById(`drill${index}`);
-        input.value = "";
-        input.classList.remove("border-emerald-500", "border-rose-500");
-        document.getElementById(`drillResult${index}`).textContent = "";
-      });
-      document.getElementById("progressBar").style.width = "0%";
-      document.getElementById("progressText").textContent = `0 / ${DRILLS.length} správně`;
     }
 
     function renderUpgrades() {
@@ -583,7 +535,7 @@
     renderVocab();
     renderLetter();
     renderQuiz();
-    renderDrills();
+    B1Lesson.mountExA(DRILLS, { list: "drillList", check: "checkExA", reveal: "revealExA", reset: "resetExA", progress: "exAProgress", feedback: "exAFeedback" });
     renderUpgrades();
     setGender("friend", friendGender);
     setGender("writer", writerGender);

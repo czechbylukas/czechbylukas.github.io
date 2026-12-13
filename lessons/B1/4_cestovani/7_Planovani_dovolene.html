@@ -125,14 +125,16 @@
         <h2 class="text-xl font-bold"><i class="fa-solid fa-pen-to-square mr-2 text-sky-400"></i>Cvičení A: Genitiv při plánování dovolené (25 vět)</h2>
         <p class="mt-1 text-sm text-slate-400">Doplňte správný tvar 2. pádu po předložkách, podstatných jménech a výrazech množství. Každá věta procvičuje genitiv.</p>
       </div>
-      <div class="glass-card flex items-center gap-3 rounded-xl p-3">
-        <div class="h-3 flex-1 overflow-hidden rounded-full bg-slate-900"><div id="progressBar" class="h-full w-0 bg-sky-500 transition-all"></div></div>
-        <span id="progressText" class="whitespace-nowrap text-xs font-bold text-sky-300">0 / 25 správně</span>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="checkDrills()" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold hover:bg-sky-500">Zkontrolovat</button>
-        <button type="button" onclick="revealDrills()" class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold hover:bg-slate-600">Odkrýt vše</button>
-        <button type="button" onclick="resetDrills()" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold hover:bg-slate-800">Resetovat</button>
+      <div class="glass-card flex flex-wrap items-center justify-between gap-3 rounded-xl p-3">
+        <div class="flex flex-wrap gap-2">
+          <button id="checkExA" type="button" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold hover:bg-sky-500">Zkontrolovat</button>
+          <button id="revealExA" type="button" class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold hover:bg-slate-600">Odkrýt vše</button>
+          <button id="resetExA" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold hover:bg-slate-800">Resetovat</button>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-bold text-sky-300">
+          <span id="exAProgress">Vyplněno 0 z 25</span>
+          <span id="exAFeedback"></span>
+        </div>
       </div>
       <div id="drillList" class="space-y-3"></div>
     </section>
@@ -261,32 +263,32 @@
       { question: "Kolik má podle dialogu stát dovolená na osobu celkem?", options: ["Asi 10 000 korun.", "Asi 15 000 korun.", "Asi 18 000 korun.", "Asi 22 000 korun."], answer: 2 }
     ];
 
-    const DRILLS = [
-      { before: "Rozhodli jsme se pro cestu do ", after: ". (Španělsko)", answer: "Španělska", hint: "do + 2. pád" },
-      { before: "Zpáteční letenky z ", after: " bývají levnější. (Praha)", answer: "Prahy", hint: "z + 2. pád" },
-      { before: "Potvrzení ", after: " uložíme do telefonu. (rezervace apartmánu)", answer: "rezervace apartmánu", hint: "potvrzení čeho?" },
-      { before: "Na tak dlouhou cestu bychom nejeli bez ", after: ". (cestovní pojištění)", answer: "cestovního pojištění", hint: "bez + 2. pád" },
-      { before: "Během ", after: " budeme poznávat okolí. (dvoutýdenní pobyt)", answer: "dvoutýdenního pobytu", hint: "během + 2. pád" },
-      { before: "Výlet do ", after: " by mohl být nejhezčí částí dovolené. (Pyreneje)", answer: "Pyrenejí", hint: "do + 2. pád množného čísla" },
-      { before: "Během pobytu chceme navštívit většinu ", after: ". (známá památka, plurál)", answer: "známých památek", hint: "většina čeho? 2. pád množného čísla" },
-      { before: "Na prohlídku okolí si necháme několik ", after: ". (volný den, plurál)", answer: "volných dnů", accepted: ["volných dnů", "volných dní"], hint: "několik + 2. pád množného čísla" },
-      { before: "Z důvodu ", after: " si apartmán zarezervujeme včas. (vysoká cena, plurál)", answer: "vysokých cen", hint: "z důvodu + 2. pád množného čísla" },
-      { before: "Před odjezdem se ujistíme, že máme dostatek ", after: ". (finanční prostředek, plurál)", answer: "finančních prostředků", hint: "dostatek čeho? 2. pád množného čísla" },
-      { before: "Před nákupem letenek porovnáme dobu ", after: ". (cesta)", answer: "cesty", hint: "doba čeho?" },
-      { before: "Na první den si naplánujeme prohlídku ", after: ". (historické centrum)", answer: "historického centra", hint: "prohlídka čeho?" },
-      { before: "Po příletu pojedeme z ", after: " do hotelu. (pražské letiště)", answer: "pražského letiště", hint: "z + 2. pád" },
-      { before: "Apartmán jsme našli poblíž ", after: ". (Barcelona)", answer: "Barcelony", hint: "poblíž + 2. pád" },
-      { before: "Bez ", after: " bychom přišli o možnost změnit termín cesty. (včasná rezervace)", answer: "včasné rezervace", hint: "bez + 2. pád" },
-      { before: "Na konci ", after: " se ceny ubytování obvykle sníží. (hlavní sezóna)", answer: "hlavní sezóny", hint: "na konci čeho?" },
-      { before: "Cena ", after: " se může každý den měnit. (zpáteční letenka)", answer: "zpáteční letenky", hint: "cena čeho?" },
-      { before: "Výběr ", after: " ovlivní také počasí. (vhodná destinace)", answer: "vhodné destinace", hint: "výběr čeho?" },
-      { before: "Termín ", after: " musíme sladit s pracovním kalendářem. (náš páteční odjezd)", answer: "našeho pátečního odjezdu", hint: "termín čeho?" },
-      { before: "V okolí města najdeme několik zajímavých ", after: ". (výletní cíl, plurál)", answer: "výletních cílů", hint: "několik + 2. pád množného čísla" },
-      { before: "Většina ", after: " se nachází v historickém centru. (známá památka, plurál)", answer: "známých památek", hint: "většina + 2. pád množného čísla" },
-      { before: "Z důvodu ", after: " pojedeme do hor vlakem. (vysoká cena půjčovného)", answer: "vysoké ceny půjčovného", hint: "z důvodu + 2. pád" },
-      { before: "Po návratu z ", after: " si prohlédneme fotografie. (dovolená)", answer: "dovolené", hint: "z + 2. pád" },
-      { before: "Během ", after: " chceme navštívit také několik muzeí. (náš pobyt)", answer: "našeho pobytu", hint: "během + 2. pád" },
-      { before: "Bez dalších ", after: " se celková cena vejde do našeho rozpočtu. (výdaj, plurál)", answer: "výdajů", hint: "bez + 2. pád množného čísla" }
+    const EXA = [
+      ["Rozhodli jsme se pro cestu do ___. (Španělsko)", "Španělska"],
+      ["Zpáteční letenky z ___ bývají levnější. (Praha)", "Prahy"],
+      ["Potvrzení ___ uložíme do telefonu. (rezervace apartmánu)", "rezervace apartmánu"],
+      ["Na tak dlouhou cestu bychom nejeli bez ___. (cestovní pojištění)", "cestovního pojištění"],
+      ["Během ___ budeme poznávat okolí. (dvoutýdenní pobyt)", "dvoutýdenního pobytu"],
+      ["Výlet do ___ by mohl být nejhezčí částí dovolené. (Pyreneje)", "Pyrenejí"],
+      ["Během pobytu chceme navštívit většinu ___. (známá památka, plurál)", "známých památek"],
+      ["Na prohlídku okolí si necháme několik ___. (volný den, plurál)", "volných dnů", ["volných dnů", "volných dní"]],
+      ["Z důvodu ___ si apartmán zarezervujeme včas. (vysoká cena, plurál)", "vysokých cen"],
+      ["Před odjezdem se ujistíme, že máme dostatek ___. (finanční prostředek, plurál)", "finančních prostředků"],
+      ["Před nákupem letenek porovnáme dobu ___. (cesta)", "cesty"],
+      ["Na první den si naplánujeme prohlídku ___. (historické centrum)", "historického centra"],
+      ["Po příletu pojedeme z ___ do hotelu. (pražské letiště)", "pražského letiště"],
+      ["Apartmán jsme našli poblíž ___. (Barcelona)", "Barcelony"],
+      ["Bez ___ bychom přišli o možnost změnit termín cesty. (včasná rezervace)", "včasné rezervace"],
+      ["Na konci ___ se ceny ubytování obvykle sníží. (hlavní sezóna)", "hlavní sezóny"],
+      ["Cena ___ se může každý den měnit. (zpáteční letenka)", "zpáteční letenky"],
+      ["Výběr ___ ovlivní také počasí. (vhodná destinace)", "vhodné destinace"],
+      ["Termín ___ musíme sladit s pracovním kalendářem. (náš páteční odjezd)", "našeho pátečního odjezdu"],
+      ["V okolí města najdeme několik zajímavých ___. (výletní cíl, plurál)", "výletních cílů"],
+      ["Většina ___ se nachází v historickém centru. (známá památka, plurál)", "známých památek"],
+      ["Z důvodu ___ pojedeme do hor vlakem. (vysoká cena půjčovného)", "vysoké ceny půjčovného"],
+      ["Po návratu z ___ si prohlédneme fotografie. (dovolená)", "dovolené"],
+      ["Během ___ chceme navštívit také několik muzeí. (náš pobyt)", "našeho pobytu"],
+      ["Bez dalších ___ se celková cena vejde do našeho rozpočtu. (výdaj, plurál)", "výdajů"]
     ];
 
     const UPGRADES = [
@@ -413,7 +415,6 @@
     let teacherGender = "M";
     let studentGender = B1Gender.get();
     let dialogIndex = 0;
-    const normalize = value => value.trim().toLocaleLowerCase("cs").replace(/[.!?]+$/, "").replace(/\s+/g, " ");
 
     function renderVocab() {
       const query = document.getElementById("vocabSearch").value.trim().toLocaleLowerCase("cs");
@@ -469,55 +470,6 @@
       B1Quiz.buttons(group.querySelectorAll("button"), button, group.querySelector('[data-correct="true"]'));
     }
 
-    function renderDrills() {
-      document.getElementById("drillList").innerHTML = DRILLS.map((item, index) => `<div data-review-key="exA-${index + 1}" class="glass-card flex flex-wrap items-center gap-2 rounded-xl p-4">
-        <span class="text-xs font-bold text-slate-500">${index + 1}.</span><p class="flex flex-wrap items-center gap-1 text-sm text-slate-200">${item.before}<input id="drill${index}" type="text" autocomplete="off" data-answer="${item.answer}" style="--answer-length:${item.answer.length}" class="drill-input rounded-md border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sm text-white focus:border-sky-500 focus:outline-none" aria-label="Odpověď ${index + 1}">${item.after}<button type="button" onclick="speakDrill(${index})" aria-label="Přehrát větu ${index + 1}" class="rounded-lg bg-slate-800 px-2 py-1 text-sky-300 hover:bg-slate-700"><i class="fa-solid fa-volume-high"></i></button></p><span id="drillResult${index}" class="text-xs font-bold" aria-live="polite"></span>
-      </div>`).join("");
-    }
-
-    function speakDrill(index) {
-      const item = DRILLS[index];
-      speakText(`${item.before}${item.answer}${item.after}`);
-    }
-
-    function checkDrills() {
-      let correctCount = 0;
-      DRILLS.forEach((item, index) => {
-        const input = document.getElementById(`drill${index}`);
-        const acceptedAnswers = item.accepted || [item.answer];
-        const correct = acceptedAnswers.some(answer => normalize(input.value) === normalize(answer));
-        const result = document.getElementById(`drillResult${index}`);
-        result.textContent = correct ? "Správně" : "Zkuste to znovu";
-        result.className = `text-xs font-bold ${correct ? "text-emerald-400" : "text-rose-400"}`;
-        input.classList.toggle("border-emerald-500", correct);
-        input.classList.toggle("border-rose-500", !correct);
-        if (correct) correctCount++;
-      });
-      document.getElementById("progressBar").style.width = `${correctCount / DRILLS.length * 100}%`;
-      document.getElementById("progressText").textContent = `${correctCount} / ${DRILLS.length} správně`;
-    }
-
-    function revealDrills() {
-      DRILLS.forEach((item, index) => {
-        document.getElementById(`drill${index}`).value = item.answer;
-        const result = document.getElementById(`drillResult${index}`);
-        result.textContent = item.answer;
-        result.className = "text-xs font-bold text-amber-300";
-      });
-      document.getElementById("progressBar").style.width = "100%";
-      document.getElementById("progressText").textContent = `Řešení zobrazena (${DRILLS.length} / ${DRILLS.length})`;
-    }
-
-    function resetDrills() {
-      DRILLS.forEach((_, index) => {
-        const input = document.getElementById(`drill${index}`);
-        input.value = "";
-        input.classList.remove("border-emerald-500", "border-rose-500");
-        document.getElementById(`drillResult${index}`).textContent = "";
-      });
-      document.getElementById("progressBar").style.width = "0%";
-      document.getElementById("progressText").textContent = `0 / ${DRILLS.length} správně`;
-    }
 
     function renderUpgrades() {
       B1Lesson.mountSentenceBuilding(UPGRADES, "upgradeList");
@@ -640,7 +592,7 @@
     renderVocab();
     renderDialog();
     renderQuiz();
-    renderDrills();
+    B1Lesson.mountExA(EXA, { list: "drillList", check: "checkExA", reveal: "revealExA", reset: "resetExA", progress: "exAProgress", feedback: "exAFeedback" });
     renderUpgrades();
     renderRoleplay();
     document.querySelectorAll(".agreement-check").forEach(input => input.addEventListener("change", updateAgreementProgress));
@@ -652,7 +604,7 @@
     B1Gender.onChange(g => setGender("student", g));
     restoreText("studentSubmission", "studentSubmissionStatus");
     restoreText("teacherNotes", "notesStatus");
-    B1LessonReview.mountTravel({ vocab: VOCAB, model: DIALOG, modelId: "dialogText", modelLogic: [getDialogLineText.toString(), renderDialog.toString()], quiz: QUIZ, exercises: DRILLS, upgrades: UPGRADES, practiceTab: "roleplay", practice: ROLEPLAY, renderVocab });
+    B1LessonReview.mountTravel({ vocab: VOCAB, model: DIALOG, modelId: "dialogText", modelLogic: [getDialogLineText.toString(), renderDialog.toString()], quiz: QUIZ, exercises: EXA, upgrades: UPGRADES, practiceTab: "roleplay", practice: ROLEPLAY, renderVocab });
   </script>
   
 </body>

@@ -186,36 +186,20 @@
               <h2 class="text-xl sm:text-2xl font-bold text-white">Exercise A: Doplňování 2. pádu (25 prompts)</h2>
               <p class="text-sm text-slate-400 mt-1">Obsahuje cvičení z textů <strong>„Moje poslední cesta“</strong> i <strong>„Ztracený kufr na cestě“</strong>.</p>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="checkAllExA()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
-              <button onclick="revealAllExA()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Okrýt vše</button>
-              <button onclick="resetExA()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
+            <div class="flex flex-col items-end gap-2">
+              <div class="flex items-center gap-2">
+                <button id="checkExA" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
+                <button id="revealExA" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Okrýt vše</button>
+                <button id="resetExA" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-mono font-bold text-sky-400">
+                <span id="exAProgress">Vyplněno 0 z 25</span>
+                <span id="exAFeedback"></span>
+              </div>
             </div>
           </div>
 
-          <!-- Progress Bar -->
-          <div class="glass-card rounded-xl p-3 border border-slate-800 flex items-center gap-4">
-            <div class="flex-1 bg-slate-900 h-3 rounded-full overflow-hidden border border-slate-800">
-              <div id="exAProgressBar" class="bg-sky-500 h-full w-0 transition-all duration-300"></div>
-            </div>
-            <span id="exAScoreText" class="text-xs font-mono font-bold text-sky-400 whitespace-nowrap">0 / 25 Správně</span>
-          </div>
-
-          <!-- SECTION 1: MOJE POSLEDNÍ CESTA -->
-          <div class="space-y-4">
-            <h3 class="text-base font-bold text-sky-400 border-b border-slate-800 pb-2 flex items-center gap-2">
-              <i class="fa-solid fa-compass"></i> Část 1: Doplňovačka – „Moje poslední cesta“
-            </h3>
-            <div id="exAList1" class="space-y-4"></div>
-          </div>
-
-          <!-- SECTION 2: ZTRACENÝ KUFR NA CESTĚ -->
-          <div class="space-y-4 pt-6">
-            <h3 class="text-base font-bold text-amber-400 border-b border-slate-800 pb-2 flex items-center gap-2">
-              <i class="fa-solid fa-suitcase"></i> Část 2: Doplňovačka – „Ztracený kufr na cestě“
-            </h3>
-            <div id="exAList2" class="space-y-4"></div>
-          </div>
+          <div id="exAList" class="space-y-4"></div>
         </div>
 
         <!-- Right Col: Compact Teacher Live Notes -->
@@ -441,35 +425,32 @@
        GAP-FILL DRILLS DATA (TEXT 1 & TEXT 2)
        ========================================================================== */
 
-    const DRILLS_TEXT_1 = [
-      { prompt: "Minulý měsíc jsem se vydal(a) na výlet do ____ (naše krásné Česko).", ans: "našeho krásného Česka", hint: "naše krásné Česko" },
-      { prompt: "Před cestou jsem si ověřil(a) časy ____ (ranní let).", ans: "ranního letu", hint: "let" },
-      { prompt: "Zkontroloval(a) jsem platnost ____ (cestovní pas).", ans: "cestovního pasu", hint: "pas" },
-      { prompt: "Na letišti jsem odevzdal(a) 6 ____ (velké zavazadlo - pl.).", ans: "velkých zavazadel", hint: "zavazadlo (pl.)" },
-      { prompt: "Koupil(a) jsem si průvodce s mapou ____ (město).", ans: "města", hint: "město" },
-      { prompt: "Připravoval(a) jsem se na návštěvu místních ____ (muzeum a galerie - pl.).", ans: "muzeí a galerií", hint: "muzea a galerie (pl.)" },
-      { prompt: "Zamířil(a) jsem k hotelu, kde jsem měl(a) rezervaci do ____ (pátek).", ans: "pátku", hint: "pátek" },
-      { prompt: "Půjčil(a) jsem si kolo v půjčovně ____ (kolo - pl.) vedle ____ (hotel).", ans: "kol / hotelu", hint: "2. pád pl. / 2. pád" },
-      { prompt: "Při cestě jsem si všiml(a) ____ (muzeum) vedle ____ (zajímavá dopravní značka - pl.).", ans: "muzea / zajímavých dopravních značek", hint: "muzeum / zajímavá dopravní značka (pl.)" },
-      { prompt: "Kontroloval(a) jsem stav ____ (pneumatika - pl.) ____ (své kolo).", ans: "pneumatik / svého kola", hint: "2. pád pl. / 2. pád" },
-      { prompt: "Chtěl(a) jsem se vyhnout problémům během ____ (cesta).", ans: "cesty", hint: "cesta" },
-      { prompt: "Koupil(a) jsem si suvenýr v obchodě s výrobky z ____ (plast).", ans: "plastu", hint: "plast" },
-      { prompt: "Uvědomil(a) jsem si, že plánování ____ (cesta) je důležité od ____ (letenka) až po hotel.", ans: "cesty / letenky", hint: "cesta / letenka" }
-    ];
-
-    const DRILLS_TEXT_2 = [
-      { prompt: "Minulý rok jsem se vydal/a na dovolenou do ____ (město).", ans: "města", hint: "město" },
-      { prompt: "Cesta začala už u ____ (nádraží), odkud jsem jel/a autobusem na letiště.", ans: "nádraží", hint: "2. pád" },
-      { prompt: "Na letišti jsem si všiml/a, že jsem zapomněl/a číslo ____ (letenka) a musel/a jsem ho hledat v mobilu.", ans: "letenky", hint: "letenka" },
-      { prompt: "Při odbavení se pracovník zeptal na velikost ____ (zavazadlo) a také chtěl vidět kopii ____ (pas).", ans: "zavazadla / pasu", hint: "zavazadlo / pas" },
-      { prompt: "Všechno proběhlo dobře, ale hned po příletu jsem si nevšiml/a ____ (kufr).", ans: "kufru", hint: "kufr" },
-      { prompt: "Kufr totiž nepřiletěl z ____ (Praha), odkud jsem odlétal/a.", ans: "Prahy", hint: "Praha" },
-      { prompt: "Šel/a jsem tedy na oddělení ____ (ztráty a nálezy) a vyplnil/a jsem formulář.", ans: "ztrát a nálezů", hint: "ztráty a nálezy" },
-      { prompt: "Úřednice se ptala na číslo ____ (zavazadlový lístek) a barvu ____ (taška).", ans: "zavazadlového lístku / tašky", hint: "zavazadlový lístek / taška" },
-      { prompt: "Nakonec mi řekla, že kufr zůstal na ploše vedle ____ (letadlo).", ans: "letadla", hint: "letadlo" },
-      { prompt: "Po dvou hodinách čekání jsem se konečně dočkal/a ____ (návrat zavazadla).", ans: "návratu zavazadla", hint: "návrat zavazadla" },
-      { prompt: "Bylo to trochu nepříjemné, protože jsem neměl/a u sebe ani kartáček na zuby, ani mapu ____ (město), kam jsem cestoval/a.", ans: "města", hint: "město" },
-      { prompt: "Naštěstí všechno dobře dopadlo a už další den jsem se mohl/a vydat na prohlídku ____ (památka - pl.).", ans: "památek", hint: "památky" }
+    const EXA = [
+      ["Minulý měsíc jsem se vydal(a) na výlet do ___ (naše krásné Česko).", "našeho krásného Česka"],
+      ["Před cestou jsem si ověřil(a) časy ___ (ranní let).", "ranního letu"],
+      ["Zkontroloval(a) jsem platnost ___ (cestovní pas).", "cestovního pasu"],
+      ["Na letišti jsem odevzdal(a) 6 ___ (velké zavazadlo - pl.).", "velkých zavazadel"],
+      ["Koupil(a) jsem si průvodce s mapou ___ (město).", "města"],
+      ["Připravoval(a) jsem se na návštěvu místních ___ (muzeum a galerie - pl.).", "muzeí a galerií"],
+      ["Zamířil(a) jsem k hotelu, kde jsem měl(a) rezervaci do ___ (pátek).", "pátku"],
+      ["Půjčil(a) jsem si kolo v půjčovně ___ (kolo - pl.) vedle ___ (hotel).", ["kol", "hotelu"]],
+      ["Při cestě jsem si všiml(a) ___ (muzeum) vedle ___ (zajímavá dopravní značka - pl.).", ["muzea", "zajímavých dopravních značek"]],
+      ["Kontroloval(a) jsem stav ___ (pneumatika - pl.) ___ (své kolo).", ["pneumatik", "svého kola"]],
+      ["Chtěl(a) jsem se vyhnout problémům během ___ (cesta).", "cesty"],
+      ["Koupil(a) jsem si suvenýr v obchodě s výrobky z ___ (plast).", "plastu"],
+      ["Uvědomil(a) jsem si, že plánování ___ (cesta) je důležité od ___ (letenka) až po hotel.", ["cesty", "letenky"]],
+      ["Minulý rok jsem se vydal/a na dovolenou do ___ (město).", "města"],
+      ["Cesta začala už u ___ (nádraží), odkud jsem jel/a autobusem na letiště.", "nádraží"],
+      ["Na letišti jsem si všiml/a, že jsem zapomněl/a číslo ___ (letenka) a musel/a jsem ho hledat v mobilu.", "letenky"],
+      ["Při odbavení se pracovník zeptal na velikost ___ (zavazadlo) a také chtěl vidět kopii ___ (pas).", ["zavazadla", "pasu"]],
+      ["Všechno proběhlo dobře, ale hned po příletu jsem si nevšiml/a ___ (kufr).", "kufru"],
+      ["Kufr totiž nepřiletěl z ___ (Praha), odkud jsem odlétal/a.", "Prahy"],
+      ["Šel/a jsem tedy na oddělení ___ (ztráty a nálezy) a vyplnil/a jsem formulář.", "ztrát a nálezů"],
+      ["Úřednice se ptala na číslo ___ (zavazadlový lístek) a barvu ___ (taška).", ["zavazadlového lístku", "tašky"]],
+      ["Nakonec mi řekla, že kufr zůstal na ploše vedle ___ (letadlo).", "letadla"],
+      ["Po dvou hodinách čekání jsem se konečně dočkal/a ___ (návrat zavazadla).", "návratu zavazadla"],
+      ["Bylo to trochu nepříjemné, protože jsem neměl/a u sebe ani kartáček na zuby, ani mapu ___ (město), kam jsem cestoval/a.", "města"],
+      ["Naštěstí všechno dobře dopadlo a už další den jsem se mohl/a vydat na prohlídku ___ (památka - pl.).", "památek"]
     ];
 
     /* ==========================================================================
@@ -897,105 +878,6 @@
       B1Quiz.buttons(q.opts.map((_, i) => document.getElementById(`q2_${qIdx}_${i}`)), selectedBtn, document.getElementById(`q2_${qIdx}_${q.ans}`));
     }
 
-    /* EXERCISE A DRILLS RENDER (BOTH SECTIONS) */
-    function renderExerciseA() {
-      const container1 = document.getElementById('exAList1');
-      const container2 = document.getElementById('exAList2');
-
-      const renderItem = (item, idx, prefix) => {
-        const parts = item.prompt.split('____');
-        const answers = getDrillAnswers(item);
-        let answerIndex = 0;
-        const cleanAudio = item.prompt.replace(/____/g, () => answers[answerIndex++] || '').replace(/\s*\([^)]*\)/g, '');
-        const promptContent = parts.map((part, partIdx) => {
-          if (partIdx >= answers.length) return part;
-          const gapIdx = partIdx;
-          const dynamicWidth = Math.max(100, answers[gapIdx].length * 11);
-          return `${part}<input type="text" id="${prefix}_input_${idx}_${gapIdx}" style="width: ${dynamicWidth}px;" class="exA-field bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm sm:text-base text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500 max-w-[300px] shadow-inner my-1" placeholder="...">`;
-        }).join('');
-
-        return `
-          <div class="glass-card rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="text-sm sm:text-base text-slate-100 leading-relaxed flex-1">
-              <span class="font-bold text-sky-400 mr-2 text-base sm:text-lg">${idx + 1}.</span>
-              ${promptContent}
-            </div>
-            <div class="flex items-center gap-3 self-end sm:self-center flex-shrink-0">
-              <button onclick="speakText('${cleanAudio.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center">
-                <i class="fa-solid fa-volume-high text-sm"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      };
-
-      container1.innerHTML = DRILLS_TEXT_1.map((item, idx) => renderItem(item, idx, 'exA1')).join('');
-      container2.innerHTML = DRILLS_TEXT_2.map((item, idx) => renderItem(item, idx, 'exA2')).join('');
-    }
-
-    function getDrillAnswers(item) {
-      const gapCount = item.prompt.split('____').length - 1;
-      return gapCount > 1 ? item.ans.split(' / ') : [item.ans];
-    }
-
-    function checkDrillSet(items, prefix) {
-      let correct = 0;
-      items.forEach((item, idx) => {
-        const answers = getDrillAnswers(item);
-        const inputs = answers.map((_, gapIdx) => document.getElementById(`${prefix}_input_${idx}_${gapIdx}`));
-        const results = inputs.map((input, gapIdx) => input.value.trim().toLowerCase() === answers[gapIdx].toLowerCase());
-        inputs.forEach((input, gapIdx) => {
-          input.className = results[gapIdx] ? "exA-field bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center" : "exA-field bg-rose-950 border border-rose-500 text-rose-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center";
-        });
-        if (results.every(Boolean)) correct++;
-      });
-      return correct;
-    }
-
-    function revealDrillSet(items, prefix) {
-      items.forEach((item, idx) => {
-        getDrillAnswers(item).forEach((answer, gapIdx) => {
-          const input = document.getElementById(`${prefix}_input_${idx}_${gapIdx}`);
-          input.value = answer;
-          input.className = "exA-field bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center";
-        });
-      });
-    }
-
-    function resetDrillSet(items, prefix) {
-      items.forEach((item, idx) => {
-        getDrillAnswers(item).forEach((_, gapIdx) => {
-          const input = document.getElementById(`${prefix}_input_${idx}_${gapIdx}`);
-          input.value = '';
-          input.className = "exA-field bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500";
-        });
-      });
-    }
-
-    function checkAllExA() {
-      const total = DRILLS_TEXT_1.length + DRILLS_TEXT_2.length;
-      const correct = checkDrillSet(DRILLS_TEXT_1, 'exA1') + checkDrillSet(DRILLS_TEXT_2, 'exA2');
-      const pct = Math.round((correct / total) * 100);
-      document.getElementById('exAProgressBar').style.width = pct + '%';
-      document.getElementById('exAScoreText').innerText = `${correct} / ${total} Správně (${pct}%)`;
-    }
-
-    function revealAllExA() {
-      const total = DRILLS_TEXT_1.length + DRILLS_TEXT_2.length;
-      revealDrillSet(DRILLS_TEXT_1, 'exA1');
-      revealDrillSet(DRILLS_TEXT_2, 'exA2');
-      document.getElementById('exAProgressBar').style.width = '100%';
-      document.getElementById('exAScoreText').innerText = `${total} / ${total} Správně (100%)`;
-    }
-
-    function resetExA() {
-      const total = DRILLS_TEXT_1.length + DRILLS_TEXT_2.length;
-      resetDrillSet(DRILLS_TEXT_1, 'exA1');
-      resetDrillSet(DRILLS_TEXT_2, 'exA2');
-      document.getElementById('exAProgressBar').style.width = '0%';
-      document.getElementById('exAScoreText').innerText = `0 / ${total} Správně`;
-    }
-
     /* EXERCISE B SCENARIOS */
     function renderExerciseB() {
       B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
@@ -1226,9 +1108,9 @@ ${notes}
       renderStory2();
       B1Gender.onChange(() => { renderStory1(); renderStory2(); renderQuizzes(); });
       renderQuizzes();
-      renderExerciseA();
+      B1Lesson.mountExA(EXA);
       renderExerciseB();
-      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "quiz1Container", items: QUIZ1_DATA }, { id: "quiz2Container", items: QUIZ2_DATA }], exercises: [{ id: "exAList1", items: DRILLS_TEXT_1 }, { id: "exAList2", items: DRILLS_TEXT_2 }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, startRolePlaySession.toString(), renderStepByStepDialogue.toString()], resetVocabFilter: () => setVocabFilter("all") });
+      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "quiz1Container", items: QUIZ1_DATA }, { id: "quiz2Container", items: QUIZ2_DATA }], exercises: [{ id: "exAList", items: EXA }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, startRolePlaySession.toString(), renderStepByStepDialogue.toString()], resetVocabFilter: () => setVocabFilter("all") });
 
       const savedNotes = localStorage.getItem('cz_b1_l4_notes');
       if (savedNotes) {

@@ -139,18 +139,16 @@
               <p class="text-sm text-slate-400 mt-1">Doplňte správný tvar z nové slovní zásoby Lekce 5.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="checkAllExA()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
-              <button onclick="revealAllExA()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Okrýt vše</button>
-              <button onclick="resetExA()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
+              <button id="checkExA" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
+              <button id="revealExA" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Okrýt vše</button>
+              <button id="resetExA" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
             </div>
           </div>
 
-          <!-- Progress Bar -->
+          <!-- Progress -->
           <div class="glass-card rounded-xl p-3 border border-slate-800 flex items-center gap-4">
-            <div class="flex-1 bg-slate-900 h-3 rounded-full overflow-hidden border border-slate-800">
-              <div id="exAProgressBar" class="bg-sky-500 h-full w-0 transition-all duration-300"></div>
-            </div>
-            <span id="exAScoreText" class="text-xs font-mono font-bold text-sky-400 whitespace-nowrap">0 / 25 Správně</span>
+            <span id="exAFeedback" class="flex-1 text-xs text-slate-400"></span>
+            <span id="exAProgress" class="text-xs font-mono font-bold text-sky-400 whitespace-nowrap">Vyplněno 0 z 25</span>
           </div>
 
           <!-- DRILLS LIST -->
@@ -372,31 +370,31 @@ const VOCAB_DATA = [
        ========================================================================== */
 
     const DRILLS_EX_A = [
-      { prompt: "Existuje mnoho různých ____ (dopravní prostředek - pl.).", ans: "dopravních prostředků", hint: "dopravní prostředek" },
-      { prompt: "Každý způsob cestování má mnoho ____ (výhoda) i ____ (nevýhoda).", ans: ["výhod", "nevýhod"], hint: "výhoda a nevýhoda" },
-      { prompt: "Místo ____ (auto) dávám přednost vlaku.", ans: "auta", hint: "auto" },
-      { prompt: "Na kole cestuji, protože mi záleží na ochraně ____ (životní prostředí).", ans: "životního prostředí", hint: "životní prostředí" },
-      { prompt: "Během dlouhé ____ (dopravní zácpa) trvá cesta autem déle.", ans: "dopravní zácpy", hint: "dopravní zácpa" },
-      { prompt: "Vysoká cena ____ (benzín) prodražuje cestu autem.", ans: "benzínu", hint: "benzín" },
-      { prompt: "Jízda na kole šetří čas při překonávání ____ (kratší vzdálenost - pl.).", ans: "kratších vzdáleností", hint: "kratší vzdálenost" },
-      { prompt: "Nedostatek ____ (parkovací místo - pl.) komplikuje cestu do centra.", ans: "parkovacích míst", hint: "parkovací místo" },
-      { prompt: "Při výběru dopravy záleží také na míře ____ (pohodlí).", ans: "pohodlí", hint: "2. pád" },
-      { prompt: "Výhodou ____ (rychlovlak) je vysoká rychlost.", ans: "rychlovlaku", hint: "rychlovlak" },
-      { prompt: "Výhodou ____ (vlaková doprava) je pohodlí při delších cestách.", ans: "vlakové dopravy", hint: "vlaková doprava" },
-      { prompt: "Cena ____ (zpáteční letenka) závisí na termínu nákupu.", ans: "zpáteční letenky", hint: "zpáteční letenka" },
-      { prompt: "Místo ____ (osobní automobil) pojedeme do centra vlakem.", ans: "osobního automobilu", hint: "osobní automobil" },
-      { prompt: "Nedostatek ____ (parkovací místo - pl.) ztěžuje cestu do centra.", ans: "parkovacích míst", hint: "parkovací místo" },
-      { prompt: "Během ____ (dlouhá cesta) si cestující mohou odpočinout.", ans: "dlouhé cesty", hint: "dlouhá cesta" },
-      { prompt: "Výběr ____ (vhodný dopravní prostředek) závisí na vzdálenosti.", ans: "vhodného dopravního prostředku", hint: "vhodný dopravní prostředek" },
-      { prompt: "Lidé se ve městě často obávají ____ (hustý provoz).", ans: "hustého provozu", hint: "hustý provoz" },
-      { prompt: "Provoz ____ (osobní automobil - pl.) zvyšuje hluk ve městě.", ans: "osobních automobilů", hint: "osobní automobil" },
-      { prompt: "Jednou z výhod ____ (jízda na kole) je snadnější parkování.", ans: "jízdy na kole", hint: "jízda na kole" },
-      { prompt: "Při hledání ____ (volné parkovací místo) ztrácejí řidiči čas.", ans: "volného parkovacího místa", hint: "volné parkovací místo" },
-      { prompt: "Kvůli nedostatku ____ (přímé spojení - pl.) musí cestující přestupovat.", ans: "přímých spojení", hint: "přímé spojení" },
-      { prompt: "Vlak je vhodný na cestu bez ____ (dopravní zácpa).", ans: "dopravní zácpy", hint: "dopravní zácpa" },
-      { prompt: "Mnoho cestujících oceňuje pohodlí ____ (noční vlak).", ans: "nočního vlaku", hint: "noční vlak" },
-      { prompt: "Náklady na provoz ____ (osobní automobil) se zvyšují s cenou benzínu.", ans: "osobního automobilu", hint: "osobní automobil" },
-      { prompt: "Porovnání ____ (délka cesty) nám pomohlo vybrat nejlepší spoj.", ans: "délky cesty", hint: "délka cesty" }
+      ["Existuje mnoho různých ___ (dopravní prostředek - pl.).", "dopravních prostředků"],
+      ["Každý způsob cestování má mnoho ___ (výhoda) i ___ (nevýhoda).", ["výhod", "nevýhod"]],
+      ["Místo ___ (auto) dávám přednost vlaku.", "auta"],
+      ["Na kole cestuji, protože mi záleží na ochraně ___ (životní prostředí).", "životního prostředí"],
+      ["Během dlouhé ___ (dopravní zácpa) trvá cesta autem déle.", "dopravní zácpy"],
+      ["Vysoká cena ___ (benzín) prodražuje cestu autem.", "benzínu"],
+      ["Jízda na kole šetří čas při překonávání ___ (kratší vzdálenost - pl.).", "kratších vzdáleností"],
+      ["Nedostatek ___ (parkovací místo - pl.) komplikuje cestu do centra.", "parkovacích míst"],
+      ["Při výběru dopravy záleží také na míře ___ (pohodlí).", "pohodlí"],
+      ["Výhodou ___ (rychlovlak) je vysoká rychlost.", "rychlovlaku"],
+      ["Výhodou ___ (vlaková doprava) je pohodlí při delších cestách.", "vlakové dopravy"],
+      ["Cena ___ (zpáteční letenka) závisí na termínu nákupu.", "zpáteční letenky"],
+      ["Místo ___ (osobní automobil) pojedeme do centra vlakem.", "osobního automobilu"],
+      ["Nedostatek ___ (parkovací místo - pl.) ztěžuje cestu do centra.", "parkovacích míst"],
+      ["Během ___ (dlouhá cesta) si cestující mohou odpočinout.", "dlouhé cesty"],
+      ["Výběr ___ (vhodný dopravní prostředek) závisí na vzdálenosti.", "vhodného dopravního prostředku"],
+      ["Lidé se ve městě často obávají ___ (hustý provoz).", "hustého provozu"],
+      ["Provoz ___ (osobní automobil - pl.) zvyšuje hluk ve městě.", "osobních automobilů"],
+      ["Jednou z výhod ___ (jízda na kole) je snadnější parkování.", "jízdy na kole"],
+      ["Při hledání ___ (volné parkovací místo) ztrácejí řidiči čas.", "volného parkovacího místa"],
+      ["Kvůli nedostatku ___ (přímé spojení - pl.) musí cestující přestupovat.", "přímých spojení"],
+      ["Vlak je vhodný na cestu bez ___ (dopravní zácpa).", "dopravní zácpy"],
+      ["Mnoho cestujících oceňuje pohodlí ___ (noční vlak).", "nočního vlaku"],
+      ["Náklady na provoz ___ (osobní automobil) se zvyšují s cenou benzínu.", "osobního automobilu"],
+      ["Porovnání ___ (délka cesty) nám pomohlo vybrat nejlepší spoj.", "délky cesty"]
     ];
 
     /* ==========================================================================
@@ -718,79 +716,9 @@ const VOCAB_DATA = [
       B1Quiz.buttons(q.opts.map((_, i) => document.getElementById(`quiz_${qIdx}_${i}`)), selectedBtn, document.getElementById(`quiz_${qIdx}_${q.ans}`));
     }
 
-    /* EXERCISE A DRILLS RENDER */
+    /* EXERCISE A DRILLS - shared renderer in core/b1-core.js */
     function renderExerciseA() {
-      const container = document.getElementById('exAList');
-      container.innerHTML = DRILLS_EX_A.map((item, idx) => {
-        const answers = Array.isArray(item.ans) ? item.ans : [item.ans];
-        const parts = item.prompt.split('____');
-        let answerIndex = 0;
-        const completedPrompt = item.prompt.replace(/____/g, () => answers[answerIndex++] || '');
-        const cleanAudio = completedPrompt.replace(/\s*\([^)]*\)/g, '');
-        const promptContent = parts.map((part, partIdx) => {
-          if (partIdx >= answers.length) return part;
-          const gapIdx = partIdx;
-          const dynamicWidth = Math.max(100, answers[gapIdx].length * 11);
-          return `${part}<input type="text" id="exA_input_${idx}_${gapIdx}" data-drill="${idx}" data-gap="${gapIdx}" style="width: ${dynamicWidth}px;" class="exA-field bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm sm:text-base text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500 max-w-[300px] shadow-inner my-1" placeholder="...">`;
-        }).join('');
-
-        return `
-          <div class="glass-card rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="text-sm sm:text-base text-slate-100 leading-relaxed flex-1">
-              <span class="font-bold text-sky-400 mr-2 text-base sm:text-lg">${idx + 1}.</span>
-              ${promptContent}
-            </div>
-            <div class="flex items-center gap-3 self-end sm:self-center flex-shrink-0">
-              <button onclick="speakText('${cleanAudio.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center">
-                <i class="fa-solid fa-volume-high text-sm"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function checkAllExA() {
-      let correct = 0;
-      DRILLS_EX_A.forEach((item, idx) => {
-        const answers = Array.isArray(item.ans) ? item.ans : [item.ans];
-        const inputs = answers.map((_, gapIdx) => document.getElementById(`exA_input_${idx}_${gapIdx}`));
-        const results = inputs.map((input, gapIdx) => input.value.trim().toLowerCase() === answers[gapIdx].toLowerCase());
-        inputs.forEach((input, gapIdx) => {
-          input.className = results[gapIdx] ? "exA-field bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center" : "exA-field bg-rose-950 border border-rose-500 text-rose-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center";
-        });
-        if (results.every(Boolean)) correct++;
-      });
-
-      const pct = Math.round((correct / DRILLS_EX_A.length) * 100);
-      document.getElementById('exAProgressBar').style.width = pct + '%';
-      document.getElementById('exAScoreText').innerText = `${correct} / ${DRILLS_EX_A.length} Správně (${pct}%)`;
-    }
-
-    function revealAllExA() {
-      DRILLS_EX_A.forEach((item, idx) => {
-        const answers = Array.isArray(item.ans) ? item.ans : [item.ans];
-        answers.forEach((answer, gapIdx) => {
-          const input = document.getElementById(`exA_input_${idx}_${gapIdx}`);
-          input.value = answer;
-          input.className = "exA-field bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center";
-        });
-      });
-      document.getElementById('exAProgressBar').style.width = '100%';
-      document.getElementById('exAScoreText').innerText = `${DRILLS_EX_A.length} / ${DRILLS_EX_A.length} Správně (100%)`;
-    }
-
-    function resetExA() {
-      DRILLS_EX_A.forEach((item, idx) => {
-        const answers = Array.isArray(item.ans) ? item.ans : [item.ans];
-        answers.forEach((_, gapIdx) => {
-          const input = document.getElementById(`exA_input_${idx}_${gapIdx}`);
-          input.value = '';
-          input.className = "exA-field bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500";
-        });
-      });
-      document.getElementById('exAProgressBar').style.width = '0%';
-      document.getElementById('exAScoreText').innerText = `0 / ${DRILLS_EX_A.length} Správně`;
+      B1Lesson.mountExA(DRILLS_EX_A);
     }
 
     /* EXERCISE B SCENARIOS */
