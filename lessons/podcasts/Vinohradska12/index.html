@@ -726,8 +726,9 @@
             if (!form) return;
             const items = exData.items || [];
 
-            let rawAnswers = [];
-            if (currentEpisodeData.answer_key && currentEpisodeData.answer_key[level]) {
+            // New episodes store the key inside each exercise; older files keep it in the top-level answer_key.
+            let rawAnswers = Array.isArray(exData.answer_key) ? exData.answer_key : [];
+            if (!rawAnswers.length && currentEpisodeData.answer_key && currentEpisodeData.answer_key[level]) {
                 const keyKeys = Object.keys(currentEpisodeData.answer_key[level]);
                 const matchedKey = keyKeys.find(k => k.includes(`${exIdx + 1}`));
                 if (matchedKey) rawAnswers = currentEpisodeData.answer_key[level][matchedKey];

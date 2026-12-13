@@ -2,7 +2,7 @@
   "review": {},
   "title": "Extrémní schodek? Při ekonomickém růstu je to zločin",
   "description": "Práce s textem – úrovně B1, B2, C1",
-  "audioUrl": "",
+  "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/bce2b0ee13ec0e4afe10fb7205ae8fd2.mp3",
   "episodeUrl": "https://www.irozhlas.cz/zpravy-domov/extremni-schodek-pri-ekonomickem-rustu-je-zlocin-kritizuje-komentatorka-a-neveri_2609040600_med",
   "levels": {
     "B1": {
@@ -119,6 +119,9 @@
                 "peníze, které se podaří neutratit"
               ]
             }
+          ],
+          "answer_key": [
+            "1–f, 2–c, 3–h, 4–d, 5–b, 6–a, 7–g, 8–e"
           ]
         },
         {
@@ -191,6 +194,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "rozpočet",
+            "schodek",
+            "ekonomika",
+            "investice",
+            "daní",
+            "důchody",
+            "půjčovat",
+            "úroky"
           ]
         },
         {
@@ -254,6 +267,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "roste",
+            "připravuje",
+            "půjčuje",
+            "rostou",
+            "představila",
+            "diskutují",
+            "schvalovat",
+            "projednávat"
           ]
         },
         {
@@ -326,6 +349,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "o",
+            "o",
+            "od",
+            "do",
+            "na",
+            "na",
+            "za",
+            "na"
           ]
         },
         {
@@ -433,6 +466,20 @@
                 "Nemá žádné další náklady."
               ]
             }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "c",
+            "a",
+            "b",
+            "a"
           ]
         }
       ]
@@ -551,6 +598,9 @@
                 "zmírnit nebo změnit stanovená omezení pro tvorbu budgetu"
               ]
             }
+          ],
+          "answer_key": [
+            "1–h, 2–b, 3–g, 4–f, 5–e, 6–a, 7–d, 8–c"
           ]
         },
         {
@@ -623,6 +673,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "schodek",
+            "úrokové sazby",
+            "stavebnictví",
+            "pracovní sílu",
+            "stagnace",
+            "konsolidací",
+            "dotace",
+            "reformy"
           ]
         },
         {
@@ -686,6 +746,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "utrácel",
+            "růst",
+            "podporuje",
+            "byl",
+            "plánuje",
+            "přinese",
+            "uskuteční",
+            "jedná"
           ]
         },
         {
@@ -758,6 +828,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "na",
+            "bez předložky",
+            "na",
+            "k",
+            "k",
+            "na",
+            "do",
+            "s"
           ]
         },
         {
@@ -865,6 +945,20 @@
                 "Zastavit všechny veřejné investice."
               ]
             }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "a",
+            "b",
+            "a",
+            "b"
           ]
         }
       ]
@@ -983,6 +1077,9 @@
                 "opatření, které může být pro veřejnost nebo voliče nepříjemné a může proto snižovat politickou podporu"
               ]
             }
+          ],
+          "answer_key": [
+            "1–f, 2–d, 3–c, 4–e, 5–g, 6–b, 7–a, 8–h"
           ]
         },
         {
@@ -1055,6 +1152,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "konsolidovat",
+            "valorizace",
+            "transformace",
+            "mandatorní",
+            "stagnace",
+            "strukturálních",
+            "fiskální",
+            "konkurenceschopnost"
           ]
         },
         {
@@ -1174,6 +1281,24 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "úrokovými",
+            "dalšího",
+            "bez chyby",
+            "ekonomický",
+            "bez chyby",
+            "daleko",
+            "bez chyby",
+            "bez chyby",
+            "omezila",
+            "mohla",
+            "roste",
+            "mají",
+            "projeví",
+            "by byly",
+            "zvyšují",
+            "představí"
           ]
         },
         {
@@ -1246,6 +1371,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "bez předložky",
+            "k",
+            "bez předložky",
+            "na",
+            "z",
+            "na",
+            "na",
+            "s"
           ]
         },
         {
@@ -1377,174 +1512,31 @@
                 "pouze výstavba dálnic"
               ]
             }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "b",
+            "a",
+            "c",
+            "a",
+            [
+              "a",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ]
           ]
         }
-      ]
-    }
-  },
-  "answer_key": {
-    "B1": {
-      "Cvičení 1": [
-        "1–f, 2–c, 3–h, 4–d, 5–b, 6–a, 7–g, 8–e"
-      ],
-      "Cvičení 2": [
-        "rozpočet",
-        "schodek",
-        "ekonomika",
-        "investice",
-        "daní",
-        "důchody",
-        "půjčovat",
-        "úroky"
-      ],
-      "Cvičení 3": [
-        "roste",
-        "připravuje",
-        "půjčuje",
-        "rostou",
-        "představila",
-        "diskutují",
-        "schvalovat",
-        "projednávat"
-      ],
-      "Cvičení 4": [
-        "o",
-        "o",
-        "od",
-        "do",
-        "na",
-        "na",
-        "za",
-        "na"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "c",
-        "a",
-        "b",
-        "a"
-      ]
-    },
-    "B2": {
-      "Cvičení 1": [
-        "1–h, 2–b, 3–g, 4–f, 5–e, 6–a, 7–d, 8–c"
-      ],
-      "Cvičení 2": [
-        "schodek",
-        "úrokové sazby",
-        "stavebnictví",
-        "pracovní sílu",
-        "stagnace",
-        "konsolidací",
-        "dotace",
-        "reformy"
-      ],
-      "Cvičení 3": [
-        "utrácel",
-        "růst",
-        "podporuje",
-        "byl",
-        "plánuje",
-        "přinese",
-        "uskuteční",
-        "jedná"
-      ],
-      "Cvičení 4": [
-        "na",
-        "bez předložky",
-        "na",
-        "k",
-        "k",
-        "na",
-        "do",
-        "s"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "a",
-        "b",
-        "a",
-        "b"
-      ]
-    },
-    "C1": {
-      "Cvičení 1": [
-        "1–f, 2–d, 3–c, 4–e, 5–g, 6–b, 7–a, 8–h"
-      ],
-      "Cvičení 2": [
-        "konsolidovat",
-        "valorizace",
-        "transformace",
-        "mandatorní",
-        "stagnace",
-        "strukturálních",
-        "fiskální",
-        "konkurenceschopnost"
-      ],
-      "Cvičení 3A": [
-        "úrokovými",
-        "dalšího",
-        "bez chyby",
-        "ekonomický",
-        "bez chyby",
-        "daleko",
-        "bez chyby",
-        "bez chyby",
-        "omezila",
-        "mohla",
-        "roste",
-        "mají",
-        "projeví",
-        "by byly",
-        "zvyšují",
-        "představí"
-      ],
-      "Cvičení 4": [
-        "bez předložky",
-        "k",
-        "bez předložky",
-        "na",
-        "z",
-        "na",
-        "na",
-        "s"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "b",
-        "a",
-        "c",
-        "a",
-        [
-          "a",
-          "c"
-        ],
-        [
-          "a",
-          "b",
-          "c"
-        ]
       ]
     }
   }

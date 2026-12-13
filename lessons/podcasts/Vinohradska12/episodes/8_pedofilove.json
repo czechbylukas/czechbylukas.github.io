@@ -1,7 +1,7 @@
 {
   "title": "Jeden e-mail, 20 minut a falešný příběh. Novinářky se infiltrovaly mezi pedofily, důkazy daly policii",
   "description": "",
-  "audioUrl": "",
+  "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/cf6987497a6d3f8f7445f4b24ec41a42.mp3",
   "episodeUrl": "https://www.irozhlas.cz/zpravy-domov/jeden-email-20-minut-a-falesny-pribeh-novinarky-se-infiltrovaly-mezi-pedofily_2612070600_jkd",
   "levels": {
     "B1": {
@@ -111,6 +111,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–c, 2–f, 3–b, 4–e, 5–a, 6–g, 7–h, 8–d"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": "",
@@ -197,6 +200,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "našly",
+            "se přihlásila",
+            "napsaly",
+            "získala",
+            "předaly",
+            "fungovalo",
+            "zjistily",
+            "byli"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -263,6 +276,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "dostaly",
+            "získala by",
+            "nezískala by",
+            "měli by",
+            "fungovala by",
+            "infiltrovala by se",
+            "zůstaly by",
+            "jednali by"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -339,6 +362,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "na",
+            "do",
+            "o",
+            "s",
+            "po",
+            "z",
+            "pro",
+            "na"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -455,6 +488,20 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "b",
+            "d",
+            "a",
+            "c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -568,6 +615,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–f, 2–d, 3–b, 4–e, 5–h, 6–a, 7–g, 8–c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": "",
@@ -654,6 +704,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "konfrontovaly",
+            "nabídla",
+            "odhalili",
+            "zveřejnily",
+            "prošetřovala",
+            "předpokládali",
+            "získala",
+            "fungovala"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -720,6 +780,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "nedostaly",
+            "neodhalily",
+            "neprohlubovala",
+            "infiltrovala by se",
+            "pokračovaly by",
+            "odstranili by",
+            "zahájila by",
+            "dostalo by se"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -796,6 +866,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "na",
+            "od",
+            "během",
+            "proti",
+            "podle",
+            "kvůli",
+            "pro",
+            "v"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -912,6 +992,20 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "c",
+            "a",
+            "d",
+            "b"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1025,6 +1119,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–a, 2–d, 3–f, 4–b, 5–g, 6–h, 7–c, 8–e"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": "",
@@ -1110,6 +1207,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "konspirace",
+            "indicie",
+            "prověřování",
+            "legitimita",
+            "narativ",
+            "zodpovědnost",
+            "transparentnosti",
+            "důvěryhodnost"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1234,6 +1341,24 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "Novinářkám",
+            "správně",
+            "správně",
+            "správně",
+            "přesvědčeni",
+            "správně",
+            "správně",
+            "správně",
+            "proniknout",
+            "jsou",
+            "nasadila by",
+            "předány",
+            "odhalit",
+            "fungovalo",
+            "ověřit",
+            "pokračovali"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1309,6 +1434,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "v rámci",
+            "prostřednictvím",
+            "z hlediska",
+            "ohledně",
+            "vůči",
+            "v souvislosti s",
+            "za účelem",
+            "navzdory"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1449,169 +1584,26 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "c",
+            "a",
+            "d",
+            "b",
+            "a, b, d",
+            "a, c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
         }
-      ]
-    }
-  },
-  "answer_key": {
-    "B1": {
-      "Cvičení 1": [
-        "1–c, 2–f, 3–b, 4–e, 5–a, 6–g, 7–h, 8–d"
-      ],
-      "Cvičení 2": [
-        "našly",
-        "se přihlásila",
-        "napsaly",
-        "získala",
-        "předaly",
-        "fungovalo",
-        "zjistily",
-        "byli"
-      ],
-      "Cvičení 3": [
-        "dostaly",
-        "získala by",
-        "nezískala by",
-        "měli by",
-        "fungovala by",
-        "infiltrovala by se",
-        "zůstaly by",
-        "jednali by"
-      ],
-      "Cvičení 4": [
-        "na",
-        "do",
-        "o",
-        "s",
-        "po",
-        "z",
-        "pro",
-        "na"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "b",
-        "d",
-        "a",
-        "c"
-      ]
-    },
-    "B2": {
-      "Cvičení 1": [
-        "1–f, 2–d, 3–b, 4–e, 5–h, 6–a, 7–g, 8–c"
-      ],
-      "Cvičení 2": [
-        "konfrontovaly",
-        "nabídla",
-        "odhalili",
-        "zveřejnily",
-        "prošetřovala",
-        "předpokládali",
-        "získala",
-        "fungovala"
-      ],
-      "Cvičení 3": [
-        "nedostaly",
-        "neodhalily",
-        "neprohlubovala",
-        "infiltrovala by se",
-        "pokračovaly by",
-        "odstranili by",
-        "zahájila by",
-        "dostalo by se"
-      ],
-      "Cvičení 4": [
-        "na",
-        "od",
-        "během",
-        "proti",
-        "podle",
-        "kvůli",
-        "pro",
-        "v"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "c",
-        "a",
-        "d",
-        "b"
-      ]
-    },
-    "C1": {
-      "Cvičení 1": [
-        "1–a, 2–d, 3–f, 4–b, 5–g, 6–h, 7–c, 8–e"
-      ],
-      "Cvičení 2": [
-        "konspirace",
-        "indicie",
-        "prověřování",
-        "legitimita",
-        "narativ",
-        "zodpovědnost",
-        "transparentnosti",
-        "důvěryhodnost"
-      ],
-      "Cvičení 3": [
-        "Novinářkám",
-        "správně",
-        "správně",
-        "správně",
-        "přesvědčeni",
-        "správně",
-        "správně",
-        "správně",
-        "proniknout",
-        "jsou",
-        "nasadila by",
-        "předány",
-        "odhalit",
-        "fungovalo",
-        "ověřit",
-        "pokračovali"
-      ],
-      "Cvičení 4": [
-        "v rámci",
-        "prostřednictvím",
-        "z hlediska",
-        "ohledně",
-        "vůči",
-        "v souvislosti s",
-        "za účelem",
-        "navzdory"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "c",
-        "a",
-        "d",
-        "b",
-        "a, b, d",
-        "a, c"
       ]
     }
   }

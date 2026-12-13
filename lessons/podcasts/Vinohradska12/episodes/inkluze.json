@@ -39,7 +39,7 @@
 
   "title": "Že je inkluze brzdou? Na to nemáme data, tvrdí expertka",
   "description": "Práce s textem – úrovně B1, B2, C1",
-  "audioUrl": "",
+  "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/7ccca217523f432c9e9302dca44b72e2.mp3",
   "episodeUrl": "https://www.irozhlas.cz/zivotni-styl/spolecnost/ze-je-inkluze-brzdou-na-nemame-data-tvrdi-specialni-pedagozka-napady-motoristu_2610230600_cen",
   "levels": {
     "B1": {
@@ -151,6 +151,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–e, 2–d, 3–g, 4–h, 5–f, 6–c, 7–b, 8–a"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -227,6 +230,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "inkluze",
+            "diagnostikovat",
+            "doporučení",
+            "asistentem",
+            "financování",
+            "spolupráce",
+            "rodiče",
+            "kapacitu"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -293,6 +306,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "pomáhali by",
+            "posoudilo by",
+            "zvládali by",
+            "umístili",
+            "kontaktoval by",
+            "vyšetřily by",
+            "mohly by",
+            "našli by"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -369,6 +392,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "do",
+            "mezi",
+            "na",
+            "podle",
+            "na",
+            "s",
+            "od",
+            "bez předložky"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -485,6 +518,20 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ne",
+            "Ano",
+            "Ne",
+            "b",
+            "a",
+            "c",
+            "d"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -600,6 +647,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–f, 2–d, 3–c, 4–g, 5–a, 6–b, 7–e, 8–h"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -676,6 +726,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "aglomeracích",
+            "anamnézu",
+            "byrokracii",
+            "diagnóza",
+            "důsledek",
+            "koeficientů",
+            "novelu",
+            "poradenský"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -742,6 +802,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "plánovaly by",
+            "zvládly by",
+            "rozhodli by se",
+            "mohli by",
+            "používali by",
+            "měli by",
+            "nastavili by",
+            "ušetřili by"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -818,6 +888,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "během",
+            "do",
+            "pro",
+            "podle",
+            "k",
+            "prostřednictvím",
+            "s",
+            "mezi"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -934,6 +1014,20 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ne",
+            "b",
+            "a",
+            "d",
+            "c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1049,6 +1143,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–e, 2–a, 3–d, 4–g, 5–h, 6–b, 7–c, 8–f"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1124,6 +1221,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "diskriminační",
+            "kontinuální",
+            "explicitně",
+            "Flexibilní",
+            "systémový",
+            "aprobační",
+            "efektivní",
+            "personální"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1248,6 +1355,24 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "správně",
+            "sounáležitosti",
+            "správně",
+            "správně",
+            "projevuje",
+            "správně",
+            "dopady",
+            "správně",
+            "by získaly",
+            "museli",
+            "dojít",
+            "by čelily",
+            "by měli",
+            "vznikly by",
+            "by se omezily",
+            "by mohla"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1321,6 +1446,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "aniž",
+            "",
+            "v",
+            "na",
+            "mezi",
+            "ze",
+            "z",
+            "na"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1461,169 +1596,26 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "b",
+            "d",
+            "a",
+            "c",
+            "a,b,d",
+            "a,c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
         }
-      ]
-    }
-  },
-  "answer_key": {
-    "B1": {
-      "Cvičení 1": [
-        "1–e, 2–d, 3–g, 4–h, 5–f, 6–c, 7–b, 8–a"
-      ],
-      "Cvičení 2": [
-        "inkluze",
-        "diagnostikovat",
-        "doporučení",
-        "asistentem",
-        "financování",
-        "spolupráce",
-        "rodiče",
-        "kapacitu"
-      ],
-      "Cvičení 3": [
-        "pomáhali by",
-        "posoudilo by",
-        "zvládali by",
-        "umístili",
-        "kontaktoval by",
-        "vyšetřily by",
-        "mohly by",
-        "našli by"
-      ],
-      "Cvičení 4": [
-        "do",
-        "mezi",
-        "na",
-        "podle",
-        "na",
-        "s",
-        "od",
-        "bez předložky"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ne",
-        "Ano",
-        "Ne",
-        "b",
-        "a",
-        "c",
-        "d"
-      ]
-    },
-    "B2": {
-      "Cvičení 1": [
-        "1–f, 2–d, 3–c, 4–g, 5–a, 6–b, 7–e, 8–h"
-      ],
-      "Cvičení 2": [
-        "aglomeracích",
-        "anamnézu",
-        "byrokracii",
-        "diagnóza",
-        "důsledek",
-        "koeficientů",
-        "novelu",
-        "poradenský"
-      ],
-      "Cvičení 3": [
-        "plánovaly by",
-        "zvládly by",
-        "rozhodli by se",
-        "mohli by",
-        "používali by",
-        "měli by",
-        "nastavili by",
-        "ušetřili by"
-      ],
-      "Cvičení 4": [
-        "během",
-        "do",
-        "pro",
-        "podle",
-        "k",
-        "prostřednictvím",
-        "s",
-        "mezi"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ne",
-        "b",
-        "a",
-        "d",
-        "c"
-      ]
-    },
-    "C1": {
-      "Cvičení 1": [
-        "1–e, 2–a, 3–d, 4–g, 5–h, 6–b, 7–c, 8–f"
-      ],
-      "Cvičení 2": [
-        "diskriminační",
-        "kontinuální",
-        "explicitně",
-        "Flexibilní",
-        "systémový",
-        "aprobační",
-        "efektivní",
-        "personální"
-      ],
-      "Cvičení 3": [
-        "správně",
-        "sounáležitosti",
-        "správně",
-        "správně",
-        "projevuje",
-        "správně",
-        "dopady",
-        "správně",
-        "by získaly",
-        "museli",
-        "dojít",
-        "by čelily",
-        "by měli",
-        "vznikly by",
-        "by se omezily",
-        "by mohla"
-      ],
-      "Cvičení 4": [
-        "aniž",
-        "",
-        "v",
-        "na",
-        "mezi",
-        "ze",
-        "z",
-        "na"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "b",
-        "d",
-        "a",
-        "c",
-        "a,b,d",
-        "a,c"
       ]
     }
   }

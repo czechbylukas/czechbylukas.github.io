@@ -2,7 +2,7 @@
   "review": {},
   "title": "Nákup zlata? Je to držák s kouskem romantiky. Ale já možná nejsem romantik, hodnotí plány ČNB ekonom",
   "description": "Práce s textem – úrovně B1, B2, C1",
-  "audioUrl": "",
+  "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/c84563005d60dc665f5a62d4cdb74258.mp3",
   "episodeUrl": "https://www.irozhlas.cz/ekonomika/nakup-zlata-je-drzak-s-kouskem-romantiky-ale-ja-mozna-nejsem-romantik-hodnoti_2610240600_jkd",
   "levels": {
     "B1": {
@@ -130,6 +130,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–d, 2–h, 3–e, 4–f, 5–c, 6–b, 7–g, 8–a"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -206,6 +209,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "mincí",
+            "peněženky",
+            "stvrzenku",
+            "důvěru",
+            "bankou",
+            "poklad",
+            "váha",
+            "inflace"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -272,6 +285,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "nepoužívali by",
+            "mohli",
+            "by rostly",
+            "ztratilo",
+            "zvolil",
+            "by se zvyšovaly",
+            "by se nestalo",
+            "by zkrachovaly"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -348,6 +371,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "pro",
+            "bez předložky",
+            "za",
+            "na",
+            "do",
+            "po",
+            "před",
+            "na"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -463,6 +496,20 @@
                 "V roce 1970"
               ]
             }
+          ],
+          "answer_key": [
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ano",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ne",
+            "d",
+            "a",
+            "b",
+            "c"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -583,6 +630,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–d, 2–b, 3–c, 4–a, 5–g, 6–f, 7–e, 8–h"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -659,6 +709,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "kontrolovat",
+            "obchodovat",
+            "fixovat",
+            "akceptovat",
+            "emitovat",
+            "devalvovat",
+            "tolerovat",
+            "důchod"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -725,6 +785,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "by stačila",
+            "by se neprosadil",
+            "by dopadla",
+            "museli",
+            "potřebovali",
+            "by byl",
+            "by se dostaly",
+            "by musely"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -801,6 +871,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "během",
+            "pro",
+            "na",
+            "mezi",
+            "nad",
+            "o",
+            "proti",
+            "ve"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -916,6 +996,20 @@
                 "Protože by se musely zrušit všechny centrální banky."
               ]
             }
+          ],
+          "answer_key": [
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ne",
+            "a",
+            "d",
+            "b",
+            "c"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1040,6 +1134,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–e, 2–g, 3–a, 4–f, 5–c, 6–b, 7–d, 8–h"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1115,6 +1212,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "aktiv",
+            "kotva",
+            "symbolické",
+            "blahobyt",
+            "devalvovat",
+            "predikce",
+            "diverzifikovat",
+            "tolerovat"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1239,6 +1346,24 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "správně",
+            "může",
+            "správně",
+            "vyžadoval",
+            "správně",
+            "možnými",
+            "správně",
+            "fungují",
+            "uchovávání",
+            "by zaznamenala",
+            "zvyšování",
+            "kurzech",
+            "musely",
+            "vyhledáváno",
+            "ovlivňovat",
+            "odpoutala"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1314,6 +1439,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "na",
+            "k",
+            "díky",
+            "na",
+            "vůči",
+            "na",
+            "před",
+            "díky"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1454,169 +1589,26 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "a",
+            "d",
+            "b",
+            "c",
+            "a,c",
+            "a,c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
         }
-      ]
-    }
-  },
-  "answer_key": {
-    "B1": {
-      "Cvičení 1": [
-        "1–d, 2–h, 3–e, 4–f, 5–c, 6–b, 7–g, 8–a"
-      ],
-      "Cvičení 2": [
-        "mincí",
-        "peněženky",
-        "stvrzenku",
-        "důvěru",
-        "bankou",
-        "poklad",
-        "váha",
-        "inflace"
-      ],
-      "Cvičení 3": [
-        "nepoužívali by",
-        "mohli",
-        "by rostly",
-        "ztratilo",
-        "zvolil",
-        "by se zvyšovaly",
-        "by se nestalo",
-        "by zkrachovaly"
-      ],
-      "Cvičení 4": [
-        "pro",
-        "bez předložky",
-        "za",
-        "na",
-        "do",
-        "po",
-        "před",
-        "na"
-      ],
-      "Cvičení 5": [
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ano",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ne",
-        "d",
-        "a",
-        "b",
-        "c"
-      ]
-    },
-    "B2": {
-      "Cvičení 1": [
-        "1–d, 2–b, 3–c, 4–a, 5–g, 6–f, 7–e, 8–h"
-      ],
-      "Cvičení 2": [
-        "kontrolovat",
-        "obchodovat",
-        "fixovat",
-        "akceptovat",
-        "emitovat",
-        "devalvovat",
-        "tolerovat",
-        "důchod"
-      ],
-      "Cvičení 3": [
-        "by stačila",
-        "by se neprosadil",
-        "by dopadla",
-        "museli",
-        "potřebovali",
-        "by byl",
-        "by se dostaly",
-        "by musely"
-      ],
-      "Cvičení 4": [
-        "během",
-        "pro",
-        "na",
-        "mezi",
-        "nad",
-        "o",
-        "proti",
-        "ve"
-      ],
-      "Cvičení 5": [
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ne",
-        "a",
-        "d",
-        "b",
-        "c"
-      ]
-    },
-    "C1": {
-      "Cvičení 1": [
-        "1–e, 2–g, 3–a, 4–f, 5–c, 6–b, 7–d, 8–h"
-      ],
-      "Cvičení 2": [
-        "aktiv",
-        "kotva",
-        "symbolické",
-        "blahobyt",
-        "devalvovat",
-        "predikce",
-        "diverzifikovat",
-        "tolerovat"
-      ],
-      "Cvičení 3": [
-        "správně",
-        "může",
-        "správně",
-        "vyžadoval",
-        "správně",
-        "možnými",
-        "správně",
-        "fungují",
-        "uchovávání",
-        "by zaznamenala",
-        "zvyšování",
-        "kurzech",
-        "musely",
-        "vyhledáváno",
-        "ovlivňovat",
-        "odpoutala"
-      ],
-      "Cvičení 4": [
-        "na",
-        "k",
-        "díky",
-        "na",
-        "vůči",
-        "na",
-        "před",
-        "díky"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "a",
-        "d",
-        "b",
-        "c",
-        "a,c",
-        "a,c"
       ]
     }
   }

@@ -2,7 +2,7 @@
   "review": {},
   "title": "11. září 2001 – Dvojčata mizela v oblacích prachu",
   "description": "Práce s textem – úrovně B1, B2, C1",
-  "audioUrl": "",
+  "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/f6a1d98760222ea062467cc34ba75ec0.mp3",
   "episodeUrl": "https://www.irozhlas.cz/zpravy-svet/dvojcata-mizela-v-oblacich-prachu-tak-bezel-na-pomoc-dnes-naraz-ustala-veri_2609110600_lar#transkripce",
   "levels": {
     "B1": {
@@ -111,6 +111,9 @@
                 "šedý nebo černý plyn, který vzniká například při požáru"
               ]
             }
+          ],
+          "answer_key": [
+            "1–b, 2–d, 3–f, 4–e, 5–h, 6–g, 7–c, 8–a"
           ]
         },
         {
@@ -183,6 +186,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "manažer",
+            "telefony",
+            "kouř",
+            "most",
+            "prachu",
+            "schodiště",
+            "rádio",
+            "bahna"
           ]
         },
         {
@@ -246,6 +259,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "pracoval",
+            "začaly",
+            "evakuovali",
+            "viděl",
+            "šly",
+            "spadla",
+            "nepustila",
+            "vrátil"
           ]
         },
         {
@@ -318,6 +341,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "na",
+            "do",
+            "přes",
+            "na",
+            "v",
+            "s",
+            "na",
+            "na"
           ]
         },
         {
@@ -425,6 +458,20 @@
                 "Protože byly příliš staré."
               ]
             }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "c",
+            "a",
+            "b",
+            "b"
           ]
         }
       ]
@@ -535,6 +582,9 @@
                 "měřit vzdálenost přímo, bez ohledu na skutečnou cestu"
               ]
             }
+          ],
+          "answer_key": [
+            "1–c, 2–e, 3–h, 4–f, 5–b, 6–d, 7–g, 8–a"
           ]
         },
         {
@@ -607,6 +657,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "přetížené",
+            "přeživších",
+            "troskách",
+            "sesunout",
+            "konstrukce",
+            "vyztužená",
+            "evakuace",
+            "katarze"
           ]
         },
         {
@@ -670,6 +730,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "viděl",
+            "staví",
+            "ustála",
+            "vrátil",
+            "šel",
+            "potřebovali",
+            "umožnil",
+            "nezapomene"
           ]
         },
         {
@@ -742,6 +812,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "za",
+            "o",
+            "se",
+            "z",
+            "na",
+            "na",
+            "k",
+            "bez předložky"
           ]
         },
         {
@@ -849,6 +929,20 @@
                 "Došlo k zemětřesení."
               ]
             }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "b",
+            "b",
+            "a",
+            "a"
           ]
         }
       ]
@@ -959,6 +1053,9 @@
                 "být velmi pozorný a sledovat, co se děje"
               ]
             }
+          ],
+          "answer_key": [
+            "1–h, 2–f, 3–b, 4–a, 5–c, 6–d, 7–g, 8–e"
           ]
         },
         {
@@ -1031,6 +1128,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "nejužšího týmu",
+            "stabilitu",
+            "vyztužení",
+            "zprostředkovat",
+            "následně",
+            "postupný",
+            "katarze",
+            "v důsledku"
           ]
         },
         {
@@ -1136,6 +1243,22 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "stavbě",
+            "správně",
+            "osobně",
+            "na",
+            "záchranářům",
+            "března",
+            "mohl se",
+            "správně",
+            "byla",
+            "byla",
+            "zjistil",
+            "umožnil",
+            "ustály",
+            "nemůže"
           ]
         },
         {
@@ -1207,6 +1330,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "bez předložky",
+            "na",
+            "k",
+            "k",
+            "s",
+            "k",
+            "s",
+            "bez předložky"
           ]
         },
         {
@@ -1338,172 +1471,31 @@
                 "jeho práce na místě trvala jen několik hodin"
               ]
             }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ano",
+            "b",
+            "a",
+            "c",
+            "b",
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            [
+              "a",
+              "b"
+            ]
           ]
         }
-      ]
-    }
-  },
-  "answer_key": {
-    "B1": {
-      "Cvičení 1": [
-        "1–b, 2–d, 3–f, 4–e, 5–h, 6–g, 7–c, 8–a"
-      ],
-      "Cvičení 2": [
-        "manažer",
-        "telefony",
-        "kouř",
-        "most",
-        "prachu",
-        "schodiště",
-        "rádio",
-        "bahna"
-      ],
-      "Cvičení 3": [
-        "pracoval",
-        "začaly",
-        "evakuovali",
-        "viděl",
-        "šly",
-        "spadla",
-        "nepustila",
-        "vrátil"
-      ],
-      "Cvičení 4": [
-        "na",
-        "do",
-        "přes",
-        "na",
-        "v",
-        "s",
-        "na",
-        "na"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "c",
-        "a",
-        "b",
-        "b"
-      ]
-    },
-    "B2": {
-      "Cvičení 1": [
-        "1–c, 2–e, 3–h, 4–f, 5–b, 6–d, 7–g, 8–a"
-      ],
-      "Cvičení 2": [
-        "přetížené",
-        "přeživších",
-        "troskách",
-        "sesunout",
-        "konstrukce",
-        "vyztužená",
-        "evakuace",
-        "katarze"
-      ],
-      "Cvičení 3": [
-        "viděl",
-        "staví",
-        "ustála",
-        "vrátil",
-        "šel",
-        "potřebovali",
-        "umožnil",
-        "nezapomene"
-      ],
-      "Cvičení 4": [
-        "za",
-        "o",
-        "se",
-        "z",
-        "na",
-        "na",
-        "k",
-        "bez předložky"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "b",
-        "b",
-        "a",
-        "a"
-      ]
-    },
-    "C1": {
-      "Cvičení 1": [
-        "1–h, 2–f, 3–b, 4–a, 5–c, 6–d, 7–g, 8–e"
-      ],
-      "Cvičení 2": [
-        "nejužšího týmu",
-        "stabilitu",
-        "vyztužení",
-        "zprostředkovat",
-        "následně",
-        "postupný",
-        "katarze",
-        "v důsledku"
-      ],
-      "Cvičení 3A": [
-        "stavbě",
-        "správně",
-        "osobně",
-        "na",
-        "záchranářům",
-        "března",
-        "mohl se",
-        "správně",
-        "byla",
-        "byla",
-        "zjistil",
-        "umožnil",
-        "ustály",
-        "nemůže"
-      ],
-      "Cvičení 4": [
-        "bez předložky",
-        "na",
-        "k",
-        "k",
-        "s",
-        "k",
-        "s",
-        "bez předložky"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ano",
-        "b",
-        "a",
-        "c",
-        "b",
-        [
-          "a",
-          "b",
-          "d"
-        ],
-        [
-          "a",
-          "b"
-        ]
       ]
     }
   }

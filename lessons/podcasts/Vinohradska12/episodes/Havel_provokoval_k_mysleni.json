@@ -35,7 +35,7 @@
 },
   "title": "Havel provokoval k myšlení. Žít v pravdě znamená nevytěsňovat problémy, soudí filozofka",
   "description": "Práce s textem – úrovně B1, B2, C1",
-  "audioUrl": "",
+  "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/652a686cd201c1fa89965d723c2ab9b7.mp3",
   "episodeUrl": "https://www.irozhlas.cz/zivotni-styl/spolecnost/havel-provokoval-k-mysleni-zit-v-pravde-znamena-nevytesnovat-problemy-soudi_2610050600_med",
   "levels": {
     "B1": {
@@ -147,6 +147,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–d, 2–f, 3–c, 4–e, 5–a, 6–g, 7–h, 8–b"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -223,6 +226,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "varovat",
+            "hrát",
+            "zkoumat",
+            "připomínat",
+            "připustit",
+            "oslavit",
+            "napsat",
+            "překonat"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -289,6 +302,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "uspořádali",
+            "přečetla",
+            "by čelili",
+            "rozuměli",
+            "objevili by",
+            "museli",
+            "bylo by",
+            "dozvěděli bychom se"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -365,6 +388,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "o",
+            "v",
+            "o",
+            "před",
+            "o",
+            "proti",
+            "s",
+            "bez předložky"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -481,6 +514,20 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "b",
+            "d",
+            "a",
+            "c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -596,6 +643,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–a, 2–h, 3–e, 4–f, 5–b, 6–d, 7–g, 8–c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -672,6 +722,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "upozornila",
+            "integroval",
+            "používají",
+            "zhmotnila",
+            "varoval",
+            "transformoval",
+            "připouští",
+            "překonali"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -738,6 +798,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "ztratili",
+            "mohl by",
+            "by podléhali",
+            "chtěla by",
+            "zasáhly",
+            "by musely",
+            "nesměli",
+            "by přestali"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -814,6 +884,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "mezi",
+            "o",
+            "v důsledku",
+            "před",
+            "vůči",
+            "na",
+            "na",
+            "na základě"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -930,6 +1010,20 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "c",
+            "a",
+            "d",
+            "b"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1045,6 +1139,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–g, 2–e, 3–d, 4–f, 5–h, 6–c, 7–a, 8–b"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1120,6 +1217,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "vytěsňovat",
+            "stimulovat",
+            "zhmotnit",
+            "devalvovat",
+            "rozklíčovat",
+            "participovat",
+            "transformoval",
+            "reinterpretovat"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1244,6 +1351,24 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "vyplývá",
+            "jediný",
+            "neznamená",
+            "přemýšleli",
+            "použit",
+            "hotový",
+            "Havlova",
+            "integrovat",
+            "přehlédli",
+            "sloužit",
+            "museli",
+            "participovat",
+            "provokovaly",
+            "byla",
+            "museli",
+            "oslabit"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1319,6 +1444,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "mezi",
+            "o",
+            "tím",
+            "na",
+            "na úkor",
+            "vůči",
+            "v",
+            "k"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1459,169 +1594,26 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "b",
+            "d",
+            "a",
+            "c",
+            "a, c",
+            "b, d"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
         }
-      ]
-    }
-  },
-  "answer_key": {
-    "B1": {
-      "Cvičení 1": [
-        "1–d, 2–f, 3–c, 4–e, 5–a, 6–g, 7–h, 8–b"
-      ],
-      "Cvičení 2": [
-        "varovat",
-        "hrát",
-        "zkoumat",
-        "připomínat",
-        "připustit",
-        "oslavit",
-        "napsat",
-        "překonat"
-      ],
-      "Cvičení 3": [
-        "uspořádali",
-        "přečetla",
-        "by čelili",
-        "rozuměli",
-        "objevili by",
-        "museli",
-        "bylo by",
-        "dozvěděli bychom se"
-      ],
-      "Cvičení 4": [
-        "o",
-        "v",
-        "o",
-        "před",
-        "o",
-        "proti",
-        "s",
-        "bez předložky"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "b",
-        "d",
-        "a",
-        "c"
-      ]
-    },
-    "B2": {
-      "Cvičení 1": [
-        "1–a, 2–h, 3–e, 4–f, 5–b, 6–d, 7–g, 8–c"
-      ],
-      "Cvičení 2": [
-        "upozornila",
-        "integroval",
-        "používají",
-        "zhmotnila",
-        "varoval",
-        "transformoval",
-        "připouští",
-        "překonali"
-      ],
-      "Cvičení 3": [
-        "ztratili",
-        "mohl by",
-        "by podléhali",
-        "chtěla by",
-        "zasáhly",
-        "by musely",
-        "nesměli",
-        "by přestali"
-      ],
-      "Cvičení 4": [
-        "mezi",
-        "o",
-        "v důsledku",
-        "před",
-        "vůči",
-        "na",
-        "na",
-        "na základě"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "c",
-        "a",
-        "d",
-        "b"
-      ]
-    },
-    "C1": {
-      "Cvičení 1": [
-        "1–g, 2–e, 3–d, 4–f, 5–h, 6–c, 7–a, 8–b"
-      ],
-      "Cvičení 2": [
-        "vytěsňovat",
-        "stimulovat",
-        "zhmotnit",
-        "devalvovat",
-        "rozklíčovat",
-        "participovat",
-        "transformoval",
-        "reinterpretovat"
-      ],
-      "Cvičení 3": [
-        "vyplývá",
-        "jediný",
-        "neznamená",
-        "přemýšleli",
-        "použit",
-        "hotový",
-        "Havlova",
-        "integrovat",
-        "přehlédli",
-        "sloužit",
-        "museli",
-        "participovat",
-        "provokovaly",
-        "byla",
-        "museli",
-        "oslabit"
-      ],
-      "Cvičení 4": [
-        "mezi",
-        "o",
-        "tím",
-        "na",
-        "na úkor",
-        "vůči",
-        "v",
-        "k"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "b",
-        "d",
-        "a",
-        "c",
-        "a, c",
-        "b, d"
       ]
     }
   }

@@ -2,7 +2,7 @@
   "review": {},
   "title": "Vinu necítí, peníze nevrátili. Co měli pekaři zamlčet v kauze Babišových toastů za 100 milionů?",
   "description": "Práce s textem – úrovně B1, B2, C1",
-  "audioUrl": "",
+  "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/d4dffb0a9c1e4d133f3bc9afd4f79d70.mp3",
   "episodeUrl": "https://www.irozhlas.cz/zpravy-domov/vinu-neciti-penize-nevratili-co-meli-pekari-zamlcet-v-kauze-babisovych-toastu-za_2611120600_jkd",
   "levels": {
     "B1": {
@@ -108,6 +108,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–b, 2–d, 3–g, 4–c, 5–h, 6–f, 7–a, 8–e"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": "",
@@ -194,6 +197,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "dotaci",
+            "audit",
+            "technologii",
+            "firma",
+            "inovace",
+            "chléb",
+            "Německu",
+            "soud"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -260,6 +273,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "obžalování",
+            "dostala",
+            "zkontroloval",
+            "mohla",
+            "vyřešilo",
+            "nesouhlasila",
+            "mohli",
+            "rozuměli"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -336,6 +359,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "o",
+            "na",
+            "bez předložky",
+            "z",
+            "kvůli",
+            "během",
+            "na",
+            "bez předložky"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -452,6 +485,20 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ne",
+            "Ano",
+            "Ano",
+            "d",
+            "b",
+            "c",
+            "c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -561,6 +608,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–b, 2–c, 3–a, 4–d, 5–h, 6–g, 7–e, 8–f"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": "",
@@ -647,6 +697,16 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "audit",
+            "koncernu",
+            "krytí",
+            "obžalobu",
+            "posudek",
+            "dohodu",
+            "sebereflexe",
+            "ministerstvo"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -713,6 +773,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "by vypadala",
+            "by měly",
+            "by postupovalo",
+            "nemohl",
+            "vyhnula by se",
+            "mohli",
+            "by skončil",
+            "by získala"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -789,6 +859,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "kvůli",
+            "o",
+            "ohledně",
+            "od",
+            "během",
+            "pro",
+            "mezi",
+            "vůči"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -904,6 +984,20 @@
                 "Nechalo si vypracovat vlastní analýzy a pokoušelo se obhájit inovativnost projektu."
               ]
             }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "c",
+            "a",
+            "b",
+            "d"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1022,6 +1116,9 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "1–d, 2–g, 3–b, 4–e, 5–h, 6–c, 7–a, 8–f"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": "",
@@ -1107,6 +1204,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "podnětů",
+            "inovativní",
+            "financování",
+            "auditora",
+            "kontextu",
+            "rozpor",
+            "doložit",
+            "formulace"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1231,6 +1338,24 @@
               "options": []
             }
           ],
+          "answer_key": [
+            "proplaceny",
+            "správně",
+            "správně",
+            "správně",
+            "použity",
+            "správně",
+            "správně",
+            "správně",
+            "prezentovat",
+            "používala",
+            "zabývat",
+            "zamlčeli",
+            "nebyla",
+            "zhodnotit",
+            "ohradila",
+            "rozlišovat"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
@@ -1306,6 +1431,16 @@
               "is_multiselect": false,
               "options": []
             }
+          ],
+          "answer_key": [
+            "v důsledku",
+            "na základě",
+            "prostřednictvím",
+            "vůči",
+            "v rámci",
+            "navzdory",
+            "bez předložky",
+            "ohledně"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -1446,169 +1581,26 @@
               ]
             }
           ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "b",
+            "d",
+            "a",
+            "c",
+            "abc",
+            "c"
+          ],
           "matchingItems": [],
           "matchingOptions": [],
           "matchingSection": ""
         }
-      ]
-    }
-  },
-  "answer_key": {
-    "B1": {
-      "Cvičení 1": [
-        "1–b, 2–d, 3–g, 4–c, 5–h, 6–f, 7–a, 8–e"
-      ],
-      "Cvičení 2": [
-        "dotaci",
-        "audit",
-        "technologii",
-        "firma",
-        "inovace",
-        "chléb",
-        "Německu",
-        "soud"
-      ],
-      "Cvičení 3": [
-        "obžalování",
-        "dostala",
-        "zkontroloval",
-        "mohla",
-        "vyřešilo",
-        "nesouhlasila",
-        "mohli",
-        "rozuměli"
-      ],
-      "Cvičení 4": [
-        "o",
-        "na",
-        "bez předložky",
-        "z",
-        "kvůli",
-        "během",
-        "na",
-        "bez předložky"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ne",
-        "Ano",
-        "Ano",
-        "d",
-        "b",
-        "c",
-        "c"
-      ]
-    },
-    "B2": {
-      "Cvičení 1": [
-        "1–b, 2–c, 3–a, 4–d, 5–h, 6–g, 7–e, 8–f"
-      ],
-      "Cvičení 2": [
-        "audit",
-        "koncernu",
-        "krytí",
-        "obžalobu",
-        "posudek",
-        "dohodu",
-        "sebereflexe",
-        "ministerstvo"
-      ],
-      "Cvičení 3": [
-        "by vypadala",
-        "by měly",
-        "by postupovalo",
-        "nemohl",
-        "vyhnula by se",
-        "mohli",
-        "by skončil",
-        "by získala"
-      ],
-      "Cvičení 4": [
-        "kvůli",
-        "o",
-        "ohledně",
-        "od",
-        "během",
-        "pro",
-        "mezi",
-        "vůči"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ne",
-        "Ano",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "c",
-        "a",
-        "b",
-        "d"
-      ]
-    },
-    "C1": {
-      "Cvičení 1": [
-        "1–d, 2–g, 3–b, 4–e, 5–h, 6–c, 7–a, 8–f"
-      ],
-      "Cvičení 2": [
-        "podnětů",
-        "inovativní",
-        "financování",
-        "auditora",
-        "kontextu",
-        "rozpor",
-        "doložit",
-        "formulace"
-      ],
-      "Cvičení 3": [
-        "proplaceny",
-        "správně",
-        "správně",
-        "správně",
-        "použity",
-        "správně",
-        "správně",
-        "správně",
-        "prezentovat",
-        "používala",
-        "zabývat",
-        "zamlčeli",
-        "nebyla",
-        "zhodnotit",
-        "ohradila",
-        "rozlišovat"
-      ],
-      "Cvičení 4": [
-        "v důsledku",
-        "na základě",
-        "prostřednictvím",
-        "vůči",
-        "v rámci",
-        "navzdory",
-        "bez předložky",
-        "ohledně"
-      ],
-      "Cvičení 5": [
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ne",
-        "Ano",
-        "Ano",
-        "b",
-        "d",
-        "a",
-        "c",
-        "abc",
-        "c"
       ]
     }
   }

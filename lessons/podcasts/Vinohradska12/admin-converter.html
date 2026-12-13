@@ -165,6 +165,9 @@ C1
   <label for="existingJsonInput">Keep teacher approvals from the current JSON (optional)</label>
   <input type="file" id="existingJsonInput" accept=".json,application/json">
   <div class="hint">If you choose the existing <code>episodes/&lt;file&gt;.json</code>, its top-level <code>"review"</code> block is kept in the converted output.</div>
+  <label for="audioUrlInput">Audio URL (mp3 z článku iRozhlas, optional)</label>
+  <input type="text" id="audioUrlInput" autocomplete="off" placeholder="https://www.irozhlas.cz/sites/default/files/audios/....mp3">
+  <div class="hint">Vložte URL z <code>&lt;source src="…mp3"&gt;</code> v HTML článku. Přepíše řádek <code>Audio:</code>, pokud je vyplněn.</div>
   <div class="row">
     <button type="button" id="convertBtn">Convert to JSON</button>
     <button type="button" class="secondary" id="downloadBtn" disabled>Download JSON</button>
@@ -822,11 +825,34 @@ function confirmMissingFields() {
   }
 }
 
+// Moves each answer key under its own exercise (right after "items") and removes the top-level answer_key.
+function nestAnswerKeys(parsed) {
+  for (const [level, block] of Object.entries(parsed.levels)) {
+    const key = parsed.answer_key?.[level] || {};
+    block.exercises = block.exercises.map((exercise, index) => {
+      const answers = key["Cvičení " + (index + 1)];
+      const { title, type, instructions, optionsList, sharedOptions, items, ...others } = exercise;
+      const ordered = { title, type, instructions, optionsList };
+      if (sharedOptions !== undefined) ordered.sharedOptions = sharedOptions;
+      ordered.items = items;
+      if (answers !== undefined) ordered.answer_key = answers;
+      return Object.assign(ordered, others);
+    });
+  }
+  delete parsed.answer_key;
+  return parsed;
+}
+
 function completeConversion(parsed) {
     // Keep teacher approvals from the episode file chosen by the admin.
     if (existingReview) {
       parsed.review = existingReview;
     }
+    const manualAudio = document.getElementById("audioUrlInput").value.trim();
+    if (manualAudio) {
+      parsed.audioUrl = extractUrl(manualAudio) || manualAudio;
+    }
+    nestAnswerKeys(parsed);
 
     const output = JSON.stringify(parsed, null, 2);
     // Validate the generated JSON before displaying it.

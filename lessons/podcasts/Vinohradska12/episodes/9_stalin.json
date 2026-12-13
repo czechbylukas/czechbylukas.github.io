@@ -1,0 +1,1606 @@
+{
+  "title": "Stalin: Obnova kultu osobnosti v Rusku",
+  "description": "Práce s textem – úrovně B1, B2, C1",
+  "audioUrl": "",
+  "episodeUrl": "https://www.irozhlas.cz/zpravy-svet/expert-stalin-je-pro-radu-rusu-modla-kreml-obnovuje-jeho-kult-chce-k-nemu_2612080600_jkd",
+  "levels": {
+    "B1": {
+      "vocabulary": [
+        {
+          "czech": "modla",
+          "english": "idol"
+        },
+        {
+          "czech": "pomník",
+          "english": "monument"
+        },
+        {
+          "czech": "oběť",
+          "english": "victim"
+        },
+        {
+          "czech": "vláda",
+          "english": "government"
+        },
+        {
+          "czech": "rule",
+          "english": ""
+        },
+        {
+          "czech": "menšina",
+          "english": "minority"
+        },
+        {
+          "czech": "vzpomínka",
+          "english": "memory"
+        },
+        {
+          "czech": "vítězství",
+          "english": "victory"
+        },
+        {
+          "czech": "společnost",
+          "english": "society"
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Cvičení 1 – Slovní zásoba",
+          "type": "standard",
+          "instructions": "Spojte výraz s významem.",
+          "optionsList": [],
+          "sharedOptions": [
+            "Člověk nebo skupina lidí, kteří mají menší počet členů než ostatní.",
+            "Úspěch v boji, soutěži nebo konfliktu.",
+            "Člověk, který utrpěl kvůli násilí nebo nějaké události.",
+            "Velká socha nebo jiná stavba připomínající určitou osobnost.",
+            "Skupina lidí žijících společně v jednom státě nebo prostředí.",
+            "Předmět nebo člověk, kterého někdo velmi obdivuje.",
+            "To, co si člověk uchovává v paměti z minulosti.",
+            "Způsob, jakým někdo řídí stát nebo organizaci."
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "modla",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "pomník",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "oběť",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "vláda",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "menšina",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "vzpomínka",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "vítězství",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "společnost",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "1–f, 2–d, 3–c, 4–h, 5–a, 6–g, 7–b, 8–e"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 2 – Doplň do věty",
+          "type": "standard",
+          "instructions": "Doplňte vhodné slovo.",
+          "optionsList": [
+            "obdivovat",
+            "oběť",
+            "obyvatel",
+            "pomník",
+            "propaganda",
+            "společnost",
+            "vláda",
+            "vítězství"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Někteří Rusové stále ______ Stalina a považují ho za významného vůdce.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "V Moskvě znovu postavili ______ věnované Stalinovi.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Stalinova ______ byla spojena s velkým množstvím represí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Nový seriál může ovlivnit názory celé ruské ______.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Mnoho lidí se stalo ______ politických represí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kreml podle odborníka podporuje obnovu Stalinova kultu prostřednictvím ______.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Každý ______ Ruska může mít na historické události jiný názor.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Stalinovo ______ ve druhé světové válce je stále připomínáno.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "obdivují",
+            "pomník",
+            "vláda",
+            "společnost",
+            "obětí",
+            "propagandy",
+            "obyvatel",
+            "vítězství"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 3 – Gramatika",
+          "type": "standard",
+          "instructions": "Doplňte správný tvar slovesa v podmiňovacím způsobu.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Kdyby Rusové lépe znali historii, ______ (chápat) nebezpečí návratu Stalinova kultu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby Kreml nepodporoval tento seriál, jeho význam ______ (být) menší.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdybychom žili v nesvobodném státě, ______ (mít) méně možností rozhodovat o své budoucnosti.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby lidé nezapomínali na oběti represí, podobné události ______ (opakovat se) obtížněji.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby Stalin nebyl tak obdivovaný, nevznikalo by tolik nových ______ (pomník).",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby Putin více respektoval ostatní státy, svět ______ (být) bezpečnější.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby se Gorbačovovi podařilo přesvědčit většinu Rusů, jeho politika ______ (mít) větší podporu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdybychom zapomněli na minulost, ______ (riskovat) bychom opakování stejných chyb.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "chápali bychom",
+            "by byl",
+            "měli bychom",
+            "by se opakovaly",
+            "pomníků",
+            "byl by",
+            "by měla",
+            "riskovali"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 4 – Slovní zásoba a předložky",
+          "type": "standard",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
+          "optionsList": [
+            "bez předložky",
+            "do",
+            "na",
+            "o",
+            "podle",
+            "proti",
+            "s",
+            "v"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Stalinův kult se znovu vrací ______ Ruska.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Odborník mluvil ______ obnově Stalinova kultu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Někteří lidé stále obdivují Stalina ______ jeho vítězství ve válce.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Putin se podle odborníka snaží připodobnit ______ Stalinovi.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Rusko je ______ současnosti silně ovlivňováno propagandou.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Někteří lidé nesouhlasí ______ návratem Stalinova kultu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Muzeum dějin gulagu bylo nahrazeno ______ muzeem věnovaným obětem nacistických zločinů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Stalin byl významnou postavou ______ ruské historie.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "do",
+            "o",
+            "bez předložky",
+            "ke",
+            "v",
+            "s",
+            "v",
+            "bez předložky"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 5 – Práce s textem",
+          "type": "standard",
+          "instructions": "",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Nový seriál o Stalinovi měl premiéru v Moskvě na konci listopadu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Režisér seriálu Vladimir Bortko nikdy předtím nenatáčel významné filmy.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Libor Dvořák považuje způsob zobrazování Stalina v seriálu za nebezpečný.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "V Rusku se znovu stavějí Stalinovy pomníky.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Gorbačov získal v prezidentských volbách v roce 1996 více než polovinu hlasů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "V Moskvě bylo zrušeno Muzeum dějin gulagu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Putin podle odborníka podporuje návrat Ruska k demokracii.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Odborník si myslí, že změna ruské společnosti může trvat několik generací.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Kdo je hostem podcastu Vinohradská 12?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Vladimir Bortko",
+                "Libor Dvořák",
+                "Matěj Skalický",
+                "Michail Gorbačov"
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Co se v posledních letech děje se Stalinovými pomníky?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Všechny byly odstraněny.",
+                "Jsou přemisťovány do zahraničí.",
+                "Některé se znovu instalují.",
+                "Používají se pouze v muzeích."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jaký výsledek získal Gorbačov v prezidentských volbách v roce 1996?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Přibližně jedno procento hlasů.",
+                "Přibližně deset procent hlasů.",
+                "Přibližně třicet procent hlasů.",
+                "Více než polovinu hlasů."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Co podle odborníka potřebuje Rusko ke změně společnosti?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Především nové televizní seriály.",
+                "Okamžité obnovení sovětských institucí.",
+                "Zrušení všech historických muzeí.",
+                "Nejméně dvě až tři generace soustředěné práce."
+              ]
+            }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "b",
+            "c",
+            "a",
+            "d"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        }
+      ]
+    },
+    "B2": {
+      "vocabulary": [
+        {
+          "czech": "propaganda",
+          "english": "propaganda"
+        },
+        {
+          "czech": "represe",
+          "english": "repression"
+        },
+        {
+          "czech": "připodobnit",
+          "english": "to compare"
+        },
+        {
+          "czech": "kolektivní paměť",
+          "english": "collective memory"
+        },
+        {
+          "czech": "destalinizace",
+          "english": "de-Stalinization"
+        },
+        {
+          "czech": "autokrat",
+          "english": "autocrat"
+        },
+        {
+          "czech": "intelektuál",
+          "english": "intellectual"
+        },
+        {
+          "czech": "obroda",
+          "english": "renewal"
+        },
+        {
+          "czech": "revival",
+          "english": ""
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Cvičení 1 – Slovní zásoba",
+          "type": "standard",
+          "instructions": "Spojte výraz s významem.",
+          "optionsList": [],
+          "sharedOptions": [
+            "Proces, při kterém se společnost snaží obnovit své fungování a změnit dosavadní stav.",
+            "Člověk, který má moc a vládne bez dostatečné kontroly ostatních institucí.",
+            "Ovlivňování veřejného mínění pomocí jednostranně prezentovaných informací.",
+            "Společná představa společnosti o událostech a zkušenostech z minulosti.",
+            "Člověk, který se zabývá především myšlenkami, kulturou a vzděláním.",
+            "Srovnat dvě osoby nebo věci na základě jejich podobností.",
+            "Politika zaměřená na odstranění Stalinova kultu a hodnocení jeho vlády.",
+            "Násilné nebo omezující zásahy proti jednotlivcům či skupinám obyvatel."
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "propaganda",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "represe",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "připodobnit",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "kolektivní paměť",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "destalinizace",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "autokrat",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "intelektuál",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "obrodа",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "1–c, 2–h, 3–f, 4–d, 5–g, 6–b, 7–e, 8–a"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 2 – Doplň do věty",
+          "type": "standard",
+          "instructions": "Doplňte vhodné slovo.",
+          "optionsList": [
+            "autorita",
+            "destalinizace",
+            "gulag",
+            "intelektuál",
+            "kolektivizace",
+            "kolaborace",
+            "parlamentarismus",
+            "propaganda"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Stalinův režim využíval politickou ______ k ovlivňování obyvatel.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Po Stalinově smrti začal proces ______, který měl změnit pohled společnosti na jeho vládu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Mnoho lidí skončilo v systému pracovních táborů označovaných jako ______.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Ruští ______ často odmítají idealizování Stalina.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Nucená ______ měla zásadní dopad na život obyvatel Sovětského svazu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Gorbačovova politika byla některými Rusy považována za ______ se Západem.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Odborník upozorňuje, že ______ je lepší formou vlády než vláda jednoho muže.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Stalin představoval pro část obyvatel silnou politickou ______.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "propaganda",
+            "destalinizace",
+            "gulag",
+            "intelektuálové",
+            "kolektivizace",
+            "kolaboraci",
+            "parlamentarismus",
+            "autoritu"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 3 – Gramatika",
+          "type": "standard",
+          "instructions": "Doplňte správný tvar slovesa v podmiňovacím způsobu.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Kdyby ruská společnost více diskutovala o minulosti, ______ (rozumět) lépe současným politickým změnám.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby Kreml nepodporoval idealizovaný obraz Stalina, jeho kult ______ (získat) menší pozornost.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby se destalinizace po Stalinově smrti podařila, Rusové ______ (přistupovat) k jeho odkazu kritičtěji.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby média otevřeně informovala o represích, lidé ______ (mít) více možností poznat historickou pravdu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby Putin nepovažoval rozšíření NATO za problém, Rusko ______ (moci) mít jiné vztahy se Západem.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby se Gorbačovovi podařilo získat větší podporu, jeho reformy ______ (pokračovat) úspěšněji.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby lidé nezapomínali na oběti gulagů, historická paměť ______ (zůstat) silnější.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kdyby se tři světoví vůdci pokusili znovu rozdělit sféry vlivu, mezinárodní vztahy ______ (zhoršit se) ještě více.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "rozuměli bychom",
+            "získal by",
+            "přistupovali by",
+            "měli by",
+            "mohl by",
+            "pokračovaly by",
+            "zůstala by",
+            "zhoršily by se"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 4 – Slovní zásoba a předložky",
+          "type": "standard",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
+          "optionsList": [
+            "bez předložky",
+            "během",
+            "kvůli",
+            "mezi",
+            "na",
+            "o",
+            "podle",
+            "vůči"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Stalinův kult se obnovuje ______ současné politické situace v Rusku.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Odborník hovořil ______ nebezpečí spojeném s idealizací Stalina.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "______ druhé světové války Stalin obětoval velké množství vojáků.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Podpora Stalina přesahuje ______ některými skupinami ruské společnosti hranice běžného historického zájmu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Putin se snaží vystupovat ______ způsobu, který působí střízlivě a rezervovaně.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Někteří ruští intelektuálové vystupují kriticky ______ obnově Stalinova kultu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Rusové často zapomínají ______ na historické oběti.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Historické pomníky byly odstraněny a později znovu instalovány ______ rozhodnutí současných představitelů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "kvůli",
+            "o",
+            "během",
+            "mezi",
+            "podle",
+            "vůči",
+            "bez předložky",
+            "kvůli"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 5 – Práce s textem",
+          "type": "standard",
+          "instructions": "",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Libor Dvořák považuje nový seriál za naprosto jednoznačnou propagandu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Vladimir Bortko natočil také seriál podle Bulgakovova románu Mistr a Markétka.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Putin se podle odborníka snaží působit střízlivě a rezervovaně.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Během setkání tří prezidentů v Asii média připodobnila situaci k Jaltské konferenci.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Gorbačov získal v prezidentských volbách v roce 1996 výraznou podporu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Odborník tvrdí, že Organizace spojených národů má v současnosti velmi silné postavení.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "V Rusku bylo zrušeno Muzeum dějin gulagu a nahrazeno muzeem věnovaným obětem nacistických zločinů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Podle odborníka je změna ruské společnosti možná, ale bude vyžadovat dlouhodobé úsilí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Proč považuje Dvořák způsob zobrazování Stalina v seriálu za nebezpečný?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Protože seriál vůbec neukazuje historické události.",
+                "Protože civilní a přitažlivé zobrazení může oslabovat kritický pohled na Stalina.",
+                "Protože seriál vznikl bez účasti ruských filmařů.",
+                "Protože seriál odmítá připomínat Stalinovo vítězství."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jak odborník vysvětluje negativní hodnocení Gorbačovovy politiky mezi mnoha Rusy?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Rusové odmítali jeho snahu o smír se zbytkem světa a považovali ji za kolaboraci se Západem.",
+                "Gorbačov chtěl obnovit Stalinovy pracovní tábory.",
+                "Gorbačov podporoval návrat Sovětského svazu k izolacionismu.",
+                "Rusové nesouhlasili s jeho snahou o posílení vojenské moci."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Co podle Dvořáka znamená připodobňování setkání tří prezidentů k Jaltské konferenci?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Návrat k jednotnému politickému systému OSN.",
+                "Pokus o rozdělení světa na sféry vlivu.",
+                "Obnovení Varšavské smlouvy.",
+                "Snaha o sjednocení Evropské unie a Ruska."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jak odborník hodnotí možnost budoucí proměny ruské společnosti?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Považuje ji za nemožnou.",
+                "Očekává, že nastane během několika měsíců.",
+                "Domnívá se, že bude vyžadovat několik generací soustředěné práce.",
+                "Myslí si, že postačí změna současného prezidenta."
+              ]
+            }
+          ],
+          "answer_key": [
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ne",
+            "Ano",
+            "Ano",
+            "b",
+            "a",
+            "b",
+            "c"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        }
+      ]
+    },
+    "C1": {
+      "vocabulary": [
+        {
+          "czech": "anachronický",
+          "english": "anachronistic"
+        },
+        {
+          "czech": "odiózní",
+          "english": "odious"
+        },
+        {
+          "czech": "latentní",
+          "english": "latent"
+        },
+        {
+          "czech": "schematický",
+          "english": "schematic"
+        },
+        {
+          "czech": "kanónenfutr",
+          "english": "cannon fodder"
+        },
+        {
+          "czech": "zázemí",
+          "english": "background"
+        },
+        {
+          "czech": "support base",
+          "english": ""
+        },
+        {
+          "czech": "bezzubý",
+          "english": "toothless"
+        },
+        {
+          "czech": "ineffective",
+          "english": ""
+        },
+        {
+          "czech": "vytěsnit",
+          "english": "to repress"
+        },
+        {
+          "czech": "to push out of awareness",
+          "english": ""
+        }
+      ],
+      "exercises": [
+        {
+          "title": "Cvičení 1 – Slovní zásoba",
+          "type": "standard",
+          "instructions": "Spojte výraz s významem.",
+          "optionsList": [],
+          "sharedOptions": [
+            "Člověk nebo věc, která vzbuzuje silný odpor a pohoršení.",
+            "Skrytý, přítomný, ale zatím neprojevený.",
+            "Zjednodušený, založený na předem daném vzorci a bez hlubšího rozpracování.",
+            "Vojenský slangový výraz pro vojáky považované za snadno nahraditelný materiál.",
+            "Zbavený skutečné účinnosti, neschopný prosadit svou autoritu.",
+            "Prostředí, které poskytuje určitému člověku nebo skupině podporu a podmínky.",
+            "Neodpovídající době, zastaralý vzhledem k současným poměrům.",
+            "Vytlačit nepříjemnou vzpomínku nebo myšlenku z vědomí."
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "anachronický",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "odiózní",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "latentní",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "schematický",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "kanónenfutr",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "zázemí",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "bezzubý",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "vytěsnit",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "1–g, 2–a, 3–b, 4–c, 5–d, 6–f, 7–e, 8–h"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 2 – Doplň do věty",
+          "type": "standard",
+          "instructions": "Doplňte vhodné slovo.",
+          "optionsList": [
+            "anachronický",
+            "autokrat",
+            "destalinizace",
+            "ideologie",
+            "kolektivní paměť",
+            "konvenovat",
+            "narativ",
+            "vytěsnit"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Odborník považuje současnou obnovu Stalinova kultu za politicky ______ jev.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Putin podle Dvořáka představuje typ ______, který se snaží soustředit moc ve svých rukou.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Proces ______ po Stalinově smrti nedokázal trvale změnit vztah ruské společnosti k jeho odkazu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Současná politická ______ Kremlu podporuje návrat k představě silného vládce.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Historické události se mohou z ______ společnosti postupně vytrácet.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Způsob, jakým Bortko zobrazuje Stalina, může Putinovi ______.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Současný ruský ______ zdůrazňuje Stalinovo vítězství a omezuje připomínání represí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Společnost se může pokoušet ______ nepříjemné události vlastní minulosti.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "anachronický",
+            "autokrat",
+            "destalinizace",
+            "ideologie",
+            "kolektivní paměti",
+            "konvenovat",
+            "narativ",
+            "vytěsnit"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 3 – Gramatika",
+          "type": "standard",
+          "instructions": "Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napište: „správně“.",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Stalinův kult se v současném Rusku obnovuje v souvislosti se změnami politického prostředí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Někteří ruští intelektuálové nesouhlasí s idealizací Stalinova režimu a upozorňují na jeho historické důsledky.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Podle odborníka se Stalinovy pomníky znovu instalují v různých částech Ruska, včetně venkova.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Putin se snaží připodobnit Stalinovi a jeho způsobu vládnutí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Gorbačovovy reformy vedly k rozpuštění Varšavské smlouvy a znovusjednocení Německa.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Odborník se domnívá, že proměna ruské společnosti vyžadovala nejméně dvě až tři generace soustředěné práce.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Organizace spojených národů je podle Dvořáka v současnosti bezzubá a bezmocná.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
+              "prompt": "Stalinovy represe jsou v současném Rusku připomínány především prostřednictvím nezávislých historických institucí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte vhodný tvar slovesa",
+              "prompt": "Režisér Bortko ve svém seriálu ______ (idealizovat) Stalinovu osobnost, což vyvolává kritiku části intelektuálů.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte vhodný tvar slovesa",
+              "prompt": "Podle Dvořáka se Kreml snaží, aby se historické represe postupně ______ (vytratit) z kolektivní paměti.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte vhodný tvar slovesa",
+              "prompt": "Gorbačovova politika ______ (připustit) znovusjednocení Německa a rozpuštění Varšavské smlouvy.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte vhodný tvar slovesa",
+              "prompt": "Současný ruský režim se snaží ______ (připodobnit) Putina Stalinovi.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte vhodný tvar slovesa",
+              "prompt": "Dvořák pochybuje, že se ruská společnost v dohledné době ______ (vyrovnat) se svou minulostí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte vhodný tvar slovesa",
+              "prompt": "Podle odborníka by se Rusko mohlo změnit, kdyby se ve společnosti ______ (objevit) skutečná vůle k proměně.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte vhodný tvar slovesa",
+              "prompt": "Někteří ruští intelektuálové odmítají, aby se Stalinovy represe ______ (považovat) za přirozenou součást historického vývoje.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Doplňte vhodný tvar slovesa",
+              "prompt": "Pokud by se současný politický narativ změnil, Stalinův kult ______ (ztratit) část své přitažlivosti.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "správně",
+            "správně",
+            "správně",
+            "Stalinovi",
+            "správně",
+            "vyžadovala",
+            "správně",
+            "nezávislých",
+            "idealizuje",
+            "vytratily",
+            "připustila",
+            "připodobnit",
+            "vyrovná",
+            "objevila",
+            "považovaly",
+            "ztratil by"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 4 – Slovní zásoba a předložky",
+          "type": "standard",
+          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
+          "optionsList": [
+            "bez předložky",
+            "během",
+            "do",
+            "na",
+            "o",
+            "proti",
+            "vůči",
+            "z"
+          ],
+          "items": [
+            {
+              "section_title": "",
+              "prompt": "Dvořák upozorňuje ______ nebezpečí spojené s civilním zobrazováním Stalina.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "______ posledních let dochází v Rusku k obnově Stalinova kultu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Gorbačovova politika směřovala ______ zlepšení vztahů se zbytkem světa.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Putin se podle odborníka snaží připodobnit ______ Stalinovi.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Kritický pohled ______ stalinskému režimu je mezi částí ruské společnosti stále méně viditelný.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Někteří Rusové vnímají parlament jako instituci, která je ______ jejich představ o vládnutí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Dvořák vychází ______ dlouhodobé znalosti ruského prostředí.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "",
+              "prompt": "Stalinův kult se obnovuje ______ prostřednictvím pomníků, ale také filmové tvorby.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            }
+          ],
+          "answer_key": [
+            "na",
+            "během",
+            "k",
+            "ke",
+            "vůči",
+            "proti",
+            "z",
+            "bez předložky"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        },
+        {
+          "title": "Cvičení 5 – Práce s textem",
+          "type": "standard",
+          "instructions": "",
+          "optionsList": [],
+          "items": [
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Libor Dvořák považuje Vladimira Bortka za talentovaného filmaře, přestože nesouhlasí s jeho obdivem ke Stalinovi.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Dvořák přirovnává Bortkův seriál přímo k filmům Leni Riefenstahlové.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Putin podle odborníka preferuje způsob zobrazování Stalina, který působí civilně a rezervovaně.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Podle Dvořáka je obnova Stalinova kultu spojena se snahou připodobnit současného ruského prezidenta Stalinovi.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Odborník považuje současnou OSN za instituci, která dokáže účinně zabránit rozdělování světa na sféry vlivu.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Gorbačovova politika byla mnoha Rusy interpretována jako projev kolaborace se Západem.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Dvořák se domnívá, že Stalinovy represe jsou v současném Rusku vnímány výhradně jako historická anomálie.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "A. Ano – Ne",
+              "prompt": "Podle odborníka by proměna ruské společnosti vyžadovala také vnitřní vůli ke změně, nikoli pouze vnější pomoc.",
+              "type": "single",
+              "is_multiselect": false,
+              "options": []
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Proč Dvořák považuje civilní zobrazení Stalina v Bortkově seriálu za potenciálně nebezpečnější než tradiční glorifikaci?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Protože umožňuje divákovi vnímat Stalina jako přitažlivou osobnost, aniž by si dostatečně uvědomoval povahu jeho režimu.",
+                "Protože zcela odstraňuje historické souvislosti Stalinovy vlády.",
+                "Protože otevřeně odmítá připomínat Stalinovo vítězství ve druhé světové válce.",
+                "Protože prezentuje Stalinovu osobnost výhradně prostřednictvím archivních dokumentů."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jaký význam přikládá Dvořák nízkému volebnímu výsledku Michaila Gorbačova v roce 1996?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Dokazuje, že Rusové podporovali návrat k politice perestrojky.",
+                "Ukazuje, že Gorbačovova snaha o smír se zbytkem světa nebyla většinovou společností pochopena ani oceněna.",
+                "Potvrzuje, že Gorbačov neměl žádné zkušenosti s politickým vedením státu.",
+                "Dokládá, že ruská společnost již tehdy odmítala jakoukoli formu parlamentarismu."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jak Dvořák interpretuje připodobňování současného setkání světových představitelů k Jaltské konferenci?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Jako pokus obnovit poválečné evropské instituce.",
+                "Jako symbolické potvrzení rovnosti všech států v mezinárodním systému.",
+                "Jako potenciální snahu mocných představitelů znovu rozdělit svět na sféry vlivu.",
+                "Jako důkaz, že Organizace spojených národů získává větší politickou autoritu."
+              ]
+            },
+            {
+              "section_title": "B. Vyberte nejpřesnější odpověď",
+              "prompt": "Jaký rozpor Dvořák zdůrazňuje v souvislosti s ruským kolektivním vnímáním historických represí?",
+              "type": "single",
+              "is_multiselect": false,
+              "options": [
+                "Rusové si připomínají gulagy, ale odmítají připomínat druhou světovou válku.",
+                "Ruská inteligence podporuje Stalinův kult, zatímco venkovské obyvatelstvo jej odmítá.",
+                "Ruská společnost považuje Gorbačovovy reformy za úspěšnější než Stalinovu politiku.",
+                "Stalinovy represe a oběti zůstávají nedostatečně reflektovány, zatímco Stalinovo vítězství je nadále zdůrazňováno."
+              ]
+            },
+            {
+              "section_title": "C. Vyberte správnou možnost / možnosti",
+              "prompt": "Které skutečnosti podle rozhovoru souvisejí s obnovou Stalinova kultu v Rusku?",
+              "type": "checkbox",
+              "is_multiselect": true,
+              "options": [
+                "Opětovné instalování některých Stalinových pomníků.",
+                "Úplné odstranění Stalinovy historické přítomnosti z veřejného prostoru.",
+                "Vznik nového seriálu věnovaného Stalinovu životu.",
+                "Obnovení nezávislé organizace Memorial."
+              ]
+            },
+            {
+              "section_title": "C. Vyberte správnou možnost / možnosti",
+              "prompt": "Která tvrzení odpovídají Dvořákovu pohledu na možnou proměnu ruské společnosti?",
+              "type": "checkbox",
+              "is_multiselect": true,
+              "options": [
+                "Proměna může vyžadovat několik generací soustředěné práce.",
+                "Změna je možná pouze prostřednictvím okamžité výměny politického vedení.",
+                "Příklady Německa a Japonska ukazují, že zásadní společenská proměna je představitelná.",
+                "Vnější pomoc musí být doprovázena vnitřní vůlí ke změně."
+              ]
+            }
+          ],
+          "answer_key": [
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ano",
+            "Ne",
+            "Ano",
+            "Ne",
+            "Ano",
+            "a",
+            "b",
+            "c",
+            "d",
+            "a, c",
+            "a, c, d"
+          ],
+          "matchingItems": [],
+          "matchingOptions": [],
+          "matchingSection": ""
+        }
+      ]
+    }
+  }
+}
