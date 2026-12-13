@@ -81,19 +81,118 @@ window.B1_LESSON_DATA = {
     ["Rodiče se ___ (věnovat se) zahradě.","věnují",["věnujou"]],
     ["Na otázky já ___ (odpovídat) celou větou.","odpovídám"]
   ],
-  exBInstructions: "V každém úkolu proveď všech pět změn a napiš výslednou větu. Model je jen jednou z možných odpovědí.",
   exB: [
-    ["Vstáváš?",["Doplň „kdy“.","Přidej „obvykle“.","Doplň „ve všední dny“.","Přidej „doma“.","Připoj otázku, jestli používáš budík."],"Kdy obvykle vstáváš doma ve všední dny a používáš budík?"],
-    ["Snídáš?",["Přidej „co“.","Doplň „obvykle“.","Přidej „ráno“.","Doplň „doma“.","Připoj otázku, co piješ."],"Co ráno obvykle snídáš doma a co piješ?"],
-    ["Jezdíš do práce?",["Změň otázku tak, aby se ptala „jak“.","Přidej „obvykle“.","Doplň „ráno“.","Přidej „ve všední dny“.","Připoj otázku, kdy odcházíš."],"Jak ráno ve všední dny obvykle jezdíš do práce a kdy odcházíš?"],
-    ["Obědváš?",["Přidej „kde“.","Doplň „obvykle“.","Přidej „v poledne“.","Doplň „s kolegy“.","Připoj otázku, co jíš."],"Kde obvykle v poledne obědváš s kolegy a co jíš?"],
-    ["Pracuješ?",["Přidej „kde“.","Doplň „obvykle“.","Přidej „dopoledne“.","Doplň „během týdne“.","Připoj otázku, kdy máš přestávku."],"Kde obvykle dopoledne během týdne pracuješ a kdy máš přestávku?"],
-    ["Končíš?",["Upřesni, že jde o práci.","Přidej „v kolik hodin“.","Doplň „obvykle“.","Přidej „v pátek“.","Připoj otázku, co děláš potom."],"V kolik hodin v pátek obvykle končíš v práci a co děláš potom?"],
-    ["Nakupuješ?",["Přidej „jak často“.","Doplň „potraviny“.","Přidej „po práci“.","Doplň „v obchodě“.","Připoj otázku, jestli nakupuješ bez doprovodu."],"Jak často po práci nakupuješ potraviny v obchodě a nakupuješ {{sám|sama}}?"],
-    ["Odpočíváš?",["Přidej „jak“.","Doplň „obvykle“.","Přidej „večer“.","Doplň „doma“.","Připoj otázku, jestli čteš."],"Jak obvykle večer doma odpočíváš a čteš?"],
-    ["Sportuješ?",["Přidej „jak často“.","Doplň „během týdne“.","Přidej „s přáteli“.","Doplň „venku“.","Připoj otázku, jaký sport děláš."],"Jak často během týdne sportuješ venku s přáteli a jaký sport děláš?"],
-    ["Chodíš spát?",["Přidej „kdy“.","Doplň „obvykle“.","Přidej „o víkendu“.","Doplň „po filmu“.","Připoj otázku, kolik hodin spíš."],"Kdy obvykle o víkendu chodíš po filmu spát a kolik hodin spíš?"]
-  ].map(([start,changes,model]) => ({start,changes,model,hint:"Zkontroluj všech pět změn a slovosled."})),
+    {
+      start: "Vstávám.",
+      changes: [
+        "Na začátek věty přidej „Každé ráno“ (slovo „Vstávám“ napiš s malým písmenem).",
+        "Před slovo „vstávám“ přidej příslovce „obvykle“.",
+        "Za slovo „vstávám“ přidej „doma“.",
+        "Za slovo „doma“ přidej „v sedm“.",
+        "Na konec věty (před tečku) přidej „, protože mám budík“."
+      ],
+      model: "Každé ráno obvykle vstávám doma v sedm, protože mám budík."
+    },
+    {
+      start: "Snídám kaši.",
+      changes: [
+        "Na začátek věty přidej „Každé ráno“ (slovo „Snídám“ napiš s malým písmenem).",
+        "Před slovo „kaši“ přidej přídavné jméno „teplý“ (shoduj se s „kaši“).",
+        "Za slovo „snídám“ přidej „doma“.",
+        "Před slovo „snídám“ přidej příslovce „obvykle“.",
+        "Na konec věty (před tečku) přidej „, protože mi chutná“."
+      ],
+      model: "Každé ráno obvykle snídám doma teplou kaši, protože mi chutná."
+    },
+    {
+      start: "Jezdím do práce.",
+      changes: [
+        "Na začátek věty přidej „Ráno“ (slovo „Jezdím“ napiš s malým písmenem).",
+        "Před slovo „jezdím“ přidej příslovce „obvykle“.",
+        "Za slovo „práce“ přidej podstatné jméno „metro“ (ve 7. pádě).",
+        "Na konec věty (před tečku) přidej „, protože je to rychlé“.",
+        "Za slovo „rychlé“ přidej „ a pohodlné“."
+      ],
+      model: "Ráno obvykle jezdím do práce metrem, protože je to rychlé a pohodlné."
+    },
+    {
+      start: "Obědvám v jídelně.",
+      changes: [
+        "Na začátek věty přidej „V poledne“ (slovo „Obědvám“ napiš s malým písmenem).",
+        "Před slovo „obědvám“ přidej příslovce „obvykle“.",
+        "Za slovo „jídelně“ přidej „s“ a podstatné jméno „kolega“ (v 7. pádě, množné číslo).",
+        "Na konec věty (před tečku) přidej „, protože je to levné“.",
+        "Za slovo „levné“ přidej „ a chutné“."
+      ],
+      model: "V poledne obvykle obědvám v jídelně s kolegy, protože je to levné a chutné."
+    },
+    {
+      start: "Pracuji v kanceláři.",
+      changes: [
+        "Na začátek věty přidej „Během týdne“ (slovo „Pracuji“ napiš s malým písmenem).",
+        "Před slovo „pracuji“ přidej příslovce „obvykle“.",
+        "Za slovo „pracuji“ přidej „dopoledne“.",
+        "Před slovo „kanceláři“ přidej přídavné jméno „malý“ (shoduj se s „kanceláři“).",
+        "Na konec věty (před tečku) přidej „, protože mám rád klid“."
+      ],
+      model: "Během týdne obvykle pracuji dopoledne v malé kanceláři, protože mám rád klid."
+    },
+    {
+      start: "Končím.",
+      changes: [
+        "Na začátek věty přidej „Ve všední dny“ (slovo „Končím“ napiš s malým písmenem).",
+        "Před slovo „končím“ přidej příslovce „obvykle“.",
+        "Za slovo „končím“ přidej příslovce „dřív“.",
+        "Na konec věty (před tečku) přidej „, protože zítra mám volno“.",
+        "Za slovo „zítra“ přidej „ odpoledne“."
+      ],
+      model: "Ve všední dny obvykle končím dřív, protože zítra odpoledne mám volno."
+    },
+    {
+      start: "Nakupuji {{sám|sama}}.",
+      changes: [
+        "Na začátek věty přidej „Obvykle“ (slovo „Nakupuji“ napiš s malým písmenem).",
+        "Za slovo „nakupuji“ přidej podstatné jméno „potravina“ (ve 4. pádě, množné číslo).",
+        "Za slovo „potraviny“ přidej „ v obchodě“.",
+        "Za slovo „Obvykle“ přidej „ po práci“.",
+        "Na konec věty (před tečku) přidej „, protože mám málo času“."
+      ],
+      model: "Obvykle po práci nakupuji potraviny v obchodě {{sám|sama}}, protože mám málo času."
+    },
+    {
+      start: "Odpočívám doma.",
+      changes: [
+        "Na začátek věty přidej „Večer“ (slovo „Odpočívám“ napiš s malým písmenem).",
+        "Před slovo „odpočívám“ přidej příslovce „obvykle“.",
+        "Za slovo „doma“ přidej „ a“ a sloveso „číst“ (tvar pro 1. osobu, přítomný čas).",
+        "Na konec věty (před tečku) přidej „, protože to mám rád“.",
+        "Za slovo „Večer“ přidej „ po práci“."
+      ],
+      model: "Večer po práci obvykle odpočívám doma a čtu, protože to mám rád."
+    },
+    {
+      start: "Sportuji venku.",
+      changes: [
+        "Na začátek věty přidej „Během týdne“ (slovo „Sportuji“ napiš s malým písmenem).",
+        "Před slovo „sportuji“ přidej příslovce „často“.",
+        "Za slovo „venku“ přidej „ s“ a podstatné jméno „přítel“ (v 7. pádě, množné číslo).",
+        "Na konec věty (před tečku) přidej „, protože mi to dělá radost“.",
+        "Za slovo „radost“ přidej „ a je to zdravé“."
+      ],
+      model: "Během týdne často sportuji venku s přáteli, protože mi to dělá radost a je to zdravé."
+    },
+    {
+      start: "Chodím spát.",
+      changes: [
+        "Na začátek věty přidej „Večer“ (slovo „Chodím“ napiš s malým písmenem).",
+        "Před slovo „chodím“ přidej příslovce „často“.",
+        "Za slovo „spát“ přidej „ kolem jedenácté“.",
+        "Na konec věty (před tečku) přidej „, protože ráno vstávám v sedm“.",
+        "Za slovo „sedm“ přidej „ hodin“."
+      ],
+      model: "Večer často chodím spát kolem jedenácté, protože ráno vstávám v sedm hodin."
+    }
+  ],
   practice: {
     title:"Interview – Můj denní režim",
     instructions:"Odpověz na otázky nahlas nebo písemně. S učitelem se můžete ptát navzájem; při samostatné práci si odpovědi zapiš a pak je přečti.",
