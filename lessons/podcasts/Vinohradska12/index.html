@@ -250,6 +250,7 @@
     </div>
     <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 12px;">
         <button id="admin-console-btn" data-admin-url="/lessons/podcasts/Vinohradska12/admin-converter.html" style="display: none; background: #f39c12; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; z-index: 100;">Admin Converter</button>
+        <button id="results-sheet-btn" data-sheet-url="https://docs.google.com/spreadsheets/d/1oZk346IbUA355fCWK5xdIMqW2zTCTfGRxrtpHkQA2NM/edit" style="display: none; background: #2f52b5; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; z-index: 100;">Výsledky testů</button>
         <div id="language-selector-container"></div>
         <div id="auth-status-container"></div>
     </div>
@@ -309,16 +310,23 @@
     let currentEpisodeData = null;
     let selectedLevel = 'B1';
     let myChart = null;
+    // Google Apps Script web app URL (see results-script.gs). Empty = submissions are not saved.
+    let RESULTS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyS8lSSommkBArkEhVfdw9YfRbSB4OAFd2_OXzyMMzXGTatr7wWs96ARTZW3BInnM4/exec';
     let reviewApi = null;
 
     // --- Firebase Auth Admin Verification ---
     if (typeof firebase !== 'undefined' && firebase.auth) {
         firebase.auth().onAuthStateChanged((user) => {
             const adminBtn = document.getElementById('admin-console-btn');
-            if (user && user.email === 'lukas@hackczech.com') {
-                if (adminBtn) adminBtn.style.display = 'inline-block';
-            } else {
-                if (adminBtn) adminBtn.style.display = 'none';
+            const sheetBtn = document.getElementById('results-sheet-btn');
+            const isTeacher = !!user && user.email === 'lukas@hackczech.com';
+            if (adminBtn) adminBtn.style.display = isTeacher ? 'inline-block' : 'none';
+            if (sheetBtn) {
+                sheetBtn.style.display = isTeacher ? 'inline-block' : 'none';
+                if (!sheetBtn.dataset.bound) {
+                    sheetBtn.dataset.bound = '1';
+                    sheetBtn.addEventListener('click', () => window.open(sheetBtn.dataset.sheetUrl, '_blank', 'noopener'));
+                }
             }
         });
     }
@@ -709,10 +717,35 @@
         reviewApi?.refreshReview();
     }
 
+    // Each "Vyhodnotit" click is one saved test. No name or user id is sent.
+    function sendResultsToSheet(payload) {
+        if (!RESULTS_ENDPOINT) return;
+        fetch(RESULTS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'submit', ...payload }),
+            keepalive: true
+        }).catch(err => console.warn('Výsledek se nepodařilo uložit:', err));
+    }
+
     function submitFromFloating() {
         evaluateAllExercises();
         const results = document.getElementById('results-dashboard');
         if (results.style.display !== 'none') results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Full option text for a letter (a, b, c...) as shown on the page; falls back to the raw value for fill-in answers.
+    function optionTextFor(form, itemIdx, value) {
+        const key = String(value).trim();
+        const stripLetter = t => t.replace(/^[a-z]\)\s*/, '').trim();
+        const sel = form.querySelector(`select[name="item-${itemIdx}"]`);
+        if (sel) {
+            const opt = Array.from(sel.options).find(o => o.value === key);
+            if (opt) return stripLetter(opt.textContent);
+        }
+        const cb = form.querySelector(`input[type="checkbox"][name="item-${itemIdx}"][value="${key}"]`);
+        if (cb) return stripLetter(cb.closest('label').querySelector('span').textContent);
+        return key;
     }
 
     function evaluateAllExercises() {
@@ -720,6 +753,7 @@
         const exercises = currentEpisodeData.levels[level].exercises || [];
         let totalQuestions = 0;
         let correctAnswers = 0;
+        const wrongList = [];
 
         exercises.forEach((exData, exIdx) => {
             const form = document.getElementById(`ex-form-${exIdx}`);
@@ -764,9 +798,12 @@
 
                 let isCorrect = false;
                 let displayExpected = "";
+                let studentAnswer = "";
+                let correctFull = "";
 
                 if (checkboxes.length > 0 || Array.isArray(expectedVal)) {
                     const userArr = Array.from(checkboxes).map(cb => cb.value.toLowerCase()).sort();
+                    studentAnswer = Array.from(checkboxes).map(cb => optionTextFor(form, itemIdx, cb.value)).join(' | ');
 
                     let expectedArr = [];
                     if (Array.isArray(expectedVal)) {
@@ -776,6 +813,7 @@
                     }
 
                     displayExpected = expectedArr.join(',');
+                    correctFull = expectedArr.map(v => optionTextFor(form, itemIdx, v)).join(' | ');
                     
                     isCorrect = userArr.length === expectedArr.length && 
                                 userArr.every((val, index) => val === expectedArr[index]);
@@ -792,9 +830,11 @@
                         displayExpected = parts[parts.length - 1].trim();
                     }
                     displayExpected = displayExpected.replace(/^\d+\.\s*/, '');
+                    correctFull = optionTextFor(form, itemIdx, displayExpected);
 
                     const cleanExpected = displayExpected.toLowerCase();
                     const cleanUser = userVal.toString().trim().toLowerCase();
+                    studentAnswer = (select && select.value) ? select.options[select.selectedIndex].text : userVal.toString().trim();
 
                     if (cleanUser !== '') {
                         if (cleanExpected.includes('/') || cleanExpected.includes(',')) {
@@ -804,6 +844,17 @@
                             isCorrect = (cleanUser === cleanExpected);
                         }
                     }
+                }
+
+                if (!isCorrect) {
+                    wrongList.push({
+                        exercise: exData.title || `Cvičení ${exIdx + 1}`,
+                        question: itemIdx + 1,
+                        prompt: typeof item === 'string' ? item : (item.prompt || ''),
+                        student: studentAnswer || '(bez odpovědi)',
+                        expected: displayExpected || 'Nezadána',
+                        correct: correctFull || displayExpected || 'Nezadána'
+                    });
                 }
 
                 if (fbElem) {
@@ -824,6 +875,15 @@
         const percentage = Math.round((correctAnswers / totalQuestions) * 100);
         document.getElementById('results-dashboard').style.display = 'block';
         document.getElementById('score-text').innerText = `Správně: ${correctAnswers} z ${totalQuestions} (${percentage}%)`;
+        sendResultsToSheet({
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            episode: selectedEpisodeFile,
+            episodeTitle: currentEpisodeData.title || selectedEpisodeFile,
+            level,
+            total: totalQuestions,
+            correct: correctAnswers,
+            wrong: wrongList
+        });
 
         const wrongAnswers = totalQuestions - correctAnswers;
         const ctx = document.getElementById('scoreChart').getContext('2d');

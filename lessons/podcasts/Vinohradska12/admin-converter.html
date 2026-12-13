@@ -165,9 +165,9 @@ C1
   <label for="existingJsonInput">Keep teacher approvals from the current JSON (optional)</label>
   <input type="file" id="existingJsonInput" accept=".json,application/json">
   <div class="hint">If you choose the existing <code>episodes/&lt;file&gt;.json</code>, its top-level <code>"review"</code> block is kept in the converted output.</div>
-  <label for="audioUrlInput">Audio URL (mp3 z článku iRozhlas, optional)</label>
+  <label for="audioUrlInput">Audio URL (volitelné — jen pokud se audio nenajde automaticky)</label>
   <input type="text" id="audioUrlInput" autocomplete="off" placeholder="https://www.irozhlas.cz/sites/default/files/audios/....mp3">
-  <div class="hint">Vložte URL z <code>&lt;source src="…mp3"&gt;</code> v HTML článku. Přepíše řádek <code>Audio:</code>, pokud je vyplněn.</div>
+  <div class="hint">Audio se při převodu hledá automaticky podle data a názvu v RSS feedu Vinohradské 12. Ruční URL má přednost.</div>
   <div class="row">
     <button type="button" id="convertBtn">Convert to JSON</button>
     <button type="button" class="secondary" id="downloadBtn" disabled>Download JSON</button>
@@ -723,7 +723,7 @@ function showStatus(message, type) {
   el.textContent = message;
   el.className = type || "";
 }
-function processText() {
+async function processText() {
   const raw = document.getElementById("rawText").value;
   if (!raw.trim()) {
     showStatus("Please paste the raw text first.", "error");
@@ -757,7 +757,7 @@ function processText() {
       return;
     }
 
-    completeConversion(parsed);
+    await completeConversion(parsed);
   } catch (err) {
     convertedData = null;
     document.getElementById("downloadBtn").disabled = true;
@@ -790,7 +790,7 @@ function hideMissingPanel() {
   pendingParsed = null;
 }
 
-function confirmMissingFields() {
+async function confirmMissingFields() {
   if (!pendingParsed) return;
   const parsed = pendingParsed;
   const titleInput = document.getElementById("missingTitle");
@@ -815,7 +815,7 @@ function confirmMissingFields() {
   }
   hideMissingPanel();
   try {
-    completeConversion(parsed);
+    await completeConversion(parsed);
   } catch (err) {
     convertedData = null;
     document.getElementById("downloadBtn").disabled = true;
@@ -843,14 +843,53 @@ function nestAnswerKeys(parsed) {
   return parsed;
 }
 
-function completeConversion(parsed) {
+// The iRozhlas podcast RSS feed allows cross-origin reads and lists each episode's mp3.
+const PODCAST_FEED_URL = "https://api.mujrozhlas.cz/rss/podcast/ee6095c0-33ac-3526-b8bf-df233af38211.rss";
+const MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Article URLs carry the broadcast date as _YYMMDDhhmm_ (e.g. _2612080600_ = 2026-12-08).
+// Feed items are matched on that date; the shared title words pick between episodes on the same day.
+async function findAudioInFeed(episodeUrl, title) {
+  const code = (episodeUrl || "").match(/_(\d{2})(\d{2})(\d{2})\d{4}_/);
+  if (!code) return "";
+  const wantedDate = `20${code[1]}-${code[2]}-${code[3]}`;
+  const res = await fetch(PODCAST_FEED_URL);
+  if (!res.ok) throw new Error("RSS feed HTTP " + res.status);
+  const xml = new DOMParser().parseFromString(await res.text(), "text/xml");
+  const sameDay = [...xml.querySelectorAll("item")].filter(item => {
+    const m = (item.querySelector("pubDate")?.textContent || "").match(/(\d{1,2}) (\w{3}) (\d{4})/);
+    if (!m) return false;
+    const month = String(MONTH_ABBR.indexOf(m[2]) + 1).padStart(2, "0");
+    return `${m[3]}-${month}-${m[1].padStart(2, "0")}` === wantedDate;
+  });
+  const words = new Set((title || "").toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length > 3));
+  const score = item => {
+    const itemWords = (item.querySelector("title")?.textContent || "").toLowerCase().split(/[^\p{L}]+/u);
+    return itemWords.filter(w => words.has(w)).length;
+  };
+  const best = sameDay.sort((a, b) => score(b) - score(a))[0];
+  const enclosure = best?.querySelector("enclosure")?.getAttribute("url") || "";
+  // The feed wraps each mp3 in a Podtrac tracking redirect (.../aod/<base64 of the real URL>); unwrap it.
+  const wrapped = enclosure.match(/\/aod\/([A-Za-z0-9+/=]+)/);
+  return wrapped ? atob(wrapped[1]) : enclosure;
+}
+
+async function completeConversion(parsed) {
     // Keep teacher approvals from the episode file chosen by the admin.
     if (existingReview) {
       parsed.review = existingReview;
     }
     const manualAudio = document.getElementById("audioUrlInput").value.trim();
+    let audioNote = "";
     if (manualAudio) {
       parsed.audioUrl = extractUrl(manualAudio) || manualAudio;
+    } else if (!parsed.audioUrl) {
+      try {
+        parsed.audioUrl = await findAudioInFeed(parsed.episodeUrl, parsed.title);
+      } catch (err) {
+        console.error(err);
+      }
+      if (!parsed.audioUrl) audioNote = " Audio se nepodařilo najít automaticky — vložte URL do pole „Audio URL“ a převeďte znovu.";
     }
     nestAnswerKeys(parsed);
 
@@ -865,7 +904,7 @@ function completeConversion(parsed) {
     const levels = Object.keys(parsed.levels);
     const exerciseCount = levels.reduce((sum, level) => sum + parsed.levels[level].exercises.length, 0);
     const itemCount = levels.reduce((sum, level) => sum + parsed.levels[level].exercises.reduce((n, ex) => n + ex.items.length, 0), 0);
-    showStatus("Převod dokončen. Úrovně: " + levels.join(", ") + ". Cvičení: " + exerciseCount + ". Otázky: " + itemCount + ". Možnosti i klíč byly převedeny přesně podle vloženého textu.", "success");
+    showStatus("Převod dokončen. Úrovně: " + levels.join(", ") + ". Cvičení: " + exerciseCount + ". Otázky: " + itemCount + ". Možnosti i klíč byly převedeny přesně podle vloženého textu." + audioNote, audioNote ? "error" : "success");
     updateIndexEntry();
 }
 

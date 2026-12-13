@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Report cvičení – Vinohradská 12</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; color: #1e293b; font-size: 16px; }
+  h1 { color: #2f52b5; }
+  h2 { margin-top: 32px; color: #2f52b5; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 15px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #e8eef9; }
+  input { padding: 6px; font-size: 16px; }
+  button { padding: 6px 12px; font-size: 15px; cursor: pointer; }
+  .danger { background: #dc2626; color: #fff; border: none; border-radius: 6px; }
+  .muted { color: #64748b; }
+  #status { margin-left: 10px; }
+  #summary[hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Report cvičení – Vinohradská 12</h1>
+<p class="muted">Ukládá se jen výsledek každého odeslání a špatné odpovědi u jednotlivých otázek. Jména ani identifikátory studentů se neukládají.</p>
+<div>
+  <input id="tokenInput" type="password" placeholder="Přístupový token" autocomplete="off">
+  <button id="loadBtn" type="button">Načíst data</button>
+  <span id="status" class="muted"></span>
+</div>
+
+<section id="summary" hidden>
+  <h2>Kolikrát byly testy odeslány</h2>
+  <table>
+    <thead><tr><th>Epizoda</th><th>Úroveň</th><th>Odesláno</th><th>Průměrný výsledek</th></tr></thead>
+    <tbody id="countBody"></tbody>
+  </table>
+
+  <h2>Nejčastější chyby</h2>
+  <p class="muted">Kolikrát byla otázka při odeslání špatně a jaké špatné odpovědi se opakovaly.</p>
+  <table>
+    <thead><tr><th>Epizoda</th><th>Úroveň</th><th>Cvičení</th><th>Otázka</th><th>Špatně</th><th>Pokusů</th><th>Špatně %</th><th>Nejčastější špatné odpovědi</th><th>Správná odpověď</th></tr></thead>
+    <tbody id="mistakeBody"></tbody>
+  </table>
+
+  <h2>Všechna odeslání</h2>
+  <table>
+    <thead><tr><th>Čas</th><th>Epizoda</th><th>Úroveň</th><th>Výsledek</th><th></th></tr></thead>
+    <tbody id="subBody"></tbody>
+  </table>
+  <p><button id="clearBtn" class="danger" type="button">Smazat všechna data</button></p>
+</section>
+
+<script>
+  // Same URL as RESULTS_ENDPOINT in index.html (the Apps Script web app from results-script.gs).
+  const RESULTS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyS8lSSommkBArkEhVfdw9YfRbSB4OAFd2_OXzyMMzXGTatr7wWs96ARTZW3BInnM4/exec';
+
+  const $ = id => document.getElementById(id);
+  let token = sessionStorage.getItem('resultsToken') || '';
+  let data = { submissions: [], wrong: [] };
+
+  function setStatus(text) { $('status').textContent = text; }
+
+  function row(values) {
+    const tr = document.createElement('tr');
+    values.forEach(v => {
+      const td = document.createElement('td');
+      td.textContent = v;
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  async function load() {
+    if (!RESULTS_ENDPOINT) return setStatus('Nastavte RESULTS_ENDPOINT v report.html.');
+    token = $('tokenInput').value.trim() || token;
+    if (!token) return setStatus('Zadejte přístupový token.');
+    setStatus('Načítám…');
+    try {
+      const res = await fetch(`${RESULTS_ENDPOINT}?token=${encodeURIComponent(token)}`);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'neznámá chyba');
+      sessionStorage.setItem('resultsToken', token);
+      data = { submissions: json.submissions, wrong: json.wrong };
+      render();
+      setStatus(`Načteno odeslání: ${data.submissions.length}.`);
+    } catch (err) {
+      setStatus('Načtení selhalo: ' + err.message);
+    }
+  }
+
+  async function send(body) {
+    const res = await fetch(RESULTS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token, ...body })
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || 'neznámá chyba');
+  }
+
+  async function deleteSubmission(id) {
+    if (!confirm('Smazat toto odeslání?')) return;
+    try { await send({ action: 'delete', id }); await load(); }
+    catch (err) { setStatus('Smazání selhalo: ' + err.message); }
+  }
+
+  async function clearAll() {
+    if (!confirm('Opravdu smazat všechna data? Nelze vrátit zpět.')) return;
+    try { await send({ action: 'clear' }); await load(); }
+    catch (err) { setStatus('Smazání selhalo: ' + err.message); }
+  }
+
+  function render() {
+    $('summary').hidden = false;
+
+    // Number of submissions and average score per episode and level.
+    const counts = new Map();
+    data.submissions.forEach(s => {
+      const key = `${s.episode}|${s.level}`;
+      const g = counts.get(key) || { episode: s.episode, level: s.level, n: 0, share: 0 };
+      g.n++;
+      g.share += s.total ? s.correct / s.total : 0;
+      counts.set(key, g);
+    });
+    $('countBody').replaceChildren(...[...counts.values()]
+      .sort((a, b) => b.n - a.n)
+      .map(g => row([g.episode, g.level, g.n, Math.round(100 * g.share / g.n) + ' %'])));
+
+    // Wrong answers per question, most-missed first. Attempts = submissions for the same episode and level.
+    const attempts = new Map();
+    data.submissions.forEach(s => {
+      const key = `${s.episode}|${s.level}`;
+      attempts.set(key, (attempts.get(key) || 0) + 1);
+    });
+    const mistakes = new Map();
+    data.wrong.forEach(w => {
+      const key = [w.episode, w.level, w.exercise, w.question].join('|');
+      const m = mistakes.get(key) || { ...w, n: 0, answers: new Map() };
+      m.n++;
+      m.answers.set(w.student, (m.answers.get(w.student) || 0) + 1);
+      mistakes.set(key, m);
+    });
+    $('mistakeBody').replaceChildren(...[...mistakes.values()]
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 50)
+      .map(m => {
+        const tries = attempts.get(`${m.episode}|${m.level}`) || m.n;
+        return row([
+          m.episode,
+          m.level,
+          m.exercise,
+          `${m.question}. ${m.prompt}`,
+          m.n,
+          tries,
+          Math.round(100 * m.n / tries) + ' %',
+          [...m.answers].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a, c]) => `${a} (${c}×)`).join('; '),
+          m.expected
+        ]);
+      }));
+
+    // Every submission, newest first, with a delete button.
+    $('subBody').replaceChildren(...[...data.submissions]
+      .sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)))
+      .map(s => {
+        const tr = row([new Date(s.timestamp).toLocaleString('cs-CZ'), s.episode, s.level, `${s.correct} z ${s.total}`]);
+        const td = document.createElement('td');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Smazat';
+        btn.onclick = () => deleteSubmission(s.id);
+        td.appendChild(btn);
+        tr.appendChild(td);
+        return tr;
+      }));
+  }
+
+  $('loadBtn').onclick = load;
+  $('clearBtn').onclick = clearAll;
+  $('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+  $('tokenInput').value = token;
+  if (token) load();
+</script>
+</body>
+</html>
