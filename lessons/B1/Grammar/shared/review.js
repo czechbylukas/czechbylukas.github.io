@@ -424,6 +424,21 @@ export function refreshReview() {
     refresh();
 }
 
+export function isReviewTeacher() {
+    return Boolean(session?.teacher && !session.scan);
+}
+
+export function approveReviewItems(keys) {
+    if (!isReviewTeacher()) throw new Error("Teacher access is required to approve review items.");
+    const states = keys.map(key => {
+        const state = session.states.get(key);
+        if (!state) throw new Error(`Unknown review item: ${key}`);
+        return [key, state];
+    });
+    states.forEach(([key, state]) => { session.approved[key] = state.hash; });
+    refresh();
+}
+
 const api = { refresh: refreshReview };
 
 // Resolves with the marker state of a page loaded in a hidden frame.
