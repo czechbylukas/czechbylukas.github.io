@@ -48,9 +48,7 @@
   "exA-3": "xwr1jy8vrd",
   "exA-4": "1t8a15yh5gq",
   "exA-5": "1ogil9gqu7a",
-  "exA-6": "c6mxjijk6f",
-  "exB-1": "162pgqz6quj",
-  "exB-2": "1va9s3nfjso"
+  "exA-6": "c6mxjijk6f"
 };</script>
   <script src="../core/b1-site.js"></script>
   <script src="../core/b1-grammar.js"></script>
@@ -189,21 +187,19 @@
               <p class="text-sm text-slate-400 mt-1">Doplňte správné tvary minulého času a B1 příbuzenských vztahů.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="checkAllExA()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Check Answers</button>
-              <button onclick="revealAllExA()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Reveal All</button>
-              <button onclick="resetExA()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
+              <button id="checkExA" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
+              <button id="revealExA" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Ukázat řešení</button>
+              <button id="resetExA" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition">Začít znovu</button>
             </div>
           </div>
 
-          <!-- Progress Bar -->
+          <!-- Progress -->
           <div class="glass-card rounded-xl p-4 border border-slate-800 space-y-2">
             <div class="flex justify-between text-xs font-bold">
               <span class="text-slate-400">Progress</span>
-              <span id="exAScoreText" class="text-sky-400">0 / 25 Correct</span>
+              <span id="exAProgress" class="text-sky-400">Vyplněno 0 z 25</span>
             </div>
-            <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-800">
-              <div id="exAProgressBar" class="bg-gradient-to-r from-sky-500 to-emerald-400 h-full w-0 transition-all duration-300"></div>
-            </div>
+            <span id="exAFeedback" class="text-sm text-slate-300" aria-live="polite"></span>
           </div>
 
           <!-- Drills List Container -->
@@ -569,45 +565,45 @@
 
     /* EXERCISE A DRILLS (25 COMPLETE ITEMS) */
     const DRILLS_EX_A = [
-      { prompt: "Moji rodiče se ____ (vzít se) před třiceti lety na Moravě.", ans: "vzali", hint: "nepravidelné sloveso vzít; minulý čas (oni)" },
-      { prompt: "Můj dědeček bohužel před dvěma lety ____ (zemřít).", ans: "zemřel", hint: "nepravidelné sloveso zemřít; minulý čas (on)" },
-      { prompt: "Sestra se minulý rok ____ (vdát se) za mého nejlepšího kamaráda.", ans: "vdala", hint: "vdát se (ona)" },
-      { prompt: "Strýc se po dlouhých letech znovu ____ (oženit se).", ans: "oženil", hint: "oženit se (on)" },
-      { prompt: "Bratr mé manželky je můj ____.", ans: "švagr", hint: "příbuzenský vztah (m)" },
-      { prompt: "Matka mého manžela je moje ____.", ans: "tchýně", hint: "příbuzenský vztah (ž)" },
-      { prompt: "Před rokem jsme se ____ (přestěhovat se) do nového bytu.", ans: "přestěhovali", hint: "minulý čas (my)" },
-      { prompt: "Syn mého bratra je můj ____.", ans: "synovec", hint: "příbuzenský vztah" },
-      { prompt: "Dcera mé sestry je moje ____.", ans: "neteř", hint: "příbuzenský vztah" },
-      { prompt: "Manželka mého syna je moje ____.", ans: "snacha", hint: "příbuzenský vztah" },
-      { prompt: "Manžel mé dcery je náš ____.", ans: "zeť", hint: "příbuzenský vztah" },
-      { prompt: "Můj dědeček žije sám, babička zemřela a on je ____.", ans: "vdovec", hint: "rodinný stav" },
-      { prompt: "Kde ses ____ (narodit se)?", ans: "narodil", hint: "minulý čas (mužský rod)" },
-      { prompt: "Můj bratr má novou ženu, je to moje ____.", ans: "švagrová", hint: "příbuzenský vztah (f)" },
-      { prompt: "Teta ____ (vystudovat) medicínu na Univerzitě Karlově.", ans: "vystudovala", hint: "minulý čas (ona)" },
-      { prompt: "Jako dítě jsem ____ (vyrůstat) na venkově.", ans: "vyrůstala", hint: "minulý čas (ženský rod)" },
-      { prompt: "Vždycky jsem skvěle ____ (vycházet) se svými sourozenci.", ans: "vycházel", hint: "minulý čas (mužský rod)" },
-      { prompt: "Sousedé se po deseti letech manželství ____ (rozvést se).", ans: "rozvedli", hint: "nepravidelný minulý čas (oni)" },
-      { prompt: "Můj strýc už s tetou nežije a je od minulého roku ____.", ans: "rozvedený", hint: "rodinný stav" },
-      { prompt: "Bratr mého otce je můj ____.", ans: "strýc", hint: "příbuzenský vztah" },
-      { prompt: "Sestra mé matky je moje ____.", ans: "teta", hint: "příbuzenský vztah" },
-      { prompt: "Syn mého strýce je můj ____.", ans: "bratranec", hint: "příbuzenský vztah" },
-      { prompt: "Dcera mé tety je moje ____.", ans: "sestřenice", hint: "příbuzenský vztah" },
-      { prompt: "Nemám bratra ani sestru, nemám žádného ____.", ans: "sourozence", hint: "genitiv + zápor" },
-      { prompt: "Otec mé manželky je můj ____.", ans: "tchán", hint: "příbuzenský vztah" }
+      ["Moji rodiče se ___ (vzít se) před třiceti lety na Moravě.", "vzali"],
+      ["Můj dědeček bohužel před dvěma lety ___ (zemřít).", "zemřel"],
+      ["Sestra se minulý rok ___ (vdát se) za mého nejlepšího kamaráda.", "vdala"],
+      ["Strýc se po dlouhých letech znovu ___ (oženit se).", "oženil"],
+      ["Bratr mé manželky je můj ___.", "švagr"],
+      ["Matka mého manžela je moje ___.", "tchýně"],
+      ["Před rokem jsme se ___ (přestěhovat se) do nového bytu.", "přestěhovali"],
+      ["Syn mého bratra je můj ___.", "synovec"],
+      ["Dcera mé sestry je moje ___.", "neteř"],
+      ["Manželka mého syna je moje ___.", "snacha"],
+      ["Manžel mé dcery je náš ___.", "zeť"],
+      ["Můj dědeček žije sám, babička zemřela a on je ___.", "vdovec"],
+      ["Kde ses ___ (narodit se)?", "narodil"],
+      ["Můj bratr má novou ženu, je to moje ___.", "švagrová"],
+      ["Teta ___ (vystudovat) medicínu na Univerzitě Karlově.", "vystudovala"],
+      ["Jako dítě jsem ___ (vyrůstat) na venkově.", "vyrůstala"],
+      ["Vždycky jsem skvěle ___ (vycházet) se svými sourozenci.", "vycházel"],
+      ["Sousedé se po deseti letech manželství ___ (rozvést se).", "rozvedli"],
+      ["Můj strýc už s tetou nežije a je od minulého roku ___.", "rozvedený"],
+      ["Bratr mého otce je můj ___.", "strýc"],
+      ["Sestra mé matky je moje ___.", "teta"],
+      ["Syn mého strýce je můj ___.", "bratranec"],
+      ["Dcera mé tety je moje ___.", "sestřenice"],
+      ["Nemám bratra ani sestru, nemám žádného ___.", "sourozence"],
+      ["Otec mé manželky je můj ___.", "tchán"]
     ];
 
     /* EXERCISE B: SENTENCE BUILDING */
     const SCENARIOS_EX_B = [
-      { start: "Rodiče se vzali.", changes: ["Řekni, čí rodiče to byli.", "Doplň, že to bylo před třiceti lety.", "Doplň místo: na Moravě.", "Přidej, že se potom přestěhovali.", "Řekni, kam se přestěhovali: do Prahy."], model: "Moji rodiče se před třiceti lety vzali na Moravě a potom se přestěhovali do Prahy." },
-      { start: "Sestra se vdala.", changes: ["Řekni, čí sestra to byla.", "Doplň čas: minulý rok.", "Přidej, že měla svatbu.", "Popiš svatbu jako malou.", "Doplň místo: na zahradě."], model: "Moje sestra se minulý rok vdala a měla malou svatbu na zahradě." },
-      { start: "Babička oslavila narozeniny.", changes: ["Řekni, čí babička to byla.", "Doplň čas: nedávno.", "Upřesni, že narozeniny byly osmdesáté.", "Přidej, že přišla rodina.", "Řekni, že se sešla celá rodina."], model: "Moje babička nedávno oslavila osmdesáté narozeniny a sešla se celá rodina." },
-      { start: "Bratranec přijel.", changes: ["Řekni, čí bratranec to byl.", "Doplň čas: v sobotu.", "Řekni, odkud přijel: z Brna.", "Přidej, že přijela i sestřenice.", "Řekni, že sestřenice byla moje."], model: "Můj bratranec přijel v sobotu z Brna a moje sestřenice přijela také." },
-      { start: "Strýc se rozvedl.", changes: ["Řekni, čí strýc to byl.", "Doplň, že to bylo před dvěma lety.", "Přidej, že se přestěhoval.", "Řekni, kam: do bytu.", "Popiš byt jako nový."], model: "Můj strýc se před dvěma lety rozvedl a přestěhoval se do nového bytu." },
-      { start: "Teta vystudovala medicínu.", changes: ["Řekni, čí teta to byla.", "Doplň místo studia: v Praze.", "Doplň čas: před deseti lety.", "Přidej, že potom pracovala.", "Řekni, kde pracovala: v nemocnici."], model: "Moje teta vystudovala před deseti lety medicínu v Praze a potom pracovala v nemocnici." },
-      { start: "Synovec dostal kolo.", changes: ["Řekni, čí synovec to byl.", "Popiš kolo jako nové.", "Doplň příležitost: k narozeninám.", "Přidej, že měl radost.", "Zdůrazni, že radost byla velká."], model: "Můj synovec dostal k narozeninám nové kolo a měl velkou radost." },
-      { start: "Švagrová upekla koláč.", changes: ["Řekni, čí švagrová to byla.", "Doplň čas: v neděli.", "Popiš koláč jako výborný.", "Přidej, že přijeli hosté.", "Vysvětli pomocí „protože“, proč koláč upekla: přijeli hosté."], model: "Moje švagrová v neděli upekla výborný koláč, protože přijeli hosté." },
-      { start: "{{Vyrůstal|Vyrůstala}} jsem na venkově.", changes: ["Změň místo: v malé vesnici.", "Doplň, že jsi {{vyrůstal|vyrůstala}} s bratrem.", "Popiš bratra jako staršího.", "Přidej, že jste spolu hráli fotbal.", "Řekni, že jste hráli často."], model: "{{Vyrůstal|Vyrůstala}} jsem v malé vesnici se starším bratrem a často jsme spolu hráli fotbal." },
-      { start: "{{Navštívil|Navštívila}} jsem tchána.", changes: ["Místo návštěvy řekni, že jsi tchána {{pozval|pozvala}}.", "Řekni, že tchán byl tvůj.", "Doplň čas: minulý víkend.", "Přidej, že jsi {{pozval|pozvala}} i tchýni.", "Doplň, že to bylo na oběd."], model: "Minulý víkend jsem {{pozval|pozvala}} svého tchána a tchýni na oběd." }
+      { start: "Rodiče se vzali.", changes: ["Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s „rodiče“; slovo „Rodiče“ napiš s malým písmenem a zájmeno s velkým).", "Před slovo „vzali“ přidej „před třiceti lety“.", "Za slovo „vzali“ přidej „ na Moravě“.", "Na konec věty (před tečku) přidej „ v kostele“.", "Před slovo „kostele“ přidej přídavné jméno „malý“ (shoduj se s „kostele“; 6. pád)."], model: "Moji rodiče se před třiceti lety vzali na Moravě v malém kostele." },
+      { start: "Sestra se vdala.", changes: ["Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s „sestra“; slovo „Sestra“ napiš s malým písmenem a zájmeno s velkým).", "Před slovo „sestra“ přidej přídavné jméno „starý“ (2. stupeň; shoduj se s „sestra“).", "Před slovo „vdala“ přidej „v červnu“.", "Za slovo „vdala“ přidej „ na zahradě“.", "Na konec věty (před tečku) přidej příslovce „šťastně“."], model: "Moje starší sestra se v červnu vdala na zahradě šťastně." },
+      { start: "Babička oslavila narozeniny.", changes: ["Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s „babička“; slovo „Babička“ napiš s malým písmenem a zájmeno s velkým).", "Před slovo „oslavila“ přidej „nedávno“.", "Před slovo „narozeniny“ přidej přídavné jméno „osmdesátý“ (shoduj se s „narozeniny“; 4. pád množného čísla).", "Za slovo „narozeniny“ přidej předložku „s“ a podstatné jméno „rodina“ (ve 7. pádě).", "Na konec věty (před tečku) přidej „ na zahradě“."], model: "Moje babička nedávno oslavila osmdesáté narozeniny s rodinou na zahradě." },
+      { start: "Bratranec přijel.", changes: ["Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s „bratranec“; slovo „Bratranec“ napiš s malým písmenem a zájmeno s velkým).", "Za slovo „přijel“ přidej „ v sobotu“.", "Za slovo „sobotu“ přidej „ z Brna“.", "Před slovo „bratranec“ přidej přídavné jméno „sympatický“ (shoduj se s „bratranec“).", "Na konec věty (před tečku) přidej „ také“."], model: "Můj sympatický bratranec přijel v sobotu z Brna také." },
+      { start: "Strýc se rozvedl.", changes: ["Na začátek věty přidej „Bohužel“ (slovo „Strýc“ napiš s malým písmenem).", "Před slovo „strýc“ přidej přivlastňovací zájmeno „můj“ (shoduj se s „strýc“).", "Před slovo „rozvedl“ přidej „před dvěma lety“.", "Za slovo „rozvedl“ přidej „ v Praze“.", "Před slovo „strýc“ přidej přídavné jméno „starý“ (shoduj se s „strýc“)."], model: "Bohužel můj starý strýc se před dvěma lety rozvedl v Praze." },
+      { start: "Teta vystudovala medicínu.", changes: ["Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s „teta“; slovo „Teta“ napiš s malým písmenem a zájmeno s velkým).", "Před slovo „teta“ přidej přídavné jméno „milý“ (shoduj se s „teta“).", "Před slovo „vystudovala“ přidej „před deseti lety“.", "Za slovo „medicínu“ přidej „ v Praze“.", "Před slovo „vystudovala“ přidej příslovce „úspěšně“."], model: "Moje milá teta před deseti lety úspěšně vystudovala medicínu v Praze." },
+      { start: "Synovec dostal kolo.", changes: ["Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s „synovec“; slovo „Synovec“ napiš s malým písmenem a zájmeno s velkým).", "Před slovo „kolo“ přidej přídavné jméno „nový“ (shoduj se s „kolo“; 4. pád).", "Za slovo „dostal“ přidej předložku „k“ a podstatné jméno „narozeniny“ (ve 3. pádě množného čísla).", "Na konec věty (před tečku) přidej „ s radostí“.", "Za slovo „synovec“ přidej příslovce „konečně“."], model: "Můj synovec konečně dostal k narozeninám nové kolo s radostí." },
+      { start: "Švagrová upekla koláč.", changes: ["Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s „švagrová“; slovo „Švagrová“ napiš s malým písmenem a zájmeno s velkým).", "Před slovo „upekla“ přidej „v neděli“.", "Před slovo „upekla“ přidej příslovce „pečlivě“.", "Před slovo „koláč“ přidej přídavné jméno „výborný“ (shoduj se s „koláč“; 4. pád).", "Na konec věty (před tečku) přidej „, protože přijeli hosté“."], model: "Moje švagrová v neděli pečlivě upekla výborný koláč, protože přijeli hosté." },
+      { start: "{{Vyrůstal|Vyrůstala}} jsem na venkově.", changes: ["Před slovo „venkově“ přidej přídavné jméno „malý“ (shoduj se s „venkově“; 6. pád).", "Za slovo „venkově“ přidej předložku „s“ a podstatné jméno „bratr“ (ve 7. pádě).", "Na konec věty (před tečku) přidej „ a“.", "Na konec věty (před tečku) přidej předložku „s“ a podstatné jméno „kamarád“ (ve 7. pádě, množné číslo).", "Za slovo „jsem“ přidej příslovce „šťastně“."], model: "{{Vyrůstal|Vyrůstala}} jsem šťastně na malém venkově s bratrem a s kamarády." },
+      { start: "{{Navštívil|Navštívila}} jsem tchána.", changes: ["Před slovo „tchána“ přidej přivlastňovací zájmeno „svůj“ (shoduj se s „tchán“ ve 4. pádě).", "Za slovo „tchána“ přidej „ a“ a podstatné jméno „tchyně“ (ve 4. pádě).", "Na konec věty (před tečku) přidej „ na obědě“.", "Za slovo „jsem“ přidej příslovce „nedávno“.", "Na konec věty (před tečku) přidej „ v neděli“."], model: "{{Navštívil|Navštívila}} jsem nedávno svého tchána a tchýni na obědě v neděli." }
     ];
 
     /* VISUAL FAMILY TREE NODE DATA (INITIALIZED WITH EMPTY/NEUTRAL STUDENT NODE) */
@@ -788,70 +784,9 @@
 
     function filterVocab() { renderVocab(); }
 
-    /* EXERCISE A DRILLS RENDER & CHECK */
+    /* EXERCISE A: shared renderer (B1Lesson.mountExA) */
     function renderExerciseA() {
-      const list = document.getElementById('exAList');
-      list.innerHTML = DRILLS_EX_A.map((item, idx) => {
-        const parts = item.prompt.split('____');
-        const cleanAudioSentence = parts[0] + item.ans.split('|')[0] + parts[1].replace(/\s*\([^)]*\)/, '');
-        const dynamicWidth = Math.max(140, Math.max(...item.ans.split('|').map(answer => answer.length)) * 11);
-
-        return `
-          <div data-review-key="exA-${idx + 1}" class="glass-card rounded-xl p-4 sm:p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="text-sm sm:text-base text-slate-100 leading-relaxed flex-1">
-              <span class="font-bold text-sky-400 mr-2 text-base sm:text-lg">${idx + 1}.</span>
-              ${parts[0]}
-              <input type="text" id="exA_input_${idx}" data-ans="${item.ans}" 
-                    style="width: ${dynamicWidth}px;" 
-                    class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm sm:text-base text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500 max-w-[320px] shadow-inner my-1" 
-                    placeholder="...">
-              ${parts[1]}
-            </div>
-            <div class="flex items-center gap-3 self-end sm:self-center flex-shrink-0">
-              <button onclick="speakText('${cleanAudioSentence.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-sky-600/30 text-slate-300 hover:text-sky-300 border border-slate-700 transition flex items-center justify-center" title="Přehrát větu">
-                <i class="fa-solid fa-volume-high text-sm"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function checkAllExA() {
-      let correct = 0;
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        const ok = item.ans.split('|').some(answer => inp.value.trim().toLowerCase() === answer.toLowerCase());
-        inp.className = ok 
-          ? "bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center" 
-          : "bg-rose-950 border border-rose-500 text-rose-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center";
-        if (ok) correct++;
-      });
-
-      const total = DRILLS_EX_A.length;
-      const pct = Math.round((correct / total) * 100);
-      document.getElementById('exAProgressBar').style.width = pct + '%';
-      document.getElementById('exAScoreText').innerText = `${correct} / ${total} Correct (${pct}%)`;
-    }
-
-    function revealAllExA() {
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        inp.value = item.ans.split('|').join(' / ');
-        inp.className = "bg-emerald-950 border border-emerald-500 text-emerald-300 rounded-xl px-3 py-1.5 text-sm font-bold text-center";
-      });
-      document.getElementById('exAProgressBar').style.width = '100%';
-      document.getElementById('exAScoreText').innerText = `25 / 25 Correct (100%)`;
-    }
-
-    function resetExA() {
-      DRILLS_EX_A.forEach((item, idx) => {
-        const inp = document.getElementById(`exA_input_${idx}`);
-        inp.value = '';
-        inp.className = "bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm text-sky-300 font-bold text-center focus:outline-none focus:border-sky-500";
-      });
-      document.getElementById('exAProgressBar').style.width = '0%';
-      document.getElementById('exAScoreText').innerText = `0 / 25 Correct`;
+      B1Lesson.mountExA(DRILLS_EX_A);
     }
 
     /* EXERCISE B SCENARIOS RENDER */

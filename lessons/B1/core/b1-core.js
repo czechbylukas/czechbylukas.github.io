@@ -696,8 +696,7 @@ window.B1Quiz = (() => {
           <p class="rounded-lg bg-slate-950 p-3"><b>Původní věta:</b> ${esc(B1Gender.t(task.start))}</p>
           ${task.changes ? `<div class="rounded-lg border border-sky-900/60 bg-sky-950/20 p-3"><b>Postupně proveď všech pět změn:</b><ol class="mt-2 list-decimal space-y-1 pl-5">${task.changes.map(change => `<li>${esc(B1Gender.t(change))}</li>`).join("")}</ol></div>` : `<p class="rounded-lg border border-sky-900/60 bg-sky-950/20 p-3"><b>Co udělat:</b> ${esc(task.change)}</p>`}
           <textarea class="structured-exB-input w-full rounded-lg border border-slate-700 bg-slate-950 p-3 leading-6" rows="2" placeholder="Napiš celou novou větu…" aria-label="Nová věta ${index + 1}"></textarea>
-          <div class="flex flex-wrap items-center gap-2"><button type="button" class="structured-check-exB rounded-lg bg-sky-700 px-3 py-2 font-bold">Zkontrolovat</button><button type="button" class="structured-reveal-hint rounded-lg bg-slate-800 px-3 py-2">Nápověda</button><button type="button" class="structured-reveal-model rounded-lg bg-slate-800 px-3 py-2">Ukázat model</button><span class="structured-exB-feedback text-sm" aria-live="polite"></span></div>
-          <p class="structured-hint hidden text-amber-200"><b>Nápověda:</b> ${esc(task.hint)}${task.success ? ` ${esc(task.success)}` : ""}</p>
+          <div class="flex flex-wrap items-center gap-2"><button type="button" class="structured-check-exB rounded-lg bg-sky-700 px-3 py-2 font-bold">Zkontrolovat</button>          <button type="button" class="structured-reveal-model rounded-lg bg-slate-800 px-3 py-2">Ukázat model</button><span class="structured-exB-feedback text-sm" aria-live="polite"></span></div>
           <p class="structured-model-answer hidden rounded-lg border border-emerald-800/60 bg-emerald-950/30 p-3 leading-6"><b>Modelová odpověď:</b> ${esc(B1Gender.t(task.model))}</p>
         </article>`).join("");
       }
@@ -788,13 +787,6 @@ window.B1Quiz = (() => {
     exBList.addEventListener("input", updateProgress);
     exBList.addEventListener("click", event => {
       const article = event.target.closest("article");
-      const hintButton = event.target.closest(".structured-reveal-hint");
-      if (hintButton) {
-        const hint = article.querySelector(".structured-hint");
-        hint.classList.toggle("hidden");
-        hintButton.textContent = hint.classList.contains("hidden") ? "Nápověda" : "Skrýt nápovědu";
-        return;
-      }
       const check = event.target.closest(".structured-check-exB");
       if (check) {
         const index = Number(article.dataset.exerciseIndex);
@@ -1095,13 +1087,7 @@ window.B1Quiz = (() => {
       if (preserve && quizChecked) checkFamilyQuiz();
     };
     const renderExercises = () => {
-      $("#exAList").innerHTML = DATA.exercises.map((item, index) => {
-        const parts = item.sentence.split("___");
-        const width = Math.min(280, Math.max(100, [...item.answer].length * 11 + 20));
-        return `<article ${cfg.review ? `data-review-key="exA-${index + 1}"` : ""} class="glass-card rounded-xl p-4">
-          <p class="text-sm leading-8 sm:text-base"><b class="mr-2 text-sky-300">${index + 1}.</b>${esc(parts[0])}<input class="exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-200" style="width:${width}px" data-answer="${esc(item.answer)}" aria-label="Odpověď ${index + 1}"><span class="mr-1 text-slate-300">(${esc(item.hint)})</span>${esc(parts.slice(1).join("___"))}</p>
-          <p class="exA-result mt-2 text-xs" aria-live="polite"></p></article>`;
-      }).join("");
+      mountExA(DATA.exercises);
       if (DATA.upgrades.every(item => Array.isArray(item.changes) && item.changes.length === 5)) {
         mountSentenceBuilding(DATA.upgrades, "exBList");
       } else $("#exBList").innerHTML = DATA.upgrades.map((item, index) => `
@@ -1114,25 +1100,7 @@ window.B1Quiz = (() => {
           <div class="flex flex-wrap items-center gap-2"><button type="button" class="reveal-model rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold">Ukázat model</button><span class="upgrade-result text-xs" aria-live="polite"></span></div>
           <p class="upgrade-model hidden rounded-lg border border-emerald-800/60 bg-emerald-950/30 p-3 text-sm leading-6"><b>Modelová odpověď:</b> ${genderText(item.model)}</p>
         </article>`).join("");
-      updateExAProgress();
       updateExBProgress();
-    };
-    const updateExAProgress = () => {
-      const inputs = $$(".exA-input");
-      $("#exAProgress").textContent = `Vyplněno ${inputs.filter(input => input.value.trim()).length} z ${inputs.length}`;
-    };
-    const checkExA = () => {
-      let correct = 0;
-      $$(".exA-input").forEach(input => {
-        const ok = normalize(input.value) === normalize(input.dataset.answer);
-        input.classList.toggle("answer-correct", ok);
-        input.classList.toggle("answer-incorrect", !ok);
-        const result = input.closest("article").querySelector(".exA-result");
-        result.textContent = ok ? "Správně." : "Zkontroluj tvar a nápovědu.";
-        result.className = `exA-result mt-2 text-xs ${ok ? "text-emerald-300" : "text-rose-300"}`;
-        if (ok) correct++;
-      });
-      $("#exAFeedback").textContent = `Správně: ${correct} z ${$$(".exA-input").length}.`;
     };
     const updateExBProgress = () => {
       const fields = $$(".upgrade-input, .sentence-input");
@@ -1187,20 +1155,6 @@ window.B1Quiz = (() => {
       quizChecked = false;
       $("#quizFeedback").textContent = "";
     });
-    $("#checkExA").addEventListener("click", checkExA);
-    $("#revealExA").addEventListener("click", () => {
-      $$(".exA-input").forEach(input => { input.value = input.dataset.answer; input.classList.remove("answer-incorrect"); input.classList.add("answer-correct"); });
-      $$(".exA-result").forEach(result => { result.textContent = "Řešení."; result.className = "exA-result mt-2 text-xs text-sky-300"; });
-      updateExAProgress();
-      $("#exAFeedback").textContent = "Zobrazena všechna řešení.";
-    });
-    $("#resetExA").addEventListener("click", () => {
-      $$(".exA-input").forEach(input => { input.value = ""; input.classList.remove("answer-correct", "answer-incorrect"); });
-      $$(".exA-result").forEach(result => { result.textContent = ""; });
-      updateExAProgress();
-      $("#exAFeedback").textContent = "";
-    });
-    $("#exAList").addEventListener("input", updateExAProgress);
     $("#checkExB").addEventListener("click", () => {
       const fields = $$(".upgrade-input, .sentence-input");
       fields.forEach(field => {
@@ -1273,7 +1227,69 @@ window.B1Quiz = (() => {
     });
   });
 
-  window.B1Lesson = { mount, mountStructured, mountFamily, mountSentenceBuilding, config: cfg, notesKey: NOTES_KEY, speakText };
+  // Shared exA: items are [prompt, answer, alternatives?] or, for several gaps in one sentence, [prompt, [answers], [[alternatives per gap]]?].
+  // The prompt marks each gap with ___ and keeps the base form in parentheses.
+  const mountExA = (items, ids = {}) => {
+    const { list: listId = "exAList", check = "checkExA", reveal = "revealExA", reset = "resetExA", progress = "exAProgress", feedback = "exAFeedback" } = ids;
+    const list = document.getElementById(listId);
+    const normalizeAnswer = value => String(value).trim().toLocaleLowerCase("cs-CZ").replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
+    const inputs = () => [...list.querySelectorAll(".exA-input")];
+    const updateProgress = () => {
+      const all = inputs();
+      document.getElementById(progress).textContent = `Vyplněno ${all.filter(input => input.value.trim()).length} z ${all.length}`;
+    };
+    const setResult = (input, ok) => {
+      input.classList.toggle("answer-correct", ok);
+      input.classList.toggle("answer-incorrect", !ok);
+    };
+    list.innerHTML = items.map(([prompt, answers, alternatives], index) => {
+      const gaps = Array.isArray(answers) ? answers : [answers];
+      const gapAlternatives = Array.isArray(answers) ? (alternatives || []) : [alternatives || []];
+      const parts = prompt.split("___");
+      if (parts.length !== gaps.length + 1) throw new Error(`Nesprávný počet odpovědí ve cvičení A, věta ${index + 1}.`);
+      const sentence = parts.map((part, gap) => {
+        if (gap === gaps.length) return esc(part);
+        const answer = gaps[gap];
+        const width = Math.min(360, Math.max(100, [...answer].length * 11 + 24));
+        const accepted = gapAlternatives[gap] || [];
+        return `${esc(part)}<input type="text" class="exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}" data-alternatives="${esc(JSON.stringify(accepted))}" aria-label="Odpověď ${index + 1}, mezera ${gap + 1}">`;
+      }).join("");
+      return `<article ${cfg.review ? `data-review-key="exA-${index + 1}"` : ""} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${sentence}</p><p class="exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
+    }).join("");
+    list.addEventListener("input", updateProgress);
+    document.getElementById(check).addEventListener("click", () => {
+      let correct = 0;
+      list.querySelectorAll("article").forEach(article => {
+        const gapInputs = [...article.querySelectorAll(".exA-input")];
+        const allOk = gapInputs.every(input => {
+          const accepted = [input.dataset.answer, ...JSON.parse(input.dataset.alternatives || "[]")];
+          const ok = accepted.some(answer => normalizeAnswer(input.value) === normalizeAnswer(answer));
+          setResult(input, ok);
+          return ok;
+        });
+        const result = article.querySelector(".exA-result");
+        result.textContent = allOk ? "Správně." : "Zkontroluj tvar a zkus to znovu.";
+        result.className = `exA-result mt-2 text-sm ${allOk ? "text-emerald-300" : "text-rose-300"}`;
+        if (allOk) correct++;
+      });
+      document.getElementById(feedback).textContent = `Správně: ${correct} z ${items.length}.`;
+    });
+    document.getElementById(reveal).addEventListener("click", () => {
+      inputs().forEach(input => { input.value = input.dataset.answer; setResult(input, true); });
+      list.querySelectorAll(".exA-result").forEach(result => { result.textContent = "Řešení."; result.className = "exA-result mt-2 text-sm text-sky-300"; });
+      updateProgress();
+      document.getElementById(feedback).textContent = "Zobrazena všechna řešení.";
+    });
+    document.getElementById(reset).addEventListener("click", () => {
+      inputs().forEach(input => { input.value = ""; input.classList.remove("answer-correct", "answer-incorrect"); });
+      list.querySelectorAll(".exA-result").forEach(result => { result.textContent = ""; });
+      updateProgress();
+      document.getElementById(feedback).textContent = "";
+    });
+    updateProgress();
+  };
+
+  window.B1Lesson = { mount, mountStructured, mountFamily, mountSentenceBuilding, mountExA, config: cfg, notesKey: NOTES_KEY, speakText };
 })();
 
 // Student-driven grammar marking: select words, see "selected / total", then check.
