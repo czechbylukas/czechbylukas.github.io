@@ -1418,7 +1418,7 @@
             },
             {
               "section_title": "",
-              "prompt": "Jazyk míru může někdy sloužit ______ odpovědnosti za vlastní jednání.",
+              "prompt": "Jazyk míru může někdy sloužit k prosazování vlastních zájmů ______ odpovědnosti za vlastní jednání.",
               "type": "single",
               "is_multiselect": false,
               "options": []
