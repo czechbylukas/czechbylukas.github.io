@@ -109,6 +109,18 @@ window.B1Quiz = (() => {
   setTimeout(reveal, 3000);
 
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const genderLabels = [
+    ["mužský rod", "masculine"],
+    ["ženský rod", "feminine"],
+    ["střední rod", "neuter"]
+  ];
+  const vocabBadge = (label, genderHint = "", fallbackSize = "text-sm") => {
+    const source = genderHint || label;
+    const gender = genderLabels.find(([name]) => source === name || source.startsWith(`${name},`));
+    return gender
+      ? `<span class="b1-gender-badge b1-gender-badge--${gender[1]}">${esc(source)}</span>`
+      : `<span class="rounded-full bg-slate-800 px-2 py-1 ${fallbackSize} text-slate-300">${esc(label)}</span>`;
+  };
   const NOTES_KEY = cfg.notesKey || `cz_b1_l${cfg.number}_notes`;
   const isNotesField = el => el.tagName === "TEXTAREA" && /teacherNotes/i.test(`${el.id} ${el.className}`);
   const store = {
@@ -1066,11 +1078,6 @@ window.B1Quiz = (() => {
     B1Grammar.loadSummaries(app);
     const get = id => document.getElementById(id);
     const { hasValidPassageTest, getPassageTestReport, invalidatePassageTest } = mountPracticePassages(data.practice, app);
-    const vocabBadgeColors = [
-      ["mužský rod", "bg-blue-900/60 text-blue-200"],
-      ["ženský rod", "bg-red-900/60 text-red-200"],
-      ["střední rod", "bg-green-900/60 text-green-200"]
-    ];
     const renderVocabulary = () => {
       const query = get("structuredSearch").value.trim().toLocaleLowerCase("cs-CZ");
       const category = get("structuredCategory").value;
@@ -1080,7 +1087,7 @@ window.B1Quiz = (() => {
         <article ${reviewAttr(`vocab-${item[0]}`)} class="glass-card rounded-xl p-4">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-start gap-2"><button type="button" class="structured-speak rounded-lg bg-sky-900/60 px-2.5 py-2 text-sky-300" data-word="${esc(item[0])}" aria-label="Přehrát ${esc(item[0])}"><i class="fa-solid fa-volume-high"></i></button><h3 class="text-lg font-bold text-sky-300">${esc(item[0])}</h3></div>
-            <span class="rounded-full px-2 py-1 text-sm ${data.vocabGenderColors ? (vocabBadgeColors.find(([label]) => item[1].startsWith(label)) || [null, "bg-slate-800 text-slate-300"])[1] : "bg-slate-800 text-slate-300"}">${esc(item[1])}</span>
+            ${vocabBadge(item[1])}
           </div>
           <p class="mt-2 text-sky-200">${esc(item[2])}</p>
           <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${esc(data.vocabFormLabel || (/^(podstatné jméno|přídavné jméno)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"))}:</b> ${esc(item[3])}</p>
@@ -1471,6 +1478,12 @@ window.B1Quiz = (() => {
         <p class="sentence-model hidden rounded-lg border border-emerald-800/60 bg-emerald-950/30 p-3 leading-6"><b>Modelová odpověď:</b> ${genderText(task.model)}</p>
       </article>`).join("");
     const normalize = value => value.trim().toLocaleLowerCase("cs-CZ").replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
+    root.addEventListener("input", event => {
+      if (!event.target.matches(".sentence-input")) return;
+      const feedback = event.target.closest("[data-sentence-index]").querySelector(".sentence-feedback");
+      feedback.textContent = "";
+      feedback.classList.remove("b1-feedback-success");
+    });
     root.addEventListener("click", event => {
       const card = event.target.closest("[data-sentence-index]");
       if (!card || !root.contains(card)) return;
@@ -1478,14 +1491,23 @@ window.B1Quiz = (() => {
       if (event.target.closest(".sentence-check")) {
         const answer = card.querySelector(".sentence-input").value;
         const model = B1Gender.t(tasks[Number(card.dataset.sentenceIndex)].model);
-        card.querySelector(".sentence-feedback").textContent = !answer.trim() ? "Nejdřív napiš svou odpověď."
-          : normalize(answer) === normalize(model) ? "Tvoje věta odpovídá modelu."
+        const matches = Boolean(answer.trim()) && normalize(answer) === normalize(model);
+        const feedback = card.querySelector(".sentence-feedback");
+        feedback.classList.toggle("b1-feedback-success", matches);
+        feedback.textContent = !answer.trim() ? "Nejdřív napiš svou odpověď."
+          : matches ? "Tvoje věta odpovídá modelu."
           : "Porovnej svou větu s pěti kroky a modelem. Správných řešení může být více.";
       }
     });
-    B1Gender.onChange(() => root.querySelectorAll("[data-sentence-gender]").forEach(element => {
-      element.textContent = B1Gender.t(element.dataset.sentenceGender);
-    }));
+    B1Gender.onChange(() => {
+      root.querySelectorAll("[data-sentence-gender]").forEach(element => {
+        element.textContent = B1Gender.t(element.dataset.sentenceGender);
+      });
+      root.querySelectorAll(".sentence-feedback").forEach(feedback => {
+        feedback.textContent = "";
+        feedback.classList.remove("b1-feedback-success");
+      });
+    });
   };
 
   const mountFamily = DATA => {
@@ -1519,7 +1541,7 @@ window.B1Quiz = (() => {
         <article ${cfg.review ? `data-review-key="${esc(`vocab-${item.cz}`)}"` : ""} class="glass-card rounded-xl p-4">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2"><button class="speak-word rounded-lg bg-sky-900/60 px-2.5 py-2 text-sky-300" data-speak="${esc(item.cz)}" aria-label="Přehrát ${esc(item.cz)}"><i class="fa-solid fa-volume-high"></i></button><h3 class="font-bold">${esc(item.cz)}</h3></div>
-            <span class="rounded-full bg-slate-800 px-2 py-1 text-[10px] text-slate-300">${esc(item.pos)}</span>
+            ${vocabBadge(item.pos, ["noun", "phrase"].includes(item.category) && normalize(item.cz) === normalize(item.answer) ? item.hint : "", "text-[10px]")}
           </div>
           <p class="mt-2 text-sm text-sky-300">${esc(item.en)}</p>
           <p class="mt-3 rounded-lg bg-slate-900 p-3 text-sm italic leading-6 text-slate-300">${esc(item.example)}</p>
@@ -1633,7 +1655,9 @@ window.B1Quiz = (() => {
     $("#checkExB").addEventListener("click", () => {
       const fields = $$(".upgrade-input, .sentence-input");
       fields.forEach(field => {
-        field.closest("article").querySelector(".upgrade-result, .sentence-feedback").textContent = field.value.trim()
+        const feedback = field.closest("article").querySelector(".upgrade-result, .sentence-feedback");
+        feedback.classList.remove("b1-feedback-success");
+        feedback.textContent = field.value.trim()
           ? "Návrh zapsán — porovnej ho s kritériem a modelovou odpovědí."
           : "Nejdřív napiš svou odpověď.";
       });
@@ -1641,7 +1665,7 @@ window.B1Quiz = (() => {
     });
     $("#resetExB").addEventListener("click", () => {
       $$(".upgrade-input, .sentence-input").forEach(field => { field.value = ""; });
-      $$(".upgrade-result, .sentence-feedback").forEach(result => { result.textContent = ""; });
+      $$(".upgrade-result, .sentence-feedback").forEach(result => { result.textContent = ""; result.classList.remove("b1-feedback-success"); });
       $$(".upgrade-model, .sentence-model").forEach(model => model.classList.add("hidden"));
       updateExBProgress();
       $("#exBFeedback").textContent = "";
