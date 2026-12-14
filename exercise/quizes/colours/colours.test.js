@@ -29,7 +29,7 @@ function setup() {
     const context = { document, QuizUI, addEventListener() {} };
     context.window = context;
     vm.createContext(context);
-    for (const name of ['combinations.js', 'colours.js']) {
+    for (const name of ['../vocabulary/adjectives.js', 'combinations.js', 'colours.js']) {
         vm.runInContext(fs.readFileSync(path.join(__dirname, name), 'utf8'), context, { filename: name });
     }
     return { context, scores };
@@ -49,6 +49,17 @@ test('colour declension uses the requested case and gender', () => {
         ['bílém', 'bílé', 'bílém', 'bílých'],
         ['bílým', 'bílou', 'bílým', 'bílými']
     ]);
+});
+
+test('review examples use the same case and gender forms as the quiz', () => {
+    const { context } = setup();
+    const result = vm.runInContext(`(() => {
+        const colour = COLOUR_DATABASE.levels[1].colours[0];
+        return COLOUR_SENTENCE_DATABASE.entries.filter(entry => entry.colourId === colour.id);
+    })()`, context);
+    assert.equal(result.length, 24);
+    assert.ok(result.some(entry => entry.examples[0] === 'vidím bílou tašku'));
+    assert.ok(result.some(entry => entry.examples[0] === 's bílými domy'));
 });
 
 test('typing requires the exact inflected form and records only one answer', () => {

@@ -39,7 +39,7 @@ document.body.insertAdjacentHTML('afterbegin', `
                     <button type="button" id="closeDetailsBtn" aria-label="Zavřít" class="text-slate-400 hover:text-white text-xl px-2">✕</button>
                 </div>
                 <div class="word-dialog-body">
-                    <img id="modalWordImage" class="word-dialog-image" alt="">
+                    <div class="quiz-word-visual"><img id="modalWordImage" class="word-dialog-image" alt=""><section id="modalSentenceReview"></section></div>
                     <div class="word-dialog-details"><p id="modalWordTranslation" class="text-amber-300 mb-3"></p><div id="modalWordForms"></div></div>
                 </div>
             </div>

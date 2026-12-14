@@ -1,12 +1,5 @@
-const colourCases = [
-    { name: '1. Nominativ', examples: [['ý', '[___] dům'], ['á', '[___] taška'], ['é', '[___] auto'], ['é', '[___] domy']] },
-    { name: '2. Genitiv', examples: [['ého', 'bez [___] domu'], ['é', 'bez [___] tašky'], ['ého', 'bez [___] auta'], ['ých', 'bez [___] domů']] },
-    { name: '3. Dativ', examples: [['ému', 'k [___] domu'], ['é', 'k [___] tašce'], ['ému', 'k [___] autu'], ['ým', 'k [___] domům']] },
-    { name: '4. Akuzativ', examples: [['ý', 'vidím [___] dům'], ['ou', 'vidím [___] tašku'], ['é', 'vidím [___] auto'], ['é', 'vidím [___] domy']] },
-    { name: '6. Lokál', examples: [['ém', 'o [___] domě'], ['é', 'o [___] tašce'], ['ém', 'o [___] autě'], ['ých', 'o [___] domech']] },
-    { name: '7. Instrumentál', examples: [['ým', 's [___] domem'], ['ou', 's [___] taškou'], ['ým', 's [___] autem'], ['ými', 's [___] domy']] }
-];
-const colourGenders = ['mužský neživotný', 'ženský', 'střední', 'množné číslo · mužský neživotný'];
+const colourCases = window.CZECH_ADJECTIVE_DATA.cases;
+const colourGenders = window.CZECH_ADJECTIVE_DATA.genders;
 const colourSuffixes = [...new Set(colourCases.flatMap(row => row.examples.map(example => example[0])))];
 const colourWorkspace = document.getElementById('inputWorkspace');
 const colourFeedback = document.getElementById('feedbackBox');
@@ -25,8 +18,21 @@ function speakCzech(text, event) {
 }
 
 function colourForm(colour, suffix) {
-    return colour.czech.slice(0, -1) + suffix;
+    return window.CZECH_ADJECTIVE_DATA.form(colour, suffix);
 }
+
+window.COLOUR_SENTENCE_DATABASE = {
+    entries: Object.values(window.COLOUR_DATABASE.levels).flatMap(level => level.colours.flatMap(colour =>
+        colourCases.flatMap((row, caseIndex) => row.examples.map(([suffix, template], gender) => ({
+            id: `${colour.id}:${caseIndex}:${gender}`,
+            colourId: colour.id,
+            label: `${row.name} · ${colourGenders[gender]}`,
+            template,
+            answer: colourForm(colour, suffix),
+            examples: [template.replace('[___]', colourForm(colour, suffix))]
+        })))
+    ))
+};
 
 function shuffle(items) {
     const result = [...items];
@@ -64,7 +70,7 @@ function renderColourCards() {
         grid.appendChild(QuizUI.createWordCard({
             type: 'colour', id: colour.id, word: colour.czech, translation: colour.english,
             image: window.colourSwatch(colour), defaultKnown: false,
-            reviewKey: `COLOUR_DATABASE.levels.${selectedLevel}.colours[${colour.id}]`,
+            reviewKey: `SHARED_VOCABULARY_DATABASE.entries[adjective:${colour.id}:image]`,
             onOpen: () => openColourDetails(colour), onChange: updateStartPracticeButton
         }));
     });
@@ -106,6 +112,13 @@ function openColourDetails(colour) {
         table.appendChild(tr);
     });
     container.replaceChildren(table);
+    QuizSentenceReview.render(
+        document.getElementById('modalSentenceReview'),
+        window.COLOUR_SENTENCE_DATABASE.entries.filter(entry => entry.colourId === colour.id),
+        'COLOUR_SENTENCE_DATABASE'
+    );
+    VocabularyReview.render(document.getElementById('modalSentenceReview'),
+        VocabularyReview.colourEntries(colour));
     document.getElementById('colourDetailsModal').showModal();
 }
 

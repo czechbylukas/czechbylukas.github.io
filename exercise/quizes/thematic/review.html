@@ -5,18 +5,24 @@
     <p data-review-status role="status">Načítání stavu revize…</p>
     <script src="approvals.js"></script>
     <script src="../image_urls.js"></script>
-    <script src="bootstrap.js?v=20261212"></script>
+    <script src="bootstrap.js?v=20261214-5"></script>
     <script type="module">
         const topic = new URLSearchParams(location.search).get('topic');
         const marker = document.querySelector('[data-review-status]');
         try {
             await window.loadTopicData(topic);
-            const { initDatabaseReview } = await import("/lessons/B1/Grammar/shared/review.js?v=20261212-2");
-            initDatabaseReview(["TOPIC_DATABASE"], {
+            const { initDatabaseReview } = await import("/lessons/B1/Grammar/shared/review.js?v=20261214-2");
+            initDatabaseReview(["TOPIC_SENTENCE_DATABASE", "SHARED_VOCABULARY_DATABASE"], {
                 approved: window.TOPIC_REVIEW_APPROVALS[topic] || {},
                 variable: `TOPIC_REVIEW_APPROVALS.${topic}`,
                 fileName: 'exercise/quizes/thematic/approvals.js',
-                format: 'js'
+                format: 'js',
+                sharedReview: {
+                    prefix: 'SHARED_VOCABULARY_DATABASE.entries[',
+                    approved: window.SHARED_VOCABULARY_APPROVALS,
+                    variable: 'SHARED_VOCABULARY_APPROVALS',
+                    fileName: 'exercise/quizes/vocabulary/approvals.js'
+                }
             });
         } catch (error) {
             console.error('Unable to scan vocabulary quiz:', error);

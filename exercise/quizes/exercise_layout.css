@@ -318,6 +318,15 @@ body.exercise-page {
     overflow-x: auto;
 }
 
+.quiz-word-visual {
+    flex: 0 0 38%;
+    min-width: 0;
+}
+
+.quiz-word-visual .word-dialog-image {
+    width: 100%;
+}
+
 @media (max-width: 600px) {
     .word-dialog-body {
         flex-direction: column;
@@ -326,6 +335,10 @@ body.exercise-page {
     .word-dialog-image {
         width: 100%;
         max-height: 12rem;
+    }
+
+    .quiz-word-visual {
+        flex: initial;
     }
 }
 

@@ -1,0 +1,1 @@
+window.SHARED_VOCABULARY_APPROVALS = {};

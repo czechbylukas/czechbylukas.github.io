@@ -52,7 +52,8 @@ function renderVerbCards() {
     window.VERB_DATABASE.verbs.filter(verb => verb.level === selectedLevel).forEach(verb => {
         grid.appendChild(QuizUI.createWordCard({
             type: selectionType, id: verb.id, word: verb.infinitive, translation: verb.english,
-            image: verb.image, defaultKnown: false, reviewKey: `VERB_DATABASE.verbs[${verb.id}]`,
+            image: verb.image, defaultKnown: false,
+            reviewKey: `SHARED_VOCABULARY_DATABASE.entries[verb:${verb.infinitive.toLocaleLowerCase('cs')}:image]`,
             onOpen: () => openVerbDetails(verb), onChange: updateStartPracticeButton
         }));
     });
@@ -70,6 +71,16 @@ function sentence(verb, subject, answer) {
     return [subjects[subject], verb.reflexive, answer].filter(Boolean).join(' ');
 }
 
+window.VERB_SENTENCE_DATABASE = {
+    entries: window.VERB_DATABASE.verbs.flatMap(verb => verb.forms.map((forms, index) => ({
+        id: `${verb.id}:${index}`,
+        verbId: verb.id,
+        label: subjects[index],
+        answers: forms,
+        examples: forms.map(form => sentence(verb, index, form))
+    })))
+};
+
 function openVerbDetails(verb) {
     document.getElementById('modalWordTitle').textContent = verb.infinitive;
     document.getElementById('modalWordTranslation').textContent = verb.english;
@@ -84,6 +95,13 @@ function openVerbDetails(verb) {
         list.appendChild(item);
     });
     document.getElementById('modalWordForms').replaceChildren(list);
+    QuizSentenceReview.render(
+        document.getElementById('modalSentenceReview'),
+        window.VERB_SENTENCE_DATABASE.entries.filter(entry => entry.verbId === verb.id),
+        'VERB_SENTENCE_DATABASE'
+    );
+    VocabularyReview.render(document.getElementById('modalSentenceReview'),
+        VocabularyReview.verbEntries(verb.infinitive, tense));
     document.getElementById('wordDetailsModal').showModal();
 }
 

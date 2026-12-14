@@ -7,8 +7,101 @@ use four stages: multiple choice, true/false, error correction and typing. The
 score counts correct and answered questions since the latest Start; it resets on
 Start. Load `quiz_ui.js`
 after the quiz data and before the page script.
-Keep each topic's data, word details, question generation and difficulty
-progression in its own files.
+Keep quiz-specific sentences, question generation and difficulty progression in
+the quiz files. Shared vocabulary is in `vocabulary/`:
+
+- `nouns.js` contains the animals' existing declensions, alternatives and photos,
+  and the thematic noun and noun-phrase records.
+- `noun_declensions.js`, loaded immediately after `nouns.js`, supplies complete
+  seven-case tables for all 478 thematic noun/meaning records and links their
+  `noun` properties to `CZECH_NOUN_DATA.thematic`. Paradigms and principal parts
+  are assigned explicitly; unlisted nouns cause an error rather than guessed
+  endings. Phrase plans inflect the head and agreeing adjectives, retaining
+  governed complements such as `o dítě` or `silničního provozu`.
+  The quizzes no longer depend on the partial practice-cases dataset.
+- `verbs.js` groups past participles and present/perfective forms by infinitive,
+  including all seven thematic verbs. Its conjugation helper supplies future
+  forms. Perfectives have future, not present-time conjugations. The three
+  order arrays select quiz membership independently of the available forms.
+- `adjectives.js` contains the colour words and the endings used by that quiz.
+- `numerals.js` and `adverbs.js` contain their thematic word records.
+- `questions.js` contains the question-word records; `pronouns.js` contains
+  their shared pronoun declensions.
+- `thematic.js` assembles the part-of-speech datasets into a single lookup.
+  Entries have stable IDs such as `spát | to sleep`; topic files reference
+  these IDs and retain their own sentences.
+
+These datasets cover the current quiz vocabulary, not arbitrary Czech words.
+Do not invent forms for new entries or merge homonyms or different verb
+aspects by spelling alone. The thematic
+words explicitly linked with `verb` use the shared verb's picture and forms;
+their sentence answers can reference a person and selected variants in that
+record. Thematic nouns linked with `noun` display their shared declensions.
+Other thematic sentence answers remain local to the sentence.
+For example, `{ "tense": "present", "person": 0, "variants": [1, 0] }`
+selects the second and first accepted first-person present forms, in that order.
+
+Noun tables use `singular` and `plural` arrays in case order 1–7. A whole
+unavailable number is `null`, never seven invented forms or empty strings; the
+UI displays em dashes with an explanatory note. For example, `dveře` and
+`peníze` are plural-only; `volby`, `zprávy`, and `srážky` are plural in their quiz
+meanings, whereas `boty` and `rodiče` also show `bota` and `rodič`. `zboží` and
+the current `péče` phrases show singular only. Látková and abstract nouns may
+have less frequent plurals denoting types, instances or manifestations.
+Standard alternatives in a cell are separated by ` / `.
+
+Irregular-form reference checks use the
+[Internetová jazyková příručka](https://prirucka.ujc.cas.cz/), including
+[ruka](https://prirucka.ujc.cas.cz/?slovo=ruka),
+[člověk](https://prirucka.ujc.cas.cz/?slovo=člověk),
+[týden](https://prirucka.ujc.cas.cz/?slovo=týden),
+[déšť](https://prirucka.ujc.cas.cz/?slovo=déšť),
+[stipendium](https://prirucka.ujc.cas.cz/?slovo=stipendium), and
+[peníze](https://prirucka.ujc.cas.cz/?slovo=peníze).
+The tables remain subject to the existing teacher review workflow; adding
+forms never approves content automatically.
+
+Thematic entries can have a word-specific Unsplash `image`, or `imageVerb` to
+reuse a suitable verb photograph. Otherwise `illustrations.js` supplies an
+explicitly mapped, locally rendered SVG pictogram or mathematical diagram
+with an English caption. Question words use their own explicit diagrams.
+Missing illustration mappings fail visibly; topic-wide fallback photos are
+no longer used. Identical senses share the same visual, while homonyms such
+as `příloha` (attachment/side dish) and the two meanings of “shower” remain
+distinct. New words need a deliberate visual, not a random image endpoint.
+
+Word cards now review shared vocabulary rather than a redundant copy of the
+topic entry. Non-verb thematic reviews cover the shared translation, image and
+available forms, excluding sentences and topic levels. Completing or changing
+a noun table invalidates that shared word's old approval, without changing its
+sentence answers or approving its sentence fit.
+Verb pictures/translations and each tense's forms have separate review keys.
+Past, present, future and thematic quizzes reuse those exact keys and content.
+An approved picture therefore carries across them, but approving past forms
+does not approve unseen present/future forms. Animal declensions, colour forms
+and pronoun declensions also have shared review records separate from pictures
+and sentences. A change invalidates only the affected shared component.
+
+In the past-tense word details, each verb–phrase pairing can be reviewed
+individually or all at once. Approval covers its time markers, subject forms
+and phrase; changes to these return it to review. To remove a pairing, edit that verb's
+categories; if a category is shared, create a separate category rather than
+removing a phrase needed by another verb.
+
+The other quizzes use `sentence_review.js` to display and approve generated
+examples in word details, separately from the word or image approval. Animals
+and colours have one item per case and number or gender; present and future
+verbs have one per person; question words and thematic entries have their
+individual example sentences. A change to an example or its accepted answers
+returns that example to review. When there are several examples for a word,
+teachers can approve them individually or all at once. Export and publish
+approvals using the quiz's review panel. For animal, colour, question-word and
+tense quizzes, save the page-specific assignment in
+`vocabulary/page_approvals.js`, leaving its initialization and other page
+assignments intact. Save the separate shared assignment in
+`vocabulary/approvals.js`. Publish both together. Existing inline approvals
+are still read for unchanged sentence records, but old topic-specific word
+approvals do not silently approve the new shared components.
 
 Use `QuizUI.showNextButton` after grading an answer to focus the Next button for
 keyboard activation, unless a level-selection overlay is open.
@@ -29,22 +122,29 @@ unchecked and pending review.
 Present- and future-tense quizzes share `topic_layout.js`,
 `verb_tenses/data.js` and `verb_tenses/quiz.js`. Future forms distinguish
 imperfective and perfective verbs and include the irregular futures of
-`být` and `jít`. Each quiz keeps its own selections and review approvals.
+`být` and `jít`. Each quiz keeps its own selections and sentence approvals; vocabulary approval
+is shared.
 
 The thematic quizzes share `topic_layout.js` and the scripts in `thematic/`.
 Their data lives in `<topic>/combinations.js` as `TOPIC_CONTENT`, with six
-level arrays. Each entry is `[czech, english, sentence, answers]`; the sentence
-must contain one `[___]`, and answers may be one string or an array of
-accepted forms. Each topic uses one illustrative Unsplash photo, not
-individual word photos. Selections are separate for each topic.
+level arrays. Each entry is `[wordId, sentence, answers]`; the word ID refers
+to `CZECH_TOPIC_WORDS`, the sentence must contain one `[___]`, and answers may
+be a string, an array of accepted forms, or an explicit shared verb-form
+reference. Selections are separate for each topic.
 
 To add a thematic quiz, register its ID in `thematic/bootstrap.js` and its
 playable URL in `topics.js`. All content starts pending review. Teacher
 approval exports a topic-specific assignment: add or replace that assignment
 in `thematic/approvals.js` without removing the initialization or other
-topics' assignments. The lightweight `thematic/review.html` uses the same
+topics' assignments. The export also contains a separate shared assignment:
+replace the assignment in `vocabulary/approvals.js` with it, retaining all
+other entries included in the exported object. Save both files and publish
+them together. Reload before reviewing a different topic to avoid overwriting
+newer approvals. The lightweight `thematic/review.html` uses the same
 data and approvals for list and admin scans; publish it along with the quiz.
+Open a thematic word's details to inspect and separately approve its completed
+example sentence. Shared word approval does not approve that sentence.
 
-Word cards must use the same `data-review-key` as the topic's database review;
+Word cards must use the same `data-review-key` as their shared database review;
 call `window.refreshQuizReview?.()` after rendering them. Register new quizzes
 in `topics.js` and keep their existing review and known-word workflows.

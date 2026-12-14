@@ -23,7 +23,7 @@
     <script src="/js/czech-speech.js"></script>
   <script src="../../../scripts-header.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../exercise_layout.css">
+    <link rel="stylesheet" href="../exercise_layout.css?v=20261213">
 </head>
 <body class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
     <nav class="quiz-navigation" aria-label="Navigace kvízů">
@@ -85,7 +85,10 @@
                 <button onclick="closeVerbFormsModal()" class="text-slate-400 hover:text-slate-100 font-bold text-lg px-2" aria-label="Zavřít">✕</button>
             </div>
             <div class="word-dialog-body">
-                <img id="modalVerbImage" class="word-dialog-image" alt="">
+                <div class="quiz-word-visual">
+                    <img id="modalVerbImage" class="word-dialog-image" alt="">
+                    <section id="modalSentenceReview" class="mt-4 text-sm"></section>
+                </div>
                 <div id="modalVerbForms" class="word-dialog-details grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
             <button onclick="closeVerbFormsModal()" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 rounded-xl text-sm transition mt-3 shrink-0">
@@ -145,7 +148,11 @@
 
     <script src="../image_urls.js"></script>
     <script src="../known_words.js"></script>
-    <script src="combinations.js"></script>
+    <script src="../vocabulary/verbs.js?v=20261214-4"></script>
+    <script src="../vocabulary/approvals.js?v=20261214-4"></script>
+    <script src="../vocabulary/page_approvals.js?v=20261214-4"></script>
+    <script src="../vocabulary/review.js?v=20261214-4"></script>
+    <script src="combinations.js?v=20261214"></script>
     <script src="../image_zoom.js"></script>
     <script src="../quiz_ui.js"></script>
     <script>
@@ -198,7 +205,7 @@
                 grid.appendChild(QuizUI.createWordCard({
                     type: 'verb', id: verb.infinitive, word: verb.infinitive, translation: verb.translation,
                     image: verb.image, defaultKnown: true, spokenWord: verb.infinitive.toLocaleLowerCase('cs'),
-                    reviewKey: `CZECH_GRAMMAR_DB.verbs[${window.CZECH_GRAMMAR_DB.verbs.indexOf(verb)}]`,
+                    reviewKey: `SHARED_VOCABULARY_DATABASE.entries[verb:${verb.infinitive.toLocaleLowerCase('cs')}:image]`,
                     onOpen: () => openVerbFormsModal(verb), onChange: updateStartPracticeButton
                 }));
             });
@@ -217,6 +224,13 @@
             document.getElementById('modalVerbImage').alt = verb.infinitive;
             const formsGrid = document.getElementById('modalVerbForms');
             formsGrid.replaceChildren();
+            const columns = {};
+            for (const number of ['SG', 'PL']) {
+                const column = document.createElement('div');
+                column.className = 'flex flex-col gap-3';
+                columns[number] = column;
+                formsGrid.appendChild(column);
+            }
             window.CZECH_GRAMMAR_DB.subjects.forEach(subject => {
                 const form = verb.forms[subject.number][subject.gender];
                 const conjugatedPhrase = [subject.pronoun, window.pastTenseClitics(subject.aux, verb.reflexive), form].filter(Boolean).join(' ');
@@ -237,9 +251,63 @@
                 audioButton.onclick = event => QuizUI.speakCzech(conjugatedPhrase, event);
                 value.append(word, audioButton);
                 row.append(label, value);
-                formsGrid.appendChild(row);
+                columns[subject.number].appendChild(row);
             });
+            renderSentenceReview(verb);
+            VocabularyReview.render(document.getElementById('modalSentenceReview'),
+                VocabularyReview.verbEntries(verb.infinitive, 'past'));
+            window.refreshQuizReview?.();
             document.getElementById('verbFormsModal').showModal();
+        }
+
+        function renderSentenceReview(verb) {
+            const container = document.getElementById('modalSentenceReview');
+            container.replaceChildren();
+            const title = document.createElement('h3');
+            title.className = 'font-bold text-amber-400 mb-2';
+            title.textContent = 'Věty ke kontrole';
+            const times = document.createElement('p');
+            times.className = 'text-slate-300 mb-2';
+            times.textContent = `Čas: ${window.CZECH_GRAMMAR_DB.timeMarkers.map(item => item.text).join(' / ')}`;
+            const form = document.createElement('p');
+            form.className = 'text-slate-300 mb-2';
+            form.textContent = `Tvar (já): ${window.pastTenseClitics('jsem', verb.reflexive)} ${verb.forms.SG.M}`;
+            const explanation = document.createElement('p');
+            explanation.className = 'text-xs text-slate-400 mb-2';
+            explanation.textContent = 'Schválení zahrnuje toto spojení se všemi uvedenými časy a tvary slovesa.';
+            const entries = window.PAST_SENTENCE_DATABASE.entries.filter(entry => entry.verb === verb.infinitive);
+            const approveAll = document.createElement('button');
+            approveAll.type = 'button';
+            approveAll.className = 'hidden bg-slate-700 hover:bg-slate-600 rounded-lg px-3 py-1 mb-2';
+            approveAll.textContent = 'Schválit všechna spojení tohoto slovesa';
+            approveAll.addEventListener('click', () => {
+                window.approveQuizReviewItems(entries.map(entry => `PAST_SENTENCE_DATABASE.entries[${entry.id}]`));
+            });
+            approveAll.id = 'approveAllSentences';
+            container.append(title, times, form, explanation, approveAll);
+            let currentCategory = null;
+            entries.forEach(entry => {
+                if (entry.category !== currentCategory) {
+                    currentCategory = entry.category;
+                    const category = document.createElement('h4');
+                    category.className = 'text-xs text-slate-400 mt-3 mb-1';
+                    category.textContent = currentCategory;
+                    container.append(category);
+                }
+                const item = document.createElement('fieldset');
+                item.className = 'border border-slate-700 rounded-lg p-2 mb-2';
+                item.dataset.reviewKey = `PAST_SENTENCE_DATABASE.entries[${entry.id}]`;
+                const legend = document.createElement('legend');
+                legend.textContent = entry.target;
+                item.append(legend);
+                container.append(item);
+            });
+            updateSentenceReviewTeacher();
+        }
+
+        function updateSentenceReviewTeacher() {
+            const button = document.getElementById('approveAllSentences');
+            if (button) button.classList.toggle('hidden', !window.isQuizReviewTeacher?.());
         }
 
         function closeVerbFormsModal() {
@@ -396,9 +464,16 @@
         nextBtn.onclick = loadNextQuestion;
     </script>
     <script type="module">
-        import { initDatabaseReview, refreshReview } from "/lessons/B1/Grammar/shared/review.js";
+        import { initDatabaseReview, refreshReview, isReviewTeacher, approveReviewItems } from "/lessons/B1/Grammar/shared/review.js?v=20261214-2";
         window.refreshQuizReview = refreshReview;
-        initDatabaseReview(["CZECH_GRAMMAR_DB"]);
+        window.isQuizReviewTeacher = isReviewTeacher;
+        window.approveQuizReviewItems = approveReviewItems;
+        VocabularyReview.register(window.CZECH_GRAMMAR_DB.verbs.flatMap(verb =>
+            VocabularyReview.verbEntries(verb.infinitive, 'past')));
+        initDatabaseReview(["PAST_SENTENCE_DATABASE", "SHARED_VOCABULARY_DATABASE"],
+            VocabularyReview.options('past'));
+        window.addEventListener('hacz-auth-changed', updateSentenceReviewTeacher);
+        updateSentenceReviewTeacher();
     </script>
 </body>
 </html>

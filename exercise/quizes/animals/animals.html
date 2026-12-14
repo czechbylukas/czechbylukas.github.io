@@ -21,7 +21,7 @@
     <script src="/js/czech-speech.js"></script>
   <script src="../../../scripts-header.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../exercise_layout.css">
+    <link rel="stylesheet" href="../exercise_layout.css?v=20261213">
 </head>
 <body class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
     <nav class="quiz-navigation" aria-label="Navigace kvízů">
@@ -116,7 +116,7 @@
             </div>
 
             <div class="word-dialog-body my-2">
-              <img id="modalAnimalImage" class="word-dialog-image" alt="">
+              <div class="quiz-word-visual"><img id="modalAnimalImage" class="word-dialog-image" alt=""><section id="modalSentenceReview"></section></div>
               <div class="word-dialog-details">
                 <table class="w-full text-xs sm:text-sm text-left text-slate-300">
                     <thead class="text-xs uppercase bg-slate-800 text-slate-400 sticky top-0">
@@ -194,9 +194,14 @@
     </div>
     <script src="../image_urls.js"></script>
     <script src="../known_words.js"></script>
-    <script src="combinations.js"></script>
+    <script src="../vocabulary/nouns.js?v=20261214-4"></script>
+    <script src="../vocabulary/approvals.js?v=20261214-4"></script>
+    <script src="../vocabulary/page_approvals.js?v=20261214-4"></script>
+    <script src="../vocabulary/review.js?v=20261214-4"></script>
+    <script src="combinations.js?v=20261214"></script>
     <script src="../image_zoom.js"></script>
     <script src="../quiz_ui.js"></script>
+    <script src="../sentence_review.js?v=20261213"></script>
 
     <script>
         let selectedLevel = 1;
@@ -279,7 +284,7 @@ renderLevelCards();
                 grid.appendChild(QuizUI.createWordCard({
                     type: 'animal', id: item.id, word: item.nominative, translation: item.english,
                     image: item.image, defaultKnown: item.approved,
-                    reviewKey: `ANIMAL_DATABASE.levels.${lvl}.animals[${item.id !== undefined ? item.id : index}]`,
+                    reviewKey: `SHARED_VOCABULARY_DATABASE.entries[noun:animal:${item.id}:image]`,
                     onOpen: () => openDeclensionModal(item), onChange: updateStartPracticeButton
                 }));
             });
@@ -323,6 +328,13 @@ renderLevelCards();
                 tbody.appendChild(tr);
             });
 
+            QuizSentenceReview.render(
+                document.getElementById('modalSentenceReview'),
+                window.ANIMAL_SENTENCE_DATABASE.entries.filter(entry => entry.animalId === animal.id),
+                'ANIMAL_SENTENCE_DATABASE'
+            );
+            VocabularyReview.render(document.getElementById('modalSentenceReview'),
+                VocabularyReview.animalEntries(animal));
             document.getElementById('declensionModal').showModal();
         }
 
@@ -572,9 +584,13 @@ renderLevelCards();
 
     </script>
     <script type="module">
-        import { initDatabaseReview, refreshReview } from "/lessons/B1/Grammar/shared/review.js";
+        import { initDatabaseReview, refreshReview, isReviewTeacher, approveReviewItems } from "/lessons/B1/Grammar/shared/review.js?v=20261214-2";
         window.refreshQuizReview = refreshReview;
-        initDatabaseReview(["ANIMAL_DATABASE"]);
+        VocabularyReview.register(Object.values(window.ANIMAL_DATABASE.levels).flatMap(level =>
+            level.animals.flatMap(animal => VocabularyReview.animalEntries(animal))));
+        initDatabaseReview(["ANIMAL_SENTENCE_DATABASE", "SHARED_VOCABULARY_DATABASE"],
+            VocabularyReview.options('animals'));
+        QuizSentenceReview.init({ refreshReview, isReviewTeacher, approveReviewItems });
     </script>
 </body>
 </html>

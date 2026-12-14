@@ -12,7 +12,7 @@
     <script src="/js/czech-speech.js"></script>
     <script src="../../../scripts-header.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../exercise_layout.css">
+    <link rel="stylesheet" href="../exercise_layout.css?v=20261213">
 </head>
 <body class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
     <nav class="quiz-navigation" aria-label="Navigace kvízů">
@@ -71,7 +71,7 @@
                     <button type="button" onclick="document.getElementById('questionDetailsModal').close()" aria-label="Zavřít" class="text-slate-400 hover:text-white text-xl px-2">✕</button>
                 </div>
                 <div class="word-dialog-body">
-                    <img id="modalQuestionImage" class="word-dialog-image" alt="">
+                    <div class="quiz-word-visual"><img id="modalQuestionImage" class="word-dialog-image" alt=""><section id="modalSentenceReview"></section></div>
                     <div class="word-dialog-details">
                         <p id="modalQuestionTranslation" class="text-amber-300 mb-3"></p>
                         <p id="modalQuestionExample" class="text-slate-200 mb-3"></p>
@@ -125,10 +125,17 @@
     </main>
 
     <script src="../image_urls.js"></script>
+    <script src="../vocabulary/illustrations.js?v=20261214-4"></script>
+    <script src="../vocabulary/questions.js?v=20261214-4"></script>
+    <script src="../vocabulary/pronouns.js?v=20261214-4"></script>
+    <script src="../vocabulary/approvals.js?v=20261214-4"></script>
+    <script src="../vocabulary/page_approvals.js?v=20261214-4"></script>
+    <script src="../vocabulary/review.js?v=20261214-4"></script>
     <script src="../known_words.js"></script>
-    <script src="combinations.js?v=20261212-2"></script>
+    <script src="combinations.js?v=20261214-4"></script>
     <script src="../image_zoom.js"></script>
     <script src="../quiz_ui.js?v=20261212"></script>
+    <script src="../sentence_review.js?v=20261213"></script>
     <script>
         let selectedLevel = 1;
         let exerciseModeLevel = 1;
@@ -143,43 +150,7 @@
         const nextBtn = document.getElementById('nextBtn');
         const score = QuizUI.createScore(document.getElementById('scoreCounter'));
 
-        const pronounDeclensions = {
-            kdo: [
-                ['1. Nominativ', 'kdo'], ['2. Genitiv', 'koho'], ['3. Dativ', 'komu'],
-                ['4. Akuzativ', 'koho'], ['5. Vokativ', '—'], ['6. Lokál', 'kom'], ['7. Instrumentál', 'kým']
-            ],
-            co: [
-                ['1. Nominativ', 'co'], ['2. Genitiv', 'čeho'], ['3. Dativ', 'čemu'],
-                ['4. Akuzativ', 'co'], ['5. Vokativ', '—'], ['6. Lokál', 'čem'], ['7. Instrumentál', 'čím']
-            ],
-            'který': [
-                ['1. Nominativ', 'který', 'která', 'které', 'kteří / které / která'],
-                ['2. Genitiv', 'kterého', 'které', 'kterého', 'kterých'],
-                ['3. Dativ', 'kterému', 'které', 'kterému', 'kterým'],
-                ['4. Akuzativ', 'kterého / který', 'kterou', 'které', 'které / která'],
-                ['5. Vokativ', 'který', 'která', 'které', 'kteří / které / která'],
-                ['6. Lokál', 'kterém', 'které', 'kterém', 'kterých'],
-                ['7. Instrumentál', 'kterým', 'kterou', 'kterým', 'kterými']
-            ],
-            'jaký': [
-                ['1. Nominativ', 'jaký', 'jaká', 'jaké', 'jací / jaké / jaká'],
-                ['2. Genitiv', 'jakého', 'jaké', 'jakého', 'jakých'],
-                ['3. Dativ', 'jakému', 'jaké', 'jakému', 'jakým'],
-                ['4. Akuzativ', 'jakého / jaký', 'jakou', 'jaké', 'jaké / jaká'],
-                ['5. Vokativ', 'jaký', 'jaká', 'jaké', 'jací / jaké / jaká'],
-                ['6. Lokál', 'jakém', 'jaké', 'jakém', 'jakých'],
-                ['7. Instrumentál', 'jakým', 'jakou', 'jakým', 'jakými']
-            ],
-            'čí': [
-                ['1. Nominativ', 'čí', 'čí', 'čí', 'čí'],
-                ['2. Genitiv', 'čího', 'čí', 'čího', 'čích'],
-                ['3. Dativ', 'čímu', 'čí', 'čímu', 'čím'],
-                ['4. Akuzativ', 'čího / čí', 'čí', 'čí', 'čí'],
-                ['5. Vokativ', 'čí', 'čí', 'čí', 'čí'],
-                ['6. Lokál', 'čím', 'čí', 'čím', 'čích'],
-                ['7. Instrumentál', 'čím', 'čí', 'čím', 'čími']
-            ]
-        };
+        const pronounDeclensions = window.CZECH_PRONOUN_DATA.declensions;
 
         function openQuestionDetails(question) {
             document.getElementById('modalQuestionTitle').textContent = question.czech;
@@ -190,12 +161,7 @@
             const image = document.getElementById('modalQuestionImage');
             image.src = question.image;
             image.alt = question.czech;
-            const words = question.czech.toLocaleLowerCase('cs').split(/\s+/);
-            let pronoun = words.find(word => ['kdo', 'koho', 'komu', 'kom', 'kým'].includes(word)) ? 'kdo' : null;
-            if (!pronoun && words.some(word => ['co', 'čeho', 'čemu', 'čem', 'čím'].includes(word))) pronoun = 'co';
-            if (!pronoun && words.some(word => /^kter(ý|á|é|ého|ému|ém|ým|ých|ou)$/.test(word))) pronoun = 'který';
-            if (!pronoun && words.some(word => /^jak(ý|á|é|ého|ému|ém|ým|ých|ou)$/.test(word))) pronoun = 'jaký';
-            if (!pronoun && question.czech === 'čí') pronoun = 'čí';
+            const pronoun = window.CZECH_PRONOUN_DATA.base(question.czech);
             const container = document.getElementById('modalQuestionForms');
             container.replaceChildren();
             if (pronoun) {
@@ -224,6 +190,13 @@
                 });
                 container.append(heading, table);
             }
+            QuizSentenceReview.render(
+                document.getElementById('modalSentenceReview'),
+                window.QUESTION_SENTENCE_DATABASE.entries.filter(entry => entry.questionId === question.id),
+                'QUESTION_SENTENCE_DATABASE'
+            );
+            VocabularyReview.render(document.getElementById('modalSentenceReview'),
+                VocabularyReview.questionEntries(question));
             document.getElementById('questionDetailsModal').showModal();
         }
 
@@ -253,7 +226,7 @@
                     const card = QuizUI.createWordCard({
                         type: 'question', id: question.id, word: question.czech, translation: question.english,
                         image: question.image, defaultKnown: question.approved,
-                        reviewKey: `QUESTION_DATABASE.levels.${selectedLevel}.questions[${question.id}]`,
+                        reviewKey: `SHARED_VOCABULARY_DATABASE.entries[question:${question.id}:image]`,
                         onOpen: () => openQuestionDetails(question), onChange: updateStartPracticeButton
                     });
                     const image = card.querySelector('img');
@@ -461,9 +434,13 @@
         setAppGameMode(appGameMode);
     </script>
     <script type="module">
-        import { initDatabaseReview, refreshReview } from "/lessons/B1/Grammar/shared/review.js?v=20261212";
+        import { initDatabaseReview, refreshReview, isReviewTeacher, approveReviewItems } from "/lessons/B1/Grammar/shared/review.js?v=20261214-2";
         window.refreshQuizReview = refreshReview;
-        initDatabaseReview(["QUESTION_DATABASE"]);
+        VocabularyReview.register(Object.values(QUESTION_DATABASE.levels).flatMap(level =>
+            level.questions.flatMap(question => VocabularyReview.questionEntries(question))));
+        initDatabaseReview(["QUESTION_SENTENCE_DATABASE", "SHARED_VOCABULARY_DATABASE"],
+            VocabularyReview.options('questions'));
+        QuizSentenceReview.init({ refreshReview, isReviewTeacher, approveReviewItems });
     </script>
 </body>
 </html>

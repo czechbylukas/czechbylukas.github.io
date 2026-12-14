@@ -12,7 +12,7 @@ function database(tense) {
     context.window = context;
     context.exerciseImageUrl = value => value;
     vm.createContext(context);
-    for (const file of ['../past_tense/combinations.js', 'data.js']) {
+    for (const file of ['../vocabulary/verbs.js', '../past_tense/combinations.js', 'data.js']) {
         vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context, { filename: file });
     }
     return context.VERB_DATABASE.verbs;
@@ -40,6 +40,18 @@ test('future distinguishes imperfective, perfective and irregular forms', () => 
     assert.deepEqual(forms(verbs, 'jít', 0), ['půjdu']);
     assert.deepEqual(forms(verbs, 'být', 0), ['budu']);
     assert.deepEqual(forms(verbs, 'plavat', 0), ['budu plavat', 'poplavu']);
+});
+
+test('past, present and future quizzes use the same verb record', () => {
+    const context = { exerciseImageUrl: value => value };
+    context.window = context;
+    vm.createContext(context);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../vocabulary/verbs.js'), 'utf8'), context);
+    const entry = context.CZECH_VERB_DATA.entries['dělat'];
+    assert.equal(entry.past.forms.SG.M, 'dělal');
+    assert.deepEqual(Array.from(context.CZECH_VERB_DATA.conjugation('dělat', 'present', 'imperfective')[0]), ['dělám']);
+    assert.deepEqual(Array.from(context.CZECH_VERB_DATA.conjugation('dělat', 'future', 'imperfective')[0]), ['budu dělat']);
+    assert.throws(() => context.CZECH_VERB_DATA.conjugation('neexistuje', 'future', 'imperfective'), /Unknown conjugation/);
 });
 
 test('both quizzes have unique, reviewable items in every level', () => {

@@ -12,7 +12,7 @@
     <script src="/js/czech-speech.js"></script>
     <script src="../../../scripts-header.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../exercise_layout.css">
+    <link rel="stylesheet" href="../exercise_layout.css?v=20261213">
 </head>
 <body class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
     <nav class="quiz-navigation" aria-label="Navigace kvízů">
@@ -57,7 +57,7 @@
                     <button type="button" id="closeDetailsBtn" aria-label="Zavřít" class="text-slate-400 hover:text-white text-xl px-2">✕</button>
                 </div>
                 <div class="word-dialog-body">
-                    <img id="modalColourImage" class="word-dialog-image" alt="">
+                    <div class="quiz-word-visual"><img id="modalColourImage" class="word-dialog-image" alt=""><section id="modalSentenceReview"></section></div>
                     <div class="word-dialog-details">
                         <p id="modalColourTranslation" class="text-amber-300 mb-3"></p>
                         <div id="modalColourForms"></div>
@@ -99,13 +99,22 @@
         </section>
     </main>
     <script src="../known_words.js"></script>
-    <script src="combinations.js"></script>
+    <script src="../vocabulary/adjectives.js?v=20261214-4"></script>
+    <script src="../vocabulary/approvals.js?v=20261214-4"></script>
+    <script src="../vocabulary/page_approvals.js?v=20261214-4"></script>
+    <script src="../vocabulary/review.js?v=20261214-4"></script>
+    <script src="combinations.js?v=20261214-4"></script>
     <script src="../quiz_ui.js?v=20261212"></script>
-    <script src="colours.js"></script>
+    <script src="../sentence_review.js?v=20261213"></script>
+    <script src="colours.js?v=20261214-4"></script>
     <script type="module">
-        import { initDatabaseReview, refreshReview } from "/lessons/B1/Grammar/shared/review.js?v=20261212";
+        import { initDatabaseReview, refreshReview, isReviewTeacher, approveReviewItems } from "/lessons/B1/Grammar/shared/review.js?v=20261214-2";
         window.refreshQuizReview = refreshReview;
-        initDatabaseReview(["COLOUR_DATABASE"]);
+        VocabularyReview.register(Object.values(COLOUR_DATABASE.levels).flatMap(level =>
+            level.colours.flatMap(colour => VocabularyReview.colourEntries(colour))));
+        initDatabaseReview(["COLOUR_SENTENCE_DATABASE", "SHARED_VOCABULARY_DATABASE"],
+            VocabularyReview.options('colours'));
+        QuizSentenceReview.init({ refreshReview, isReviewTeacher, approveReviewItems });
     </script>
 </body>
 </html>
