@@ -30,7 +30,7 @@
   }
 }
   </script>
-  <script>window.B1_LESSON = {"topic": "Osobní život a rodina", "number": 1, "title": "Moje rodina", "icon": "fa-users", "notesKey": "cz_b1_l2_notes"};</script>
+  <script>window.B1_LESSON = {"topic": "Osobní život a rodina", "number": 1, "title": "Moje rodina", "icon": "fa-users", "notesKey": "cz_b1_l2_notes", "tabs": {"tool": "Test"}};</script>
   <script>window.B1_LESSON.review = true;</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {};</script>
@@ -100,32 +100,28 @@
 
     <section id="tab-tool" class="tab-panel hidden space-y-5">
       <div class="glass-card space-y-4 rounded-2xl p-5">
-        <h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>Procvičovací studio</h2>
-        <p class="text-sm leading-6 text-slate-300">Použij toto pole k přípravě krátkého mluveného projevu nebo dialogu k cíli lekce: <strong>Rodinné vztahy, přivlastňovací zájmena a přirozený popis rodiny</strong> Napiš 6–8 vět, přečti je nahlas nebo použij tlačítko Poslechnout. Kontrola slov počítá rozsah textu; obsah si ověř sám/sama.</p>
-        <div class="rounded-xl border border-slate-800 bg-slate-900 p-4"><p class="text-sm font-bold text-sky-300">Cvičná aktivita</p><p class="mt-2 text-sm leading-6">Zapiš členy své domácnosti a jejich vztahy. Potom přidej dvě společné činnosti a přečti text nahlas.</p></div>
-        <textarea id="practiceText" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm leading-6 focus:border-sky-500 focus:outline-none" placeholder="Napiš si vlastní odpověď nebo dialog…"></textarea>
-        <div class="flex flex-wrap items-center gap-2"><button id="speakPractice" class="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold">Poslechnout text</button><button id="clearPractice" class="rounded-lg bg-slate-800 px-4 py-2 text-sm">Vymazat</button><span id="practiceCount" class="text-sm text-slate-400">0 slov</span><span id="practiceStatus" class="text-sm" aria-live="polite"></span></div>
+        <h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>Test: Rodinné příběhy</h2>
+        <p class="text-sm leading-6 text-slate-300">Doplň texty slovesy z nabídek v minulém čase. Každé sloveso použij jednou a dej pozor na rod a číslo. Kliknutím můžeš označit použitá slova. Potom test zkontroluj.</p>
+        <p id="structuredPassageTestWarning" class="rounded-lg border border-amber-500/40 bg-amber-950/30 p-3 text-amber-100" role="alert" tabindex="-1" hidden></p>
+        <div id="familyPractice" class="space-y-4"></div>
+        <p id="structuredPassagesStatus" class="text-sm text-slate-400" aria-live="polite">Odpovědi se ukládají jen v tomto prohlížeči.</p>
+        <div class="flex flex-wrap items-center gap-2"><button type="button" id="checkStructuredPassageTest" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat test</button><span id="structuredPassageTestFeedback" class="text-sm text-slate-300" aria-live="polite"></span></div>
+        <div id="structuredPassageTestMistakes" class="space-y-3" aria-live="polite"></div>
       </div>
     </section>
 
     <section id="tab-homework" class="tab-panel hidden space-y-5">
       <div class="glass-card space-y-4 rounded-2xl p-5">
-        <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: Moje rodina</h2>
-        <p class="text-slate-200">Napiš souvislý popis své rodiny nebo krátký dopis babičce či kamarádovi, ve kterém rodinu představíš. Pokud nechceš sdílet osobní informace, vytvoř si fiktivní rodinu.</p>
-        <div class="grid gap-4 md:grid-cols-2">
-          <div class="rounded-xl border border-slate-800 bg-slate-900 p-4"><h3 class="font-bold text-sky-300">Osnova</h3><p class="mt-2 whitespace-pre-line text-sm leading-6">1. Představ členy své domácnosti.
-2. Popiš rodiče a sourozence.
-3. Zmiň širší rodinu a společné aktivity.
-4. Vysvětli, co pro tebe rodina znamená.</p></div>
-          <div class="rounded-xl border border-slate-800 bg-slate-900 p-4"><h3 class="font-bold text-sky-300">Užitečné fráze</h3><p class="mt-2 whitespace-pre-line text-sm leading-6">Jmenuji se… a moje rodina…
-Žiji s… / Bydlím u…
-Můj/Moje … se jmenuje…
-O víkendech společně…</p></div>
-        </div>
-        <div class="rounded-xl border border-amber-700/40 bg-amber-950/30 p-4 text-sm"><p><strong>Rozsah:</strong> 120–150 slov.</p><p class="mt-2"><strong>Odevzdání:</strong> Až text dokončíš, odešli ho učiteli e-mailem.</p></div>
-        <label for="homeworkDraft" class="block text-sm font-bold">Pracovní koncept (ukládá se v tomto prohlížeči)</label>
-        <textarea id="homeworkDraft" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm leading-6 focus:border-sky-500 focus:outline-none" placeholder="Začni psát koncept domácího úkolu…"></textarea>
-        <div class="flex flex-wrap items-center gap-3"><span id="homeworkCount" class="text-sm text-slate-400">0 slov</span><span id="homeworkStatus" class="text-sm text-slate-400" aria-live="polite"></span><button id="clearHomework" class="rounded-lg bg-slate-800 px-3 py-2 text-sm">Vymazat koncept</button></div>
+        <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: <span id="familyHomeworkTitle"></span></h2>
+        <p id="familyHomeworkPrompt" class="leading-7 text-slate-300"></p>
+        <div id="familyHomeworkPrompts"></div>
+        <p id="familyHomeworkSubmission" class="rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"></p>
+        <div class="flex flex-wrap items-center justify-between gap-2"><label for="homeworkDraft" class="font-semibold">Zde napiš svůj text</label><span id="homeworkCount" class="font-mono text-amber-300" aria-live="polite"></span></div>
+        <textarea id="homeworkDraft" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="Napiš svůj text…"></textarea>
+        <p id="homeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
+        <div class="flex flex-wrap items-center gap-2"><button type="button" id="familyMailHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat k opravě e-mailem</button><button type="button" id="familyCopyHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
+        <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s připravenou zprávou.</p>
+        <details class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><summary class="cursor-pointer font-bold text-sky-200">Výsledek testu</summary><div id="homeworkPassageTestSummary" class="mt-2 whitespace-pre-line text-sm text-slate-300" aria-live="polite">Nejdřív dokonči a zkontroluj test na kartě 4.</div></details>
       </div>
     </section>
   </main>
@@ -136,8 +132,7 @@ O víkendech společně…</p></div>
   "title": "Moje rodina",
   "focus": "Rodina, důležité rodinné události a vyprávění v minulém čase",
   "grammar": "Minulý čas: shoda rodu a čísla",
-  "mark": 5,
-  "model": "Minulou sobotu **se** moje rodina **sešla** u babičky v Olomouci. Moji rodiče **přijeli** dopoledne s domácím koláčem. Maminka **připravila** oběd pro všechny. Po obědě nám dědeček **vyprávěl** příběh ze svého dětství. U stolu **bylo** pět míst.",
+  "model": "Minulou sobotu **se** moje rodina **sešla** u babičky v Olomouci. Babička **slavila** narozeniny a **pozvala** nás na společný oběd. Já **jsem** {{**přijel**|**přijela**}} už v pátek večer a {{**pomohl**|**pomohla**}} **jsem** jí připravit dům.\n\nV sobotu ráno **jsme** s prarodiči **prostřeli** stůl a **připravili** květiny. Moji rodiče **přijeli** dopoledne s domácím koláčem. Maminka potom **připravila** oběd pro všechny a táta jí **pomáhal** v kuchyni. U stolu **bylo** pět míst. Před obědem **jsme** babičce **popřáli** a **dali** jí dárek: album s rodinnými fotografiemi. Babička **měla** velkou radost.\n\nPo obědě nám dědeček **vyprávěl** příběh ze svého dětství. Když **byl** malý, **bydlel** na vesnici a každý den **chodil** do školy pěšky. Potom **jsme** **si** společně **prohlíželi** fotografie v albu. Na jedné fotografii **byl** můj táta ještě dítě, a tak **jsme** **se** hodně **smáli**.\n\nOdpoledne **jsme** **se** **prošli** v parku nedaleko domu. Večer **jsme** **si** ještě **dali** koláč a čaj. Domů **jsem** {{**odjel**|**odjela**}} až v neděli. **Byl** to příjemný víkend a **strávili** **jsme** spolu hodně času.",
   "vocab": [
     {
       "cz": "rodina",
@@ -496,8 +491,66 @@ O víkendech společně…</p></div>
         "Otec."
       ],
       "correct": "Dědeček."
+    },
+    {
+      "question": "Proč se rodina sešla?",
+      "options": ["Babička slavila narozeniny.", "Rodiče se stěhovali.", "Dědeček měl svátek.", "Sestra dokončila školu."],
+      "correct": "Babička slavila narozeniny."
+    },
+    {
+      "question": "Jaký dárek dostala babička?",
+      "options": ["Album s rodinnými fotografiemi.", "Knihu o Olomouci.", "Nový fotoaparát.", "Jízdenky na výlet."],
+      "correct": "Album s rodinnými fotografiemi."
+    },
+    {
+      "question": "Co rodina dělala odpoledne?",
+      "options": ["Prošla se v parku.", "Jela na výlet do hor.", "Navštívila muzeum.", "Pracovala na zahradě."],
+      "correct": "Prošla se v parku."
     }
   ],
+  "homework": {
+    "title": "Moje rodina",
+    "prompt": "Napiš krátký text o své rodině. Představ její členy a popiš, co společně děláte. Můžeš také psát o fiktivní rodině. Použij slova z nabídky ve vhodném tvaru.",
+    "promptBubbles": ["rodina", "rodiče", "sourozenci", "společně", "víkend"],
+    "promptBubblesMarkUsed": true,
+    "submission": "Výsledek testu a text se odešlou společně v jednom e-mailu."
+  },
+  "practice": {
+    "test": true,
+    "testVersion": 1,
+    "passages": [
+      {
+        "title": "Rodinný oběd",
+        "text": "Minulou neděli jsme se ___ u babičky. Já jsem ___ salát a táta ___ stůl. Maminka ___ polévku a dědeček ___ čerstvý chléb. Po obědě nám babička ___ o svém dětství. Pak jsme si ___ staré fotografie a večer jsme ___ domů.",
+        "wordBank": ["sejít se", "připravit", "prostřít", "uvařit", "přinést", "vyprávět", "prohlížet si", "odjet"],
+        "answers": [["sešli"], ["{{připravil|připravila}}"], ["prostřel"], ["uvařila"], ["přinesl"], ["vyprávěla"], ["prohlíželi"], ["odjeli"]]
+      },
+      {
+        "title": "Narozeninová oslava",
+        "text": "Moje sestra minulý měsíc ___ třicáté narozeniny. Na oslavu ___ její přátelé i naše rodina. Já jsem jí ___ knihu, protože ráda čte. Bratr ___ čokoládový dort a děti ho ___ svíčkami. Když sestra ___ do místnosti, všichni jsme jí ___ k narozeninám. Večer jsme společně ___ a tančili.",
+        "wordBank": ["oslavit", "přijít", "darovat", "upéct", "ozdobit", "vejít", "popřát", "zpívat"],
+        "answers": [["oslavila"], ["přišli"], ["{{daroval|darovala}}"], ["upekl"], ["ozdobily"], ["vešla"], ["popřáli"], ["zpívali"]]
+      },
+      {
+        "title": "Výlet do hor",
+        "text": "V sobotu moje rodina ___ na výlet do hor. Ráno jsme ___ vlakem do malé vesnice. Odtud jsme ___ pěšky k jezeru. Po cestě se náš syn ___ a potřeboval si odpočinout. U jezera jsme ___ svačinu a děti ___ kameny do vody. Odpoledne začalo pršet, a tak jsme se ___ na nádraží. Domů jsme ___ unavení, ale spokojení.",
+        "wordBank": ["vyrazit", "jet", "jít", "unavit se", "sníst", "házet", "vrátit se", "přijet"],
+        "answers": [["vyrazila"], ["jeli"], ["šli"], ["unavil"], ["snědli"], ["házely"], ["vrátili"], ["přijeli"]]
+      },
+      {
+        "title": "Nový byt",
+        "text": "Minulý rok se moje sestra ___ do nového bytu. Její partner ___ dodávku a rodiče jim ___ s krabicemi. Já jsem ___ knihy do krabic a pak jsem je ___ do auta. V novém bytě jsme nejdřív ___ nábytek. Večer sestra ___ večeři a všichni jsme si společně ___.",
+        "wordBank": ["přestěhovat se", "pronajmout", "pomoci", "zabalit", "odnést", "sestavit", "objednat", "odpočinout si"],
+        "answers": [["přestěhovala"], ["pronajal", "pronajmul"], ["pomohli"], ["{{zabalil|zabalila}}"], ["{{odnesl|odnesla}}"], ["sestavili"], ["objednala"], ["odpočinuli"]]
+      },
+      {
+        "title": "Babiččino dětství",
+        "text": "Když byla babička malá, ___ s rodiči na venkově. Každé ráno ___ pěšky do školy a odpoledne ___ rodičům na zahradě. Ve volném čase si ___ s kamarádkami u řeky. Jednou v létě společně ___ na kolech k nedalekému hradu. Tam si ___ piknik a potom se ___ domů před bouřkou. Babička nám o tom včera ___.",
+        "wordBank": ["bydlet", "chodit", "pomáhat", "hrát si", "jet", "udělat", "vrátit se", "vyprávět"],
+        "answers": [["bydlela"], ["chodila"], ["pomáhala"], ["hrála"], ["jely"], ["udělaly"], ["vrátily"], ["vyprávěla"]]
+      }
+    ]
+  },
   "exercises": [
     [
       "V porodnici v Brně se moje maminka ___ (narodit se) v roce 1980.",

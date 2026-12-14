@@ -28,8 +28,8 @@ window.B1Grammar = (() => {
     },
     past: {
       title: "Stručně ke gramatice: minulý čas",
-      summary: "V minulém čase se příčestí shoduje s podmětem v rodě a čísle: psal, psala, psalo; psali, psaly. V 1. a 2. osobě přidáme pomocné sloveso být (já jsem psal, ty jsi psala, my jsme psali); ve 3. osobě se běžně nepoužívá (on psal, oni psali). Zápor tvoříme předponou ne-: nepsal, nepsala.",
-      url: null
+      summarySelector: "#past-tense-summary-text",
+      url: "../Grammar/wip/index.html?id=minuly-cas"
     },
     genitive: {
       title: "Stručně ke gramatice: 2. pád (genitiv)",
@@ -79,12 +79,31 @@ window.B1Grammar = (() => {
     const link = grammar.url
       ? `<a class="${linkClass}" href="${escape(new URL(grammar.url, baseUrl).href)}">Podrobné vysvětlení</a>`
       : `<button type="button" disabled aria-disabled="true" class="${linkClass} cursor-not-allowed text-slate-400">Podrobné vysvětlení – připravujeme</button>`;
-    return `<h2 class="text-lg font-bold text-sky-200">${escape(grammar.title)}</h2><p class="mt-2 text-sm leading-6 text-slate-300">${escape(grammar.summary)}</p>${link}`;
+    const summary = grammar.summarySelector
+      ? `<p class="mt-2 text-sm leading-6 text-slate-300" data-grammar-summary-url="${escape(new URL(grammar.url, baseUrl).href)}" data-grammar-summary-selector="${escape(grammar.summarySelector)}" aria-live="polite">Načítání shrnutí…</p>`
+      : `<p class="mt-2 text-sm leading-6 text-slate-300">${escape(grammar.summary)}</p>`;
+    return `<h2 class="text-lg font-bold text-sky-200">${escape(grammar.title)}</h2>${summary}${link}`;
+  };
+  const loadSummaries = root => {
+    root.querySelectorAll("[data-grammar-summary-url]").forEach(async element => {
+      try {
+        const response = await fetch(element.dataset.grammarSummaryUrl);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const page = new DOMParser().parseFromString(await response.text(), "text/html");
+        const summary = page.querySelector(element.dataset.grammarSummarySelector);
+        if (!summary || !summary.textContent.trim()) throw new Error("Shrnutí na stránce gramatiky chybí.");
+        element.textContent = summary.textContent.trim();
+      } catch (error) {
+        element.textContent = "Shrnutí se nepodařilo načíst. Otevři stránku gramatiky pomocí odkazu níže.";
+        console.error("Shrnutí gramatiky se nepodařilo načíst.", error);
+      }
+    });
   };
   const mount = (id, topic) => {
     const element = document.getElementById(id);
     if (!element) throw new Error(`Chybí blok gramatiky: ${id}`);
     element.innerHTML = markup(topic);
+    loadSummaries(element);
   };
-  return { content, markup, mount };
+  return { content, markup, mount, loadSummaries };
 })();
