@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přehled gramatických tvarů | HáCZech</title>
+    <meta name="description" content="Přehled českého skloňování ve všech sedmi pádech: podstatná jména, přídavná jména, zájmena a číslovky.">
+    <link rel="canonical" href="https://www.hackczech.com/grammar/">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/lessons/B1/Grammar/shared/grammar.css">
+    <link rel="stylesheet" href="overview.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="/scripts-header.js"></script>
+    <script>window.REVIEW_APPROVALS = {};</script>
+</head>
+<body>
+<header><h1>Přehled gramatických tvarů</h1></header>
+<div class="content-layout">
+    <aside id="sidebar-placeholder"></aside>
+    <main class="page-content">
+        <div class="grammar-overview">
+            <p data-review-status class="review-status"></p>
+            <p>Podstatná jména, přídavná jména, zájmena a číslovky ve všech sedmi pádech. Každou tabulku lze zkontrolovat a schválit samostatně.</p>
+            <p>J. č. = jednotné číslo, mn. č. = množné číslo. Lomítko odděluje varianty; některé jsou méně běžné nebo závisí na použití. Na úzké obrazovce posuňte tabulku vodorovně.</p>
+            <nav class="overview-nav" aria-label="Části přehledu">
+                <a href="#podstatna-jmena">1. Podstatná jména</a>
+                <a href="#pridavna-jmena">2. Přídavná jména</a>
+                <a href="#zajmena">3. Zájmena</a>
+                <a href="#cislovky">4. Číslovky</a>
+            </nav>
+            <h2 id="podstatna-jmena">1. Podstatná jména</h2>
+            <p>Všech 14 vzorů z původního přehledu. Vzor ukazuje základní skloňování; konkrétní slovo může mít jiné koncovky nebo nepravidelné tvary.</p>
+            <div id="noun-tables"></div>
+            <h2 id="pridavna-jmena">2. Přídavná jména</h2>
+            <p>Základní vzory jsou mladý, jarní, otcův a matčin. Tvrdá a měkká přídavná jména zahrnují i většinu dalších typů; zvlášť existují nesklonná přídavná jména a omezeně užívané jmenné tvary.</p>
+            <div id="adjective-tables"></div>
+            <h2 id="zajmena">3. Zájmena</h2>
+            <p>Osobní, zvratná, přivlastňovací, ukazovací, vymezovací, tázací, vztažná, neurčitá a záporná zájmena. Odvozená zájmena používají uvedené vzory.</p>
+            <div id="pronoun-tables"></div>
+            <h2 id="cislovky">4. Číslovky</h2>
+            <p>Základní číslovky 1, 2, 3 a 4, 5 a více, názvy velkých čísel a další číslovkové typy.</p>
+            <div id="numeral-tables"></div>
+            <noscript><p>Pro zobrazení tabulek zapněte JavaScript. Původní přehledy podstatných a přídavných jmen jsou dostupné níže.</p></noscript>
+            <h2>Předlohy a jazyková reference</h2>
+            <ul>
+                <li><a href="/Overviews/9_5_%20podstatna_jmena_A4-page-001.jpg">Původní přehled podstatných jmen</a></li>
+                <li><a href="/Overviews/12_mlad%C3%BD%20-%20komplet.png">Původní přehled mladý</a></li>
+                <li><a href="/Overviews/13_jarn%C3%AD%20-%20komplet.png">Původní přehled jarní</a></li>
+                <li><a href="https://prirucka.ujc.cas.cz/">Internetová jazyková příručka ÚJČ AV ČR</a></li>
+            </ul>
+        </div>
+    </main>
+</div>
+<div id="footer-placeholder"></div>
+<script type="module">
+    import { loadLayout } from "/lessons/B1/Grammar/shared/grammar.js";
+    import { initElementReview } from "/lessons/B1/Grammar/shared/review.js";
+    import { renderMasterOverview } from "./overview.js";
+
+    loadLayout();
+    renderMasterOverview();
+    initElementReview({ approved: window.REVIEW_APPROVALS, variable: "REVIEW_APPROVALS" });
+</script>
+</body>
+</html>

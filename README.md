@@ -24,6 +24,17 @@ admin reads from a hidden frame.
 
 No review data is sent to a database.
 
+The complete declension overview is at `/grammar/` (`grammar/index.html`).
+Its noun, adjective, pronoun and numeral tables use `grammar/forms.js` and
+`grammar/overview.js`. Each table and its notes form a separate review item;
+approvals are stored in that page's `window.REVIEW_APPROVALS`. The teacher
+console includes this overview in its review scan.
+The nominative-plural lesson renders only the noun and mladý/jarní nominative
+plural rows from the same data, before its gender sections. Its single compact
+table groups nouns by gender alongside their mladý/jarní forms and is reviewed
+through its own heading. Keep shared forms in
+`grammar/forms.js` so both views remain consistent.
+
 The B1 lesson header and interactions use `lessons/B1/core/b1-core.js` and
 `b1-core.css`. The lesson overview shares its logo and navigation footer with
 lessons through `b1-site.js` and `b1-site.css`. Edit the shared footer links

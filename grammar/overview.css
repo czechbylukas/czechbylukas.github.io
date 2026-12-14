@@ -1,0 +1,49 @@
+.grammar-overview {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.overview-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 24px 0;
+}
+
+.overview-table {
+    margin: 24px 0 40px;
+    padding-top: 28px;
+}
+
+.overview-table h3 {
+    margin-top: 0;
+}
+
+.overview-table table {
+    font-size: 0.95rem;
+}
+
+.overview-table th,
+.overview-table td {
+    min-width: 100px;
+}
+
+.overview-table tbody th {
+    min-width: 130px;
+}
+
+.overview-table .table-wrapper {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+    .grammar-overview {
+        padding: 0;
+    }
+
+    .overview-table th,
+    .overview-table td {
+        padding: 10px;
+    }
+}

@@ -175,6 +175,39 @@ html, body, .content-layout, main {
     height: 6px;
 }
 
+#nominative-plural-overview h3 .review-controls {
+    display: flex;
+    width: fit-content;
+    margin-bottom: 6px;
+}
+
+#nominative-plural-overview .nominative-summary {
+    min-width: 440px;
+}
+
+#nominative-plural-overview .nominative-summary th,
+#nominative-plural-overview .nominative-summary td {
+    padding: 8px 12px;
+}
+
+#nominative-plural-overview .nominative-summary tbody th {
+    background: #f8faff !important;
+    border-bottom: 1px solid #d9e3ff;
+    font-size: 0.9rem;
+}
+
+#nominative-plural-overview .nominative-summary [rowspan] {
+    vertical-align: middle;
+}
+
+#nominative-plural-overview .nominative-summary tbody + tbody tr:first-child > * {
+    border-top: 2px solid #b9c9ef;
+}
+
+#nominative-plural-overview .nominative-summary .plural-form {
+    font-weight: 700;
+}
+
 .table-wrapper::-webkit-scrollbar-track {
     background: #f1f5f9;
     border-radius: 4px;

@@ -263,6 +263,7 @@
             ...window.QUIZ_TOPICS.filter(t => t.status === 'wip').map(t => 'Kvíz: ' + t.title)
         ]);
         const sources = [
+            { id: 'grammar_overview', title: 'Gramatika: Přehled gramatických tvarů', url: '../grammar/' },
             ...topics.filter(t => t.status === 'review').map(t => ({ id: 'grammar_' + t.id, title: 'Gramatika: ' + t.title, url: '../lessons/B1/Grammar/' + t.href })),
             ...window.QUIZ_TOPICS.filter(t => t.status === 'review').map(t => ({ id: 'quiz_' + t.id, title: 'Kvíz: ' + t.title, url: t.url, scanUrl: t.scanUrl }))
         ];
