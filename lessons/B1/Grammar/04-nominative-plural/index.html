@@ -45,8 +45,10 @@
             <p><strong>Jeden:</strong> Nový student přišel do školy.<br>
             <strong>Více:</strong> Noví studenti přišli do školy.</p>
 
+            <div id="nominative-plural-overview"></div>
+
             <h3>1. Mužský rod životný</h3>
-            <p>U mnoha podstatných jmen označujících muže nebo osoby mužského rodu se objevuje koncovka -i nebo -é. Přídavné jméno má často tvar -í.</p>
+            <p>Příklady mužského rodu životného:</p>
             <div class="table-wrapper">
                 <table>
                     <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
@@ -58,7 +60,7 @@
             </div>
 
             <h3>2. Mužský rod neživotný</h3>
-            <p>U mnoha podstatných jmen označujících věci se používá koncovka -y nebo -e. Přídavné jméno má často tvar -é.</p>
+            <p>Příklady mužského rodu neživotného:</p>
             <div class="table-wrapper">
                 <table>
                     <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
@@ -70,7 +72,7 @@
             </div>
 
             <h3>3. Ženský rod</h3>
-            <p>U mnoha ženských podstatných jmen na -a je v nominativu plurálu koncovka -y. Přídavné jméno má obvykle tvar -é.</p>
+            <p>Příklady ženského rodu:</p>
             <div class="table-wrapper">
                 <table>
                     <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
@@ -82,7 +84,7 @@
             </div>
 
             <h3>4. Střední rod</h3>
-            <p>U mnoha středních podstatných jmen na -o je v nominativu plurálu koncovka -a. Přídavné jméno má tvar -á.</p>
+            <p>Příklady středního rodu:</p>
             <div class="table-wrapper">
                 <table>
                     <tr><th>Jednotné číslo</th><th>Množné číslo</th></tr>
@@ -164,14 +166,16 @@
     import { initTopicPage } from "../shared/grammar.js";
     import { initHeadingReview } from "../shared/review.js";
     import { initTooltips, commonGrammarTranslations } from "../shared/tooltips.js";
+    import { renderNominativePluralOverview } from "/grammar/overview.js";
     initTopicPage();
+    renderNominativePluralOverview(document.getElementById("nominative-plural-overview"));
     initTooltips({
         ...commonGrammarTranslations,
         "Nominativ plurálu": "Nominative plural",
         "Nominativ plurálu používáme, když mluvíme o více osobách, zvířatech nebo věcech, které jsou podmětem věty, případně když je pojmenováváme.": "We use the nominative plural when we talk about several people, animals or things that are the subject of the sentence, or when we name them.",
         "Jeden: Nový student přišel do školy. Více: Noví studenti přišli do školy.": "Singular: A new student came to school. Plural: New students came to school.",
         "1. Mužský rod životný": "1. Masculine animate gender",
-        "U mnoha podstatných jmen označujících muže nebo osoby mužského rodu se objevuje koncovka -i nebo -é. Přídavné jméno má často tvar -í.": "Many nouns denoting men or masculine persons take the ending -i or -é. The adjective often has the form -í.",
+        "Příklady mužského rodu životného:": "Masculine animate examples:",
         "Jednotné číslo": "Singular",
         "Množné číslo": "Plural",
         "mladý student": "young student",
@@ -183,7 +187,7 @@
         "cizí muž": "foreign man",
         "cizí muži": "foreign men",
         "2. Mužský rod neživotný": "2. Masculine inanimate gender",
-        "U mnoha podstatných jmen označujících věci se používá koncovka -y nebo -e. Přídavné jméno má často tvar -é.": "Many nouns denoting things take the ending -y or -e. The adjective often has the form -é.",
+        "Příklady mužského rodu neživotného:": "Masculine inanimate examples:",
         "starý dům": "old house",
         "staré domy": "old houses",
         "kamenný most": "stone bridge",
@@ -193,7 +197,7 @@
         "pražský park": "Prague park",
         "pražské parky": "Prague parks",
         "3. Ženský rod": "3. Feminine gender",
-        "U mnoha ženských podstatných jmen na -a je v nominativu plurálu koncovka -y. Přídavné jméno má obvykle tvar -é.": "Many feminine nouns ending in -a take the ending -y in the nominative plural. The adjective usually has the form -é.",
+        "Příklady ženského rodu:": "Feminine examples:",
         "dobrá kniha": "good book",
         "dobré knihy": "good books",
         "česká restaurace": "Czech restaurant",
@@ -203,7 +207,7 @@
         "zajímavá galerie": "interesting gallery",
         "zajímavé galerie": "interesting galleries",
         "4. Střední rod": "4. Neuter gender",
-        "U mnoha středních podstatných jmen na -o je v nominativu plurálu koncovka -a. Přídavné jméno má tvar -á.": "Many neuter nouns ending in -o take the ending -a in the nominative plural. The adjective has the form -á.",
+        "Příklady středního rodu:": "Neuter examples:",
         "malé město": "small town",
         "malá města": "small towns",
         "moderní divadlo": "modern theatre",

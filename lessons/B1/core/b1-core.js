@@ -698,7 +698,7 @@ window.B1Quiz = (() => {
       return `<section class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
         <h3 class="font-bold text-sky-200">${genderText(passage.title)}</h3>
         ${data.practice.test && passage.wordBank ? `<div class="mt-3"><h4 class="text-sm font-bold text-sky-200">Možnosti v 1. pádě / infinitivu</h4><ul class="mt-2 flex flex-wrap gap-2">${shuffle(passage.wordBank).map(word => `<li><button type="button" class="structured-word-bank-option rounded-full border border-slate-600 bg-slate-950 px-3 py-1 text-sm text-slate-200 aria-pressed:bg-slate-800 aria-pressed:text-slate-400 aria-pressed:line-through" aria-pressed="false">${genderText(word)}</button></li>`).join("")}</ul></div>` : ""}
-        <p class="mt-2 leading-9 text-slate-300">${parts.map((part, index) => `${genderText(part)}${index < parts.length - 1
+        <p class="mt-2 whitespace-pre-line leading-9 text-slate-300">${parts.map((part, index) => `${genderText(part)}${index < parts.length - 1
           ? `<input type="text" class="structured-practice-gap mx-1 inline-block w-32 max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-sky-100" aria-label="${esc(`${passage.title}: mezera ${index + 1}`)}" data-passage-index="${passageIndex}" data-gap-index="${index}">` : ""}`).join("")}</p>
       </section>`;
     }).join("");
@@ -771,7 +771,7 @@ window.B1Quiz = (() => {
         <article ${reviewAttr("homework")} class="glass-card space-y-4 rounded-2xl p-5">
           <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: ${genderText(data.homework.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.homework.prompt)}</p>
-          ${data.homework.promptBubbles && data.homework.promptBubbles.length ? `<div><h3 class="font-bold text-sky-200">Nápady na otázky</h3><div class="mt-2 flex flex-wrap gap-2">${data.homework.promptBubbles.map(item => `<button type="button" class="structured-homework-prompt rounded-full border border-sky-800 bg-sky-950/40 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-900/60" data-prompt="${esc(item)}">${esc(item)}</button>`).join("")}</div></div>` : ""}
+          ${data.homework.promptBubbles && data.homework.promptBubbles.length ? `<div><h3 class="font-bold text-sky-200">Použij následující (povinné)</h3>${data.homework.promptBubblesMarkUsed ? `<p class="mt-1 text-sm text-slate-400">Kliknutím označ použité.</p>` : ""}<div class="mt-2 flex flex-wrap gap-2">${data.homework.promptBubbles.map(item => `<button type="button" class="structured-homework-prompt rounded-full border border-sky-800 bg-sky-950/40 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-900/60${data.homework.promptBubblesMarkUsed ? " aria-pressed:border-slate-600 aria-pressed:bg-slate-800 aria-pressed:text-slate-400 aria-pressed:line-through aria-pressed:hover:bg-slate-800" : ""}" data-prompt="${esc(item)}"${data.homework.promptBubblesMarkUsed ? ' aria-pressed="false"' : ""}>${esc(item)}</button>`).join("")}</div></div>` : ""}
           ${homeworkOutline.length && !perItem && !essaySections ? `<div><h3 class="font-bold text-sky-200">${esc(data.homework.outlineTitle || "Osnova")}</h3><ol class="mt-2 list-inside list-decimal space-y-1 text-slate-300">${homeworkOutline.map(item => `<li>${genderText(item)}</li>`).join("")}</ol></div>` : ""}
           ${!essaySections && !data.homework.promptBubbles && (data.homework.phrases || []).length ? `<div><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.homework.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           ${data.homework.links ? `<div class="flex flex-col gap-2">${data.homework.links.map(link => `<a class="text-sky-300 underline" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>` : ""}
@@ -783,7 +783,7 @@ window.B1Quiz = (() => {
           <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="mailStructuredHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat k opravě e-mailem</button><button type="button" id="copyStructuredHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
           <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s připravenou zprávou.</p>
-          ${data.practice.test ? `<details class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><summary class="cursor-pointer font-bold text-sky-200">Výsledek testu</summary><p id="homeworkPassageTestSummary" class="mt-2 whitespace-pre-line text-sm text-slate-300" aria-live="polite">Nejdřív dokonči a zkontroluj test na kartě 4.</p></details>` : ""}
+          ${data.practice.test ? `<details class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><summary class="cursor-pointer font-bold text-sky-200">Výsledek testu</summary><div id="homeworkPassageTestSummary" class="mt-2 whitespace-pre-line text-sm text-slate-300" aria-live="polite">Nejdřív dokonči a zkontroluj test na kartě 4.</div></details>` : ""}
         </article>
       </section>`;
 
@@ -843,11 +843,12 @@ window.B1Quiz = (() => {
             matches.forEach(marker => { gapSentences[Number(marker.match(/\d+/)[0])] = sentenceIndex; });
             sentenceIndex++;
           });
-          const expected = passage.answers.map(values => B1Gender.t(values[0]));
           const actual = responses[passageIndex] || [];
+          const correctGaps = passage.answers.map((accepted, i) =>
+            accepted.some(value => normalize(B1Gender.t(value)) === normalize(actual[i] || "")));
+          const expected = passage.answers.map((values, i) => correctGaps[i] ? actual[i] : B1Gender.t(values[0]));
           passage.answers.forEach((accepted, currentGap) => {
-            const answer = actual[currentGap] || "";
-            if (accepted.some(value => normalize(B1Gender.t(value)) === normalize(answer))) {
+            if (correctGaps[currentGap]) {
               score++;
               return;
             }
@@ -856,12 +857,23 @@ window.B1Quiz = (() => {
             let mistake = mistakes.find(item => item.key === key);
             if (!mistake) {
               const template = sentences[index] || "";
-              const fill = values => template.replace(/\[\[G(\d+)\]\]/g, (_, n) => values[Number(n)] || "(bez odpovědi)").trim();
+              const answerText = (values, n) => (values[n] || "").trim() || "(bez odpovědi)";
+              const fill = values => template.replace(/\[\[G(\d+)\]\]/g, (_, n) => answerText(values, Number(n))).trim();
+              const highlight = (values, color) => template.trim().split(/(\[\[G\d+\]\])/g).map(part => {
+                const match = /^\[\[G(\d+)\]\]$/.exec(part);
+                if (!match) return esc(part);
+                const n = Number(match[1]);
+                const text = esc(answerText(values, n));
+                if (correctGaps[n]) return text;
+                return `<mark class="${color} rounded px-1 font-bold">${text}</mark>`;
+              }).join("");
               mistake = {
                 key,
                 title: B1Gender.t(passage.title),
                 studentSentence: fill(actual),
-                correctSentence: fill(expected)
+                correctSentence: fill(expected),
+                studentHighlighted: highlight(actual, "bg-red-950 text-red-200"),
+                correctHighlighted: highlight(expected, "bg-emerald-950 text-emerald-200")
               };
               mistakes.push(mistake);
             }
@@ -884,14 +896,15 @@ window.B1Quiz = (() => {
         if (!testResult) return;
         testFeedback.textContent = `Výsledek: ${testResult.score} / ${testResult.total} bodů.`;
         testFeedback.className = `text-sm ${testResult.score === testResult.total ? "text-emerald-300" : "text-amber-300"}`;
-        const mistakesText = testResult.mistakes.length
-          ? `Chybné věty:\n${testResult.mistakes.map((mistake, index) =>
-            `${index + 1}. ${mistake.title}\nTvoje věta: ${mistake.studentSentence}\nSprávně: ${mistake.correctSentence}`).join("\n\n")}`
-          : "Bez chyb. Všechny odpovědi jsou správně.";
-        testMistakes.textContent = mistakesText;
+        const mistakesMarkup = testResult.mistakes.length
+          ? `<p>Chybné věty:</p>${testResult.mistakes.map((mistake, index) =>
+            `<div class="mt-3"><p>${index + 1}. ${esc(mistake.title)}</p><p><b class="text-red-300">Tvoje věta:</b> ${mistake.studentHighlighted}</p><p><b class="text-emerald-300">Správně:</b> ${mistake.correctHighlighted}</p></div>`).join("")}`
+          : "<p>Bez chyb. Všechny odpovědi jsou správně.</p>";
+        testMistakes.innerHTML = mistakesMarkup;
         testMistakes.className = "whitespace-pre-line rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-sm leading-6 text-slate-200";
-        get("homeworkPassageTestSummary").textContent = testReport(testResult);
-        get("homeworkPassageTestSummary").className = "mt-2 whitespace-pre-line text-sm leading-6 text-slate-200";
+        const summary = get("homeworkPassageTestSummary");
+        summary.innerHTML = `<p>Výsledek testu: ${testResult.score} / ${testResult.total} bodů.</p>${mistakesMarkup}`;
+        summary.className = "mt-2 whitespace-pre-line text-sm leading-6 text-slate-200";
       };
       const invalidateTestResult = message => {
         if (!testResult) return false;
@@ -926,7 +939,11 @@ window.B1Quiz = (() => {
             if (savedResult) {
               const parsed = JSON.parse(savedResult);
               const currentResponses = responsesNow();
-              if (parsed && Array.isArray(parsed.responses) &&
+              if (parsed && parsed.version !== data.practice.testVersion) {
+                const message = "Test se změnil. Zkontroluj své odpovědi a test znovu vyhodnoť.";
+                testFeedback.textContent = message;
+                get("homeworkPassageTestSummary").textContent = message;
+              } else if (parsed && Array.isArray(parsed.responses) &&
                   JSON.stringify(parsed.responses) === JSON.stringify(currentResponses)) {
                 testResult = evaluateTest(parsed.responses);
                 renderTestResult();
@@ -940,7 +957,7 @@ window.B1Quiz = (() => {
             testResult = evaluateTest(responsesNow());
             renderTestResult();
             try {
-              localStorage.setItem(testResultKey, JSON.stringify({ responses: testResult.responses }));
+              localStorage.setItem(testResultKey, JSON.stringify({ version: data.practice.testVersion, responses: testResult.responses }));
               status.textContent = "Výsledek testu je uložen v tomto prohlížeči.";
             } catch (error) {
               status.textContent = "Výsledek se nepodařilo uložit. Můžeš ho odeslat nyní, ale při obnovení stránky se ztratí.";
@@ -1327,6 +1344,10 @@ window.B1Quiz = (() => {
     (homeworkSentences.length ? homeworkSentences : [homework]).forEach(field => field.addEventListener("input", saveHomework));
     const copyHomework = () => copyText(homeworkText());
     app.querySelectorAll(".structured-homework-prompt").forEach(button => button.addEventListener("click", () => {
+      if (data.homework.promptBubblesMarkUsed) {
+        button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+        return;
+      }
       const start = homework.selectionStart;
       const end = homework.selectionEnd;
       const before = homework.value.slice(0, start);
