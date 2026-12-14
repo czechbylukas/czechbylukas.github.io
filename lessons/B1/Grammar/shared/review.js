@@ -265,13 +265,24 @@ function ensureControls(element, state) {
 
 function buildCode() {
     const selected = {};
+    const shared = session.sharedReview ? { ...session.sharedReview.approved } : null;
     session.items.forEach(item => {
         const state = session.states.get(item.key);
-        if (state && state.done) selected[item.key] = state.hash;
+        if (shared && item.key.startsWith(session.sharedReview.prefix)) {
+            delete shared[item.key];
+            if (state && state.done) shared[item.key] = state.hash;
+        } else if (state && state.done) {
+            selected[item.key] = state.hash;
+        }
     });
     const json = JSON.stringify(selected, null, 2).replace(/</g, "\\u003c");
     if (session.format === "json") return `"review": ${json}`;
-    if (session.format === "js") return `window.${session.variable} = ${json};`;
+    if (session.format === "js") {
+        const code = `window.${session.variable} = ${json};`;
+        if (!shared) return code;
+        const sharedJson = JSON.stringify(shared, null, 2).replace(/</g, "\\u003c");
+        return `${code}\n\nwindow.${session.sharedReview.variable} = ${sharedJson};`;
+    }
     return `<script>window.${session.variable} = ${json};<\/script>`;
 }
 
@@ -291,6 +302,9 @@ function mountPanel() {
         where.textContent = `Kód vložte do souboru episodes/${session.fileName} jako klíč "review" na nejvyšší úrovni JSON, a to hned za první řádek { (před "title"). Pokud tam už klíč "review" je, nahraďte ho celý. Soubor uložte a stránku zveřejněte.`;
     } else if ((session.format === "inline" || session.format === "js") && session.fileName) {
         where.textContent = `Kód vložte do souboru ${session.fileName} za inicializaci schválení. Nahraďte pouze přiřazení pro toto téma, ostatní témata ponechte. Soubor uložte a stránku zveřejněte.`;
+    }
+    if (session.sharedReview) {
+        where.textContent += ` Sdílené položky uložte samostatně do ${session.sharedReview.fileName}, ostatní položky ponechte.`;
     }
 
     const actions = document.createElement("div");
@@ -380,10 +394,12 @@ function watchTeacher() {
     if (window.haczAuthReady) apply(window.haczUser);
 }
 
-function start({ items = [], collect, lists = [], sortLists = [], approved, format, variable = "REVIEW_APPROVALS", fileName }) {
+function start({ items = [], collect, lists = [], sortLists = [], approved, format, variable = "REVIEW_APPROVALS", fileName, sharedReview }) {
     ensureStyle();
     const scan = new URLSearchParams(location.search).has("reviewScan");
-    session = { marker: ensureMarker(), items, collect, sortLists, approved: { ...(approved || {}) }, format, variable, fileName, states: new Map(), panel: null, teacher: false, scan };
+    session = { marker: ensureMarker(), items, collect, sortLists,
+        approved: { ...(approved || {}), ...(sharedReview?.approved || {}) },
+        format, variable, fileName, sharedReview, states: new Map(), panel: null, teacher: false, scan };
     refresh();
     if (!scan) watchTeacher();
     lists.forEach(list => {
@@ -400,10 +416,14 @@ export function initHeadingReview(root = document.querySelector("main") || docum
 }
 
 // Quiz pages: every object inside the named global databases is a reviewable item.
-export function initDatabaseReview(names, { approved = window.REVIEW_APPROVALS, variable = "REVIEW_APPROVALS", fileName, format = "inline" } = {}) {
+export function initDatabaseReview(names, { approved = window.REVIEW_APPROVALS, variable = "REVIEW_APPROVALS", fileName, format = "inline", sharedReview } = {}) {
     const items = [];
     names.forEach(name => collect(window[name], name, items, true));
-    return start({ items: dedupe(items), approved, format, variable, fileName });
+    if (sharedReview && (format !== "js" || !sharedReview.prefix || !sharedReview.variable
+        || !sharedReview.fileName || !sharedReview.approved)) {
+        throw new Error("Invalid shared database review options.");
+    }
+    return start({ items: dedupe(items), approved, format, variable, fileName, sharedReview });
 }
 
 // B1 pages: every element with data-review-key is an item. Items are read from the DOM on each refresh,
