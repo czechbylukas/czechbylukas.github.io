@@ -421,6 +421,8 @@ window.B1Quiz = (() => {
       console.error("Domácí úkol se nepodařilo načíst.");
       return;
     }
+    // Essay pages wire their own send controls in mountEssay
+    if (section.querySelector("#structuredEssayReview, .essay-review")) return;
     const taskScope = section.querySelector("[data-homework-task]") || section;
     const taskText = homeworkSectionTask(taskScope);
     let field = section.querySelector("#homeworkDraft, #studentSubmission, #studentLetterArea");
@@ -480,6 +482,182 @@ window.B1Quiz = (() => {
     }
   };
 
+  // Essay builder: writing in parts with phrases, a live word meter, fullscreen, and a review tab with send controls.
+  // It mounts into #structuredEssayBuilder (writing) and #structuredEssayReview (review) placeholders on any lesson page.
+  const mountEssay = (homework, root = document) => {
+    const get = id => document.getElementById(id);
+    const genderText = value => `<span data-gender-source="${esc(value)}">${esc(B1Gender.t(value))}</span>`;
+    const essaySections = homework.sections;
+    const hintItems = hint => (Array.isArray(hint) ? hint : hint ? [hint] : []);
+    const taskHomework = homework.outline ? homework
+      : { ...homework, outline: essaySections.map(section => B1Gender.t(section.hint ? `${section.title}: ${hintItems(section.hint).join("; ")}` : section.title)) };
+    const essayKey = cfg.homeworkKey || `${NOTES_KEY}_homework`;
+    const sectionsKey = `${essayKey}:sections`;
+    const essayStatus = get("structuredHomeworkStatus");
+    const target = homework.wordCount;
+    const targetRange = /^(\d+)(?:\s*[–-]\s*(\d+))?$/.exec(target || "");
+    const countWords = text => text.trim() ? text.trim().split(/\s+/).length : 0;
+    const partBlock = (index, section, builder) => `
+        <div class="essay-part">
+          ${builder ? `<label for="essayPart${index}" class="essay-part-title">` : `<p class="essay-part-title">`}${index + 1}. ${genderText(section.title)}${builder ? "</label>" : "</p>"}
+          ${builder && hintItems(section.hint).length ? `<ul class="essay-part-hint">${hintItems(section.hint).map(item => `<li>${genderText(item)}</li>`).join("")}</ul>` : ""}
+          <textarea ${builder ? `id="essayPart${index}"` : `aria-label="${esc(B1Gender.t(section.title))}"`} class="essay-part-input" data-essay-part="${index}" rows="${Number(section.rows) || 5}" placeholder="${esc(section.placeholder || "Napiš tuto část…")}"></textarea>
+        </div>`;
+    const phraseGroups = essaySections.map((section, sectionIndex) => `
+        <details class="essay-phrase-group" data-essay-group="${sectionIndex}"${sectionIndex === 0 ? " open" : ""}>
+          <summary class="essay-phrase-summary">${sectionIndex + 1}. ${genderText(section.title)}</summary>
+          <div class="essay-phrase-list">${(section.phrases || []).map((phrase, phraseIndex) => `<button type="button" class="essay-phrase" data-essay-part="${sectionIndex}" data-essay-phrase="${phraseIndex}">${genderText(phrase)}</button>`).join("")}</div>
+        </details>`).join("");
+    get("structuredEssayBuilder").outerHTML = `
+        <div class="essay-builder" id="essayBuilder">
+          <div class="essay-builder-bar">
+            <span class="text-sm text-slate-400">${target ? `Rozsah: ${esc(target)} slov` : ""}</span>
+            <button type="button" id="essayFullscreenBtn" class="essay-fullscreen-btn" aria-expanded="false"><i class="fa-solid fa-expand mr-2" aria-hidden="true"></i><span>Celá obrazovka</span></button>
+          </div>
+          <div class="essay-builder-layout">
+            <div class="essay-builder-editor">
+              ${essaySections.map((section, index) => partBlock(index, section, true)).join("")}
+            </div>
+            <aside class="essay-builder-phrases" aria-label="Užitečné fráze">
+              <h3 class="font-bold text-sky-200">Užitečné fráze</h3>
+              <p class="text-sm text-slate-400">Klikni na frázi pro vložení.</p>
+              ${phraseGroups}
+            </aside>
+          </div>
+        </div>`;
+    get("structuredEssayReview").outerHTML = `
+        <div class="essay-review">
+          <div class="flex flex-wrap items-center justify-between gap-2"><span class="font-semibold">Tvůj esej – můžeš ho ještě opravit před odesláním</span></div>
+          ${essaySections.map((section, index) => partBlock(index, section, false)).join("")}
+        </div>`;
+
+    const builderRoot = get("essayBuilder");
+    const allParts = [...root.querySelectorAll("textarea.essay-part-input")];
+    const partsAt = index => allParts.filter(part => Number(part.dataset.essayPart) === index);
+    const sectionText = index => partsAt(index)[0].value;
+    const meter = document.createElement("div");
+    meter.id = "essayMeter";
+    meter.className = "essay-meter";
+    meter.setAttribute("aria-live", "polite");
+    meter.innerHTML = `<div class="essay-meter-text"><span data-essay-count></span></div><div class="essay-meter-track"><div class="essay-meter-fill"></div></div>`;
+    document.body.appendChild(meter);
+    // The meter is fixed to the viewport, so show it only while the practice or homework tab is open.
+    const essayPanels = [builderRoot, root.querySelector(".essay-review")]
+      .map(el => el && el.closest('[id^="tab-"]')).filter(Boolean);
+    const syncMeter = () => {
+      meter.hidden = !essayPanels.some(panel => !panel.hidden && !panel.classList.contains("hidden") && panel.style.display !== "none");
+    };
+    const observer = new MutationObserver(syncMeter);
+    essayPanels.forEach(panel => observer.observe(panel, { attributes: true, attributeFilter: ["class", "style", "hidden"] }));
+    syncMeter();
+    const meterCount = meter.querySelector("[data-essay-count]");
+    const meterFill = meter.querySelector(".essay-meter-fill");
+    const groups = [...builderRoot.querySelectorAll(".essay-phrase-group")];
+    let essayLoadFailed = false;
+    try {
+      const saved = localStorage.getItem(sectionsKey);
+      if (saved !== null) {
+        const values = JSON.parse(saved);
+        if (!Array.isArray(values) || !values.every(value => typeof value === "string")) throw new Error("Neplatný formát uložených částí.");
+        allParts.forEach(part => { part.value = values[Number(part.dataset.essayPart)] || ""; });
+      }
+    } catch (error) {
+      essayLoadFailed = true;
+      essayStatus.textContent = "Uložený text se nepodařilo načíst. Nový text si zkopíruj před zavřením stránky.";
+      console.error("Uložený text se nepodařilo načíst.", error);
+    }
+    const essayText = () => {
+      if (!essaySections.some((_, index) => sectionText(index).trim())) return "";
+      return essaySections.map((section, index) => `${index + 1}. ${B1Gender.t(section.title)}\n${sectionText(index).trim() || "(bez odpovědi)"}`).join("\n\n");
+    };
+    const updateEssayCount = () => {
+      const words = essaySections.reduce((sum, _, index) => sum + countWords(sectionText(index)), 0);
+      const min = targetRange ? Number(targetRange[1]) : 0;
+      const max = targetRange ? Number(targetRange[2] || targetRange[1]) : 0;
+      const state = !targetRange ? "" : words < min ? "is-short" : words <= max ? "is-in-range" : "is-long";
+      meterCount.textContent = targetRange ? `${words} / ${target} slov` : `${words} slov`;
+      meterFill.style.width = max ? `${Math.min(words / max, 1) * 100}%` : "0%";
+      meter.classList.remove("is-short", "is-in-range", "is-long");
+      if (state) meter.classList.add(state);
+    };
+    const saveEssay = () => {
+      updateEssayCount();
+      if (essayLoadFailed) {
+        essayStatus.textContent = "Text se neukládá, protože se nepodařilo načíst uložený úkol. Zkopíruj si ho před zavřením stránky.";
+        return;
+      }
+      try {
+        localStorage.setItem(sectionsKey, JSON.stringify(essaySections.map((_, index) => sectionText(index))));
+        essayStatus.textContent = "Text se automaticky ukládá jen v tomto prohlížeči.";
+      } catch (error) {
+        essayStatus.textContent = "Text se nepodařilo uložit. Zkopíruj si ho před zavřením stránky.";
+      }
+    };
+    allParts.forEach(part => part.addEventListener("input", () => {
+      const index = Number(part.dataset.essayPart);
+      partsAt(index).forEach(other => { if (other !== part) other.value = part.value; });
+      saveEssay();
+    }));
+
+    // Accordion: focusing a part opens its phrases and closes the others
+    const openGroup = index => groups.forEach((group, groupIndex) => { group.open = groupIndex === index; });
+    builderRoot.querySelectorAll("textarea.essay-part-input").forEach(part => {
+      part.addEventListener("focus", () => openGroup(Number(part.dataset.essayPart)));
+    });
+    builderRoot.addEventListener("click", event => {
+      const button = event.target.closest(".essay-phrase");
+      if (!button) return;
+      const index = Number(button.dataset.essayPart);
+      const part = builderRoot.querySelector(`textarea.essay-part-input[data-essay-part="${index}"]`);
+      const phrase = B1Gender.t(essaySections[index].phrases[Number(button.dataset.essayPhrase)]);
+      const start = part.selectionStart ?? part.value.length;
+      const end = part.selectionEnd ?? part.value.length;
+      const before = part.value.slice(0, start);
+      const after = part.value.slice(end);
+      const lead = before && !/\s$/.test(before) ? " " : "";
+      const tail = /^\s/.test(after) ? "" : " ";
+      const inserted = `${lead}${phrase}${tail}`;
+      part.value = before + inserted + after;
+      part.focus();
+      part.setSelectionRange(before.length + inserted.length, before.length + inserted.length);
+      part.dispatchEvent(new Event("input"));
+    });
+
+    // Fullscreen: the builder is moved to <body> while open, so no ancestor (transform, overflow, z-index) can clip it
+    const fullscreenBtn = get("essayFullscreenBtn");
+    let essaySlot = null;
+    const isFullscreen = () => builderRoot.classList.contains("essay-builder--fullscreen");
+    const setFullscreen = open => {
+      if (open && !essaySlot) {
+        essaySlot = document.createComment("essay-builder-slot");
+        builderRoot.replaceWith(essaySlot);
+        document.body.appendChild(builderRoot);
+      } else if (!open && essaySlot) {
+        essaySlot.replaceWith(builderRoot);
+        essaySlot = null;
+      }
+      builderRoot.classList.toggle("essay-builder--fullscreen", open);
+      document.body.classList.toggle("essay-fullscreen-open", open);
+      fullscreenBtn.setAttribute("aria-expanded", String(open));
+      fullscreenBtn.querySelector("span").textContent = open ? "Zavřít celou obrazovku" : "Celá obrazovka";
+      fullscreenBtn.querySelector("i").className = `fa-solid ${open ? "fa-compress" : "fa-expand"} mr-2`;
+    };
+    fullscreenBtn.addEventListener("click", () => setFullscreen(!isFullscreen()));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && isFullscreen()) setFullscreen(false);
+    });
+    get("copyStructuredHomework").addEventListener("click", async () => {
+      const text = essayText();
+      essayStatus.textContent = !text.trim() ? "Nejdřív napiš text."
+        : await copyText(text) ? "Text je zkopírovaný do schránky." : "Kopírování se nezdařilo – označ text a zkopíruj ho ručně.";
+    });
+    setupHomeworkCorrection(get("mailStructuredHomework"), essayText, essayStatus, homeworkTaskText(taskHomework));
+    B1Gender.onChange(() => document.querySelectorAll("[data-gender-source]").forEach(element => {
+      element.textContent = B1Gender.t(element.dataset.genderSource);
+    }));
+    updateEssayCount();
+  };
+
   const mountStructured = (data, rootId = "lessonContent") => {
     const app = document.getElementById(rootId);
     if (!data || !app) {
@@ -502,6 +680,11 @@ window.B1Quiz = (() => {
     // Outlines made only of bare numbers ("1.", "2."…) look like empty answer fields, so they are not shown
     const homeworkOutline = (data.homework.outline || []).filter(item => !/^\s*\d+[.)]?\s*$/.test(item));
     const perItem = Boolean(data.homework.answerPerItem) && homeworkOutline.length > 0;
+    // Essay sections (each with a hint and phrases) replace the single textarea and the flat outline/phrase lists
+    const essaySections = Array.isArray(data.homework.sections) && data.homework.sections.length ? data.homework.sections : null;
+    const taskHomework = essaySections && !data.homework.outline
+      ? { ...data.homework, outline: essaySections.map(section => B1Gender.t(section.hint ? `${section.title}: ${section.hint}` : section.title)) }
+      : data.homework;
     const questionFields = `<div class="space-y-4">${homeworkOutline.map((question, index) => `<div class="space-y-2"><label for="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="block font-semibold text-slate-100">${index + 1}. ${esc(question)}</label><textarea id="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="structured-homework-sentence w-full rounded-xl border border-slate-700 bg-slate-950 p-3 leading-6" rows="2" placeholder="Napiš odpověď…"></textarea></div>`).join("")}</div>`;
     const cardList = sections => sections.map(section => `      <section class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
         <h3 class="font-bold text-sky-200">${genderText(section.title)}</h3>
@@ -561,7 +744,7 @@ window.B1Quiz = (() => {
       </section>
       <section id="tab-practice" class="tab-panel hidden space-y-5">
         <article ${reviewAttr("practice")} class="glass-card space-y-4 rounded-2xl p-5">
-          <h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>${genderText(data.practice.title)}</h2>
+          ${essaySections ? `<div id="structuredEssayBuilder"></div>` : `<h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>${genderText(data.practice.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.practice.instructions)}</p>
           ${data.practice.image ? `<figure class="space-y-2"><img data-review-image src="${esc(data.practice.image.src)}" alt="${esc(data.practice.image.alt)}" class="h-auto max-w-full rounded-xl"><figcaption class="text-sm text-slate-400">${genderText(data.practice.image.caption)}</figcaption></figure>` : ""}
           ${data.practice.sort ? `
@@ -573,24 +756,24 @@ window.B1Quiz = (() => {
           </div>` : ""}
           ${data.practice.sections ? cardList(data.practice.sections) : ""}
           ${data.practice.passages ? `${practicePassages(data.practice.passages)}<p id="structuredPassagesStatus" class="text-sm text-slate-400" aria-live="polite">Odpovědi se ukládají jen v tomto prohlížeči.</p>` : ""}
-          ${data.practice.phrases ? `<div class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.practice.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
+          ${data.practice.phrases && !essaySections ? `<div class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.practice.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           <label for="structuredPracticeText" class="block font-semibold text-slate-100">${esc(data.practice.editorLabel || "Poznámky k aktivitě")}</label>
           <textarea id="structuredPracticeText" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.practice.placeholder || "Zapiš si nápady nebo svou přípravu…")}"></textarea>
-          <div class="flex flex-wrap items-center gap-2"><button type="button" id="speakStructuredPractice" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Poslechnout text</button><button type="button" id="clearStructuredPractice" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat</button><span id="structuredPracticeWords" class="text-slate-400" aria-live="polite">0 slov</span><span id="structuredPracticeStatus" class="text-slate-400" aria-live="polite"></span></div>
+          <div class="flex flex-wrap items-center gap-2"><button type="button" id="speakStructuredPractice" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Poslechnout text</button><button type="button" id="clearStructuredPractice" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat</button><span id="structuredPracticeWords" class="text-slate-400" aria-live="polite">0 slov</span>          <span id="structuredPracticeStatus" class="text-slate-400" aria-live="polite"></span></div>`}
         </article>
       </section>
       <section id="tab-homework" class="tab-panel hidden space-y-5">
         <article ${reviewAttr("homework")} class="glass-card space-y-4 rounded-2xl p-5">
           <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: ${genderText(data.homework.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.homework.prompt)}</p>
-          ${homeworkOutline.length && !perItem ? `<div><h3 class="font-bold text-sky-200">${esc(data.homework.outlineTitle || "Osnova")}</h3><ol class="mt-2 list-inside list-decimal space-y-1 text-slate-300">${homeworkOutline.map(item => `<li>${genderText(item)}</li>`).join("")}</ol></div>` : ""}
-          ${(data.homework.phrases || []).length ? `<div><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.homework.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
+          ${homeworkOutline.length && !perItem && !essaySections ? `<div><h3 class="font-bold text-sky-200">${esc(data.homework.outlineTitle || "Osnova")}</h3><ol class="mt-2 list-inside list-decimal space-y-1 text-slate-300">${homeworkOutline.map(item => `<li>${genderText(item)}</li>`).join("")}</ol></div>` : ""}
+          ${!essaySections && (data.homework.phrases || []).length ? `<div><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.homework.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           ${data.homework.links ? `<div class="flex flex-col gap-2">${data.homework.links.map(link => `<a class="text-sky-300 underline" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>` : ""}
           ${data.homework.submission ? `<p class="rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100">${genderText(data.homework.submission)}</p>` : ""}
-          <div class="flex flex-wrap items-center justify-between gap-2">${data.homework.sentenceCount ? `<span class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</span>` : `<label for="structuredHomeworkText" class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</label>`}<span id="structuredHomeworkWords" class="font-mono text-amber-300" aria-live="polite"></span></div>
+          ${essaySections ? `<div id="structuredEssayReview"></div>` : `<div class="flex flex-wrap items-center justify-between gap-2">${data.homework.sentenceCount ? `<span class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</span>` : `<label for="structuredHomeworkText" class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</label>`}<span id="structuredHomeworkWords" class="font-mono text-amber-300" aria-live="polite"></span></div>
           ${perItem ? questionFields : data.homework.sentenceCount ? `<div class="space-y-2">${Array.from({ length: data.homework.sentenceCount }, (_, index) => `
             <div class="flex items-start gap-3"><label for="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="w-7 shrink-0 pt-3 text-right font-semibold text-sky-300"><span class="sr-only">Věta </span>${index + 1}.</label><textarea id="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="structured-homework-sentence min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 p-3 leading-6" rows="2" placeholder="${esc(data.homework.placeholder || "Napiš jednu větu…")}"></textarea></div>`).join("")}</div>`
-          : `<textarea id="structuredHomeworkText" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.homework.placeholder || "Napiš svůj text…")}"></textarea>`}
+          : `<textarea id="structuredHomeworkText" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.homework.placeholder || "Napiš svůj text…")}"></textarea>`}`}
           <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="mailStructuredHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat k opravě e-mailem</button><button type="button" id="copyStructuredHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
           <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s připravenou zprávou.</p>
@@ -895,14 +1078,21 @@ window.B1Quiz = (() => {
       });
       renderSort();
     }
-    const practice = get("structuredPracticeText");
-    const updatePracticeCount = () => {
-      const count = practice.value.trim() ? practice.value.trim().split(/\s+/).length : 0;
-      get("structuredPracticeWords").textContent = `${count} slov`;
-    };
-    practice.addEventListener("input", updatePracticeCount);
-    get("speakStructuredPractice").addEventListener("click", () => speakText(practice.value, "structuredPracticeStatus"));
-    get("clearStructuredPractice").addEventListener("click", () => { practice.value = ""; updatePracticeCount(); });
+    if (!essaySections) {
+      const practice = get("structuredPracticeText");
+      const updatePracticeCount = () => {
+        const count = practice.value.trim() ? practice.value.trim().split(/\s+/).length : 0;
+        get("structuredPracticeWords").textContent = `${count} slov`;
+      };
+      practice.addEventListener("input", updatePracticeCount);
+      get("speakStructuredPractice").addEventListener("click", () => speakText(practice.value, "structuredPracticeStatus"));
+      get("clearStructuredPractice").addEventListener("click", () => { practice.value = ""; updatePracticeCount(); });
+    }
+    if (essaySections) {
+      mountEssay(data.homework, app);
+      return;
+    }
+
     const homework = get("structuredHomeworkText");
     const homeworkKey = cfg.homeworkKey || `${NOTES_KEY}_homework`;
     const homeworkStatus = get("structuredHomeworkStatus");
@@ -1289,7 +1479,7 @@ window.B1Quiz = (() => {
     updateProgress();
   };
 
-  window.B1Lesson = { mount, mountStructured, mountFamily, mountSentenceBuilding, mountExA, config: cfg, notesKey: NOTES_KEY, speakText };
+  window.B1Lesson = { mount, mountStructured, mountEssay, mountFamily, mountSentenceBuilding, mountExA, config: cfg, notesKey: NOTES_KEY, speakText };
 })();
 
 // Student-driven grammar marking: select words, see "selected / total", then check.
