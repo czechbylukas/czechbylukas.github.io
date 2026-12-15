@@ -1,5 +1,58 @@
 {
-  "review": {},
+  "review": {
+  "levels.B2.exercises[0].items[0]": "28hz5fr15kk",
+  "levels.B2.exercises[0].items[1]": "1b7jd76s5b3",
+  "levels.B2.exercises[0].items[2]": "6vfyijnjkm",
+  "levels.B2.exercises[0].items[3]": "v9c94qoovm",
+  "levels.B2.exercises[0].items[4]": "novsh6guq7",
+  "levels.B2.exercises[0].items[5]": "2bl7dy2u7rx",
+  "levels.B2.exercises[0].items[6]": "w55h048f8d",
+  "levels.B2.exercises[0].items[7]": "o9ycuc872",
+  "levels.B2.exercises[1].items[0]": "1f4naogvr3u",
+  "levels.B2.exercises[1].items[1]": "5a7yr14ug",
+  "levels.B2.exercises[1].items[2]": "8csjcixfcg",
+  "levels.B2.exercises[1].items[3]": "2cpoivxcczw",
+  "levels.B2.exercises[1].items[4]": "218uoqmtafp",
+  "levels.B2.exercises[1].items[5]": "2cwkuzk10q2",
+  "levels.B2.exercises[1].items[6]": "qegbbp00uf",
+  "levels.B2.exercises[1].items[7]": "2eqsvt5rrae",
+  "levels.B2.exercises[2].items[0]": "ymrbpzpsv",
+  "levels.B2.exercises[2].items[1]": "1304jdubhvm",
+  "levels.B2.exercises[2].items[2]": "10bvfenive1",
+  "levels.B2.exercises[2].items[3]": "25bi3969z66",
+  "levels.B2.exercises[2].items[4]": "21fva1wo1w0",
+  "levels.B2.exercises[2].items[5]": "vqe61gj106",
+  "levels.B2.exercises[2].items[6]": "24duqh8qmpb",
+  "levels.B2.exercises[2].items[7]": "ontvx7cofz",
+  "levels.B2.exercises[3].items[0]": "db1sor3en9",
+  "levels.B2.exercises[3].items[1]": "18p3xldbyx2",
+  "levels.B2.exercises[3].items[2]": "1o1dp3m3i80",
+  "levels.B2.exercises[3].items[3]": "isgac1md1l",
+  "levels.B2.exercises[3].items[4]": "1zhppduqhd2",
+  "levels.B2.exercises[3].items[5]": "22uce0q1e5n",
+  "levels.B2.exercises[3].items[6]": "1coitnnmlo2",
+  "levels.B2.exercises[3].items[7]": "1gygs6a0uh1",
+  "levels.B2.exercises[4].items[0]": "1do88z32a2w",
+  "levels.B2.exercises[4].items[1]": "k3geqbgigh",
+  "levels.B2.exercises[4].items[2]": "t7l2sy6llp",
+  "levels.B2.exercises[4].items[3]": "1p08phqgrlw",
+  "levels.B2.exercises[4].items[4]": "23fnasdeghi",
+  "levels.B2.exercises[4].items[5]": "xt6wq7fw6g",
+  "levels.B2.exercises[4].items[6]": "b0kmgebmtf",
+  "levels.B2.exercises[4].items[7]": "1xopp38qtv1",
+  "levels.B2.exercises[4].items[8]": "266llgpddtj",
+  "levels.B2.exercises[4].items[9]": "1n3pqqdg6y7",
+  "levels.B2.exercises[4].items[10]": "10s6nngso1g",
+  "levels.B2.exercises[4].items[11]": "dfgmv11wa0",
+  "levels.B2.vocabulary[0]": "12q14mubqs7",
+  "levels.B2.vocabulary[1]": "1pb9ek8pjzp",
+  "levels.B2.vocabulary[2]": "17kadnf30xm",
+  "levels.B2.vocabulary[3]": "hkycjwy2s8",
+  "levels.B2.vocabulary[4]": "v7clobbsr0",
+  "levels.B2.vocabulary[5]": "261ro313w9a",
+  "levels.B2.vocabulary[6]": "1ubk70aky0d",
+  "levels.B2.vocabulary[7]": "2f6yxm9pcaz"
+},
   "title": "Nákup zlata? Je to držák s kouskem romantiky. Ale já možná nejsem romantik, hodnotí plány ČNB ekonom",
   "description": "Práce s textem – úrovně B1, B2, C1",
   "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/c84563005d60dc665f5a62d4cdb74258.mp3",
@@ -521,14 +574,11 @@
       "vocabulary": [
         {
           "czech": "hegemon",
-          "english": "hegemon"
+          "english": "hegemon, dominant power"
         },
+        
         {
-          "czech": "dominant power",
-          "english": ""
-        },
-        {
-          "czech": "barter",
+          "czech": "směnný obchod",
           "english": "barter"
         },
         {
@@ -569,7 +619,7 @@
             "stát nebo mocnost s dominantním vlivem",
             "hodnota vyjádřená číslem, nikoli skutečným množstvím nebo účinkem",
             "množství dostupných finančních prostředků",
-            "určit něčemu nižší hodnotu, než jakou by to mělo mít",
+            "určit něčemu nižší cenu, než jakou by to mělo mít",
             "finanční prostředky nebo jiná aktiva uchovávaná pro budoucí potřebu"
           ],
           "items": [
@@ -668,7 +718,7 @@
             },
             {
               "section_title": "",
-              "prompt": "V rámci zlatého standardu se státy dohodly, že budou ______ své měny ve fixním kurzu.",
+              "prompt": "V rámci zlatého standardu se státy dohodly, že budou ______ své měny ve stanoveném kurzu.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -738,21 +788,21 @@
             },
             {
               "section_title": "",
-              "prompt": "Kdyby Británie neovládala významnou část světového obchodu, zlatý standard se možná ______ (neprosadit).",
+              "prompt": "Kdyby Británie neovládala významnou část světového obchodu, zlatý standard by se možná ______ (neprosadit).",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
               "section_title": "",
-              "prompt": "Kdyby Československo opustilo politiku silné koruny dříve, hospodářská krize ______ (dopadnout) na něj méně tvrdě.",
+              "prompt": "Kdyby Československo opustilo politiku silné koruny dříve, hospodářská krize by na něj ______ (dopadnout) méně tvrdě.",
               "type": "single",
               "is_multiselect": false,
               "options": []
             },
             {
               "section_title": "",
-              "prompt": "Kdyby centrální banky držely příliš mnoho zlata, ______ (muset) by řešit případný pokles jeho ceny.",
+              "prompt": "Kdyby centrální banky držely příliš mnoho zlata, ______ (muset) řešit případný pokles jeho ceny.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -788,9 +838,9 @@
           ],
           "answer_key": [
             "by stačila",
-            "by se neprosadil",
-            "by dopadla",
-            "museli",
+            "neprosadil",
+            "dopadla",
+            "musely by",
             "potřebovali",
             "by byl",
             "by se dostaly",
@@ -806,13 +856,13 @@
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
           "optionsList": [
             "během",
-            "kvůli",
+            "pro",
+            "na",
             "mezi",
             "nad",
-            "na",
             "o",
             "proti",
-            "ve"
+            "v"
           ],
           "items": [
             {
@@ -880,7 +930,7 @@
             "nad",
             "o",
             "proti",
-            "ve"
+            "v"
           ],
           "matchingItems": [],
           "matchingOptions": [],
