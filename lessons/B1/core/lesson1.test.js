@@ -64,7 +64,8 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
   };
   assert.throws(() => vm.runInNewContext(`${renderer}\nmountStructured(lesson);`, context), error => error === stopAfterMarkup);
   assert.doesNotMatch(app.innerHTML, /checkStructuredExBProgress|Zkontrolovat postup/);
-  assert.match(app.innerHTML, /id="resetStructuredExB"/);
+  assert.doesNotMatch(app.innerHTML, /id="resetStructuredExB"/);
+  assert.doesNotMatch(source, /get\("resetStructuredExB"\)/);
   assert.doesNotMatch(app.innerHTML, /id="checkStructuredQuiz"/);
   assert.match(app.innerHTML, /id="resetStructuredQuiz"/);
   assert.match(source, /genderText\(item\[3\]\)/);

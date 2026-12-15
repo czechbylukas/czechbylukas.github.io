@@ -1050,7 +1050,6 @@ window.B1Quiz = (() => {
       ${hasExB ? `<section id="tab-exB" class="tab-panel hidden space-y-5">
         <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení B: Tvoř věty (${data.exB.length} úkolů)</h2><p class="mt-1 text-slate-300">${esc(data.exBInstructions || "U každého úkolu uprav výchozí větu podle zadání. Zkontroluj kritérium a modelovou odpověď odkryj až po vlastním pokusu.")}</p><p id="structuredExBProgress" class="mt-3 text-sky-300"></p></article>
         <div id="structuredExBList" class="space-y-3"></div>
-        ${data.sharedSentenceBuilding ? `<div class="exercise-actions sticky z-10 flex flex-wrap items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-3 backdrop-blur"><button type="button" id="resetStructuredExB" class="rounded-lg bg-slate-700 px-4 py-2 font-bold">Vymazat odpovědi</button></div>` : ""}
       </section>` : ""}
       ${hasPractice ? `<section id="tab-practice" class="tab-panel hidden space-y-5">
         <article ${reviewAttr("practice")} ${data.practice.test ? reviewContent(data.practice) : ""} class="glass-card space-y-4 rounded-2xl p-5">
@@ -1258,14 +1257,6 @@ window.B1Quiz = (() => {
     const exBList = get("structuredExBList");
     if (hasExB) {
     exBList.addEventListener("input", updateProgress);
-    if (data.sharedSentenceBuilding) {
-      get("resetStructuredExB").addEventListener("click", () => {
-        exBList.querySelectorAll(".sentence-input").forEach(field => { field.value = ""; });
-        exBList.querySelectorAll(".sentence-feedback").forEach(feedback => { feedback.textContent = ""; feedback.classList.remove("b1-feedback-success"); });
-        exBList.querySelectorAll(".sentence-model").forEach(model => model.classList.add("hidden"));
-        updateProgress();
-      });
-    }
     exBList.addEventListener("click", event => {
       const article = event.target.closest("article");
       const check = event.target.closest(".structured-check-exB");
