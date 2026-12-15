@@ -118,7 +118,10 @@ large Czech phrase with its English meaning and includes the uncaptained target
 illustration as a visual clue. Distractors come only from the selected and
 earlier levels. The `který` and `jaký` prompts explain their usual
 difference—selecting one from a set versus asking about type or qualities—and
-show contrasting sentence examples.
+show contrasting sentence examples. The in-game meaning cues omit the Czech
+answer and appear in every stage; stage 3 emphasizes the Czech dialogue and
+displays the illustration and English meaning in a compact hint alongside it
+(below it on narrow screens).
 All question words are visible and selectable; words marked `approved: false`
 are not selected by default. Review status is tracked separately.
 

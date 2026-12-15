@@ -46,6 +46,8 @@
 <div class="content-layout">
     <aside id="sidebar-placeholder"></aside>
     <main class="page-content">
+    <div class="blog-columns">
+    <section class="blog-column">
     <h2 id="heading-blogList">Recent Blog Posts</h2>
 
     <ul>
@@ -91,8 +93,33 @@
     <ul>
       <li><a id="link-blog-intro" href="/blog/2025_11_11.html">11.11.2025 Začínám blog a učím se web</a></li>
     </ul>
+    </section>
 
-
+    <section class="reading-column">
+      <h2 id="heading-reading">Reading</h2>
+      <p class="reading-intro">Texty ke čtení se studentem. Klikni na neznámé slovo a uvidíš anglický překlad.</p>
+      <ul id="reading-list"></ul>
+    </section>
+    </div>
+    <style>
+      .blog-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+      .blog-columns ul { margin: 0 0 12px; }
+      @media (max-width: 700px) { .blog-columns { grid-template-columns: 1fr; } }
+    </style>
+    <script src="/blog/reading/reading-data.js"></script>
+    <script>
+      (() => {
+        const list = document.getElementById("reading-list");
+        (window.READING_TEXTS || []).forEach(text => {
+          const li = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = `/blog/reading/reader.html?text=${encodeURIComponent(text.id)}`;
+          link.textContent = `${text.title} (${text.author}, ${text.level})`;
+          li.append(link);
+          list.append(li);
+        });
+      })();
+    </script>
 
  
 <style type="text/css">@import url("https://assets.mlcdn.com/fonts.css?version=1762161");</style>

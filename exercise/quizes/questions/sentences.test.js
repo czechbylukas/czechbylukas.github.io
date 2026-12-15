@@ -28,6 +28,10 @@ test('question-word review examples use the actual word and sentence', () => {
     assert.ok(illustration.includes('<title>when</title>'), 'Accessible title is retained');
     assert.doesNotMatch(illustration, /<text[^>]*>when<\/text>/);
     assert.doesNotMatch(illustration, /CONCEPT ILLUSTRATION/);
+    assert.ok(illustration.includes('scale(1.3)'), 'Question-word diagrams remain legible when displayed as thumbnails');
+    const sharedIllustration = context.VocabularyIllustrations.thematic({ english: 'room', czech: 'pokoj' });
+    assert.ok(!decodeURIComponent(sharedIllustration).includes('scale(1.3)'),
+        'Question-image scaling does not change thematic illustrations');
     const canonical = Object.values(context.CZECH_QUESTION_DATA.levels).flatMap(level => level.questions);
     assert.ok(canonical.every(question => !question.sentenceTemplate), 'Sentence context stays in its quiz');
 });
@@ -38,13 +42,14 @@ test('question stages show readable translations and sentence corrections in bot
         if (!elements.has(id)) elements.set(id, {
             textContent: '', classList: {
                 hidden: false,
-                toggle(name, value) { if (name === 'hidden') this.hidden = value; },
+                toggle(name, value) { this[name] = value; },
                 add() {}, remove() {}
             },
             replaceChildren(...children) {
                 this.children = children;
                 this.textContent = children.map(child => child.textContent).join(' ');
-            }
+            },
+            appendChild() {}
         });
         return elements.get(id);
     };
@@ -52,11 +57,16 @@ test('question stages show readable translations and sentence corrections in bot
         createScore: () => ({ reset() {}, record() {} }),
         renderLevelCards() {}, updateModeButtons() {}, resetFeedback() {},
         normalizeAnswer: value => value.trim().toLocaleLowerCase('cs'),
+        renderChoices: (_, options) => { ui.options = options; },
         renderTrueFalse: (_, callback) => { ui.trueFalse = callback; },
         renderCorrection: (_, sentence, options) => {
             element('sentenceDisplay').textContent = sentence;
             ui.options = options;
-        }
+        },
+        createTypingControls: () => ({
+            wrapper: { addEventListener() {} },
+            input: { setAttribute() {}, focus() {} }
+        })
     };
     const context = {
         exerciseImageUrl: value => value,
@@ -78,11 +88,26 @@ test('question stages show readable translations and sentence corrections in bot
     vm.runInContext(script[1], context);
     vm.runInContext('pickQuestion = () => window.testQuestion; handleAnswer = value => { window.result = value; };', context);
 
+    const ktery = context.QUESTION_DATABASE.levels[1].questions.find(question => question.id === 'ktery');
+    const jaky = context.QUESTION_DATABASE.levels[1].questions.find(question => question.id === 'jaky');
+    assert.match(context.questionUsageHint(ktery), /choose one from a set/i);
+    assert.match(context.questionUsageHint(jaky), /type or qualities/i);
+    for (const word of [ktery, jaky]) {
+        assert.doesNotMatch(context.questionUsageHint(word), /který|jaký/i,
+            'Meaning hints must not reveal either answer');
+    }
     for (const [levelNumber, levelData] of Object.entries(context.QUESTION_DATABASE.levels)) {
       for (const question of levelData.questions) {
         vm.runInContext(`selectedLevel = ${levelNumber}`, context);
         context.testQuestion = question;
         for (const mode of ['vocab', 'grammar']) {
+            vm.runInContext(`appGameMode = '${mode}'; exerciseModeLevel = 1; loadNextQuestion();`, context);
+            assert.equal(element('questionContext').classList.correction, false);
+            assert.equal(element('questionInstruction').classList.hidden, false);
+            assert.equal(element('stageHint').textContent, context.questionUsageHint(question),
+                `${question.id}: stage 1 shows the meaning cue`);
+            assert.ok(element('englishPrompt').className.includes('sm:text-3xl'),
+                'Stage 1 restores the large vocabulary prompt');
             vm.runInContext(`appGameMode = '${mode}'; exerciseModeLevel = 2; loadNextQuestion();`, context);
             assert.ok(element('levelName').textContent.includes('2/4'));
             assert.ok(element('levelName').textContent.includes(
@@ -114,9 +139,13 @@ test('question stages show readable translations and sentence corrections in bot
             }
 
             vm.runInContext('exerciseModeLevel = 3; loadNextQuestion();', context);
+            assert.equal(element('questionContext').classList.correction, true);
+            assert.equal(element('questionInstruction').classList.hidden, true);
             assert.ok(element('levelName').textContent.includes('Oprava otázky 3/4'));
             assert.equal(element('sentencePanel').classList.hidden, false);
-            assert.equal(element('englishPrompt').textContent, question.english);
+            assert.equal(element('englishPrompt').textContent, `Nápověda · anglicky: ${question.english}`);
+            assert.ok(element('englishPrompt').className.includes('text-sm'),
+                'Stage 3 uses a compact English hint');
             assert.ok(element('sentenceDisplay').textContent.includes('?'), `${question.id}: full sentence`);
             assert.ok(element('sentenceDisplay').textContent.includes('Otázka:'), `${question.id}: question is clearly labeled`);
             assert.ok(element('sentenceDisplay').textContent.includes('Odpověď:'), `${question.id}: answer is clearly separated`);
@@ -125,6 +154,10 @@ test('question stages show readable translations and sentence corrections in bot
             assert.notEqual(element('sentenceDisplay').textContent, question.sentenceTemplate.replace(
                 '[___]', question.czech.charAt(0).toLocaleUpperCase('cs') + question.czech.slice(1)));
             assert.ok(ui.options.includes(question.czech), `${question.id}: correction is selectable`);
+            if (question.id === 'ktery' || question.id === 'jaky') {
+                vm.runInContext('exerciseModeLevel = 4; loadNextQuestion();', context);
+                assert.equal(element('stageHint').textContent, context.questionUsageHint(question));
+            }
         }
       }
     }

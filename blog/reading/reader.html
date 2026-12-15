@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Reading | HáCZech</title>
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/scripts-header.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/language-selector.css">
+
+  <style>
+    :root {
+      --reading-accent: #0ea5e9;
+      --reading-mark-bg: #fde68a;
+      --reading-mark-text: #78350f;
+      --reading-translation: #0369a1;
+      --reading-missing: #b91c1c;
+      --reading-font: Georgia, serif;
+      --reading-size: 1.2rem;
+      --reading-line: 1.9;
+      --reading-max: 760px;
+    }
+    .reader { max-width: none; margin: 0 auto; }
+    .reader a.back { color: var(--reading-accent); text-decoration: none; }
+    .reader h2 { font-size: 1.6rem; margin: 12px 0 4px; }
+    .reader .badge { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 3px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 0.8rem; font-weight: 600; }
+    .reader .meta { color: #64748b; font-size: 0.95rem; margin-bottom: 20px; }
+    #reader-text { font-family: var(--reading-font); font-size: var(--reading-size); line-height: var(--reading-line); background: #fff; padding: 28px 32px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    #reader-text p { margin: 0 0 1.8em; }
+    .reader-word { cursor: pointer; border-radius: 4px; padding: 0 2px; ruby-position: over; }
+    .reader-word:hover, .reader-word:focus { outline: 2px solid var(--reading-accent); outline-offset: 1px; }
+    .reader-word.is-marked { background: var(--reading-mark-bg); color: var(--reading-mark-text); }
+    .reader-word rt { font-family: system-ui, sans-serif; font-size: 0.7em; color: var(--reading-translation); white-space: nowrap; position: relative; top: -0.5em; }
+    .reader-word rt.is-missing { color: var(--reading-missing); font-style: italic; }
+    #reader-text figure { float: right; width: 280px; max-width: 40%; margin: 4px 0 16px 24px; }
+    #reader-text figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    @media (max-width: 600px) { #reader-text figure { float: none; width: 70%; max-width: none; margin: 8px auto 16px; } }
+    #reader-untranslated { margin-top: 16px; }
+    #reader-untranslated summary { cursor: pointer; color: var(--reading-missing); }
+    #reader-untranslated ul { columns: 3; padding-left: 20px; margin: 8px 0 0; }
+    .reader-controls { display: flex; align-items: center; gap: 12px; margin: 16px 0 8px; flex-wrap: wrap; }
+    .reader-controls button { padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
+    #reader-vocab { padding-left: 20px; }
+    #reader-vocab li { margin: 4px 0; }
+    .reader .license { margin-top: 28px; font-size: 0.85rem; color: #64748b; }
+    .reader-missing { display: none; text-align: center; padding: 40px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="heading-reading">Reading</h1>
+    <div id="language-selector-container"></div>
+  </header>
+
+  <div id="ad-wrapper" style="text-align: center; margin: 15px 0; display: none;">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-9067674021614925"
+         data-ad-slot="6031820485"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
+
+  <div class="content-layout">
+    <aside id="sidebar-placeholder"></aside>
+    <main class="page-content">
+  <div class="reader">
+    <a class="back" href="/blog/index.html">&larr; Zpět na blog</a>
+    <h2 id="reader-title"></h2>
+    <span class="badge">For review</span>
+    <div class="meta" id="reader-meta"></div>
+
+    <div id="reader-text" aria-live="off"></div>
+
+    <div class="reader-controls">
+      <span id="reader-count"></span>
+      <button type="button" id="reader-clear">Zrušit všechna označení</button>
+    </div>
+    <ol id="reader-vocab"></ol>
+
+    <details id="reader-untranslated">
+      <summary><span id="reader-untranslated-count"></span> (slova bez překladu v šabloně)</summary>
+      <ul id="reader-untranslated-list"></ul>
+    </details>
+
+    <div class="license" id="reader-license"></div>
+    <p class="reader-missing" id="reader-missing">Text nebyl nalezen.</p>
+  </div>
+    </main>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+    fetch("/sidebar/sidebar.html")
+      .then(res => res.text())
+      .then(data => { document.getElementById("sidebar-placeholder").innerHTML = data; })
+      .catch(err => console.error("Sidebar error:", err));
+
+    fetch("/footer.html")
+      .then(res => res.text())
+      .then(data => { document.getElementById("footer-placeholder").innerHTML = data; })
+      .catch(err => console.error("Footer error:", err));
+  </script>
+
+  <script src="reading-data.js"></script>
+  <script src="reader.js"></script>
+  <script src="/js/translations.js"></script>
+  <script src="/js/language-selector.js"></script>
+</body>
+</html>

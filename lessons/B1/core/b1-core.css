@@ -32,6 +32,39 @@ main section, main .glass-card { min-width: 0; max-width: 100%; }
 .answer-incorrect { border-color: #ef4444 !important; }
 .b1-feedback-success { color: #6ee7b7; }
 .b1-homework-next:not([hidden]) { display: inline-block; }
+.b1-menu-example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 1rem; align-items: stretch; }
+.b1-menu-example { min-width: 0; border: 1px solid; border-radius: .75rem; padding: 1.25rem; overflow-wrap: anywhere; }
+.b1-menu-example h4 { margin: .25rem 0; font: bold 1.55rem Georgia, serif; text-align: center; }
+.b1-menu-example-type, .b1-menu-example-subtitle { text-align: center; }
+.b1-menu-example-type { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.b1-menu-example-subtitle { padding-bottom: .85rem; border-bottom: 1px solid; font-size: .85rem; }
+.b1-menu-example dl { display: grid; gap: .75rem; margin-top: 1rem; }
+.b1-menu-example dt { font-size: .75rem; font-weight: 700; }
+.b1-menu-example dd { display: flex; justify-content: space-between; gap: .75rem; font-size: .9rem; }
+.b1-menu-example dd span:last-child { flex-shrink: 0; font-weight: 700; }
+.b1-menu-example--restaurant { background: #f7f1e5; color: #27382f; border-color: #b7ab8e; }
+.b1-menu-example--pub { background: #3b251b; color: #fff0cf; border-color: #bd9161; }
+.b1-menu-example--fine { background: #18262b; color: #f9e9bf; border-color: #b99b62; }
+.b1-menu-sort { border-color: #b6924a; background: #282219; }
+.b1-menu-sort .sort-zone:not([data-zone="pool"]) { border: 1px solid #9a7a43; background: #342b1e; }
+.b1-menu-sort .sort-zone:not([data-zone="pool"]) > .sort-zone-target { color: #fde3a2; font-family: Georgia, serif; font-size: 1.15rem; }
+.b1-menu-builder, .b1-menu-preview { border: 1px solid #b6924a; border-radius: 1rem; background: #282219; color: #fff3da; padding: 1.25rem; }
+.b1-menu-heading { color: #fde3a2; font: bold 1.6rem Georgia, serif; text-align: center; }
+.b1-menu-intro { margin: .5rem 0 1rem; text-align: center; color: #ead9b6; }
+.b1-menu-name, .b1-menu-fields label { display: flex; flex-direction: column; gap: .3rem; font-size: .95rem; font-weight: 600; }
+.b1-menu-name input, .b1-menu-fields input { min-width: 0; width: 100%; border: 1px solid #79664a; border-radius: .5rem; background: #16130e; color: #fff3da; padding: .6rem; font-weight: 400; }
+.b1-menu-sections { display: grid; gap: .75rem; margin: 1rem 0; }
+.b1-menu-section { border-top: 1px solid #79664a; padding-top: .75rem; }
+.b1-menu-section h4, .b1-menu-preview h3 { margin-bottom: .5rem; color: #fde3a2; font: bold 1.15rem Georgia, serif; }
+.b1-menu-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 8rem); align-items: end; gap: .75rem; }
+.b1-menu-next { margin-top: 1.25rem; }
+#structuredMenuPreview { max-width: 38rem; margin-inline: auto; }
+.b1-menu-preview-name { margin: .75rem 0; color: #fde3a2; font: bold 1.35rem Georgia, serif; text-align: center; overflow-wrap: anywhere; }
+.b1-menu-preview-courses { display: grid; gap: .75rem; }
+.b1-menu-preview-course { min-width: 0; border-top: 1px solid #79664a; padding-top: .5rem; overflow-wrap: anywhere; }
+.b1-menu-preview-label { color: #e8c67d; font-size: .8rem; font-weight: 700; }
+.b1-menu-preview-item { display: flex; justify-content: space-between; gap: .75rem; }
+.b1-menu-preview-price { flex-shrink: 0; max-width: 40%; font-weight: 700; text-align: right; }
 .b1-quiz-correct { border: 1px solid #34d399 !important; border-radius: .5rem; background: #064e3b !important; color: #d1fae5 !important; }
 .b1-quiz-incorrect { border: 1px solid #fb7185 !important; border-radius: .5rem; background: #7f1d1d !important; color: #ffe4e6 !important; }
 .b1-quiz-result { display: inline-block; font-weight: 700; font-size: .875rem; margin-inline-start: .4rem; }

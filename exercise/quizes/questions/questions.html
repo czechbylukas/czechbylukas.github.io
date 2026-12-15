@@ -13,6 +13,24 @@
     <script src="../../../scripts-header.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../exercise_layout.css?v=20261213">
+    <style>
+        .question-context { display: flex; flex-direction: column; gap: .75rem; }
+        #questionPromptPanel { order: 0; }
+        #sentencePanel { order: 1; }
+        .question-context.correction #sentencePanel { order: 0; }
+        .question-context.correction #questionPromptPanel {
+            order: 1;
+            min-height: 0;
+            gap: .5rem;
+            padding: .5rem;
+            background: #1e293b;
+        }
+        .question-context.correction #questionImage { width: 4rem; height: 4rem; }
+        @media (min-width: 640px) {
+            .question-context.correction { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; }
+            .question-context.correction #questionPromptPanel { flex-direction: column; }
+        }
+    </style>
 </head>
 <body class="exercise-page bg-slate-900 text-slate-100 min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-6">
     <nav class="quiz-navigation" aria-label="Navigace kvízů">
@@ -96,16 +114,18 @@
             </div>
 
             <div class="flex-1 my-3 flex flex-col justify-center gap-3 overflow-hidden">
-                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 sm:p-4 min-h-[170px] flex items-center gap-4 text-center">
-                    <img id="questionImage" alt="" class="w-28 h-28 sm:w-36 sm:h-36 object-contain rounded-lg border border-slate-700 shrink-0 bg-slate-800">
-                    <div class="flex-1">
-                    <div id="questionInstruction" class="text-sm sm:text-base font-bold text-slate-100 mb-3">Jak se řekne česky?</div>
-                        <div id="englishPrompt" class="text-xl sm:text-3xl font-extrabold text-amber-300"></div>
-                        <div id="stageHint" class="text-sm text-slate-400 mt-2"></div>
+                <div id="questionContext" class="question-context">
+                    <div id="sentencePanel" class="hidden bg-slate-900 border border-slate-700 rounded-xl p-3 sm:p-4 min-h-[75px] flex items-center justify-center text-center">
+                        <div id="sentenceDisplay" class="text-lg sm:text-xl font-medium text-slate-100"></div>
                     </div>
-                </div>
-                <div id="sentencePanel" class="hidden bg-slate-900 border border-slate-700 rounded-xl p-3 sm:p-4 min-h-[75px] flex items-center justify-center text-center shrink-0">
-                    <div id="sentenceDisplay" class="text-lg sm:text-xl font-medium text-slate-100"></div>
+                    <div id="questionPromptPanel" class="bg-slate-900 border border-slate-700 rounded-xl p-3 sm:p-4 min-h-[170px] flex items-center gap-4 text-center">
+                        <img id="questionImage" alt="" class="w-28 h-28 sm:w-36 sm:h-36 object-contain rounded-lg border border-slate-700 shrink-0 bg-slate-800">
+                        <div class="flex-1">
+                            <div id="questionInstruction" class="text-sm sm:text-base font-bold text-slate-100 mb-3">Jak se řekne česky?</div>
+                            <div id="englishPrompt" class="text-xl sm:text-3xl font-extrabold text-amber-300"></div>
+                            <div id="stageHint" class="text-sm text-slate-400 mt-2"></div>
+                        </div>
+                    </div>
                 </div>
                 <div id="inputWorkspace" class="flex-1 flex items-center justify-center min-h-[100px]"></div>
             </div>
@@ -126,14 +146,14 @@
     </main>
 
     <script src="../image_urls.js"></script>
-    <script src="../vocabulary/illustrations.js?v=20261215-1"></script>
+    <script src="../vocabulary/illustrations.js?v=20261215-2"></script>
     <script src="../vocabulary/questions.js?v=20261214-4"></script>
     <script src="../vocabulary/pronouns.js?v=20261214-4"></script>
     <script src="../vocabulary/approvals.js?v=20261214-4"></script>
     <script src="../vocabulary/page_approvals.js?v=20261214-4"></script>
     <script src="../vocabulary/review.js?v=20261214-4"></script>
     <script src="../known_words.js"></script>
-    <script src="combinations.js?v=20261214-4"></script>
+    <script src="combinations.js?v=20261215-1"></script>
     <script src="../image_zoom.js"></script>
     <script src="../quiz_ui.js?v=20261212"></script>
     <script src="../sentence_review.js?v=20261213"></script>
@@ -322,10 +342,10 @@
 
         function questionUsageHint(question) {
             if (question.id === 'ktery') {
-                return 'KTERÝ = “which one?” Identify or choose one from a set of options.';
+                return 'Which one? Identify or choose one from a set of options.';
             }
             if (question.id === 'jaky') {
-                return 'JAKÝ = “what kind?” or “what is it like?” Ask about type or qualities; it is not simply the unlimited opposite of KTERÝ.';
+                return 'What kind? Ask about the type or qualities, not which individual item.';
             }
             return '';
         }
@@ -338,7 +358,7 @@
             }
             const display = document.getElementById('sentenceDisplay');
             const question = document.createElement('div');
-            question.className = 'text-lg sm:text-xl font-bold text-slate-100';
+            question.className = 'text-xl sm:text-2xl font-bold text-slate-100';
             question.textContent = `Otázka: ${sentence.slice(0, separator + 1)}`;
             const answer = document.createElement('div');
             answer.className = 'mt-2 text-base sm:text-lg text-amber-200';
@@ -374,13 +394,16 @@
             const sentencePanel = document.getElementById('sentencePanel');
             const sentenceDisplay = document.getElementById('sentenceDisplay');
             const isGrammar = appGameMode === 'grammar';
+            document.getElementById('questionContext').classList.toggle('correction', exerciseModeLevel === 3);
             inputWorkspace.replaceChildren();
 
             instruction.textContent = isGrammar ? 'Doplňte tázací slovo:' : 'Jak se řekne česky?';
             prompt.textContent = currentQuestion.english;
-            hint.textContent = '';
+            prompt.className = 'text-xl sm:text-3xl font-extrabold text-amber-300';
+            hint.textContent = questionUsageHint(currentQuestion);
             hint.className = 'text-sm text-slate-400 mt-2';
             instruction.className = 'text-sm sm:text-base font-bold text-slate-100 mb-3';
+            instruction.classList.toggle('hidden', exerciseModeLevel === 3);
             sentencePanel.classList.toggle('hidden', !isGrammar && exerciseModeLevel !== 3);
             sentenceDisplay.textContent = '';
             if ((isGrammar || exerciseModeLevel === 3) && (!currentQuestion.sentenceTemplate || !currentQuestion.sentenceTemplate.includes('[___]'))) {
@@ -412,15 +435,15 @@
                     QuizUI.showFeedback(feedbackBox, false, 'Pro opravu chyby vyberte další slovíčka a zkuste to znovu.');
                     return;
                 }
-                instruction.textContent = 'Doplňte české tázací slovo podle anglického významu a odpovědi:';
+                prompt.className = 'text-sm text-slate-300';
+                prompt.textContent = `Nápověda · anglicky: ${currentQuestion.english}`;
                 hint.className = 'text-sm text-slate-300 mt-2';
-                hint.textContent = questionUsageHint(currentQuestion);
                 const sentence = fillQuestionSentence(currentQuestion, incorrectOption);
                 QuizUI.renderCorrection(inputWorkspace, sentence, options, checkAnswer,
                     'Vyberte správné tázací slovo:');
                 renderQuestionDialogue(sentence);
             } else {
-                hint.textContent = 'Bez nápovědy';
+                hint.textContent = questionUsageHint(currentQuestion) || 'Bez nápovědy';
                 if (isGrammar) sentenceDisplay.textContent = fillQuestionSentence(currentQuestion, '___');
                 const { wrapper, input } = QuizUI.createTypingControls('Napište česky…', 'Zkontrolovat', true);
                 input.autocomplete = 'off';

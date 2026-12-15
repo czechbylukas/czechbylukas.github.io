@@ -1048,6 +1048,75 @@ window.B1Quiz = (() => {
     return { hasValidPassageTest, getPassageTestReport, invalidatePassageTest };
   };
 
+  const mountMenuBuilder = (menu, app) => {
+    const root = app.querySelector("#structuredMenuBuilder");
+    const status = app.querySelector("#structuredMenuStatus");
+    const preview = app.querySelector("#structuredMenuPreview");
+    const fields = [...root.querySelectorAll("[data-menu-field]")];
+    const key = `${cfg.homeworkKey || `${NOTES_KEY}_homework`}:menu`;
+    let loadFailed = false;
+    const values = () => Object.fromEntries(fields.map(field => [field.dataset.menuField, field.value.trim()]));
+    const report = () => {
+      const current = values();
+      if (!fields.some(field => field.value.trim())) return "";
+      return [
+        `DENNÍ MENU${current.name ? ` – ${current.name}` : ""}`,
+        ...menu.sections.map(section => {
+          const dish = current[`${section.id}:dish`] || "—";
+          const price = current[`${section.id}:price`];
+          return `${section.label}: ${dish}${price ? ` – ${price}` : ""}`;
+        })
+      ].join("\n");
+    };
+    const updatePreview = () => {
+      if (!preview) return;
+      const current = values();
+      if (!fields.some(field => field.value.trim())) {
+        preview.textContent = "Nejdřív si sestav menu na kartě 4.";
+        return;
+      }
+      preview.innerHTML = `<p class="b1-menu-preview-name">${esc(current.name || "Denní menu")}</p>
+        <div class="b1-menu-preview-courses">${menu.sections.map(section => {
+          const dish = current[`${section.id}:dish`] || "—";
+          const price = current[`${section.id}:price`];
+          return `<div class="b1-menu-preview-course"><span class="b1-menu-preview-label">${esc(section.label)}</span><div class="b1-menu-preview-item"><span>${esc(dish)}</span>${price ? `<span class="b1-menu-preview-price">${esc(price)}</span>` : ""}</div></div>`;
+        }).join("")}</div>`;
+    };
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null) {
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) ||
+            Object.values(parsed).some(value => typeof value !== "string")) {
+          throw new Error("Neplatný formát uloženého menu.");
+        }
+        fields.forEach(field => { field.value = parsed[field.dataset.menuField] || ""; });
+      }
+    } catch (error) {
+      loadFailed = true;
+      status.textContent = "Uložené menu se nepodařilo načíst. Před zavřením stránky si ho zkopíruj.";
+      status.className = "text-sm text-red-300";
+      console.error("Uložené menu se nepodařilo načíst.", error);
+    }
+    root.addEventListener("input", () => {
+      updatePreview();
+      if (loadFailed) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(values()));
+        status.textContent = "Menu se automaticky ukládá jen v tomto prohlížeči.";
+        status.className = "text-sm text-slate-400";
+      } catch (error) {
+        status.textContent = "Menu se nepodařilo uložit. Před zavřením stránky si ho zkopíruj.";
+        status.className = "text-sm text-red-300";
+        console.error("Menu se nepodařilo uložit.", error);
+      }
+    });
+    const next = app.querySelector("#structuredMenuHomework");
+    if (next) next.addEventListener("click", () => window.switchTab("tab-homework"));
+    updatePreview();
+    return report;
+  };
+
   const mountStructured = (data, rootId = "lessonContent") => {
     const app = document.getElementById(rootId);
     if (!data || !app) {
@@ -1144,8 +1213,17 @@ window.B1Quiz = (() => {
           <p class="leading-7 text-slate-300">${genderText(data.practice.instructions)}</p>
           ${data.practice.test ? `<p id="structuredPassageTestWarning" class="rounded-lg border border-amber-500/40 bg-amber-950/30 p-3 text-amber-100" role="alert" tabindex="-1" hidden></p>` : ""}
           ${data.practice.image ? `<figure class="space-y-2"><img data-review-image src="${esc(data.practice.image.src)}" alt="${esc(data.practice.image.alt)}" class="h-auto max-w-full rounded-xl"><figcaption class="text-sm text-slate-400">${genderText(data.practice.image.caption)}</figcaption></figure>` : ""}
+          ${data.practice.examples ? `<section class="b1-menu-examples">
+            <h3 class="font-bold text-sky-200">${esc(data.practice.examples.title)}</h3>
+            <p class="mt-1 text-sm text-slate-400">${esc(data.practice.examples.instructions)}</p>
+            <div class="b1-menu-example-grid">${data.practice.examples.menus.map(example => `<article class="b1-menu-example b1-menu-example--${esc(example.style)}">
+              <p class="b1-menu-example-type">${esc(example.type)}</p>
+              <h4>${esc(example.name)}</h4><p class="b1-menu-example-subtitle">${esc(example.subtitle)}</p>
+              <dl>${example.items.map(([course, dish, price]) => `<div><dt>${esc(course)}</dt><dd><span>${esc(dish)}</span><span>${esc(price)}</span></dd></div>`).join("")}</dl>
+            </article>`).join("")}</div>
+          </section>` : ""}
           ${data.practice.sort ? `
-          <div class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
+          <div class="rounded-xl border border-slate-700 bg-slate-900/60 p-4${data.practice.sort.menuStyle ? " b1-menu-sort" : ""}">
             <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold text-sky-200">${esc(data.practice.sort.title || "Roztřiď bubliny do kategorií")}</h3><span id="structuredSortProgress" class="text-sm text-slate-400" aria-live="polite"></span></div>
             <p class="mt-1 text-sm text-slate-400">Klepni na bublinu a potom na kategorii (nebo bublinu přetáhni). Klepnutím na oblast „Bubliny“ ji vrátíš zpět.</p>
             <div id="structuredSort" class="mt-3 space-y-4"></div>
@@ -1154,8 +1232,20 @@ window.B1Quiz = (() => {
           ${data.practice.sections && !data.practice.test ? cardList(data.practice.sections) : ""}
           ${data.practice.passages ? `${practicePassages(data.practice.passages)}<p id="structuredPassagesStatus" class="text-sm text-slate-400" aria-live="polite">Odpovědi se ukládají jen v tomto prohlížeči.</p>` : ""}
           ${data.practice.test ? `<div class="flex flex-wrap items-center gap-2"><button type="button" id="checkStructuredPassageTest" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat test</button><span id="structuredPassageTestFeedback" class="text-sm text-slate-300" aria-live="polite"></span></div><div id="structuredPassageTestMistakes" class="space-y-3" aria-live="polite"></div>` : ""}
+          ${data.practice.menu ? `<section id="structuredMenuBuilder" class="b1-menu-builder">
+            <h3 class="b1-menu-heading">${esc(data.practice.menu.title)}</h3>
+            <p class="b1-menu-intro">${esc(data.practice.menu.instructions)}</p>
+            <label class="b1-menu-name">Název restaurace<input type="text" data-menu-field="name" placeholder="Např. U dobrého oběda"></label>
+            <div class="b1-menu-sections">${data.practice.menu.sections.map(section => `<div class="b1-menu-section">
+              <h4>${esc(section.label)}</h4><div class="b1-menu-fields">
+                <label><span class="sr-only">${esc(section.label)}</span><input type="text" data-menu-field="${esc(`${section.id}:dish`)}" placeholder="${esc(section.placeholder || "Napiš název")}"></label>
+                <label>Cena<span class="sr-only"> – ${esc(section.label)}</span><input type="text" inputmode="decimal" data-menu-field="${esc(`${section.id}:price`)}" placeholder="např. 120 Kč"></label>
+              </div></div>`).join("")}</div>
+            <p id="structuredMenuStatus" class="text-sm text-slate-400" aria-live="polite">Menu se ukládá jen v tomto prohlížeči.</p>
+            ${hasHomework ? `<button type="button" id="structuredMenuHomework" class="b1-menu-next rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
+          </section>` : ""}
           ${data.practice.phrases && !essaySections && !data.practice.test ? `<div class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.practice.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
-          ${!data.practice.test ? `<label for="structuredPracticeText" class="block font-semibold text-slate-100">${esc(data.practice.editorLabel || "Poznámky k aktivitě")}</label>
+          ${!data.practice.test && !data.practice.menu ? `<label for="structuredPracticeText" class="block font-semibold text-slate-100">${esc(data.practice.editorLabel || "Poznámky k aktivitě")}</label>
           <textarea id="structuredPracticeText" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.practice.placeholder || "Zapiš si nápady nebo svou přípravu…")}"></textarea>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="speakStructuredPractice" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Poslechnout text</button><button type="button" id="clearStructuredPractice" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat</button><span id="structuredPracticeWords" class="text-slate-400" aria-live="polite">0 slov</span>          <span id="structuredPracticeStatus" class="text-slate-400" aria-live="polite"></span></div>` : ""}`}
         </article>
@@ -1165,6 +1255,7 @@ window.B1Quiz = (() => {
           <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: ${genderText(data.homework.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.homework.prompt)}</p>
           ${renderHomeworkPrompts(data.homework)}
+          ${data.practice.menu ? `<div class="b1-menu-preview"><h3>Moje denní menu</h3><div id="structuredMenuPreview" aria-live="polite"></div></div>` : ""}
           ${homeworkOutline.length && !perItem && !essaySections ? `<div><h3 class="font-bold text-sky-200">${esc(data.homework.outlineTitle || "Osnova")}</h3><ol class="mt-2 list-inside list-decimal space-y-1 text-slate-300">${homeworkOutline.map(item => `<li>${genderText(item)}</li>`).join("")}</ol></div>` : ""}
           ${!essaySections && !data.homework.promptBubbles && (data.homework.phrases || []).length ? `<div><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.homework.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           ${data.homework.links ? `<div class="flex flex-col gap-2">${data.homework.links.map(link => `<a class="text-sky-300 underline" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>` : ""}
@@ -1183,6 +1274,7 @@ window.B1Quiz = (() => {
     B1Grammar.loadSummaries(app);
     const get = id => document.getElementById(id);
     const { hasValidPassageTest, getPassageTestReport, invalidatePassageTest } = mountPracticePassages(data.practice, app);
+    const getMenuReport = data.practice.menu ? mountMenuBuilder(data.practice.menu, app) : () => "";
     const renderVocabulary = () => {
       const query = get("structuredSearch").value.trim().toLocaleLowerCase("cs-CZ");
       const category = get("structuredCategory").value;
@@ -1389,7 +1481,7 @@ window.B1Quiz = (() => {
         const ring = item.id === selectedId ? " ring-2 ring-sky-400" : "";
         return `<button type="button" draggable="true" data-id="${item.id}" class="sort-bubble cursor-grab rounded-full border px-3 py-1.5 text-sm font-semibold ${tone}${ring}">${esc(item.text)}</button>`;
       };
-      const zoneHtml = (zone, label, extra) => `<div data-zone="${esc(zone)}" class="sort-zone min-h-[4.5rem] rounded-xl border border-dashed border-slate-600 bg-slate-950/50 p-3 ${extra || ""}"><div class="mb-2 text-sm font-bold text-sky-200">${esc(label)}</div><div class="flex flex-wrap gap-2">${sortItems.filter(item => item.zone === zone).map(bubbleHtml).join("")}</div></div>`;
+      const zoneHtml = (zone, label, extra) => `<div data-zone="${esc(zone)}" class="sort-zone min-h-[4.5rem] rounded-xl border border-dashed border-slate-600 bg-slate-950/50 p-3 ${extra || ""}"><button type="button" class="sort-zone-target mb-2 text-left text-sm font-bold text-sky-200" aria-label="${esc(`Přesunout vybranou položku: ${label}`)}">${esc(label)}</button><div class="flex flex-wrap gap-2">${sortItems.filter(item => item.zone === zone).map(bubbleHtml).join("")}</div></div>`;
       const renderSort = () => {
         const placed = sortItems.filter(item => item.zone !== "pool").length;
         get("structuredSortProgress").textContent = `Roztříděno ${placed} z ${sortItems.length}`;
@@ -1455,7 +1547,7 @@ window.B1Quiz = (() => {
       });
       renderSort();
     }
-    if (hasPractice && !essaySections && !data.practice.test) {
+    if (hasPractice && !essaySections && !data.practice.test && !data.practice.menu) {
       const practice = get("structuredPracticeText");
       const updatePracticeCount = () => {
         const count = practice.value.trim() ? practice.value.trim().split(/\s+/).length : 0;
@@ -1572,7 +1664,8 @@ window.B1Quiz = (() => {
     };
     const homeworkSubmission = () => {
       const result = getPassageTestReport();
-      return result ? `${result}\n\nDOMÁCÍ ÚKOL\n${homeworkText()}` : homeworkText();
+      const menu = getMenuReport();
+      return [result, menu, result || menu ? `DOMÁCÍ ÚKOL\n${homeworkText()}` : homeworkText()].filter(Boolean).join("\n\n");
     };
     setupHomeworkCorrection(get("mailStructuredHomework"), homeworkSubmission, homeworkStatus,
       homeworkTaskText(data.homework), data.practice.test ? canSubmitHomework : null);

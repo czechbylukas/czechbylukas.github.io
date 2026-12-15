@@ -282,7 +282,7 @@ window.VocabularyIllustrations = (() => {
             `<text x="300" y="${264 + index * 29}" font-size="24" fill="#e2e8f0">${escape(line)}</text>`).join('');
     }
 
-    function svg(title, scene, numeric = false, vertical = false, caption = true) {
+    function svg(title, scene, numeric = false, vertical = false, caption = true, sceneScale = 1) {
         const tokens = scene.split(' ');
         const graphic = vertical
             ? tokens.map((token, index) =>
@@ -293,13 +293,16 @@ window.VocabularyIllustrations = (() => {
                 const x = 300 + (index - (tokens.length - 1) / 2) * Math.min(110, 480 / tokens.length);
                 return `<text x="${x}" y="161" font-size="${tokens.length > 4 ? 55 : 76}" fill="#fbbf24">${escape(token)}</text>`;
             }).join('');
+        const illustratedScene = sceneScale === 1
+            ? graphic
+            : `<g transform="translate(300 180) scale(${sceneScale}) translate(-300 -180)">${graphic}</g>`;
         const source = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" role="img">
             <title>${escape(title)}</title>
             <rect width="600" height="360" rx="20" fill="#0f172a"/>
             <rect x="22" y="22" width="556" height="316" rx="16" fill="#1e293b" stroke="#475569"/>
             <g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">
                 ${caption ? '<text x="300" y="62" font-size="13" letter-spacing="3" fill="#94a3b8">CONCEPT ILLUSTRATION</text>' : ''}
-                <g font-family="Segoe UI Emoji,Segoe UI Symbol,Arial,sans-serif">${graphic}</g>
+                <g font-family="Segoe UI Emoji,Segoe UI Symbol,Arial,sans-serif">${illustratedScene}</g>
                 ${caption ? `<path d="M170 212H430" stroke="#475569" stroke-width="2"/>
                 ${titleLines(title)}` : ''}
             </g>
@@ -318,7 +321,7 @@ window.VocabularyIllustrations = (() => {
     function question(word) {
         const scene = questionScenes[word.id];
         if (!scene) throw new Error(`Missing question-word illustration: ${word.id}`);
-        return svg(word.english, scene, false, ['nad-cim', 'pod-cim'].includes(word.id), false);
+        return svg(word.english, scene, false, ['nad-cim', 'pod-cim'].includes(word.id), false, 1.3);
     }
 
     return { thematic, question };

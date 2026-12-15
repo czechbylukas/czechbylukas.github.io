@@ -417,3 +417,64 @@ test("essay phrases move beside their matching writing sections on narrow screen
   assert.equal(sidebar.hidden, false);
   assert.deepEqual(sidebar.children, [0, 1, 2]);
 });
+
+test("daily menu sorting has clear answer keys and a matching six-course editor", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "5_stravovani", "3_denni_menu.html"), "utf8");
+  const menuLesson = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const { sort, menu } = menuLesson.practice;
+  assert.equal(menuLesson.practice.examples.menus.length, 3);
+  assert.ok(sort.items.length >= 30);
+  assert.equal(sort.categories.length, 6);
+  assert.equal(menu.sections.length, 6);
+  assert.deepEqual(Array.from(menu.sections, section => section.id), Array.from(sort.categories, category => category.id));
+  assert.equal(new Set(sort.items.map(item => item[0])).size, sort.items.length);
+  for (const [dish, category] of sort.items) {
+    assert.ok(sort.categories.some(item => item.id === category), dish);
+  }
+  assert.equal(menuLesson.homework.promptBubblesMarkUsed, true);
+});
+
+test("menu editor saves, restores and includes its contents in the homework submission", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const controller = source.slice(source.indexOf("  const mountMenuBuilder ="), source.indexOf("  const mountStructured ="));
+  const submitStart = source.indexOf("    const homeworkSubmission =");
+  const submit = source.slice(submitStart, source.indexOf("    setupHomeworkCorrection(get(\"mailStructuredHomework\")", submitStart));
+  const menu = { sections: [{ id: "soup", label: "Polévka" }, { id: "dessert", label: "Dezert" }] };
+  const fields = ["name", "soup:dish", "soup:price", "dessert:dish", "dessert:price"]
+    .map(name => ({ dataset: { menuField: name }, value: "" }));
+  const status = {}, preview = {}, saved = new Map(), listeners = {}, nextListeners = {};
+  const next = { addEventListener: (event, fn) => { nextListeners[event] = fn; } };
+  const root = { querySelectorAll: () => fields, addEventListener: (event, fn) => { listeners[event] = fn; } };
+  const app = { querySelector: selector => ({ "#structuredMenuBuilder": root, "#structuredMenuStatus": status, "#structuredMenuPreview": preview, "#structuredMenuHomework": next })[selector] };
+  const context = {
+    menu, app, cfg: { homeworkKey: "homework" }, NOTES_KEY: "notes",
+    localStorage: { getItem: key => saved.get(key) || null, setItem: (key, value) => saved.set(key, value) },
+    esc: value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"),
+    window: { switchTab: tab => { context.tab = tab; } },
+    getPassageTestReport: () => "", homeworkText: () => "Dnes nabízíme česnečku."
+  };
+  const report = vm.runInNewContext(`${controller}\nmountMenuBuilder(menu, app);`, context);
+  assert.match(preview.textContent, /Nejdřív si sestav menu/);
+  fields[0].value = "U oběda";
+  fields[1].value = "česnečka";
+  fields[2].value = "65 Kč";
+  listeners.input();
+  assert.match(preview.innerHTML, /Polévka/);
+  assert.match(preview.innerHTML, /česnečka/);
+  assert.match(preview.innerHTML, /65 Kč/);
+  nextListeners.click();
+  assert.equal(context.tab, "tab-homework");
+  assert.match(report(), /Dezert: —/);
+  context.getMenuReport = report;
+  const submission = vm.runInNewContext(`${submit}\nhomeworkSubmission();`, context);
+  assert.match(submission, /DENNÍ MENU – U oběda/);
+  assert.match(submission, /DOMÁCÍ ÚKOL\nDnes nabízíme česnečku\./);
+  fields.forEach(field => { field.value = ""; });
+  vm.runInNewContext("mountMenuBuilder(menu, app);", context);
+  assert.equal(fields[1].value, "česnečka");
+  assert.equal(fields[2].value, "65 Kč");
+  fields[1].value = "<b>polévka</b>";
+  listeners.input();
+  assert.match(preview.innerHTML, /&lt;b&gt;polévka&lt;\/b&gt;/);
+  assert.doesNotMatch(preview.innerHTML, /<b>polévka<\/b>/);
+});

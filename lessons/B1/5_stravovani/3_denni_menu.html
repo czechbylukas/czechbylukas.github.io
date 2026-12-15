@@ -529,62 +529,134 @@ window.B1_LESSON_DATA = {
     }
   ],
   "practice": {
-    "title": "Aktivita 3: Denní menu",
-    "instructions": "Ve skupině vymyslete jídelní lístek restaurace. Zvolte název restaurace, napište názvy jídel s krátkým popisem a připravte krátkou prezentaci. Při prezentaci používejte předměty ve 4. pádě.",
-    "sections": [
-      {
-        "title": "Jídelní lístek musí obsahovat",
-        "items": [
-          "Předkrm",
-          "Polévku",
-          "Hlavní jídlo masové",
-          "Hlavní jídlo bezmasé",
-          "Dezert",
-          "Nápoje alkoholické i nealkoholické"
-        ]
-      },
-      {
-        "title": "Příklad denního menu – čtvrtek 11. 9.",
-        "items": [
-          "Předkrm: šopský salát s balkánským sýrem",
-          "Polévka: hovězí vývar s nudlemi a zeleninou",
-          "Hlavní jídlo masové: svíčková na smetaně s houskovými knedlíky",
-          "Hlavní jídlo bezmasé: smažený sýr s bramborovou kaší a tatarskou omáčkou",
-          "Dezert: domácí jablečný závin se šlehačkou",
-          "Nápoje: perlivá nebo neperlivá voda, Kofola, bílé a červené víno, pivo Pilsner"
-        ]
-      }
-    ],
-    "phrases": [
-      "V naší restauraci U Zlatého Knedlíku dnes nabízíme pestré menu.",
-      "Za hlavní chod si můžete vybrat ze dvou možností – masové jídlo, nebo vegetariánské menu.",
-      "Pro milovníky české klasiky máme připravenou naši vyhlášenou svíčkovou.",
-      "Ani vegetariáni nezůstanou o hladu – nabízíme smažený sýr, špenátové knedlíky nebo zeleninový salát.",
-      "Jako předkrm si můžete dát obložené chlebíčky nebo nakládaný hermelín.",
-      "K obědu doporučujeme česnečku, gulášovou polévku nebo bramboračku.",
-      "Na hlavní chod nabízíme pečenou kachnu s knedlíkem a zelím.",
-      "Kdo má rád lehčí jídlo, může si dát grilovaného lososa se zeleninou.",
-      "Nezapomeňte si nechat místo na dezert – nabízíme domácí palačinky, jablečný závin a čokoládový dort.",
-      "Vše můžete zapít domácí malinovou limonádou.",
-      "Doufáme, že si vyberete podle své chuti."
-    ]
+    "title": "Sestav si denní menu",
+    "instructions": "Prohlédni si ukázková menu, roztřiď jídla a nápoje a potom si vytvoř vlastní denní menu. Můžeš použít nabídnutá jídla nebo vymyslet vlastní.",
+    "examples": {
+      "title": "1. Inspiruj se jídelními lístky",
+      "instructions": "Tři ukázková menu pro různé podniky. Názvy podniků i ceny jsou smyšlené.",
+      "menus": [
+        {
+          "style": "restaurant",
+          "type": "Restaurace",
+          "name": "U dobrého stolu",
+          "subtitle": "Denní nabídka",
+          "items": [
+            ["Předkrm", "Zeleninový salát se sýrem", "95 Kč"],
+            ["Polévka", "Rajčatová polévka s bazalkou", "65 Kč"],
+            ["Hlavní chod", "Pečené kuře s rýží", "195 Kč"],
+            ["Bez masa", "Zeleninové rizoto", "175 Kč"],
+            ["Dezert", "Jablečný závin", "75 Kč"],
+            ["Nápoj", "Domácí limonáda", "55 Kč"]
+          ]
+        },
+        {
+          "style": "pub",
+          "type": "Hospoda",
+          "name": "U tří lip",
+          "subtitle": "Poctivá hospodská kuchyně",
+          "items": [
+            ["Něco na začátek", "Nakládaný hermelín s chlebem", "115 Kč"],
+            ["Polévka", "Česnečka", "65 Kč"],
+            ["Z naší kuchyně", "Vepřový řízek s bramborovým salátem", "225 Kč"],
+            ["Bez masa", "Smažený sýr s brambory", "190 Kč"],
+            ["Něco sladkého", "Palačinky s ovocem", "95 Kč"],
+            ["Na zapití", "Točené pivo", "55 Kč"]
+          ]
+        },
+        {
+          "style": "fine",
+          "type": "Luxusní restaurace",
+          "name": "Zahrada",
+          "subtitle": "Sezonní nabídka",
+          "items": [
+            ["Předkrm", "Pečená červená řepa s kozím sýrem", "195 Kč"],
+            ["Polévka", "Jemný dýňový krém", "145 Kč"],
+            ["Hlavní chod", "Kachní prso s bramborovým pyré", "485 Kč"],
+            ["Bez masa", "Houbové rizoto s parmazánem", "345 Kč"],
+            ["Dezert", "Čokoládová pěna s malinami", "195 Kč"],
+            ["Nápoj", "Sklenka bílého vína", "145 Kč"]
+          ]
+        }
+      ]
+    },
+    "sort": {
+      "title": "2. Roztřiď dnešní nabídku",
+      "menuStyle": true,
+      "categories": [
+        { "id": "starter", "label": "Předkrmy" },
+        { "id": "soup", "label": "Polévky" },
+        { "id": "meat", "label": "Hlavní jídla s masem" },
+        { "id": "vegetarian", "label": "Vegetariánská hlavní jídla" },
+        { "id": "dessert", "label": "Dezerty" },
+        { "id": "drink", "label": "Nápoje" }
+      ],
+      "items": [
+        ["nakládaný hermelín", "starter"],
+        ["sýrový chlebíček", "starter"],
+        ["zeleninový salát se sýrem", "starter"],
+        ["pečená červená řepa s kozím sýrem", "starter"],
+        ["rajčata s mozzarellou", "starter"],
+        ["chléb s česnekovou pomazánkou", "starter"],
+        ["hovězí vývar s nudlemi", "soup"],
+        ["česnečka", "soup"],
+        ["rajčatová polévka s bazalkou", "soup"],
+        ["dýňový krém", "soup"],
+        ["bramboračka", "soup"],
+        ["hrachová polévka", "soup"],
+        ["svíčková s houskovým knedlíkem", "meat"],
+        ["pečené kuře s rýží", "meat"],
+        ["vepřový řízek s bramborovým salátem", "meat"],
+        ["kachní prso s bramborovým pyré", "meat"],
+        ["grilovaný losos se zeleninou", "meat"],
+        ["hovězí guláš s knedlíkem", "meat"],
+        ["smažený sýr s brambory", "vegetarian"],
+        ["zeleninové rizoto", "vegetarian"],
+        ["houbové rizoto s parmazánem", "vegetarian"],
+        ["těstoviny s rajčatovou omáčkou", "vegetarian"],
+        ["zapečený lilek se sýrem", "vegetarian"],
+        ["bramborové gnocchi se špenátem", "vegetarian"],
+        ["jablečný závin", "dessert"],
+        ["čokoládový dort", "dessert"],
+        ["palačinky s ovocem", "dessert"],
+        ["čokoládová pěna s malinami", "dessert"],
+        ["vanilková zmrzlina", "dessert"],
+        ["tvarohový koláč", "dessert"],
+        ["domácí limonáda", "drink"],
+        ["minerální voda", "drink"],
+        ["točené pivo", "drink"],
+        ["sklenka bílého vína", "drink"],
+        ["jablečný džus", "drink"],
+        ["mátový čaj", "drink"]
+      ]
+    },
+    "menu": {
+      "title": "3. Moje denní menu",
+      "instructions": "Pojmenuj restauraci a napiš do každé části jednu vlastní nabídku. Můžeš přidat i ceny.",
+      "sections": [
+        { "id": "starter", "label": "Předkrm", "placeholder": "např. nakládaný hermelín" },
+        { "id": "soup", "label": "Polévka", "placeholder": "např. česnečka" },
+        { "id": "meat", "label": "Hlavní jídlo s masem", "placeholder": "např. pečené kuře s rýží" },
+        { "id": "vegetarian", "label": "Vegetariánské hlavní jídlo", "placeholder": "např. zeleninové rizoto" },
+        { "id": "dessert", "label": "Dezert", "placeholder": "např. jablečný závin" },
+        { "id": "drink", "label": "Nápoj", "placeholder": "např. domácí limonáda" }
+      ]
+    }
   },
   "homework": {
-    "title": "Jídelní lístek naší restaurace",
-    "prompt": "Vymysli jídelní lístek pro vlastní restauraci. Zahrň všechny požadované části menu a napiš krátkou prezentaci nabídky. Použij alespoň šest předmětů ve 4. pádě.",
-    "outline": [
-      "Název restaurace",
-      "Předkrm a polévka",
-      "Masový a bezmasý hlavní chod",
-      "Dezert a nápoje",
-      "Krátká prezentace nabídky"
+    "title": "Představ své denní menu",
+    "prompt": "Představ hostům menu, které sis vytvořil{{|a}} na kartě 4. Napiš 8–10 vět: pozdrav, představ restauraci, doporuč jídla a nápoj a rozluč se. Můžeš také uvést ceny. Použij alespoň šest předmětů ve 4. pádě. Svou prezentaci si potom přečti nahlas.",
+    "promptBubbles": [
+      "V naší restauraci dnes nabízíme…",
+      "Jako předkrm doporučujeme…",
+      "K obědu podáváme…",
+      "Na hlavní chod si můžete vybrat…",
+      "Pro vegetariány nabízíme…",
+      "Jako dezert doporučujeme…",
+      "K pití si můžete objednat…",
+      "Doufáme, že si vyberete podle své chuti."
     ],
-    "phrases": [
-      "V naší restauraci nabízíme…",
-      "Jako předkrm si můžete dát…",
-      "Na hlavní chod doporučujeme…",
-      "K pití nabízíme…"
-    ],
+    "promptBubblesMarkUsed": true,
+    "submission": "Tvoje menu i prezentace se připraví společně do e-mailu.",
     "wordCount": "8–10 vět"
   }
 };
