@@ -1,5 +1,49 @@
 {
   "review": {
+  "levels.B1.exercises[0].items[0]": "biaxuuhyon",
+  "levels.B1.exercises[0].items[1]": "805ula5xb",
+  "levels.B1.exercises[0].items[2]": "9h9sqej4u5",
+  "levels.B1.exercises[0].items[3]": "x0vwp1mkvl",
+  "levels.B1.exercises[0].items[4]": "1v4imbvv5u4",
+  "levels.B1.exercises[0].items[5]": "1pmr6k5d13x",
+  "levels.B1.exercises[0].items[6]": "mhfz8ckpd1",
+  "levels.B1.exercises[0].items[7]": "1cz1qlzhbs0",
+  "levels.B1.exercises[1].items[0]": "570xkt4b8l",
+  "levels.B1.exercises[1].items[1]": "18ev4ibxoav",
+  "levels.B1.exercises[1].items[2]": "1c9hbmo6gud",
+  "levels.B1.exercises[1].items[3]": "4o6vuf7tgo",
+  "levels.B1.exercises[1].items[4]": "17cch03ovuq",
+  "levels.B1.exercises[1].items[5]": "120u8ogu5o6",
+  "levels.B1.exercises[1].items[6]": "1trk3sbn5eb",
+  "levels.B1.exercises[1].items[7]": "1zkxqo1axm9",
+  "levels.B1.exercises[2].items[0]": "1tt11ixd30n",
+  "levels.B1.exercises[2].items[1]": "2de7m0ag0le",
+  "levels.B1.exercises[2].items[2]": "uki6n5vvlo",
+  "levels.B1.exercises[2].items[3]": "1npd880bslg",
+  "levels.B1.exercises[2].items[4]": "2bvyfz5deyr",
+  "levels.B1.exercises[2].items[5]": "to1kbemujo",
+  "levels.B1.exercises[2].items[6]": "1j31d7cc56b",
+  "levels.B1.exercises[2].items[7]": "fv0jakv6cs",
+  "levels.B1.exercises[3].items[0]": "1v693xixiis",
+  "levels.B1.exercises[3].items[1]": "py4ws6jcq5",
+  "levels.B1.exercises[3].items[2]": "1d412g4zm3s",
+  "levels.B1.exercises[3].items[3]": "2bw8dmm4upt",
+  "levels.B1.exercises[3].items[4]": "1zihvi6lrwb",
+  "levels.B1.exercises[3].items[5]": "12skd53c3ct",
+  "levels.B1.exercises[3].items[6]": "24506h5xr0h",
+  "levels.B1.exercises[3].items[7]": "13xfi22kkzw",
+  "levels.B1.exercises[4].items[0]": "1g59pq0d0xb",
+  "levels.B1.exercises[4].items[1]": "1mfzv7s646z",
+  "levels.B1.exercises[4].items[2]": "l3zvyq3b8",
+  "levels.B1.exercises[4].items[3]": "haap1zrpb4",
+  "levels.B1.exercises[4].items[4]": "182xu8w7qrh",
+  "levels.B1.exercises[4].items[5]": "vrqnbyzvnv",
+  "levels.B1.exercises[4].items[6]": "1k20azszvp",
+  "levels.B1.exercises[4].items[7]": "1gbcn36l413",
+  "levels.B1.exercises[4].items[8]": "1zp00efn869",
+  "levels.B1.exercises[4].items[9]": "18caojntkhw",
+  "levels.B1.exercises[4].items[10]": "28z7q9nkgig",
+  "levels.B1.exercises[4].items[11]": "wibux6mzlg",
   "levels.B2.exercises[0].items[0]": "28hz5fr15kk",
   "levels.B2.exercises[0].items[1]": "1b7jd76s5b3",
   "levels.B2.exercises[0].items[2]": "6vfyijnjkm",
@@ -44,6 +88,14 @@
   "levels.B2.exercises[4].items[9]": "1n3pqqdg6y7",
   "levels.B2.exercises[4].items[10]": "10s6nngso1g",
   "levels.B2.exercises[4].items[11]": "dfgmv11wa0",
+  "levels.B1.vocabulary[0]": "8b1uf78i7l",
+  "levels.B1.vocabulary[1]": "ewju712073",
+  "levels.B1.vocabulary[2]": "kkuogx597a",
+  "levels.B1.vocabulary[3]": "qvuwqrulb7",
+  "levels.B1.vocabulary[4]": "26s4mh2mtz9",
+  "levels.B1.vocabulary[5]": "19xcv0df73u",
+  "levels.B1.vocabulary[6]": "26webyrrp5m",
+  "levels.B1.vocabulary[7]": "xvzwtlvyme",
   "levels.B2.vocabulary[0]": "12q14mubqs7",
   "levels.B2.vocabulary[1]": "1pb9ek8pjzp",
   "levels.B2.vocabulary[2]": "17kadnf30xm",
@@ -70,39 +122,24 @@
         },
         {
           "czech": "zásoba",
-          "english": "supply"
-        },
-        {
-          "czech": "stock",
-          "english": ""
+          "english": "supply, stock"
         },
         {
           "czech": "padělat",
-          "english": "to forge"
+          "english": "to forge, to counterfeit"
         },
-        {
-          "czech": "counterfeit",
-          "english": ""
-        },
+
         {
           "czech": "směnit",
           "english": "to exchange"
         },
         {
           "czech": "vytěžit",
-          "english": "to extract"
-        },
-        {
-          "czech": "mine",
-          "english": ""
+          "english": "to extract, to mine"
         },
         {
           "czech": "pojistka",
-          "english": "safeguard"
-        },
-        {
-          "czech": "insurance",
-          "english": ""
+          "english": "safeguard, insurance"
         },
         {
           "czech": "dlužník",
@@ -263,7 +300,7 @@
             }
           ],
           "answer_key": [
-            "mincí",
+            "mince",
             "peněženky",
             "stvrzenku",
             "důvěru",
@@ -284,7 +321,7 @@
           "items": [
             {
               "section_title": "",
-              "prompt": "Kdyby lidé neměli důvěru v banky, ______ (nepoužívat) by papírové peníze.",
+              "prompt": "Kdyby lidé neměli důvěru v banky, ______ (nepoužívat) papírové peníze.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -326,7 +363,7 @@
             },
             {
               "section_title": "",
-              "prompt": "Kdyby Británie neovládala světovou ekonomiku, zlato možná ______ (nestát se) hlavním platidlem.",
+              "prompt": "Kdyby Británie neovládala světovou ekonomiku, zlato by se možná ______ (nestát se) hlavním platidlem.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -346,7 +383,7 @@
             "ztratilo",
             "zvolil",
             "by se zvyšovaly",
-            "by se nestalo",
+            "nestalo",
             "by zkrachovaly"
           ],
           "matchingItems": [],
@@ -412,7 +449,7 @@
             },
             {
               "section_title": "",
-              "prompt": "Lidé se báli ______ inflací, protože snižovala kupní sílu peněz.",
+              "prompt": "Lidé měli strach ______ inflace, protože snižovala kupní sílu peněz.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -426,13 +463,13 @@
             }
           ],
           "answer_key": [
-            "pro",
+            "k",
             "bez předložky",
             "za",
             "na",
-            "do",
+            "v",
             "po",
-            "před",
+            "z",
             "na"
           ],
           "matchingItems": [],
