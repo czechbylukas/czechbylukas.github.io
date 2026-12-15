@@ -1608,8 +1608,9 @@ window.B1Quiz = (() => {
       if (event.target.closest(".sentence-reveal")) card.querySelector(".sentence-model").classList.toggle("hidden");
       if (event.target.closest(".sentence-check")) {
         const answer = card.querySelector(".sentence-input").value;
-        const model = B1Gender.t(tasks[Number(card.dataset.sentenceIndex)].model);
-        const matches = Boolean(answer.trim()) && normalize(answer) === normalize(model);
+        const task = tasks[Number(card.dataset.sentenceIndex)];
+        const matches = Boolean(answer.trim()) && [task.model, ...(task.alternatives || [])]
+          .some(model => normalize(answer) === normalize(B1Gender.t(model)));
         const feedback = card.querySelector(".sentence-feedback");
         feedback.classList.toggle("b1-feedback-success", matches);
         feedback.textContent = !answer.trim() ? "Nejdřív napiš svou odpověď."

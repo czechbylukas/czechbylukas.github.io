@@ -214,6 +214,43 @@ test("past-tense gaps accept feminine plural when the subject permits it", () =>
   }
 });
 
+test("sentence checker accepts the grammatical alternative for either speaker gender", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const mountSentenceBuilding ="), source.indexOf("  const mountFamily ="));
+  const task = data.upgrades[0];
+  const handlers = {};
+  const feedback = { textContent: "", classList: { toggle() {}, remove() {} } };
+  const input = { value: "" };
+  const card = { dataset: { sentenceIndex: "0" }, querySelector: selector =>
+    selector === ".sentence-input" ? input : feedback };
+  const root = { innerHTML: "", contains: () => true, addEventListener: (type, handler) => { handlers[type] = handler; } };
+  let gender = 0;
+  const context = {
+    document: { getElementById: () => root }, esc: String, tasks: [task],
+    B1Gender: { t: value => value.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, (_, male, female) => gender ? female : male), onChange() {} }
+  };
+  vm.runInNewContext(`${renderer}\nmountSentenceBuilding(tasks);`, context);
+  const check = answer => {
+    input.value = answer;
+    handlers.click({ target: { closest: selector => selector === "[data-sentence-index]" ? card : selector === ".sentence-check" ? {} : null } });
+    return feedback.textContent;
+  };
+  for (const [index, verb] of [[0, "Navštívil"], [1, "Navštívila"]]) {
+    gender = index;
+    for (const form of ["svou", "svoji"]) {
+      assert.equal(check(`${verb} jsem minulý víkend ${form} milou babičku, která mi vyprávěla o rodině.`), "Tvoje věta odpovídá modelu.");
+    }
+    assert.notEqual(check(`${verb} jsem minulý víkend svojí milou babičku, která mi vyprávěla o rodině.`), "Tvoje věta odpovídá modelu.");
+  }
+});
+
+test("anniversary sentence accepts a feminine-plural celebration without changing the grandparents' verb", () => {
+  const task = data.upgrades.find(item => item.model.includes("oslavili výročí svatby"));
+  assert.ok(task);
+  assert.ok(task.alternatives.includes(task.model.replace("oslavili", "oslavily")));
+  assert.match(task.changes.join(" "), /skupinu žen.*oslavily/);
+});
+
 test("lesson model and test keep gendered targets and matching answer keys", () => {
   assert.match(data.model, /\{\{\*\*přijel\*\*\|\*\*přijela\*\*\}\}/);
   for (const passage of data.practice.passages) {
