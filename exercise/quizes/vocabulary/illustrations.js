@@ -282,7 +282,7 @@ window.VocabularyIllustrations = (() => {
             `<text x="300" y="${264 + index * 29}" font-size="24" fill="#e2e8f0">${escape(line)}</text>`).join('');
     }
 
-    function svg(title, scene, numeric = false, vertical = false) {
+    function svg(title, scene, numeric = false, vertical = false, caption = true) {
         const tokens = scene.split(' ');
         const graphic = vertical
             ? tokens.map((token, index) =>
@@ -298,10 +298,10 @@ window.VocabularyIllustrations = (() => {
             <rect width="600" height="360" rx="20" fill="#0f172a"/>
             <rect x="22" y="22" width="556" height="316" rx="16" fill="#1e293b" stroke="#475569"/>
             <g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">
-                <text x="300" y="62" font-size="13" letter-spacing="3" fill="#94a3b8">CONCEPT ILLUSTRATION</text>
+                ${caption ? '<text x="300" y="62" font-size="13" letter-spacing="3" fill="#94a3b8">CONCEPT ILLUSTRATION</text>' : ''}
                 <g font-family="Segoe UI Emoji,Segoe UI Symbol,Arial,sans-serif">${graphic}</g>
-                <path d="M170 212H430" stroke="#475569" stroke-width="2"/>
-                ${titleLines(title)}
+                ${caption ? `<path d="M170 212H430" stroke="#475569" stroke-width="2"/>
+                ${titleLines(title)}` : ''}
             </g>
         </svg>`;
         return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
@@ -318,7 +318,7 @@ window.VocabularyIllustrations = (() => {
     function question(word) {
         const scene = questionScenes[word.id];
         if (!scene) throw new Error(`Missing question-word illustration: ${word.id}`);
-        return svg(word.english, scene, false, ['nad-cim', 'pod-cim'].includes(word.id));
+        return svg(word.english, scene, false, ['nad-cim', 'pod-cim'].includes(word.id), false);
     }
 
     return { thematic, question };

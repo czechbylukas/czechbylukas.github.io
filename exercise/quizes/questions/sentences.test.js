@@ -20,6 +20,83 @@ test('question-word review examples use the actual word and sentence', () => {
     assert.equal(kdy.sentence, questions.find(question => question.id === 'kdy').sentenceTemplate);
     assert.equal(new Set(questions.map(question => question.image)).size, questions.length);
     assert.ok(questions.every(question => question.image.startsWith('data:image/svg+xml')));
+    const illustration = decodeURIComponent(questions.find(question => question.id === 'kdy').image);
+    assert.ok(illustration.includes('<title>when</title>'), 'Accessible title is retained');
+    assert.doesNotMatch(illustration, /<text[^>]*>when<\/text>/);
+    assert.doesNotMatch(illustration, /CONCEPT ILLUSTRATION/);
     const canonical = Object.values(context.CZECH_QUESTION_DATA.levels).flatMap(level => level.questions);
     assert.ok(canonical.every(question => !question.sentenceTemplate), 'Sentence context stays in its quiz');
+});
+
+test('question stages show readable translations and sentence corrections in both modes', () => {
+    const elements = new Map();
+    const element = id => {
+        if (!elements.has(id)) elements.set(id, {
+            textContent: '', classList: {
+                hidden: false,
+                toggle(name, value) { if (name === 'hidden') this.hidden = value; },
+                add() {}, remove() {}
+            },
+            replaceChildren() {}
+        });
+        return elements.get(id);
+    };
+    const ui = {
+        createScore: () => ({ reset() {}, record() {} }),
+        renderLevelCards() {}, updateModeButtons() {}, resetFeedback() {},
+        normalizeAnswer: value => value.trim().toLocaleLowerCase('cs'),
+        renderTrueFalse: (_, callback) => { ui.trueFalse = callback; },
+        renderCorrection: (_, sentence, options) => {
+            element('sentenceDisplay').textContent = sentence;
+            ui.options = options;
+        }
+    };
+    const context = {
+        exerciseImageUrl: value => value,
+        document: { getElementById: element },
+        QuizUI: ui,
+        console,
+        addEventListener() {},
+        isPracticeWordKnown: () => true
+    };
+    context.window = context;
+    vm.createContext(context);
+    for (const file of ['../vocabulary/illustrations.js', '../vocabulary/questions.js', '../vocabulary/pronouns.js', 'combinations.js']) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context);
+    }
+    const html = fs.readFileSync(path.join(__dirname, 'questions.html'), 'utf8');
+    const script = html.match(/<script>\s*(let selectedLevel = 1;[\s\S]*?)<\/script>/);
+    assert.ok(script, 'Question quiz script exists');
+    vm.runInContext(script[1], context);
+    vm.runInContext('pickQuestion = () => window.testQuestion; handleAnswer = value => { window.result = value; };', context);
+
+    const questions = Object.values(context.QUESTION_DATABASE.levels).flatMap(level => level.questions);
+    for (const question of questions) {
+        context.testQuestion = question;
+        for (const mode of ['vocab', 'grammar']) {
+            vm.runInContext(`appGameMode = '${mode}'; exerciseModeLevel = 2; loadNextQuestion();`, context);
+            assert.equal(element('stageHint').textContent, `Anglicky: ${question.english}`);
+            assert.ok(element('englishPrompt').textContent, `${question.id}: Czech phrase is prominent`);
+            assert.notEqual(element('englishPrompt').textContent, question.english);
+            const isCorrect = element('englishPrompt').textContent === question.czech;
+            ui.trueFalse(isCorrect);
+            assert.equal(context.result, true, `${question.id}: stage 2 grades the shown phrase`);
+            if (mode === 'grammar') {
+                assert.equal(element('sentencePanel').classList.hidden, false);
+                assert.ok(element('sentenceDisplay').textContent.toLocaleLowerCase('cs').includes(
+                    element('englishPrompt').textContent.toLocaleLowerCase('cs')));
+            }
+
+            vm.runInContext('exerciseModeLevel = 3; loadNextQuestion();', context);
+            assert.equal(element('sentencePanel').classList.hidden, false);
+            assert.equal(element('englishPrompt').textContent, question.english);
+            assert.ok(element('sentenceDisplay').textContent.includes('?'), `${question.id}: full sentence`);
+            assert.notEqual(element('sentenceDisplay').textContent, question.sentenceTemplate.replace(
+                '[___]', question.czech.charAt(0).toLocaleUpperCase('cs') + question.czech.slice(1)));
+            assert.ok(ui.options.includes(question.czech), `${question.id}: correction is selectable`);
+        }
+    }
+    const cim = questions.find(question => question.id === 'cim');
+    const options = context.makeOptions(cim);
+    assert.ok(!options.includes('s čím'), 'Overlapping translations are not presented as distractors');
 });

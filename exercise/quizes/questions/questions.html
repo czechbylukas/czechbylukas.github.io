@@ -125,7 +125,7 @@
     </main>
 
     <script src="../image_urls.js"></script>
-    <script src="../vocabulary/illustrations.js?v=20261214-4"></script>
+    <script src="../vocabulary/illustrations.js?v=20261215-1"></script>
     <script src="../vocabulary/questions.js?v=20261214-4"></script>
     <script src="../vocabulary/pronouns.js?v=20261214-4"></script>
     <script src="../vocabulary/approvals.js?v=20261214-4"></script>
@@ -139,6 +139,7 @@
     <script>
         let selectedLevel = 1;
         let exerciseModeLevel = 1;
+        let currentExerciseStage = 1;
         let currentQuestion = null;
         let successStreak = 0;
         let errorStreak = 0;
@@ -300,8 +301,10 @@
             const selectedQuestions = window.getQuestionWordsThroughLevel(selectedLevel);
             const otherApprovedQuestions = Object.values(window.QUESTION_DATABASE.levels)
                 .flatMap(level => level.questions.filter(candidate => candidate.approved));
+            const meanings = question.english.split('/').map(meaning => QuizUI.normalizeAnswer(meaning));
             const distractors = [...selectedQuestions, ...otherApprovedQuestions]
-                .filter(candidate => candidate.id !== question.id)
+                .filter(candidate => candidate.id !== question.id &&
+                    !candidate.english.split('/').some(meaning => meanings.includes(QuizUI.normalizeAnswer(meaning))))
                 .sort(() => Math.random() - 0.5)
                 .map(candidate => candidate.czech);
             return [...new Set(distractors)].slice(0, 3).concat(question.czech)
@@ -317,6 +320,7 @@
 
         function loadNextQuestion() {
             isAnswered = false;
+            currentExerciseStage = exerciseModeLevel;
             currentQuestion = pickQuestion();
             QuizUI.resetFeedback(feedbackBox, nextBtn);
             const level = window.QUESTION_DATABASE.levels[selectedLevel];
@@ -343,7 +347,7 @@
             hint.textContent = '';
             sentencePanel.classList.toggle('hidden', !isGrammar && exerciseModeLevel !== 3);
             sentenceDisplay.textContent = '';
-            if (isGrammar && (!currentQuestion.sentenceTemplate || !currentQuestion.sentenceTemplate.includes('[___]'))) {
+            if ((isGrammar || exerciseModeLevel === 3) && (!currentQuestion.sentenceTemplate || !currentQuestion.sentenceTemplate.includes('[___]'))) {
                 console.error('Missing question-word sentence:', currentQuestion.id);
                 QuizUI.showFeedback(feedbackBox, false, 'Pro toto slovo chybí cvičná věta. Vyberte jiná slova.');
                 return;
@@ -357,11 +361,13 @@
             } else if (exerciseModeLevel === 2) {
                 const isCorrect = !incorrectOption || Math.random() < 0.5;
                 const displayedAnswer = isCorrect ? currentQuestion.czech : incorrectOption;
+                instruction.textContent = isGrammar
+                    ? 'Odpovídá tázací slovo ve větě překladu?'
+                    : 'Je tento překlad správně?';
+                prompt.textContent = displayedAnswer;
+                hint.textContent = `Anglicky: ${currentQuestion.english}`;
                 if (isGrammar) {
                     sentenceDisplay.textContent = fillQuestionSentence(currentQuestion, displayedAnswer);
-                    hint.textContent = 'Je věta správně?';
-                } else {
-                    hint.textContent = `Je správně: ${displayedAnswer}?`;
                 }
                 QuizUI.renderTrueFalse(inputWorkspace, answer => handleAnswer(answer === isCorrect));
             } else if (exerciseModeLevel === 3) {
@@ -370,11 +376,10 @@
                     QuizUI.showFeedback(feedbackBox, false, 'Pro opravu chyby vyberte další slovíčka a zkuste to znovu.');
                     return;
                 }
-                const sentence = isGrammar
-                    ? fillQuestionSentence(currentQuestion, incorrectOption)
-                    : incorrectOption;
+                instruction.textContent = 'Opravte tázací slovo ve větě podle překladu:';
+                const sentence = fillQuestionSentence(currentQuestion, incorrectOption);
                 QuizUI.renderCorrection(inputWorkspace, sentence, options, checkAnswer,
-                    isGrammar ? 'Oprav chybu ve větě:' : 'Oprav chybný překlad:');
+                    'Vyberte správné tázací slovo:');
             } else {
                 hint.textContent = 'Bez nápovědy';
                 if (isGrammar) sentenceDisplay.textContent = fillQuestionSentence(currentQuestion, '___');
@@ -418,7 +423,7 @@
                     selectStartingLevel(selectedLevel, true);
                 }
             }
-            const correctAnswer = appGameMode === 'grammar'
+            const correctAnswer = appGameMode === 'grammar' || currentExerciseStage === 3
                 ? `Správná věta: ${fillQuestionSentence(currentQuestion, currentQuestion.czech)}`
                 : `Správná odpověď: ${currentQuestion.czech}`;
             QuizUI.showFeedback(feedbackBox, isCorrect, `✖ Špatně. ${correctAnswer}`);

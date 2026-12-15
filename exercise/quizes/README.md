@@ -64,7 +64,8 @@ forms never approves content automatically.
 Thematic entries can have a word-specific Unsplash `image`, or `imageVerb` to
 reuse a suitable verb photograph. Otherwise `illustrations.js` supplies an
 explicitly mapped, locally rendered SVG pictogram or mathematical diagram
-with an English caption. Question words use their own explicit diagrams.
+with an English caption. Question words use explicit diagrams without captions;
+their English translations are displayed separately in the quiz.
 Missing illustration mappings fail visibly; topic-wide fallback photos are
 no longer used. Identical senses share the same visual, while homonyms such
 as `příloha` (attachment/side dish) and the two meanings of “shower” remain
@@ -111,6 +112,9 @@ retry when it is not the required answer. Retrying does not affect the score.
 Both animal modes accept only forms valid for the requested case and number.
 Question-word sentence mode uses `questionWordSentences` in its `combinations.js`;
 add a sentence with one `[___]` placeholder for each new question word.
+In both question-word modes, stage 3 corrects a sentence and its contextual
+reply. The English translation identifies the intended word when another
+question could also be grammatically possible.
 All question words are visible and selectable; words marked `approved: false`
 are not selected by default. Review status is tracked separately.
 
