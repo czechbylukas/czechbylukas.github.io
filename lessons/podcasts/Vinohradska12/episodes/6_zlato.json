@@ -1155,11 +1155,7 @@
         },
         {
           "czech": "artikl",
-          "english": "commodity"
-        },
-        {
-          "czech": "item",
-          "english": ""
+          "english": "commodity, item"
         },
         {
           "czech": "predikovatelný",
@@ -1179,11 +1175,7 @@
         },
         {
           "czech": "vyhraněný",
-          "english": "strongly defined"
-        },
-        {
-          "czech": "clear-cut",
-          "english": ""
+          "english": "strongly defined, clear-cut"
         }
       ],
       "exercises": [
