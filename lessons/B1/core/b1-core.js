@@ -616,7 +616,8 @@ window.B1Quiz = (() => {
         </div>`;
     const phraseGroups = essaySections.map((section, sectionIndex) => `
         <details class="essay-phrase-group" data-essay-group="${sectionIndex}"${sectionIndex === 0 ? " open" : ""}>
-          <summary class="essay-phrase-summary">${sectionIndex + 1}. ${genderText(section.title)}</summary>
+          <summary class="essay-phrase-summary">Užitečné fráze: ${sectionIndex + 1}. ${genderText(section.title)}</summary>
+          <p class="text-sm text-slate-400">Klepni na frázi pro vložení do této části.</p>
           <div class="essay-phrase-list">${(section.phrases || []).map((phrase, phraseIndex) => `<button type="button" class="essay-phrase" data-essay-part="${sectionIndex}" data-essay-phrase="${phraseIndex}">${genderText(phrase)}</button>`).join("")}</div>
         </details>`).join("");
     get("structuredEssayBuilder").outerHTML = `
@@ -631,7 +632,6 @@ window.B1Quiz = (() => {
             </div>
             <aside class="essay-builder-phrases" aria-label="Užitečné fráze">
               <h3 class="font-bold text-sky-200">Užitečné fráze</h3>
-              <p class="text-sm text-slate-400">Klikni na frázi pro vložení.</p>
               ${phraseGroups}
             </aside>
           </div>
@@ -664,6 +664,15 @@ window.B1Quiz = (() => {
     const meterCount = meter.querySelector("[data-essay-count]");
     const meterFill = meter.querySelector(".essay-meter-fill");
     const groups = [...builderRoot.querySelectorAll(".essay-phrase-group")];
+    const phraseSidebar = builderRoot.querySelector(".essay-builder-phrases");
+    const builderParts = [...builderRoot.querySelectorAll(".essay-builder-editor .essay-part")];
+    const wideLayout = window.matchMedia("(min-width: 900px)");
+    const placePhraseGroups = () => {
+      groups.forEach((group, index) => (wideLayout.matches ? phraseSidebar : builderParts[index]).appendChild(group));
+      phraseSidebar.hidden = !wideLayout.matches;
+    };
+    placePhraseGroups();
+    wideLayout.addEventListener("change", placePhraseGroups);
     let essayLoadFailed = false;
     try {
       const saved = localStorage.getItem(sectionsKey);

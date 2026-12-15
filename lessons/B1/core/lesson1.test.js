@@ -321,3 +321,21 @@ test("gap tests share tab headings while other activities retain their own label
   assert.match(nav.innerHTML, /4\. Vlastní aktivita/);
   assert.match(nav.innerHTML, /5\. Domácí úkol/);
 });
+
+test("essay phrases move beside their matching writing sections on narrow screens", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const placement = source.slice(source.indexOf("    const wideLayout = window.matchMedia"), source.indexOf("    let essayLoadFailed"));
+  const groups = [{ id: 0 }, { id: 1 }, { id: 2 }];
+  const sidebar = { hidden: false, children: [], appendChild(group) { this.children.push(group.id); } };
+  const parts = groups.map(() => ({ children: [], appendChild(group) { this.children.push(group.id); } }));
+  const media = { matches: false, addEventListener(event, callback) { this.callback = callback; } };
+  vm.runInNewContext(placement, {
+    window: { matchMedia: () => media }, groups, builderParts: parts, phraseSidebar: sidebar
+  });
+  assert.equal(sidebar.hidden, true);
+  assert.deepEqual(parts.map(part => part.children), [[0], [1], [2]]);
+  media.matches = true;
+  media.callback();
+  assert.equal(sidebar.hidden, false);
+  assert.deepEqual(sidebar.children, [0, 1, 2]);
+});
