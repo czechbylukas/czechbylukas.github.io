@@ -1037,7 +1037,7 @@ window.B1Quiz = (() => {
         ${hasQuiz ? `<article class="glass-card space-y-4 rounded-2xl p-5">
           <div><h2 class="text-xl font-bold">Kvíz k porozumění</h2><p class="mt-1 text-slate-400">${esc(data.quizInstructions || "Odpověz na každou otázku. Možnosti A–D se při načtení stránky zamíchají.")}</p></div>
           <div id="structuredQuiz" class="space-y-4"></div>
-          <div class="flex flex-wrap items-center gap-2"><button type="button" id="checkStructuredQuiz" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat kvíz</button><button type="button" id="resetStructuredQuiz" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat odpovědi</button><span id="structuredQuizFeedback" aria-live="polite"></span></div>
+          <div class="flex flex-wrap items-center gap-2"><button type="button" id="resetStructuredQuiz" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat odpovědi</button><span id="structuredQuizFeedback" aria-live="polite"></span></div>
         </article>` : ""}
       </section>
       ${hasExA ? `<section id="tab-exA" class="tab-panel hidden space-y-5">
@@ -1201,18 +1201,17 @@ window.B1Quiz = (() => {
     });
     const checkStructuredQuiz = () => {
       quizChecked = true;
-      let answered = 0, correct = 0;
+      let correct = 0;
       data.quiz.forEach((_, index) => {
         const options = app.querySelectorAll(`input[name="structuredQuiz-${index}"]`);
         const selected = [...options].find(input => input.checked);
         B1Quiz.radios(options, input => input.value === "true");
-        if (selected) { answered++; if (selected.value === "true") correct++; }
+        if (selected && selected.value === "true") correct++;
       });
-      get("structuredQuizFeedback").textContent = `Správně: ${correct} z ${data.quiz.length}. Zodpovězeno: ${answered} z ${data.quiz.length}.`;
+      get("structuredQuizFeedback").textContent = `Správně: ${correct} z ${data.quiz.length}.`;
       get("structuredQuizFeedback").className = correct === data.quiz.length ? "text-emerald-300" : "text-amber-300";
     };
     if (hasQuiz) {
-    get("checkStructuredQuiz").addEventListener("click", checkStructuredQuiz);
     get("structuredQuiz").addEventListener("change", checkStructuredQuiz);
     get("resetStructuredQuiz").addEventListener("click", () => {
       const inputs = app.querySelectorAll('#structuredQuiz input[type="radio"]');

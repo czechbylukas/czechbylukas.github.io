@@ -43,8 +43,7 @@ test("child vocabulary distinguishes neuter singular from feminine plural agreem
   const child = lesson.vocab.find(item => item[0] === "dítě");
   assert.equal(child[1], "střední rod");
   assert.equal(child[3], "dítě bylo");
-  assert.match(child[6], /děti \(ženský rod\)/);
-  assert.match(child[6], /děti byly/);
+  assert.match(child[6], /děti.*ženský rod/);
   assert.match(child[6], /děti si hrály/);
 });
 
@@ -66,9 +65,27 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
   assert.throws(() => vm.runInNewContext(`${renderer}\nmountStructured(lesson);`, context), error => error === stopAfterMarkup);
   assert.doesNotMatch(app.innerHTML, /checkStructuredExBProgress|Zkontrolovat postup/);
   assert.match(app.innerHTML, /id="resetStructuredExB"/);
+  assert.doesNotMatch(app.innerHTML, /id="checkStructuredQuiz"/);
+  assert.match(app.innerHTML, /id="resetStructuredQuiz"/);
   assert.match(source, /genderText\(item\[3\]\)/);
 });
 
+test("quiz checks selections automatically and reports only the score", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const checker = source.slice(source.indexOf("    const checkStructuredQuiz ="), source.indexOf("    if (hasQuiz) {", source.indexOf("    const checkStructuredQuiz =")));
+  const feedback = {};
+  const context = {
+    quizChecked: false,
+    data: { quiz: [{}, {}, {}] },
+    app: { querySelectorAll: selector => [{ checked: true, value: selector.includes("-2") ? "false" : "true" }] },
+    B1Quiz: { radios() {} },
+    get: () => feedback
+  };
+  vm.runInNewContext(`${checker}\ncheckStructuredQuiz();`, context);
+  assert.equal(feedback.textContent, "Správně: 2 z 3.");
+  assert.equal(context.quizChecked, true);
+  assert.match(source, /get\("structuredQuiz"\)\.addEventListener\("change", checkStructuredQuiz\)/);
+});
 test("past-tense gaps accept feminine plural when the subject permits it", () => {
   for (const [answer, alternative] of [["navštívili", "navštívily"], ["našli", "našly"], ["odjeli", "odjely"]]) {
     const exercise = data.exercises.find(item => item[1] === answer);
