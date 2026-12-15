@@ -19,6 +19,7 @@
   "levels.B1.exercises[2].items[0]": "1tt11ixd30n",
   "levels.B1.exercises[2].items[1]": "2de7m0ag0le",
   "levels.B1.exercises[2].items[2]": "uki6n5vvlo",
+  "levels.B1.exercises[2].items[3]": "10798zvga6e",
   "levels.B1.exercises[2].items[4]": "2bvyfz5deyr",
   "levels.B1.exercises[2].items[5]": "to1kbemujo",
   "levels.B1.exercises[2].items[6]": "1j31d7cc56b",
@@ -126,7 +127,7 @@
   "levels.C1.exercises[3].items[4]": "1ncf4a0xdd6",
   "levels.C1.exercises[3].items[5]": "2e17nuelwst",
   "levels.C1.exercises[3].items[6]": "12q709j1sdn",
-  "levels.C1.exercises[3].items[7]": "110qcotbwlx",
+  "levels.C1.exercises[3].items[7]": "z5bw30a6dl",
   "levels.C1.exercises[4].items[0]": "33y7d832bs",
   "levels.C1.exercises[4].items[1]": "76nat0cewh",
   "levels.C1.exercises[4].items[2]": "tdzn5n3xlx",
@@ -134,7 +135,7 @@
   "levels.C1.exercises[4].items[4]": "200d6tteyb1",
   "levels.C1.exercises[4].items[5]": "und8x0wi79",
   "levels.C1.exercises[4].items[6]": "1b7y284wikq",
-  "levels.C1.exercises[4].items[7]": "2905xxurb31",
+  "levels.C1.exercises[4].items[7]": "2qud582b39",
   "levels.C1.exercises[4].items[8]": "ffz3qt7d6i",
   "levels.C1.exercises[4].items[9]": "1kknunrfpht",
   "levels.C1.exercises[4].items[10]": "1znpw3njv16",
@@ -698,7 +699,7 @@
             "něco, co má pevně stanovenou hodnotu a nemění se",
             "stát nebo mocnost s dominantním vlivem",
             "hodnota vyjádřená číslem, nikoli skutečným množstvím nebo účinkem",
-            "množství dostupných finančních prostředků",
+            "míra schopnosti přeměnit aktiva na peněžní prostředky",
             "určit něčemu nižší cenu, než jakou by to mělo mít",
             "finanční prostředky nebo jiná aktiva uchovávaná pro budoucí potřebu"
           ],
@@ -1140,7 +1141,7 @@
           "english": "devaluation"
         },
         {
-          "czech": "artikl",
+          "czech": "zboží, artikl",
           "english": "commodity, item"
         },
         {
