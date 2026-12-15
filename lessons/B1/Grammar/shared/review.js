@@ -107,6 +107,7 @@ function headingItems(root) {
 const CONTENT_IGNORE = "input, textarea, button, select, [aria-live], [data-review-ignore], .review-controls, .review-panel, #homeworkCount, #homeworkWordCount, #practiceCount, #plannerWordCount, #modelText, #markCount, #dialogText, #modelLetter, #genitiveMarkCount, #roleplayGoals";
 
 function elementContent(element) {
+    if (element.hasAttribute("data-review-content")) return element.dataset.reviewContent;
     const answers = [...element.querySelectorAll("[data-answer], input[type=radio]")].map(node =>
         `${node.dataset.answer ?? ""}=${node.getAttribute("value") ?? ""}${node.hasAttribute("data-alternatives") ? `;alternatives=${node.dataset.alternatives}` : ""}`);
     const images = [...element.querySelectorAll("[data-review-image]")].map(node => `image=${node.getAttribute("src")}|${node.getAttribute("alt")}`);

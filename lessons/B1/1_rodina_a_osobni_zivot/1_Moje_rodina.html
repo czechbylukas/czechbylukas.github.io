@@ -30,7 +30,7 @@
   }
 }
   </script>
-  <script>window.B1_LESSON = {"topic": "Osobní život a rodina", "number": 1, "title": "Moje rodina", "icon": "fa-users", "notesKey": "cz_b1_l2_notes", "tabs": {"tool": "Test"}};</script>
+  <script>window.B1_LESSON = {"topic": "Osobní život a rodina", "number": 1, "title": "Moje rodina", "icon": "fa-users", "notesKey": "cz_b1_l2_notes", "grammarTopic": "past", "tabs": {"practice": "Test"}};</script>
   <script>window.B1_LESSON.review = true;</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {};</script>
@@ -47,84 +47,7 @@
 <body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
   <script>B1Lesson.mount();</script>
 
-  <main class="lesson-main mx-auto max-w-7xl">
-    <section id="tab-vocab" class="tab-panel space-y-6">
-      <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
-      <script>B1Grammar.mount("b1Grammar", "past");</script>
-      <div class="glass-card rounded-2xl p-5">
-        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div><h2 class="text-xl font-bold"><i class="fa-solid fa-book-open mr-2 text-sky-400"></i>Slovní zásoba: 21 výrazů</h2><p class="mt-1 text-sm text-slate-400">Přečti, označ minulý čas a odpověz na otázky.</p></div>
-          <div class="flex flex-col gap-2 sm:flex-row">
-            <input id="vocabSearch" type="search" placeholder="Hledat česky nebo anglicky…" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm" aria-label="Hledat slovní zásobu">
-            <div class="flex gap-1 overflow-x-auto">
-              <button class="filter-btn rounded-lg bg-sky-700 px-2 py-2 text-xs" data-filter="all">Vše</button>
-              <button class="filter-btn rounded-lg bg-slate-800 px-2 py-2 text-xs" data-filter="noun">Podstatná</button>
-              <button class="filter-btn rounded-lg bg-slate-800 px-2 py-2 text-xs" data-filter="verb">Slovesa</button>
-              <button class="filter-btn rounded-lg bg-slate-800 px-2 py-2 text-xs" data-filter="adj">Přídavná</button>
-              <button class="filter-btn rounded-lg bg-slate-800 px-2 py-2 text-xs" data-filter="phrase">Fráze</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="vocabGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
-      <div class="glass-card space-y-4 rounded-2xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><h2 class="text-xl font-bold">Modelový text</h2><p class="mt-1 text-sm text-slate-400"><strong class="text-sky-300">Student čte nahlas.</strong> Označ všechna slovesa v minulém čase, včetně pomocného „jsem / jsi / jsme“ a „se/si“. Počet vidíš v počítadle; potom stiskni Zkontrolovat.</p></div>
-          <button id="speakModel" class="rounded-lg bg-slate-800 px-3 py-2 text-sm hover:bg-slate-700"><i class="fa-solid fa-volume-high mr-1"></i> Poslechnout</button>
-        </div>
-        <p id="modelText" class="rounded-xl border border-slate-800 bg-slate-900/80 p-4 text-base leading-8"></p>
-        <div><span id="markCount"></span></div>
-      </div>
-      <div class="glass-card space-y-4 rounded-2xl p-5">
-        <div><h2 class="text-xl font-bold">Kvíz k porozumění</h2><p class="mt-1 text-sm text-slate-400">Odpověz na každou otázku. Možnosti A–D se při načtení stránky zamíchají.</p></div>
-        <div id="quizList" class="space-y-4"></div>
-        <div class="flex flex-wrap items-center gap-3"><button id="checkQuiz" class="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold hover:bg-sky-600">Zkontrolovat kvíz</button><button id="resetQuiz" class="rounded-lg bg-slate-800 px-4 py-2 text-sm hover:bg-slate-700">Vymazat odpovědi</button><span id="quizFeedback" class="text-sm" aria-live="polite"></span></div>
-      </div>
-    </section>
-
-    <section id="tab-exA" class="tab-panel hidden space-y-5">
-      <div class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení A: Doplňování</h2><p class="mt-1 text-sm text-slate-400">Doplň správný tvar slovesa v minulém čase. Sloveso v závorce je v infinitivu.</p><p id="exAProgress" class="mt-3 text-sm text-sky-300">Vyplněno 0 z 25</p></div>
-      <div id="exAList" class="space-y-3"></div>
-      <div class="exercise-actions sticky z-10 flex flex-wrap gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-3 backdrop-blur">
-        <button id="checkExA" class="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold">Zkontrolovat</button><button id="revealExA" class="rounded-lg bg-amber-700 px-4 py-2 text-sm font-bold">Ukázat řešení</button><button id="resetExA" class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold">Začít znovu</button><span id="exAFeedback" class="self-center text-sm" aria-live="polite"></span>
-      </div>
-    </section>
-
-    <section id="tab-exB" class="tab-panel hidden space-y-5">
-      <div class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení B: Rozvíjení vět</h2><p class="mt-1 text-sm text-slate-400">U každého úkolu nejdřív přečti výchozí větu, potom proveď zadanou změnu nebo doplnění. Napiš svou verzi, zkontroluj kritérium a podle potřeby odkryj modelovou odpověď.</p><p id="exBProgress" class="mt-3 text-sm text-sky-300">Hotovo 0 z 10</p></div>
-      <div id="exBList" class="space-y-3"></div>
-      <div class="exercise-actions sticky z-10 flex flex-wrap gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-3 backdrop-blur">
-        <button id="checkExB" class="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold">Zkontrolovat postup</button><button id="resetExB" class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold">Vymazat odpovědi</button><span id="exBFeedback" class="self-center text-sm" aria-live="polite"></span>
-      </div>
-    </section>
-
-    <section id="tab-tool" class="tab-panel hidden space-y-5">
-      <div class="glass-card space-y-4 rounded-2xl p-5">
-        <h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>Test: Rodinné příběhy</h2>
-        <p class="text-sm leading-6 text-slate-300">Doplň texty slovesy z nabídek v minulém čase. Každé sloveso použij jednou a dej pozor na rod a číslo. Kliknutím můžeš označit použitá slova. Potom test zkontroluj.</p>
-        <p id="structuredPassageTestWarning" class="rounded-lg border border-amber-500/40 bg-amber-950/30 p-3 text-amber-100" role="alert" tabindex="-1" hidden></p>
-        <div id="familyPractice" class="space-y-4"></div>
-        <p id="structuredPassagesStatus" class="text-sm text-slate-400" aria-live="polite">Odpovědi se ukládají jen v tomto prohlížeči.</p>
-        <div class="flex flex-wrap items-center gap-2"><button type="button" id="checkStructuredPassageTest" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat test</button><span id="structuredPassageTestFeedback" class="text-sm text-slate-300" aria-live="polite"></span></div>
-        <div id="structuredPassageTestMistakes" class="space-y-3" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section id="tab-homework" class="tab-panel hidden space-y-5">
-      <div class="glass-card space-y-4 rounded-2xl p-5">
-        <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: <span id="familyHomeworkTitle"></span></h2>
-        <p id="familyHomeworkPrompt" class="leading-7 text-slate-300"></p>
-        <div id="familyHomeworkPrompts"></div>
-        <p id="familyHomeworkSubmission" class="rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"></p>
-        <div class="flex flex-wrap items-center justify-between gap-2"><label for="homeworkDraft" class="font-semibold">Zde napiš svůj text</label><span id="homeworkCount" class="font-mono text-amber-300" aria-live="polite"></span></div>
-        <textarea id="homeworkDraft" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="Napiš svůj text…"></textarea>
-        <p id="homeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
-        <div class="flex flex-wrap items-center gap-2"><button type="button" id="familyMailHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat k opravě e-mailem</button><button type="button" id="familyCopyHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
-        <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s připravenou zprávou.</p>
-        <details class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><summary class="cursor-pointer font-bold text-sky-200">Výsledek testu</summary><div id="homeworkPassageTestSummary" class="mt-2 whitespace-pre-line text-sm text-slate-300" aria-live="polite">Nejdřív dokonči a zkontroluj test na kartě 4.</div></details>
-      </div>
-    </section>
-  </main>
+  <main id="lessonContent" class="lesson-main mx-auto max-w-7xl"></main>
 
   <script>
     const DATA = {
@@ -141,7 +64,8 @@
       "pos": "podstatné jméno",
       "example": "Moje rodina se minulý víkend sešla.",
       "answer": "rodina",
-      "hint": ""
+      "past": "rodina byla",
+      "hint": "ženský rod"
     },
     {
       "cz": "rodiče",
@@ -150,16 +74,18 @@
       "pos": "podstatné jméno",
       "example": "Moji rodiče přijeli na návštěvu.",
       "answer": "rodiče",
-      "hint": ""
+      "past": "rodiče byli",
+      "hint": "mužský rod, množné číslo"
     },
     {
       "cz": "maminka",
-      "en": "mum; mother",
+      "en": "mum, mother",
       "category": "noun",
       "pos": "podstatné jméno",
       "example": "Maminka připravila nedělní oběd.",
       "answer": "maminka",
-      "hint": "",
+      "past": "maminka byla",
+      "hint": "ženský rod",
       "note": "Also máma (familiar, everyday) and matka (formal, often used in official contexts)."
     },
     {
@@ -169,7 +95,8 @@
       "pos": "podstatné jméno",
       "example": "Otec vyprávěl příběh ze svého dětství.",
       "answer": "otec",
-      "hint": "",
+      "past": "otec byl",
+      "hint": "mužský rod",
       "note": "Also táta (familiar, everyday) and tatínek (affectionate)."
     },
     {
@@ -179,7 +106,8 @@
       "pos": "podstatné jméno",
       "example": "Můj bratr pomohl dědečkovi na zahradě.",
       "answer": "bratr",
-      "hint": ""
+      "past": "bratr byl",
+      "hint": "mužský rod"
     },
     {
       "cz": "sestra",
@@ -188,7 +116,8 @@
       "pos": "podstatné jméno",
       "example": "Moje sestra studovala v Brně.",
       "answer": "sestra",
-      "hint": ""
+      "past": "sestra byla",
+      "hint": "ženský rod"
     },
     {
       "cz": "dítě",
@@ -197,7 +126,9 @@
       "pos": "podstatné jméno",
       "example": "Jejich dítě si hrálo na zahradě.",
       "answer": "dítě",
-      "hint": ""
+      "past": "dítě bylo",
+      "hint": "střední rod",
+      "note": "Pozor: množné číslo je děti (ženský rod) → děti byly. Jejich děti si hrály na zahradě."
     },
     {
       "cz": "syn",
@@ -206,7 +137,8 @@
       "pos": "podstatné jméno",
       "example": "Jejich syn začal chodit do školy.",
       "answer": "syn",
-      "hint": ""
+      "past": "syn byl",
+      "hint": "mužský rod"
     },
     {
       "cz": "dcera",
@@ -215,7 +147,8 @@
       "pos": "podstatné jméno",
       "example": "Jejich dcera se narodila v Praze.",
       "answer": "dcera",
-      "hint": ""
+      "past": "dcera byla",
+      "hint": "ženský rod"
     },
     {
       "cz": "babička",
@@ -224,7 +157,8 @@
       "pos": "podstatné jméno",
       "example": "Babička upekla koláč.",
       "answer": "babička",
-      "hint": ""
+      "past": "babička byla",
+      "hint": "ženský rod"
     },
     {
       "cz": "dědeček",
@@ -233,7 +167,8 @@
       "pos": "podstatné jméno",
       "example": "Dědeček nám ukázal fotografie.",
       "answer": "dědeček",
-      "hint": ""
+      "past": "dědeček byl",
+      "hint": "mužský rod"
     },
     {
       "cz": "prarodiče",
@@ -242,7 +177,8 @@
       "pos": "podstatné jméno",
       "example": "Prarodiče bydleli na venkově.",
       "answer": "prarodiče",
-      "hint": ""
+      "past": "prarodiče byli",
+      "hint": "mužský rod, množné číslo"
     },
     {
       "cz": "strýc",
@@ -251,7 +187,8 @@
       "pos": "podstatné jméno",
       "example": "Strýc přijel v sobotu.",
       "answer": "strýc",
-      "hint": "",
+      "past": "strýc byl",
+      "hint": "mužský rod",
       "note": "Colloquial form: strejda. Use strýc in neutral or formal speech."
     },
     {
@@ -261,7 +198,8 @@
       "pos": "podstatné jméno",
       "example": "Teta přinesla rodinné fotografie.",
       "answer": "teta",
-      "hint": ""
+      "past": "teta byla",
+      "hint": "ženský rod"
     },
     {
       "cz": "bratranec",
@@ -270,7 +208,8 @@
       "pos": "podstatné jméno",
       "example": "Můj bratranec studoval v Olomouci.",
       "answer": "bratranec",
-      "hint": ""
+      "past": "bratranec byl",
+      "hint": "mužský rod"
     },
     {
       "cz": "sestřenice",
@@ -279,7 +218,8 @@
       "pos": "podstatné jméno",
       "example": "Moje sestřenice přijela vlakem.",
       "answer": "sestřenice",
-      "hint": ""
+      "past": "sestřenice byla",
+      "hint": "ženský rod"
     },
     {
       "cz": "manžel",
@@ -288,7 +228,8 @@
       "pos": "podstatné jméno",
       "example": "Její manžel připravil večeři.",
       "answer": "manžel",
-      "hint": ""
+      "past": "manžel byl",
+      "hint": "mužský rod"
     },
     {
       "cz": "manželka",
@@ -297,7 +238,8 @@
       "pos": "podstatné jméno",
       "example": "Jeho manželka pracovala jako učitelka.",
       "answer": "manželka",
-      "hint": ""
+      "past": "manželka byla",
+      "hint": "ženský rod"
     },
     {
       "cz": "partner",
@@ -306,7 +248,8 @@
       "pos": "podstatné jméno",
       "example": "Můj partner se seznámil s rodiči.",
       "answer": "partner",
-      "hint": ""
+      "past": "partner byl",
+      "hint": "mužský rod"
     },
     {
       "cz": "partnerka",
@@ -315,7 +258,8 @@
       "pos": "podstatné jméno",
       "example": "Moje partnerka navštívila svou rodinu.",
       "answer": "partnerka",
-      "hint": ""
+      "past": "partnerka byla",
+      "hint": "ženský rod"
     },
     {
       "cz": "žít s",
@@ -324,6 +268,7 @@
       "pos": "sloveso",
       "example": "Před svatbou žila s rodiči.",
       "answer": "žít s",
+      "past": "{{žil|žila}} jsem s",
       "hint": ""
     }
   ],
@@ -344,7 +289,7 @@
       "hint": "množné číslo"
     },
     {
-      "sentence": "O víkendu jedeme ___ babičky.",
+      "sentence": "O víkendu jedeme ___.",
       "answer": "k babičce",
       "hint": "předložka k + 3. pád"
     }
@@ -430,7 +375,7 @@
     {
       "start": "Sestra studovala.",
       "changes": [
-        "Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s podstatným jménem „rodič“ v množném čísle; slovo „Sestra“ napiš s malým písmenem).",
+        "Na začátek věty přidej přivlastňovací zájmeno „můj“ (shoduj se s podstatným jménem „rodič“ v množném čísle, slovo „Sestra“ napiš s malým písmenem).",
         "Slovo „sestra“ nahraď podstatným jménem „rodič“ (v 1. pádě, množném čísle).",
         "Za slovo „studovala“ přidej „ před dvaceti lety“.",
         "Slovo „studovala“ nahraď slovesem „studovat“ (minulý čas, shoduj se s podstatným jménem „rodič“ v množném čísle).",
@@ -491,26 +436,11 @@
         "Otec."
       ],
       "correct": "Dědeček."
-    },
-    {
-      "question": "Proč se rodina sešla?",
-      "options": ["Babička slavila narozeniny.", "Rodiče se stěhovali.", "Dědeček měl svátek.", "Sestra dokončila školu."],
-      "correct": "Babička slavila narozeniny."
-    },
-    {
-      "question": "Jaký dárek dostala babička?",
-      "options": ["Album s rodinnými fotografiemi.", "Knihu o Olomouci.", "Nový fotoaparát.", "Jízdenky na výlet."],
-      "correct": "Album s rodinnými fotografiemi."
-    },
-    {
-      "question": "Co rodina dělala odpoledne?",
-      "options": ["Prošla se v parku.", "Jela na výlet do hor.", "Navštívila muzeum.", "Pracovala na zahradě."],
-      "correct": "Prošla se v parku."
     }
   ],
   "homework": {
     "title": "Moje rodina",
-    "prompt": "Napiš krátký text o své rodině. Představ její členy a popiš, co společně děláte. Můžeš také psát o fiktivní rodině. Použij slova z nabídky ve vhodném tvaru.",
+    "prompt": "Napiš krátký text o své rodině. Představ její členy a popiš, co jste společně dělali v minulosti. Můžeš také psát o fiktivní rodině. Použij minulý čas a slova z nabídky ve vhodném tvaru.",
     "promptBubbles": ["rodina", "rodiče", "sourozenci", "společně", "víkend"],
     "promptBubblesMarkUsed": true,
     "submission": "Výsledek testu a text se odešlou společně v jednom e-mailu."
@@ -602,7 +532,8 @@
     ],
     [
       "V sobotu jsme ___ (navštívit) babičku a dědečka.",
-      "navštívili"
+      "navštívili",
+      ["navštívily"]
     ],
     [
       "Na oslavu ___ (přijít) také naše teta.",
@@ -634,7 +565,8 @@
     ],
     [
       "V novém městě jsme ___ (najít) větší byt.",
-      "našli"
+      "našli",
+      ["našly"]
     ],
     [
       "Můj partner ___ (připravit) večeři pro celou rodinu.",
@@ -650,12 +582,39 @@
     ],
     [
       "Po oslavě jsme ___ (odjet) domů pozdě večer.",
-      "odjeli"
+      "odjeli",
+      ["odjely"]
     ]
   ]
 };
   </script>
-  <script>B1Lesson.mountFamily(DATA);</script>
+  <script>
+    const categoryLabels = { noun: "Podstatná jména", verb: "Slovesa", adj: "Přídavná jména", phrase: "Fráze" };
+    const lesson = {
+      ...DATA,
+      categories: [...new Set(DATA.vocab.map(item => item.category))].map(id => ({ id, label: categoryLabels[id] || id })),
+      vocab: DATA.vocab.map(item => [item.cz, item.hint || item.pos, item.en, item.past, item.example, item.category, item.note || ""]),
+      vocabFormLabel: "Minulý čas",
+      modelTitle: "Modelový text",
+      modelInstructions: "Čti nahlas. Označ všechna slovesa v minulém čase, včetně pomocného „jsem / jsi / jsme“ a „se/si“. Potom stiskni Zkontrolovat.",
+      marked: (DATA.model.match(/\*\*(.*?)\*\*/g) || []).map(piece => piece.slice(2, -2)),
+      markLabel: "slov v minulém čase",
+      markHint: "",
+      quiz: DATA.quiz.map(item => {
+        const answer = item.options.indexOf(item.correct);
+        if (answer < 0) throw new Error(`Chybí správná odpověď v kvízu: ${item.question}`);
+        return { ...item, answer };
+      }),
+      exA: DATA.exercises,
+      exAInstructions: "Doplň správný tvar slovesa v minulém čase. Sloveso v závorce je v infinitivu.",
+      exB: DATA.upgrades,
+      exBInstructions: "U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.",
+      sharedSentenceBuilding: true,
+      practice: { ...DATA.practice, title: "Test: Rodinné příběhy", instructions: "Doplň texty slovesy z nabídek v minulém čase. Každé sloveso použij jednou a dej pozor na rod a číslo. Kliknutím můžeš označit použitá slova. Potom test zkontroluj." }
+    };
+    B1Lesson.mountStructured(lesson);
+    B1LessonReview.mount("lessonContent");
+  </script>
   
 </body>
 </html>

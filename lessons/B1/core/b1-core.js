@@ -7,6 +7,9 @@
  *   <script src="../core/b1-core.js"></script>
  * and calls B1Lesson.mount() directly after <body>. Data-driven lesson pages may also
  * call mountStructured(data, rootId), while the existing Family template uses mountFamily(data).
+ * Structured lessons provide vocab as [word, badge, translation, form, example, category, note?]
+ * and categories as {id, label}. Model, quiz, exA, exB, practice and homework may be omitted.
+ * Set grammarTopic in B1_LESSON; lesson content and answer keys remain in the page data.
  */
 // Speaker gender (muž / žena): one switch in the header drives every gendered text and question.
 // In content write {{masculine|feminine}}, e.g. "Včera jsem {{byl|byla}} doma."
@@ -352,7 +355,7 @@ window.B1Quiz = (() => {
     return warning;
   };
   const requirePassageTest = (status, tab) => {
-    const message = "Nejdřív vyplň a zkontroluj test na kartě 4.";
+    const message = "Nejdřív vyplň a zkontroluj test na kartě s testem.";
     status.textContent = message;
     const warning = showPassageTestWarning(message);
     if (typeof window.switchTab === "function") window.switchTab(tab);
@@ -471,11 +474,12 @@ window.B1Quiz = (() => {
     if (cfg.topic !== "Cestování" && cfg.topic !== "Osobní život a rodina") return;
     const section = document.getElementById("tab-homework");
     if (!section) {
+      if (document.querySelector("[data-b1-structured]")) return;
       console.error("Domácí úkol se nepodařilo načíst.");
       return;
     }
-    // Essay pages wire their own send controls in mountEssay
-    if (section.querySelector("#structuredEssayReview, .essay-review")) return;
+    // Structured and essay pages wire their own send controls.
+    if (section.querySelector("#mailStructuredHomework, #structuredEssayReview, .essay-review")) return;
     const taskScope = section.querySelector("[data-homework-task]") || section;
     const taskText = familyHomework ? homeworkTaskText(familyHomework) : homeworkSectionTask(taskScope);
     let field = section.querySelector("#homeworkDraft, #studentSubmission, #studentLetterArea");
@@ -866,8 +870,10 @@ window.B1Quiz = (() => {
         testMistakes.innerHTML = mistakesMarkup;
         testMistakes.className = "whitespace-pre-line rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-sm leading-6 text-slate-200";
         const summary = get("homeworkPassageTestSummary");
-        summary.innerHTML = `<p>Výsledek testu: ${testResult.score} / ${testResult.total} bodů.</p>${mistakesMarkup}`;
-        summary.className = "mt-2 whitespace-pre-line text-sm leading-6 text-slate-200";
+        if (summary) {
+          summary.innerHTML = `<p>Výsledek testu: ${testResult.score} / ${testResult.total} bodů.</p>${mistakesMarkup}`;
+          summary.className = "mt-2 whitespace-pre-line text-sm leading-6 text-slate-200";
+        }
       };
       const invalidateTestResult = message => {
         if (!testResult) return false;
@@ -875,8 +881,10 @@ window.B1Quiz = (() => {
         testFeedback.textContent = "";
         testMistakes.textContent = "";
         const summary = get("homeworkPassageTestSummary");
-        summary.textContent = message;
-        summary.className = "mt-2 whitespace-pre-line text-sm text-amber-200";
+        if (summary) {
+          summary.textContent = message;
+          summary.className = "mt-2 whitespace-pre-line text-sm text-amber-200";
+        }
         status.textContent = message;
         try { localStorage.removeItem(testResultKey); }
         catch (error) {
@@ -886,7 +894,7 @@ window.B1Quiz = (() => {
         }
         return false;
       };
-      invalidatePassageTest = () => invalidateTestResult("Mluvčí se změnil. Zkontroluj test znovu na kartě 4.");
+      invalidatePassageTest = () => invalidateTestResult("Mluvčí se změnil. Zkontroluj test znovu na kartě s testem.");
       if (practice.test) {
         const keysValid = practice.passages.every(passage =>
           Array.isArray(passage.answers) &&
@@ -905,7 +913,8 @@ window.B1Quiz = (() => {
               if (parsed && parsed.version !== practice.testVersion) {
                 const message = "Test se změnil. Zkontroluj své odpovědi a test znovu vyhodnoť.";
                 testFeedback.textContent = message;
-                get("homeworkPassageTestSummary").textContent = message;
+                const summary = get("homeworkPassageTestSummary");
+                if (summary) summary.textContent = message;
               } else if (parsed && Array.isArray(parsed.responses) &&
                   JSON.stringify(parsed.responses) === JSON.stringify(currentResponses)) {
                 testResult = evaluateTest(parsed.responses);
@@ -941,7 +950,7 @@ window.B1Quiz = (() => {
       }
       passageFields.forEach(field => field.addEventListener("input", () => {
         const testResultRemovalFailed = practice.test &&
-          invalidateTestResult("Odpovědi se změnily. Zkontroluj test znovu na kartě 4.");
+          invalidateTestResult("Odpovědi se změnily. Zkontroluj test znovu na kartě s testem.");
         if (loadFailed) return;
         try {
           answers.set(fieldKey(field), field.value);
@@ -963,6 +972,14 @@ window.B1Quiz = (() => {
       return;
     }
 
+    app.dataset.b1Structured = "true";
+    const hasModel = typeof data.model === "string" && data.model.length > 0;
+    const hasQuiz = Array.isArray(data.quiz) && data.quiz.length > 0;
+    const hasExA = Array.isArray(data.exA) && data.exA.length > 0;
+    const hasExB = Array.isArray(data.exB) && data.exB.length > 0;
+    const hasPractice = Boolean(data.practice) || Boolean(data.homework && data.homework.sections && data.homework.sections.length);
+    const hasHomework = Boolean(data.homework);
+    data = { ...data, quiz: data.quiz || [], exA: data.exA || [], exB: data.exB || [], practice: data.practice || {}, homework: data.homework || {} };
     const normalize = value => String(value).trim().toLocaleLowerCase("cs-CZ")
       .replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
     const shuffle = values => {
@@ -975,6 +992,7 @@ window.B1Quiz = (() => {
     };
     const genderText = value => `<span data-gender-source="${esc(value)}">${esc(B1Gender.t(value))}</span>`;
     const reviewAttr = key => cfg.review ? `data-review-key="${esc(key)}"` : "";
+    const reviewContent = value => cfg.review ? `data-review-content="${esc(JSON.stringify(value))}"` : "";
     // Outlines made only of bare numbers ("1.", "2."…) look like empty answer fields, so they are not shown
     const homeworkOutline = (data.homework.outline || []).filter(item => !/^\s*\d+[.)]?\s*$/.test(item));
     const perItem = Boolean(data.homework.answerPerItem) && homeworkOutline.length > 0;
@@ -1008,33 +1026,34 @@ window.B1Quiz = (() => {
           </div>
           <div id="structuredVocabGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
         </article>
-        <article ${reviewAttr("model")} class="glass-card space-y-4 rounded-2xl p-5">
+        ${hasModel ? `<article ${reviewAttr("model")} ${reviewContent({ title: data.modelTitle, instructions: data.modelInstructions, model: data.model, marked: data.marked, label: data.markLabel, hint: data.markHint })} class="glass-card space-y-4 rounded-2xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div><h2 class="text-xl font-bold">${esc(data.modelTitle)}</h2><p class="mt-1 text-slate-300">${esc(data.modelInstructions || "Student čte nahlas. Přečti, označ cílové tvary a odpověz na otázky.")}</p></div>
             <button type="button" id="structuredSpeakModel" class="rounded-lg bg-slate-800 px-3 py-2 hover:bg-slate-700"><i class="fa-solid fa-volume-high mr-2"></i>Poslechnout</button>
           </div>
           <p id="structuredModelText" class="whitespace-pre-line rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-base leading-8 text-slate-100"></p>
           <div><span id="structuredMarkCount"></span></div>
-        </article>
-        <article class="glass-card space-y-4 rounded-2xl p-5">
+        </article>` : ""}
+        ${hasQuiz ? `<article class="glass-card space-y-4 rounded-2xl p-5">
           <div><h2 class="text-xl font-bold">Kvíz k porozumění</h2><p class="mt-1 text-slate-400">${esc(data.quizInstructions || "Odpověz na každou otázku. Možnosti A–D se při načtení stránky zamíchají.")}</p></div>
           <div id="structuredQuiz" class="space-y-4"></div>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="checkStructuredQuiz" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat kvíz</button><button type="button" id="resetStructuredQuiz" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat odpovědi</button><span id="structuredQuizFeedback" aria-live="polite"></span></div>
-        </article>
+        </article>` : ""}
       </section>
-      <section id="tab-exA" class="tab-panel hidden space-y-5">
+      ${hasExA ? `<section id="tab-exA" class="tab-panel hidden space-y-5">
         <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení A: Doplň mezery (${data.exA.length} vět)</h2><p class="mt-1 text-slate-300">${esc(data.exAInstructions || "Doplň správný tvar podle věty. Základní tvar nebo požadované množství je uvedeno v závorce.")}</p><p id="structuredExAProgress" class="mt-3 text-sky-300"></p></article>
         <div id="structuredExAList" class="space-y-3"></div>
         <div class="exercise-actions sticky z-10 flex flex-wrap items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-3 backdrop-blur">
           <button type="button" id="checkStructuredExA" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat</button><button type="button" id="revealStructuredExA" class="rounded-lg bg-amber-700 px-4 py-2 font-bold">Ukázat řešení</button><button type="button" id="resetStructuredExA" class="rounded-lg bg-slate-700 px-4 py-2 font-bold">Začít znovu</button><span id="structuredExAFeedback" aria-live="polite"></span>
         </div>
-      </section>
-      <section id="tab-exB" class="tab-panel hidden space-y-5">
+      </section>` : ""}
+      ${hasExB ? `<section id="tab-exB" class="tab-panel hidden space-y-5">
         <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení B: Tvoř věty (${data.exB.length} úkolů)</h2><p class="mt-1 text-slate-300">${esc(data.exBInstructions || "U každého úkolu uprav výchozí větu podle zadání. Zkontroluj kritérium a modelovou odpověď odkryj až po vlastním pokusu.")}</p><p id="structuredExBProgress" class="mt-3 text-sky-300"></p></article>
         <div id="structuredExBList" class="space-y-3"></div>
-      </section>
-      <section id="tab-practice" class="tab-panel hidden space-y-5">
-        <article ${reviewAttr("practice")} class="glass-card space-y-4 rounded-2xl p-5">
+        ${data.sharedSentenceBuilding ? `<div class="exercise-actions sticky z-10 flex flex-wrap items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-3 backdrop-blur"><button type="button" id="resetStructuredExB" class="rounded-lg bg-slate-700 px-4 py-2 font-bold">Vymazat odpovědi</button></div>` : ""}
+      </section>` : ""}
+      ${hasPractice ? `<section id="tab-practice" class="tab-panel hidden space-y-5">
+        <article ${reviewAttr("practice")} ${data.practice.test ? reviewContent(data.practice) : ""} class="glass-card space-y-4 rounded-2xl p-5">
           ${essaySections ? `<div id="structuredEssayBuilder"></div>` : `<h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>${genderText(data.practice.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.practice.instructions)}</p>
           ${data.practice.test ? `<p id="structuredPassageTestWarning" class="rounded-lg border border-amber-500/40 bg-amber-950/30 p-3 text-amber-100" role="alert" tabindex="-1" hidden></p>` : ""}
@@ -1054,8 +1073,8 @@ window.B1Quiz = (() => {
           <textarea id="structuredPracticeText" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.practice.placeholder || "Zapiš si nápady nebo svou přípravu…")}"></textarea>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="speakStructuredPractice" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Poslechnout text</button><button type="button" id="clearStructuredPractice" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat</button><span id="structuredPracticeWords" class="text-slate-400" aria-live="polite">0 slov</span>          <span id="structuredPracticeStatus" class="text-slate-400" aria-live="polite"></span></div>` : ""}`}
         </article>
-      </section>
-      <section id="tab-homework" class="tab-panel hidden space-y-5">
+      </section>` : ""}
+      ${hasHomework ? `<section id="tab-homework" class="tab-panel hidden space-y-5">
         <article ${reviewAttr("homework")} class="glass-card space-y-4 rounded-2xl p-5">
           <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: ${genderText(data.homework.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.homework.prompt)}</p>
@@ -1071,9 +1090,9 @@ window.B1Quiz = (() => {
           <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="mailStructuredHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat k opravě e-mailem</button><button type="button" id="copyStructuredHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
           <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s připravenou zprávou.</p>
-          ${data.practice.test ? `<details class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><summary class="cursor-pointer font-bold text-sky-200">Výsledek testu</summary><div id="homeworkPassageTestSummary" class="mt-2 whitespace-pre-line text-sm text-slate-300" aria-live="polite">Nejdřív dokonči a zkontroluj test na kartě 4.</div></details>` : ""}
+          ${data.practice.test ? `<details class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><summary class="cursor-pointer font-bold text-sky-200">Výsledek testu</summary><div id="homeworkPassageTestSummary" class="mt-2 whitespace-pre-line text-sm text-slate-300" aria-live="polite">Nejdřív dokonči a zkontroluj test na kartě s testem.</div></details>` : ""}
         </article>
-      </section>`;
+      </section>` : ""}`;
 
     B1Grammar.loadSummaries(app);
     const get = id => document.getElementById(id);
@@ -1082,7 +1101,7 @@ window.B1Quiz = (() => {
       const query = get("structuredSearch").value.trim().toLocaleLowerCase("cs-CZ");
       const category = get("structuredCategory").value;
       const items = data.vocab.filter(item => (category === "all" || item[5] === category) &&
-        item.slice(0, 5).some(value => value.toLocaleLowerCase("cs-CZ").includes(query)));
+        [...item.slice(0, 5), item[6] || ""].some(value => value.toLocaleLowerCase("cs-CZ").includes(query)));
       get("structuredVocabGrid").innerHTML = items.length ? items.map(item => `
         <article ${reviewAttr(`vocab-${item[0]}`)} class="glass-card rounded-xl p-4">
           <div class="flex items-start justify-between gap-2">
@@ -1090,8 +1109,9 @@ window.B1Quiz = (() => {
             ${vocabBadge(item[1])}
           </div>
           <p class="mt-2 text-sky-200">${esc(item[2])}</p>
-          <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${esc(data.vocabFormLabel || (/^(podstatné jméno|přídavné jméno)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"))}:</b> ${esc(item[3])}</p>
+          <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${esc(data.vocabFormLabel || (/^(podstatné jméno|přídavné jméno)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"))}:</b> ${genderText(item[3])}</p>
           <p class="mt-2 rounded-lg bg-slate-950 p-3 leading-6 text-slate-100"><b>Příklad:</b> ${genderText(item[4])}</p>
+          ${item[6] ? `<p class="mt-2 text-xs leading-5 text-amber-200">${esc(item[6])}</p>` : ""}
         </article>`).join("") : `<p class="col-span-full py-8 text-center text-slate-400">Žádná slovíčka neodpovídají hledání.</p>`;
     };
     let quizChecked = false;
@@ -1099,20 +1119,20 @@ window.B1Quiz = (() => {
       const selectedOptions = preserve ? new Map([...app.querySelectorAll('#structuredQuiz input[type="radio"]:checked')].map(input => [input.name, input.dataset.optionIndex])) : new Map();
       get("structuredQuiz").innerHTML = data.quiz.map((question, index) => {
         const options = shuffle(question.options.map((text, optionIndex) => ({ text, optionIndex, correct: optionIndex === question.answer })));
-        return `<fieldset ${reviewAttr(`quiz-${index + 1}`)} class="rounded-xl border border-slate-700 bg-slate-950/50 p-4"><legend class="px-1 font-bold">${index + 1}. ${esc(B1Gender.t(question.question))}</legend><div class="mt-3 grid gap-2 sm:grid-cols-2">${options.map((option, i) => `<label class="flex cursor-pointer gap-2 rounded-lg border border-slate-700 p-3 hover:bg-slate-800"><input type="radio" name="structuredQuiz-${index}" value="${option.correct}" data-option-index="${option.optionIndex}"${selectedOptions.get(`structuredQuiz-${index}`) === String(option.optionIndex) ? " checked" : ""}><span><b>${String.fromCharCode(65 + i)}.</b> ${esc(B1Gender.t(option.text))}</span></label>`).join("")}</div></fieldset>`;
+        return `<fieldset ${reviewAttr(`quiz-${index + 1}`)} ${reviewContent(question)} class="rounded-xl border border-slate-700 bg-slate-950/50 p-4"><legend class="px-1 font-bold">${index + 1}. ${esc(B1Gender.t(question.question))}</legend><div class="mt-3 grid gap-2 sm:grid-cols-2">${options.map((option, i) => `<label class="flex cursor-pointer gap-2 rounded-lg border border-slate-700 p-3 hover:bg-slate-800"><input type="radio" name="structuredQuiz-${index}" value="${option.correct}" data-option-index="${option.optionIndex}"${selectedOptions.get(`structuredQuiz-${index}`) === String(option.optionIndex) ? " checked" : ""}><span><b>${String.fromCharCode(65 + i)}.</b> ${esc(B1Gender.t(option.text))}</span></label>`).join("")}</div></fieldset>`;
       }).join("");
       if (preserve && quizChecked) checkStructuredQuiz();
     };
     const updateProgress = () => {
       const inputsA = [...app.querySelectorAll(".structured-exA-input")];
       const inputsB = [...app.querySelectorAll(data.sharedSentenceBuilding ? ".sentence-input" : ".structured-exB-input")];
-      get("structuredExAProgress").textContent = `Vyplněno ${inputsA.filter(input => input.value.trim()).length} z ${inputsA.length}`;
-      get("structuredExBProgress").textContent = `Zpracováno ${inputsB.filter(input => input.value.trim()).length} z ${inputsB.length}`;
+      if (hasExA) get("structuredExAProgress").textContent = `Vyplněno ${inputsA.filter(input => input.value.trim()).length} z ${inputsA.length}`;
+      if (hasExB) get("structuredExBProgress").textContent = `Zpracováno ${inputsB.filter(input => input.value.trim()).length} z ${inputsB.length}`;
     };
     const renderExercises = (preserve = false) => {
       const previousGapAnswers = preserve ? new Map([...app.querySelectorAll(".structured-exA-input")].map(input => [`${input.closest("article").dataset.exerciseIndex}:${input.dataset.gapIndex || 0}`, input.value])) : new Map();
       const previousAnswers = preserve ? new Map([...app.querySelectorAll(".structured-exB-input")].map(input => [input.closest("article").dataset.exerciseIndex, input.value])) : new Map();
-      get("structuredExAList").innerHTML = data.exA.map((exercise, index) => {
+      if (hasExA) get("structuredExAList").innerHTML = data.exA.map((exercise, index) => {
         if (Array.isArray(exercise[1])) {
           const parts = exercise[0].split("___");
           if (parts.length !== exercise[1].length + 1) throw new Error(`Nesprávný počet odpovědí ve cvičení A, věta ${index + 1}.`);
@@ -1131,11 +1151,11 @@ window.B1Quiz = (() => {
         const alternatives = exercise[2] ? ` data-alternatives="${esc(JSON.stringify(exercise[2]))}"` : "";
         return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${esc(before)}<input type="text" class="structured-exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}"${alternatives} aria-label="Odpověď ${index + 1}">${esc(after)}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
       }).join("");
-      if (data.sharedSentenceBuilding) {
+      if (hasExB && data.sharedSentenceBuilding) {
         if (!get("structuredExBList").querySelector("[data-sentence-index]")) {
           mountSentenceBuilding(data.exB, "structuredExBList");
         }
-      } else {
+      } else if (hasExB) {
         get("structuredExBList").innerHTML = data.exB.map((task, index) => `
         <article ${reviewAttr(`exB-${index + 1}`)} data-exercise-index="${index}" class="glass-card space-y-3 rounded-xl p-4">
           <h3 class="font-bold text-sky-300">Úkol ${index + 1}</h3>
@@ -1153,15 +1173,18 @@ window.B1Quiz = (() => {
       updateProgress();
     };
 
-    const model = get("structuredModelText");
-    model.textContent = data.model.replace(/\*\*/g, "");
-    if (data.marked === undefined) {
-      B1Marking.setupReading("structuredModelText", "structuredMarkCount");
-    } else {
-      B1Marking.setup("structuredModelText", "structuredMarkCount", data.marked, data.markLabel || "slov ve 4. pádě", data.markHint);
+    if (hasModel) {
+      const model = get("structuredModelText");
+      model.textContent = data.model.replace(/\*\*/g, "");
+      if (data.marked === undefined) {
+        B1Marking.setupReading("structuredModelText", "structuredMarkCount");
+      } else {
+        B1Marking.setup("structuredModelText", "structuredMarkCount", data.marked, data.markLabel || "slov ve 4. pádě", data.markHint);
+      }
+      get("structuredSpeakModel").addEventListener("click", () => speakText(B1Gender.t(data.model).replace(/\*\*/g, ""), "structuredQuizFeedback"));
     }
     renderVocabulary();
-    renderQuiz();
+    if (hasQuiz) renderQuiz();
     renderExercises();
     get("structuredSearch").addEventListener("input", renderVocabulary);
     get("structuredCategory").addEventListener("change", renderVocabulary);
@@ -1169,11 +1192,10 @@ window.B1Quiz = (() => {
       const button = event.target.closest(".structured-speak");
       if (button) speakText(button.dataset.word, "structuredPracticeStatus");
     });
-    get("structuredSpeakModel").addEventListener("click", () => speakText(B1Gender.t(data.model).replace(/\*\*/g, ""), "structuredQuizFeedback"));
     B1Gender.onChange(() => {
       app.querySelectorAll("[data-gender-source]").forEach(element => { element.textContent = B1Gender.t(element.dataset.genderSource); });
       renderVocabulary();
-      renderQuiz(true);
+      if (hasQuiz) renderQuiz(true);
       renderExercises(true);
       invalidatePassageTest();
     });
@@ -1189,6 +1211,7 @@ window.B1Quiz = (() => {
       get("structuredQuizFeedback").textContent = `Správně: ${correct} z ${data.quiz.length}. Zodpovězeno: ${answered} z ${data.quiz.length}.`;
       get("structuredQuizFeedback").className = correct === data.quiz.length ? "text-emerald-300" : "text-amber-300";
     };
+    if (hasQuiz) {
     get("checkStructuredQuiz").addEventListener("click", checkStructuredQuiz);
     get("structuredQuiz").addEventListener("change", checkStructuredQuiz);
     get("resetStructuredQuiz").addEventListener("click", () => {
@@ -1198,6 +1221,8 @@ window.B1Quiz = (() => {
       quizChecked = false;
       get("structuredQuizFeedback").textContent = "";
     });
+    }
+    if (hasExA) {
     get("structuredExAList").addEventListener("input", updateProgress);
     get("checkStructuredExA").addEventListener("click", () => {
       let correct = 0;
@@ -1230,8 +1255,18 @@ window.B1Quiz = (() => {
       get("structuredExAFeedback").textContent = "";
       updateProgress();
     });
+    }
     const exBList = get("structuredExBList");
+    if (hasExB) {
     exBList.addEventListener("input", updateProgress);
+    if (data.sharedSentenceBuilding) {
+      get("resetStructuredExB").addEventListener("click", () => {
+        exBList.querySelectorAll(".sentence-input").forEach(field => { field.value = ""; });
+        exBList.querySelectorAll(".sentence-feedback").forEach(feedback => { feedback.textContent = ""; feedback.classList.remove("b1-feedback-success"); });
+        exBList.querySelectorAll(".sentence-model").forEach(model => model.classList.add("hidden"));
+        updateProgress();
+      });
+    }
     exBList.addEventListener("click", event => {
       const article = event.target.closest("article");
       const check = event.target.closest(".structured-check-exB");
@@ -1264,6 +1299,7 @@ window.B1Quiz = (() => {
       event.target.classList.remove("answer-correct", "answer-incorrect");
       event.target.closest("article").querySelector(".structured-exB-feedback").textContent = "";
     });
+    }
     const sortConfig = data.practice.sort;
     if (sortConfig) {
       const sortRoot = get("structuredSort");
@@ -1342,7 +1378,7 @@ window.B1Quiz = (() => {
       });
       renderSort();
     }
-    if (!essaySections && !data.practice.test) {
+    if (hasPractice && !essaySections && !data.practice.test) {
       const practice = get("structuredPracticeText");
       const updatePracticeCount = () => {
         const count = practice.value.trim() ? practice.value.trim().split(/\s+/).length : 0;
@@ -1356,6 +1392,7 @@ window.B1Quiz = (() => {
       mountEssay(data.homework, app);
       return;
     }
+    if (!hasHomework) return;
 
     const homework = get("structuredHomeworkText");
     const homeworkKey = cfg.homeworkKey || `${NOTES_KEY}_homework`;
@@ -1469,7 +1506,7 @@ window.B1Quiz = (() => {
     }
     const genderText = value => `<span data-sentence-gender="${esc(value)}">${esc(B1Gender.t(value))}</span>`;
     root.innerHTML = tasks.map((task, index) => `
-      <article data-review-key="exB-${index + 1}" data-sentence-index="${index}" class="glass-card space-y-3 rounded-xl p-4 sm:p-5">
+      <article data-review-key="exB-${index + 1}" data-review-content="${esc(JSON.stringify(task))}" data-sentence-index="${index}" class="glass-card space-y-3 rounded-xl p-4 sm:p-5">
         <h3 class="font-bold text-sky-300">Úkol ${index + 1}</h3>
         <p class="rounded-lg bg-slate-950 p-3"><b>Původní věta:</b> ${genderText(task.start)}</p>
         <div class="rounded-lg border border-sky-900/60 bg-sky-950/20 p-3"><b>Postupně proveď všech pět změn:</b><ol class="mt-2 list-decimal space-y-1 pl-5">${task.changes.map(change => `<li>${genderText(change)}</li>`).join("")}</ol></div>

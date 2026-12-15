@@ -1,0 +1,107 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const lessonPath = path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "1_Moje_rodina.html");
+const lessonHtml = fs.readFileSync(lessonPath, "utf8");
+const dataSource = lessonHtml.match(/const DATA = (\{[\s\S]*?\n\});/);
+assert.ok(dataSource, "Lesson data must be present");
+const data = vm.runInNewContext(`(${dataSource[1]})`);
+const adapterSource = lessonHtml.match(/const categoryLabels =[\s\S]*?B1LessonReview\.mount\("lessonContent"\);/)[0];
+let lesson;
+vm.runInNewContext(adapterSource, {
+  DATA: data,
+  B1Lesson: { mountStructured: value => { lesson = value; } },
+  B1LessonReview: { mount() {} }
+});
+
+test("vocabulary supplies gender badges and past-tense agreement examples", () => {
+  const nouns = data.vocab.filter(item => item.category === "noun");
+  assert.equal(nouns.length, 20);
+  for (const item of nouns) {
+    assert.match(item.hint, /^(mužský|ženský|střední) rod/);
+    assert.match(item.past, / byl[aoi]?$/);
+  }
+  const forms = new Map(lesson.vocab.map(item => [item[0], item[3]]));
+  assert.equal(forms.get("rodina"), "rodina byla");
+  assert.equal(forms.get("rodiče"), "rodiče byli");
+  assert.equal(forms.get("dítě"), "dítě bylo");
+  assert.equal(forms.get("žít s"), "{{žil|žila}} jsem s");
+  assert.equal(lesson.vocabFormLabel, "Minulý čas");
+});
+
+test("lesson has three questions and one reading instruction", () => {
+  assert.equal(lesson.quiz.length, 3);
+  assert.ok(lesson.quiz.every(item => item.answer >= 0));
+  assert.match(lesson.modelInstructions, /^Čti nahlas\./);
+  assert.equal(lesson.markHint, "");
+});
+
+test("child vocabulary distinguishes neuter singular from feminine plural agreement", () => {
+  const child = lesson.vocab.find(item => item[0] === "dítě");
+  assert.equal(child[1], "střední rod");
+  assert.equal(child[3], "dítě bylo");
+  assert.match(child[6], /děti \(ženský rod\)/);
+  assert.match(child[6], /děti byly/);
+  assert.match(child[6], /děti si hrály/);
+});
+
+test("shared vocabulary renders gender-aware forms and sentence building has no duplicate check", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const mountStructured ="), source.indexOf("  const mountSentenceBuilding ="));
+  const app = { dataset: {}, innerHTML: "" };
+  const stopAfterMarkup = new Error("Markup captured");
+  const context = {
+    document: { getElementById: () => app },
+    cfg: { review: true },
+    esc: value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char])),
+    B1Gender: { t: value => value },
+    B1Grammar: { markup: () => "", loadSummaries: () => { throw stopAfterMarkup; } },
+    renderHomeworkPrompts: () => "",
+    renderPracticePassages: () => "",
+    lesson
+  };
+  assert.throws(() => vm.runInNewContext(`${renderer}\nmountStructured(lesson);`, context), error => error === stopAfterMarkup);
+  assert.doesNotMatch(app.innerHTML, /checkStructuredExBProgress|Zkontrolovat postup/);
+  assert.match(app.innerHTML, /id="resetStructuredExB"/);
+  assert.match(source, /genderText\(item\[3\]\)/);
+});
+
+test("past-tense gaps accept feminine plural when the subject permits it", () => {
+  for (const [answer, alternative] of [["navštívili", "navštívily"], ["našli", "našly"], ["odjeli", "odjely"]]) {
+    const exercise = data.exercises.find(item => item[1] === answer);
+    assert.ok(exercise, answer);
+    assert.ok(exercise[2].includes(alternative), alternative);
+  }
+});
+
+test("lesson model and test keep gendered targets and matching answer keys", () => {
+  assert.match(data.model, /\{\{\*\*přijel\*\*\|\*\*přijela\*\*\}\}/);
+  for (const passage of data.practice.passages) {
+    assert.equal((passage.text.match(/___/g) || []).length, passage.answers.length, passage.title);
+    assert.equal(passage.wordBank.length, passage.answers.length, passage.title);
+    assert.ok(passage.answers.every(answers => answers.length > 0), passage.title);
+  }
+  for (const question of data.quiz) assert.ok(question.options.includes(question.correct), question.question);
+});
+
+test("review fingerprints use canonical source rather than displayed option order", () => {
+  const reviewPath = path.join(__dirname, "..", "Grammar", "shared", "review.js");
+  const source = fs.readFileSync(reviewPath, "utf8").replace(/^export /gm, "");
+  const review = vm.runInNewContext(`${source}\n({ elementContent, fingerprint })`);
+  const item = content => ({
+    dataset: { reviewContent: JSON.stringify(content) },
+    hasAttribute: name => name === "data-review-content"
+  });
+  const question = { question: "Kdo?", options: ["Já", "Ty"], answer: 0 };
+  const original = review.fingerprint("quiz-1", review.elementContent(item(question)));
+  assert.equal(original, review.fingerprint("quiz-1", review.elementContent(item(question))));
+  assert.notEqual(original, review.fingerprint("quiz-1", review.elementContent(item({ ...question, answer: 1 }))));
+  const passage = { text: "Já jsem ___.", answers: [["šel", "šla"]] };
+  assert.notEqual(
+    review.fingerprint("practice", review.elementContent(item(passage))),
+    review.fingerprint("practice", review.elementContent(item({ ...passage, answers: [["šel"]] })))
+  );
+});
