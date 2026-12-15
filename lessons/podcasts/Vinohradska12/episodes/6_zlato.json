@@ -88,6 +88,57 @@
   "levels.B2.exercises[4].items[9]": "1n3pqqdg6y7",
   "levels.B2.exercises[4].items[10]": "10s6nngso1g",
   "levels.B2.exercises[4].items[11]": "dfgmv11wa0",
+  "levels.C1.exercises[0].items[0]": "1jznt604uw0",
+  "levels.C1.exercises[0].items[1]": "g7kuy5iqri",
+  "levels.C1.exercises[0].items[2]": "2budibcqdrl",
+  "levels.C1.exercises[0].items[3]": "ref9s723ds",
+  "levels.C1.exercises[0].items[4]": "uoqtx5vag1",
+  "levels.C1.exercises[0].items[5]": "1mgkuannj9l",
+  "levels.C1.exercises[0].items[6]": "1vp1vhkgj01",
+  "levels.C1.exercises[0].items[7]": "mhp4ingr5d",
+  "levels.C1.exercises[1].items[0]": "iqvr89zc2a",
+  "levels.C1.exercises[1].items[1]": "2dljidvdu74",
+  "levels.C1.exercises[1].items[2]": "kr6957uj90",
+  "levels.C1.exercises[1].items[3]": "88jx8q2hd7",
+  "levels.C1.exercises[1].items[4]": "qotxkshr1l",
+  "levels.C1.exercises[1].items[5]": "pemod0fuyz",
+  "levels.C1.exercises[1].items[6]": "1muj8kh9w62",
+  "levels.C1.exercises[1].items[7]": "xlt4ricfqc",
+  "levels.C1.exercises[2].items[0]": "vo90bo8ar6",
+  "levels.C1.exercises[2].items[1]": "1lpefwgnbp3",
+  "levels.C1.exercises[2].items[2]": "19h4fgcru00",
+  "levels.C1.exercises[2].items[3]": "2dc8qij8o5",
+  "levels.C1.exercises[2].items[4]": "2bt73rt3lkk",
+  "levels.C1.exercises[2].items[5]": "22wn0zsuhya",
+  "levels.C1.exercises[2].items[6]": "osbxigtjg6",
+  "levels.C1.exercises[2].items[7]": "ta0p988ojz",
+  "levels.C1.exercises[2].items[8]": "9pcdry1olg",
+  "levels.C1.exercises[2].items[9]": "jtnc4r1ya6",
+  "levels.C1.exercises[2].items[10]": "71qo2zn55f",
+  "levels.C1.exercises[2].items[11]": "24kxtd3srm3",
+  "levels.C1.exercises[2].items[12]": "d59m0nh9f3",
+  "levels.C1.exercises[2].items[13]": "1he1kw1d2z5",
+  "levels.C1.exercises[2].items[14]": "1pv6t0gf1na",
+  "levels.C1.exercises[3].items[0]": "t2xdqhipls",
+  "levels.C1.exercises[3].items[1]": "3iv5xmhak2",
+  "levels.C1.exercises[3].items[2]": "b77z3ta2ql",
+  "levels.C1.exercises[3].items[3]": "ptjz4k8hlp",
+  "levels.C1.exercises[3].items[5]": "2e17nuelwst",
+  "levels.C1.exercises[3].items[6]": "12q709j1sdn",
+  "levels.C1.exercises[4].items[0]": "33y7d832bs",
+  "levels.C1.exercises[4].items[1]": "76nat0cewh",
+  "levels.C1.exercises[4].items[2]": "tdzn5n3xlx",
+  "levels.C1.exercises[4].items[3]": "1110lsmu5my",
+  "levels.C1.exercises[4].items[4]": "200d6tteyb1",
+  "levels.C1.exercises[4].items[5]": "und8x0wi79",
+  "levels.C1.exercises[4].items[6]": "1b7y284wikq",
+  "levels.C1.exercises[4].items[7]": "2905xxurb31",
+  "levels.C1.exercises[4].items[8]": "ffz3qt7d6i",
+  "levels.C1.exercises[4].items[9]": "1kknunrfpht",
+  "levels.C1.exercises[4].items[10]": "1znpw3njv16",
+  "levels.C1.exercises[4].items[11]": "dn05n7eoez",
+  "levels.C1.exercises[4].items[12]": "leqxd34u6s",
+  "levels.C1.exercises[4].items[13]": "2euao63mxm9",
   "levels.B1.vocabulary[0]": "8b1uf78i7l",
   "levels.B1.vocabulary[1]": "ewju712073",
   "levels.B1.vocabulary[2]": "kkuogx597a",
@@ -103,7 +154,13 @@
   "levels.B2.vocabulary[4]": "v7clobbsr0",
   "levels.B2.vocabulary[5]": "261ro313w9a",
   "levels.B2.vocabulary[6]": "1ubk70aky0d",
-  "levels.B2.vocabulary[7]": "2f6yxm9pcaz"
+  "levels.B2.vocabulary[7]": "2f6yxm9pcaz",
+  "levels.C1.vocabulary[0]": "hgci6rbfvu",
+  "levels.C1.vocabulary[1]": "6y0pgb21ic",
+  "levels.C1.vocabulary[4]": "1dalgvpoeuq",
+  "levels.C1.vocabulary[5]": "zras9bqxnf",
+  "levels.C1.vocabulary[6]": "27l2t0fi1xd",
+  "levels.C1.vocabulary[7]": "364kxtek6w"
 },
   "title": "Nákup zlata? Je to držák s kouskem romantiky. Ale já možná nejsem romantik, hodnotí plány ČNB ekonom",
   "description": "Práce s textem – úrovně B1, B2, C1",
@@ -231,16 +288,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo ve správném tvaru.",
-          "optionsList": [
-            "banka",
-            "důvěra",
-            "inflace",
-            "mince",
-            "peněženka",
-            "poklad",
-            "stvrzenka",
-            "váha"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -301,10 +349,10 @@
           ],
           "answer_key": [
             "mince",
-            "peněženky",
-            "stvrzenku",
-            "důvěru",
-            "bankou",
+            "peněženky (peněženka)",
+            "stvrzenku (stvrzenka)",
+            "důvěru (důvěra)",
+            "bankou (banka)",
             "poklad",
             "váha",
             "inflace"
@@ -728,16 +776,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo ve správném tvaru.",
-          "optionsList": [
-            "akceptovat",
-            "devalvovat",
-            "důchod",
-            "emitovat",
-            "fixovat",
-            "kontrolovat",
-            "obchodovat",
-            "tolerovat"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1232,16 +1271,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo ve správném tvaru.",
-          "optionsList": [
-            "aktivum",
-            "blahobyt",
-            "devalvovat",
-            "diverzifikovat",
-            "kotva",
-            "predikce",
-            "symbolický",
-            "tolerovat"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1280,7 +1310,7 @@
             },
             {
               "section_title": "",
-              "prompt": "Ekonomové se snaží vytvářet přesnější ______ budoucí poptávky po penězích.",
+              "prompt": "Ekonomové se snaží vytvářet přesnější ______ (pl) budoucí poptávky po penězích.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1301,9 +1331,9 @@
             }
           ],
           "answer_key": [
-            "aktiv",
+            "aktiv (aktivum)",
             "kotva",
-            "symbolické",
+            "symbolické (symbolický)",
             "blahobyt",
             "devalvovat",
             "predikce",
@@ -1322,7 +1352,7 @@
           "items": [
             {
               "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
-              "prompt": "Měny byly v rámci zlatého standardu pevně směňovány za dolar.",
+              "prompt": "Měny byly v rámci zlatého standardu pevně směňováni za dolar.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1336,7 +1366,7 @@
             },
             {
               "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
-              "prompt": "Ekonomové rozlišují mezi reálnou a nominální hodnotou peněz.",
+              "prompt": "Ekonomové rozlišují mezi reálnou a nominální hodnotami peněz.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1350,7 +1380,7 @@
             },
             {
               "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
-              "prompt": "Devizové rezervy slouží také k ovlivňování směnného kurzu.",
+              "prompt": "Devizové rezervy slouží také k ovlivňovat směnného kurzu.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1364,7 +1394,7 @@
             },
             {
               "section_title": "A. Opravte chybu\nV každé větě je jedna gramatická chyba. Pokud je text bez chyby, napiš: „správně“.",
-              "prompt": "Hospodářské krize ukázaly, že pevná zásoba peněz nemusí odpovídat potřebám ekonomiky.",
+              "prompt": "Hospodářské krize ukázaly, že pevná zásoba peněz nemusí odpovídat potřebách ekonomiky.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1392,7 +1422,7 @@
             },
             {
               "section_title": "B. Doplňte správný tvar",
-              "prompt": "Rostoucí světový obchod vedl k ______ (zvyšovat) poptávky po penězích.",
+              "prompt": "Rostoucí světový obchod vedl ke ______ (zvyšovat) poptávky po penězích.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1406,7 +1436,7 @@
             },
             {
               "section_title": "B. Doplňte správný tvar",
-              "prompt": "Kdyby státy chtěly obnovit zlatý standard, ______ (muset) by nejprve vyřešit otázku existujících dluhů.",
+              "prompt": "Kdyby státy chtěly obnovit zlatý standard, ______ (muset - podmínka) nejprve vyřešit otázku existujících dluhů.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1434,19 +1464,19 @@
             }
           ],
           "answer_key": [
-            "správně",
+            "směňovány",
             "může",
-            "správně",
+            "hodnotou",
             "vyžadoval",
-            "správně",
-            "možnými",
-            "správně",
+            "ovlivňování",
+            "možné",
+            "potřebám",
             "fungují",
             "uchovávání",
             "by zaznamenala",
             "zvyšování",
             "kurzech",
-            "musely",
+            "musely by",
             "vyhledáváno",
             "ovlivňovat",
             "odpoutala"
@@ -1458,7 +1488,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
-          "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
+          "instructions": "Doplňte správnou předložku nebo výraz.",
           "optionsList": [
             "díky",
             "do",
@@ -1535,7 +1565,7 @@
             "vůči",
             "na",
             "před",
-            "díky"
+            "kvůli"
           ],
           "matchingItems": [],
           "matchingOptions": [],

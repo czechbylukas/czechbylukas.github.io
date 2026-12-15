@@ -466,6 +466,23 @@
         renderLevelExercises(level);
     }
 
+    // Answer key entries may be "correct form (basic form)"; the part in brackets is only used to build the word bank.
+    function splitAnswerEntry(entry) {
+        if (typeof entry !== 'string') return { answer: entry, base: entry };
+        const m = entry.match(/^(.*?)\s*\((.*)\)\s*$/);
+        return m ? { answer: m[1].trim(), base: m[2].trim() } : { answer: entry.trim(), base: entry.trim() };
+    }
+
+    // Word bank built from the answer key (basic forms, unique), used when an exercise sets bank_from_key.
+    function bankFromAnswerKey(answerKey) {
+        const bases = [];
+        (answerKey || []).forEach(entry => {
+            const { base } = splitAnswerEntry(entry);
+            if (base && !bases.includes(base)) bases.push(base);
+        });
+        return bases;
+    }
+
     // Word bank: prefer optionsList (new episodes); older episodes keep the bank as a "Slova:" line in instructions.
     function formatInstructions(instructions, optionsList) {
         let text = instructions || '';
@@ -582,7 +599,7 @@
             let html = `<h3 class="exercise-title">${ex.title}</h3>`;
             
             if (ex.instructions && (!ex.sections || ex.sections.length === 0)) {
-                html += formatInstructions(ex.instructions, ex.optionsList);
+                html += formatInstructions(ex.instructions, ex.optionsList || (ex.bank_from_key ? bankFromAnswerKey(ex.answer_key) : null));
             }
 
             const items = ex.items || [];
@@ -795,7 +812,7 @@
                 if (parsedKeyMap[itemIdx] !== undefined) {
                     expectedVal = parsedKeyMap[itemIdx];
                 } else if (rawAnswers[itemIdx] !== undefined) {
-                    expectedVal = rawAnswers[itemIdx];
+                    expectedVal = splitAnswerEntry(rawAnswers[itemIdx]).answer;
                 }
 
                 let isCorrect = false;

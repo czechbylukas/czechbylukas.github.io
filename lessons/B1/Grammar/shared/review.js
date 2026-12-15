@@ -277,7 +277,7 @@ function buildCode() {
         }
     });
     const json = JSON.stringify(selected, null, 2).replace(/</g, "\\u003c");
-    if (session.format === "json") return `"review": ${json}`;
+    if (session.format === "json") return `"review": ${json},`;
     if (session.format === "js") {
         const code = `window.${session.variable} = ${json};`;
         if (!shared) return code;
@@ -300,7 +300,7 @@ function mountPanel() {
 
     const where = document.createElement("p");
     if (session.format === "json" && session.fileName) {
-        where.textContent = `Kód vložte do souboru episodes/${session.fileName} jako klíč "review" na nejvyšší úrovni JSON, a to hned za první řádek { (před "title"). Pokud tam už klíč "review" je, nahraďte ho celý. Soubor uložte a stránku zveřejněte.`;
+        where.textContent = `Kód vložte do souboru episodes/${session.fileName} jako klíč "review" na nejvyšší úrovni JSON: vložte kód na druhý řádek, hned pod první řádek { (před "title"). Kód končí čárkou, ta je správně. Pokud tam už klíč "review" je, nahraďte ho celý (včetně čárky na konci). Soubor uložte a stránku zveřejněte.`;
     } else if ((session.format === "inline" || session.format === "js") && session.fileName) {
         where.textContent = `Kód vložte do souboru ${session.fileName} za inicializaci schválení. Nahraďte pouze přiřazení pro toto téma, ostatní témata ponechte. Soubor uložte a stránku zveřejněte.`;
     }
