@@ -427,7 +427,7 @@
       { id: 18, category: "europe", cz: "Berlín", pos: "podstatné jméno (m)", en: "Berlin", gen: "nedaleko Berlína", ex: "Bydlím nedaleko Berlína." },
       { id: 19, category: "europe", cz: "Varšava", pos: "podstatné jméno (ž)", en: "Warsaw", gen: "předměstí Varšavy", ex: "Na předměstí Varšavy bydlí moje kamarádka." },
       { id: 20, category: "europe", cz: "Londýn", pos: "podstatné jméno (m)", en: "London", gen: "centrum Londýna", ex: "Centrum Londýna je plné turistů." },
-      { id: 21, category: "world", cz: "Spojené státy americké (USA)", pos: "podstatné jméno (mn. č.)", en: "United States of America", gen: "ze Spojených států amerických / z USA", ex: "Po návratu ze Spojených států amerických jsem vyprávěl o cestě." }
+      { id: 21, category: "world", cz: "Spojené státy americké (USA)", pos: "mužský rod, množné číslo", en: "United States of America", gen: "ze Spojených států amerických / z USA", ex: "Po návratu ze Spojených států amerických jsem vyprávěl o cestě." }
     ];
 
     /* REAL LEAFLET MAP COORDINATES DATA (WITH PRECISE PREPOSITIONS) */
@@ -804,7 +804,7 @@
                 </button>
                 <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${item.cz}</h3>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">${item.pos}</span>
+              ${B1Lesson.vocabBadge(item.pos)}
             </div>
             <p class="text-xs text-sky-300 font-medium mt-1.5">${item.en}</p>
           </div>

@@ -219,7 +219,7 @@
       { cz: "volný den", pos: "podstatné jméno (m)", en: "free day", gen: "volných dnů", pattern: "několik volných dnů", ex: "Na prohlídku okolí si necháme několik volných dnů.", category: "quantities" },
       { cz: "rozpočet", pos: "podstatné jméno (m)", en: "budget", gen: "rozpočtu", pattern: "výše rozpočtu", ex: "Výše rozpočtu rozhodne o tom, zda si půjčíme auto na celý pobyt.", category: "noun-phrases" },
       { cz: "vysoké ceny", pos: "podstatné jméno (ž, mn. č.)", en: "high prices", gen: "vysokých cen", pattern: "z důvodu vysokých cen", ex: "Z důvodu vysokých cen ubytování rezervujeme apartmán s předstihem.", category: "prepositions" },
-      { cz: "finanční prostředky", pos: "podstatné jméno (mn. č.)", en: "financial resources", gen: "finančních prostředků", pattern: "dostatek finančních prostředků", ex: "Před cestou se ujistíme, že máme dostatek finančních prostředků.", category: "quantities" }
+      { cz: "finanční prostředky", pos: "mužský rod, množné číslo", en: "financial resources", gen: "finančních prostředků", pattern: "dostatek finančních prostředků", ex: "Před cestou se ujistíme, že máme dostatek finančních prostředků.", category: "quantities" }
     ];
 
     const DIALOG = [
@@ -423,7 +423,7 @@
       document.getElementById("vocabGrid").innerHTML = items.map(item => `
         <article data-review-key="vocab-${encodeURIComponent(item.cz)}" class="vocab-card glass-card rounded-xl p-4">
           <div class="flex items-start justify-between gap-2"><h3 class="font-bold text-sky-300">${item.cz}</h3><button type="button" onclick="speakText(${JSON.stringify(item.cz)})" aria-label="Přehrát ${item.cz}" class="shrink-0 rounded-lg bg-slate-800 px-2 py-1 text-sky-300 hover:bg-slate-700"><i class="fa-solid fa-volume-high"></i></button></div>
-          <p class="mt-1 text-xs text-slate-400">${item.pos} · ${item.en}</p><p class="mt-3 text-xs text-amber-200"><span class="font-bold">Genitiv:</span> ${item.gen}</p><p class="mt-1 text-xs text-sky-200"><span class="font-bold">Vazba:</span> ${item.pattern}</p><p class="mt-2 text-sm leading-5 text-slate-200">${item.ex}</p>
+          <div class="mt-1">${B1Lesson.vocabBadge(item.pos)}</div><p class="mt-1 text-xs text-slate-400">${item.en}</p><p class="mt-3 text-xs text-amber-200"><span class="font-bold">Genitiv:</span> ${item.gen}</p><p class="mt-1 text-xs text-sky-200"><span class="font-bold">Vazba:</span> ${item.pattern}</p><p class="mt-2 text-sm leading-5 text-slate-200">${item.ex}</p>
         </article>`).join("") || '<p class="text-sm text-slate-400">Žádný výraz neodpovídá hledání.</p>';
     }
 

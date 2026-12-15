@@ -32,6 +32,47 @@ test("vocabulary supplies gender badges and past-tense agreement examples", () =
   assert.equal(lesson.vocabFormLabel, "Minulý čas");
 });
 
+test("shared vocabulary badges recognize Czech and legacy English gender labels", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const helper = source.slice(source.indexOf("  const genderLabels ="), source.indexOf("  const NOTES_KEY ="));
+  const badge = vm.runInNewContext(`${helper}\nvocabBadge;`, { esc: String });
+  for (const [label, color, text] of [
+    ["podstatné jméno (m)", "masculine", "mužský rod"],
+    ["podstatné jméno (ž)", "feminine", "ženský rod"],
+    ["podstatné jméno (s)", "neuter", "střední rod"],
+    ["podstatné jméno (stř)", "neuter", "střední rod"],
+    ["podstatné jméno (m, živ.)", "masculine", "mužský rod, životný"],
+    ["podstatné jméno (ž. množné)", "feminine", "ženský rod, množné číslo"],
+    ["podstatné jméno (s, mn. č.)", "neuter", "střední rod, množné číslo"],
+    ["Noun (f)", "feminine", "ženský rod"],
+    ["Noun (n)", "neuter", "střední rod"],
+    ["mužský rod, množné číslo", "masculine", "mužský rod, množné číslo"]
+  ]) {
+    const markup = badge(label);
+    assert.ok(markup.includes(`b1-gender-badge--${color}`), label);
+    assert.ok(markup.includes(text), label);
+  }
+  assert.match(badge("podstatné jméno (m/ž)"), /b1-gender-badge--masculine.*b1-gender-badge--feminine/);
+  assert.match(badge("podstatné jméno (ž/m, mn.)"), /ženský rod, množné číslo.*mužský rod, množné číslo/);
+  assert.doesNotMatch(badge("sloveso"), /b1-gender-badge--/);
+  assert.match(badge("podstatné jméno (m)", "negramatická nápověda"), /b1-gender-badge--masculine/);
+  const lessonDirs = fs.readdirSync(path.join(__dirname, ".."), { withFileTypes: true })
+    .filter(entry => /^\d+_/.test(entry.name) && entry.isDirectory());
+  const labels = new Set();
+  for (const dir of lessonDirs) {
+    const directory = path.join(__dirname, "..", dir.name);
+    for (const file of fs.readdirSync(directory).filter(name => name.endsWith(".html"))) {
+      const content = fs.readFileSync(path.join(directory, file), "utf8");
+      for (const match of content.matchAll(/(?:podstatné jméno|Noun)\s*\([^)]*\)/g)) labels.add(match[0]);
+    }
+  }
+  for (const label of labels) {
+    assert.match(badge(label), /b1-gender-badge--(?:masculine|feminine|neuter)/, label);
+  }
+  const daily = fs.readFileSync(path.join(__dirname, "..", "3_denni_rezim", "5_pracovni_den_a_vikend.html"), "utf8");
+  assert.match(daily, /"všední dny","mužský rod, množné číslo"/);
+});
+
 test("lesson has three questions and one reading instruction", () => {
   assert.equal(lesson.quiz.length, 3);
   assert.ok(lesson.quiz.every(item => item.answer >= 0));

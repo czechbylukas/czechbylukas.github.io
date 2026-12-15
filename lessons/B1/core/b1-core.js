@@ -120,10 +120,25 @@ window.B1Quiz = (() => {
     ["střední rod", "neuter"]
   ];
   const vocabBadge = (label, genderHint = "", fallbackSize = "text-sm") => {
-    const source = genderHint || label;
-    const gender = genderLabels.find(([name]) => source === name || source.startsWith(`${name},`));
+    const mixed = /^(?:podstatné jméno|noun)\s*\(\s*(m|ž|s|stř|f|n)\s*\/\s*(m|ž|s|stř|f|n)(?:\s*,\s*(mn\.|pl\.?))?\s*\)$/i.exec(label);
+    if (mixed) {
+      const description = mixed[3] ? ", množné číslo" : "";
+      return `<span class="flex flex-wrap gap-1">${mixed.slice(1, 3).map(code =>
+        vocabBadge(`podstatné jméno (${code})`).replace("</span>", `${esc(description)}</span>`)).join("")}</span>`;
+    }
+    const genderInfo = source => {
+      const full = genderLabels.find(([name]) => source === name || source.startsWith(`${name},`));
+      if (full) return { text: source, color: full[1] };
+      const match = /^(?:podstatné jméno|noun)\s*\(\s*(m|ž|s|stř|f|n)\.?(?:(?:\s*,\s*|\s+)(živ\.|mn\.?\s*č?\.?|množné(?: číslo)?|pl\.?))?\s*\)$/i.exec(source);
+      if (!match) return null;
+      const code = match[1].toLocaleLowerCase("cs-CZ");
+      const gender = code === "m" ? genderLabels[0] : code === "ž" || code === "f" ? genderLabels[1] : genderLabels[2];
+      const detail = match[2] ? (/^živ/i.test(match[2]) ? ", životný" : ", množné číslo") : "";
+      return { text: gender[0] + detail, color: gender[1] };
+    };
+    const gender = genderInfo(genderHint) || genderInfo(label);
     return gender
-      ? `<span class="b1-gender-badge b1-gender-badge--${gender[1]}">${esc(source)}</span>`
+      ? `<span class="b1-gender-badge b1-gender-badge--${gender.color}">${esc(gender.text)}</span>`
       : `<span class="rounded-full bg-slate-800 px-2 py-1 ${fallbackSize} text-slate-300">${esc(label)}</span>`;
   };
   const NOTES_KEY = cfg.notesKey || `cz_b1_l${cfg.number}_notes`;
@@ -1906,7 +1921,7 @@ window.B1Quiz = (() => {
     updateProgress();
   };
 
-  window.B1Lesson = { mount, mountStructured, mountEssay, mountFamily, mountSentenceBuilding, mountExA, config: cfg, notesKey: NOTES_KEY, speakText };
+  window.B1Lesson = { mount, mountStructured, mountEssay, mountFamily, mountSentenceBuilding, mountExA, vocabBadge, config: cfg, notesKey: NOTES_KEY, speakText };
 })();
 
 // Student-driven grammar marking: select words, see "selected / total", then check.

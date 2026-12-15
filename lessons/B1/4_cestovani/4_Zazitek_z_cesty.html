@@ -398,7 +398,7 @@
        ========================================================================== */
 
     const VOCAB_DATA = [
-      { id: 1, category: "airport", cz: "ztráty a nálezy", pos: "Noun (pl)", en: "lost and found department", gen: "z oddělení ztrát a nálezů", ex: "Nahlásil jsem kufr na oddělení ztrát a nálezů." },
+      { id: 1, category: "airport", cz: "ztráty a nálezy", pos: "podstatné jméno (ž/m, mn.)", en: "lost and found department", gen: "z oddělení ztrát a nálezů", ex: "Nahlásil jsem kufr na oddělení ztrát a nálezů." },
       { id: 2, category: "airport", cz: "zavazadlový lístek", pos: "Noun (m)", en: "luggage claim tag", gen: "bez zavazadlového lístku", ex: "Kufry vám nevydají bez zavazadlového lístku." },
       { id: 3, category: "airport", cz: "platnost pasu", pos: "Noun (f)", en: "passport validity", gen: "kontrola platnosti pasu", ex: "Před cestou je nutná kontrola platnosti pasu." },
       { id: 4, category: "travel", cz: "cestovní pojištění", pos: "Noun (n)", en: "travel insurance", gen: "bez cestovního pojištění", ex: "Nechci cestovat bez cestovního pojištění." },
@@ -775,7 +775,7 @@
                 </button>
                 <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${item.cz}</h3>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">${item.pos}</span>
+              ${B1Lesson.vocabBadge(item.pos)}
             </div>
             <p class="text-xs text-sky-300 font-medium mt-1.5">${item.en}</p>
           </div>
