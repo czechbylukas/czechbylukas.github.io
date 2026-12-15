@@ -113,8 +113,12 @@ Both animal modes accept only forms valid for the requested case and number.
 Question-word sentence mode uses `questionWordSentences` in its `combinations.js`;
 add a sentence with one `[___]` placeholder for each new question word.
 In both question-word modes, stage 3 corrects a sentence and its contextual
-reply. The English translation identifies the intended word when another
-question could also be grammatically possible.
+reply, shown as a clearly labeled question and answer. Stage 2 compares a
+large Czech phrase with its English meaning and includes the uncaptained target
+illustration as a visual clue. Distractors come only from the selected and
+earlier levels. The `který` and `jaký` prompts explain their usual
+difference—selecting one from a set versus asking about type or qualities—and
+show contrasting sentence examples.
 All question words are visible and selectable; words marked `approved: false`
 are not selected by default. Review status is tracked separately.
 

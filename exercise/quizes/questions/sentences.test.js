@@ -18,6 +18,10 @@ test('question-word review examples use the actual word and sentence', () => {
     const kdy = entries.find(entry => entry.questionId === 'kdy');
     assert.equal(kdy.examples[0], 'Kdy začíná kurz? Zítra.');
     assert.equal(kdy.sentence, questions.find(question => question.id === 'kdy').sentenceTemplate);
+    assert.equal(entries.find(entry => entry.questionId === 'ktery').examples[0],
+        'Který z těchto vlaků jede do Brna? Ten vlevo.');
+    assert.equal(entries.find(entry => entry.questionId === 'jaky').examples[0],
+        'Jaký film chceš vidět? Dobrodružný.');
     assert.equal(new Set(questions.map(question => question.image)).size, questions.length);
     assert.ok(questions.every(question => question.image.startsWith('data:image/svg+xml')));
     const illustration = decodeURIComponent(questions.find(question => question.id === 'kdy').image);
@@ -37,7 +41,10 @@ test('question stages show readable translations and sentence corrections in bot
                 toggle(name, value) { if (name === 'hidden') this.hidden = value; },
                 add() {}, remove() {}
             },
-            replaceChildren() {}
+            replaceChildren(...children) {
+                this.children = children;
+                this.textContent = children.map(child => child.textContent).join(' ');
+            }
         });
         return elements.get(id);
     };
@@ -59,6 +66,7 @@ test('question stages show readable translations and sentence corrections in bot
         addEventListener() {},
         isPracticeWordKnown: () => true
     };
+    context.document.createElement = () => ({ textContent: '', className: '' });
     context.window = context;
     vm.createContext(context);
     for (const file of ['../vocabulary/illustrations.js', '../vocabulary/questions.js', '../vocabulary/pronouns.js', 'combinations.js']) {
@@ -70,17 +78,35 @@ test('question stages show readable translations and sentence corrections in bot
     vm.runInContext(script[1], context);
     vm.runInContext('pickQuestion = () => window.testQuestion; handleAnswer = value => { window.result = value; };', context);
 
-    const questions = Object.values(context.QUESTION_DATABASE.levels).flatMap(level => level.questions);
-    for (const question of questions) {
+    for (const [levelNumber, levelData] of Object.entries(context.QUESTION_DATABASE.levels)) {
+      for (const question of levelData.questions) {
+        vm.runInContext(`selectedLevel = ${levelNumber}`, context);
         context.testQuestion = question;
         for (const mode of ['vocab', 'grammar']) {
             vm.runInContext(`appGameMode = '${mode}'; exerciseModeLevel = 2; loadNextQuestion();`, context);
-            assert.equal(element('stageHint').textContent, `Anglicky: ${question.english}`);
+            assert.ok(element('levelName').textContent.includes('2/4'));
+            assert.ok(element('levelName').textContent.includes(
+                mode === 'vocab' ? 'Kontrola překladu' : 'Kontrola věty'));
+            assert.equal(element('stageHint').textContent, [
+                `ANGLICKY: ${question.english}`,
+                context.questionUsageHint(question)
+            ].filter(Boolean).join('\n'));
             assert.ok(element('englishPrompt').textContent, `${question.id}: Czech phrase is prominent`);
             assert.notEqual(element('englishPrompt').textContent, question.english);
             const isCorrect = element('englishPrompt').textContent === question.czech;
             ui.trueFalse(isCorrect);
             assert.equal(context.result, true, `${question.id}: stage 2 grades the shown phrase`);
+            assert.equal(element('questionImage').classList.hidden, false, 'Stage 2 keeps its visual prompt');
+            assert.ok(element('questionImage').alt.includes(question.english));
+            assert.equal(element('stageHint').textContent, [
+                `ANGLICKY: ${question.english}`,
+                context.questionUsageHint(question)
+            ].filter(Boolean).join('\n'));
+            const availableWords = Object.entries(context.QUESTION_DATABASE.levels)
+                .filter(([level]) => Number(level) <= Number(levelNumber))
+                .flatMap(([, data]) => data.questions.map(word => word.czech));
+            assert.ok(context.makeOptions(question).every(option => availableWords.includes(option)),
+                'Distractors stay within the selected and earlier levels');
             if (mode === 'grammar') {
                 assert.equal(element('sentencePanel').classList.hidden, false);
                 assert.ok(element('sentenceDisplay').textContent.toLocaleLowerCase('cs').includes(
@@ -88,15 +114,22 @@ test('question stages show readable translations and sentence corrections in bot
             }
 
             vm.runInContext('exerciseModeLevel = 3; loadNextQuestion();', context);
+            assert.ok(element('levelName').textContent.includes('Oprava otázky 3/4'));
             assert.equal(element('sentencePanel').classList.hidden, false);
             assert.equal(element('englishPrompt').textContent, question.english);
             assert.ok(element('sentenceDisplay').textContent.includes('?'), `${question.id}: full sentence`);
+            assert.ok(element('sentenceDisplay').textContent.includes('Otázka:'), `${question.id}: question is clearly labeled`);
+            assert.ok(element('sentenceDisplay').textContent.includes('Odpověď:'), `${question.id}: answer is clearly separated`);
+            assert.equal(element('questionImage').classList.hidden, false, 'Stage 3 keeps its visual prompt');
+            assert.equal(element('stageHint').textContent, context.questionUsageHint(question));
             assert.notEqual(element('sentenceDisplay').textContent, question.sentenceTemplate.replace(
                 '[___]', question.czech.charAt(0).toLocaleUpperCase('cs') + question.czech.slice(1)));
             assert.ok(ui.options.includes(question.czech), `${question.id}: correction is selectable`);
         }
+      }
     }
-    const cim = questions.find(question => question.id === 'cim');
+    const cim = context.QUESTION_DATABASE.levels[2].questions.find(question => question.id === 'cim');
+    vm.runInContext('selectedLevel = 2', context);
     const options = context.makeOptions(cim);
     assert.ok(!options.includes('s čím'), 'Overlapping translations are not presented as distractors');
 });

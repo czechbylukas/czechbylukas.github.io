@@ -75,6 +75,7 @@
                     <div class="word-dialog-details">
                         <p id="modalQuestionTranslation" class="text-amber-300 mb-3"></p>
                         <p id="modalQuestionExample" class="text-slate-200 mb-3"></p>
+                        <p id="modalQuestionUsage" class="hidden bg-slate-900 rounded-lg p-3 text-sm text-amber-200 mb-3"></p>
                         <div id="modalQuestionForms"></div>
                     </div>
                 </div>
@@ -96,9 +97,9 @@
 
             <div class="flex-1 my-3 flex flex-col justify-center gap-3 overflow-hidden">
                 <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 sm:p-4 min-h-[170px] flex items-center gap-4 text-center">
-                    <img id="questionImage" alt="" class="w-28 h-28 sm:w-36 sm:h-36 object-cover rounded-lg border border-slate-700 shrink-0 bg-slate-800">
+                    <img id="questionImage" alt="" class="w-28 h-28 sm:w-36 sm:h-36 object-contain rounded-lg border border-slate-700 shrink-0 bg-slate-800">
                     <div class="flex-1">
-                        <div id="questionInstruction" class="text-xs uppercase tracking-wider text-slate-400 mb-3">Jak se řekne česky?</div>
+                    <div id="questionInstruction" class="text-sm sm:text-base font-bold text-slate-100 mb-3">Jak se řekne česky?</div>
                         <div id="englishPrompt" class="text-xl sm:text-3xl font-extrabold text-amber-300"></div>
                         <div id="stageHint" class="text-sm text-slate-400 mt-2"></div>
                     </div>
@@ -115,7 +116,7 @@
                     Další otázka
                 </button>
                 <footer class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                    <span>Fotky z <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Unsplash</a></span>
+                    <span>Vizuální nápovědy</span>
                     <a href="https://www.hackczech.com" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-amber-400">
                         🌐 Learn more Czech @ HackCzech
                     </a>
@@ -159,6 +160,9 @@
             document.getElementById('modalQuestionExample').textContent = question.sentenceTemplate
                 ? fillQuestionSentence(question, question.czech)
                 : 'Pro toto slovo chybí cvičná věta.';
+            const usage = document.getElementById('modalQuestionUsage');
+            usage.textContent = questionUsageHint(question);
+            usage.classList.toggle('hidden', !usage.textContent);
             const image = document.getElementById('modalQuestionImage');
             image.src = question.image;
             image.alt = question.czech;
@@ -299,10 +303,8 @@
 
         function makeOptions(question) {
             const selectedQuestions = window.getQuestionWordsThroughLevel(selectedLevel);
-            const otherApprovedQuestions = Object.values(window.QUESTION_DATABASE.levels)
-                .flatMap(level => level.questions.filter(candidate => candidate.approved));
             const meanings = question.english.split('/').map(meaning => QuizUI.normalizeAnswer(meaning));
-            const distractors = [...selectedQuestions, ...otherApprovedQuestions]
+            const distractors = selectedQuestions
                 .filter(candidate => candidate.id !== question.id &&
                     !candidate.english.split('/').some(meaning => meanings.includes(QuizUI.normalizeAnswer(meaning))))
                 .sort(() => Math.random() - 0.5)
@@ -318,17 +320,49 @@
             return question.sentenceTemplate.replace('[___]', text);
         }
 
+        function questionUsageHint(question) {
+            if (question.id === 'ktery') {
+                return 'KTERÝ = “which one?” Identify or choose one from a set of options.';
+            }
+            if (question.id === 'jaky') {
+                return 'JAKÝ = “what kind?” or “what is it like?” Ask about type or qualities; it is not simply the unlimited opposite of KTERÝ.';
+            }
+            return '';
+        }
+
+        function renderQuestionDialogue(sentence) {
+            const separator = sentence.indexOf('? ');
+            if (separator < 0) {
+                document.getElementById('sentenceDisplay').textContent = sentence;
+                return;
+            }
+            const display = document.getElementById('sentenceDisplay');
+            const question = document.createElement('div');
+            question.className = 'text-lg sm:text-xl font-bold text-slate-100';
+            question.textContent = `Otázka: ${sentence.slice(0, separator + 1)}`;
+            const answer = document.createElement('div');
+            answer.className = 'mt-2 text-base sm:text-lg text-amber-200';
+            answer.textContent = `Odpověď: ${sentence.slice(separator + 2)}`;
+            display.replaceChildren(question, answer);
+        }
+
         function loadNextQuestion() {
             isAnswered = false;
             currentExerciseStage = exerciseModeLevel;
             currentQuestion = pickQuestion();
             QuizUI.resetFeedback(feedbackBox, nextBtn);
             const level = window.QUESTION_DATABASE.levels[selectedLevel];
-            document.getElementById('levelName').textContent = `${level.name} · ${appGameMode === 'vocab' ? 'Slovíčka' : 'Otázky ve větách'} ${exerciseModeLevel}/4`;
+            const stageNames = [
+                appGameMode === 'vocab' ? 'Slovíčka' : 'Otázky ve větách',
+                appGameMode === 'vocab' ? 'Kontrola překladu' : 'Kontrola věty',
+                'Oprava otázky',
+                'Psaní'
+            ];
+            document.getElementById('levelName').textContent = `${level.name} · ${stageNames[exerciseModeLevel - 1]} ${exerciseModeLevel}/4`;
             document.getElementById('streakCounter').textContent = `🔥 Série: ${successStreak}/5`;
             const image = document.getElementById('questionImage');
             image.src = currentQuestion.image;
-            image.alt = currentQuestion.english;
+            image.alt = `Illustration for the English meaning: ${currentQuestion.english}`;
             image.classList.remove('hidden');
             image.onerror = () => {
                 console.error('Unable to load question-word image:', image.src);
@@ -345,6 +379,8 @@
             instruction.textContent = isGrammar ? 'Doplňte tázací slovo:' : 'Jak se řekne česky?';
             prompt.textContent = currentQuestion.english;
             hint.textContent = '';
+            hint.className = 'text-sm text-slate-400 mt-2';
+            instruction.className = 'text-sm sm:text-base font-bold text-slate-100 mb-3';
             sentencePanel.classList.toggle('hidden', !isGrammar && exerciseModeLevel !== 3);
             sentenceDisplay.textContent = '';
             if ((isGrammar || exerciseModeLevel === 3) && (!currentQuestion.sentenceTemplate || !currentQuestion.sentenceTemplate.includes('[___]'))) {
@@ -361,11 +397,11 @@
             } else if (exerciseModeLevel === 2) {
                 const isCorrect = !incorrectOption || Math.random() < 0.5;
                 const displayedAnswer = isCorrect ? currentQuestion.czech : incorrectOption;
-                instruction.textContent = isGrammar
-                    ? 'Odpovídá tázací slovo ve větě překladu?'
-                    : 'Je tento překlad správně?';
+                instruction.textContent = 'Shoduje se český výraz s anglickým překladem?';
                 prompt.textContent = displayedAnswer;
-                hint.textContent = `Anglicky: ${currentQuestion.english}`;
+                hint.className = 'text-base sm:text-lg font-semibold text-amber-200 mt-3 whitespace-pre-line';
+                hint.textContent = [`ANGLICKY: ${currentQuestion.english}`, questionUsageHint(currentQuestion)]
+                    .filter(Boolean).join('\n');
                 if (isGrammar) {
                     sentenceDisplay.textContent = fillQuestionSentence(currentQuestion, displayedAnswer);
                 }
@@ -376,10 +412,13 @@
                     QuizUI.showFeedback(feedbackBox, false, 'Pro opravu chyby vyberte další slovíčka a zkuste to znovu.');
                     return;
                 }
-                instruction.textContent = 'Opravte tázací slovo ve větě podle překladu:';
+                instruction.textContent = 'Doplňte české tázací slovo podle anglického významu a odpovědi:';
+                hint.className = 'text-sm text-slate-300 mt-2';
+                hint.textContent = questionUsageHint(currentQuestion);
                 const sentence = fillQuestionSentence(currentQuestion, incorrectOption);
                 QuizUI.renderCorrection(inputWorkspace, sentence, options, checkAnswer,
                     'Vyberte správné tázací slovo:');
+                renderQuestionDialogue(sentence);
             } else {
                 hint.textContent = 'Bez nápovědy';
                 if (isGrammar) sentenceDisplay.textContent = fillQuestionSentence(currentQuestion, '___');
