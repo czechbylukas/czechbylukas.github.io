@@ -742,7 +742,7 @@ window.B1Quiz = (() => {
       const parts = passage.text.split("___");
       return `<section class="rounded-xl border border-slate-700 bg-slate-900/60 p-4">
         <h3 class="font-bold text-sky-200">${genderText(passage.title)}</h3>
-        ${isTest && passage.wordBank ? `<div class="mt-3"><h4 class="text-sm font-bold text-sky-200">Možnosti v 1. pádě / infinitivu</h4><ul class="mt-2 flex flex-wrap gap-2">${shuffle(passage.wordBank).map(word => `<li><button type="button" class="structured-word-bank-option rounded-full border border-slate-600 bg-slate-950 px-3 py-1 text-sm text-slate-200 aria-pressed:bg-slate-800 aria-pressed:text-slate-400 aria-pressed:line-through" aria-pressed="false">${genderText(word)}</button></li>`).join("")}</ul></div>` : ""}
+        ${isTest && passage.wordBank ? `<div class="mt-3"><h4 class="text-sm font-bold text-sky-200">Možnosti</h4><ul class="mt-2 flex flex-wrap gap-2">${shuffle(passage.wordBank).map(word => `<li><button type="button" class="structured-word-bank-option rounded-full border border-slate-600 bg-slate-950 px-3 py-1 text-sm text-slate-200 aria-pressed:bg-slate-800 aria-pressed:text-slate-400 aria-pressed:line-through" aria-pressed="false">${genderText(word)}</button></li>`).join("")}</ul></div>` : ""}
         <p class="mt-2 whitespace-pre-line leading-9 text-slate-300">${parts.map((part, index) => `${genderText(part)}${index < parts.length - 1
           ? `<input type="text" class="structured-practice-gap mx-1 inline-block w-32 max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-sky-100" aria-label="${esc(`${passage.title}: mezera ${index + 1}`)}" data-passage-index="${passageIndex}" data-gap-index="${index}">` : ""}`).join("")}</p>
       </section>`;

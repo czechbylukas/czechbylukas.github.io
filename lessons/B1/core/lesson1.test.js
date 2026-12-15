@@ -87,6 +87,19 @@ test("quiz checks selections automatically and reports only the score", () => {
   assert.equal(context.quizChecked, true);
   assert.match(source, /get\("structuredQuiz"\)\.addEventListener\("change", checkStructuredQuiz\)/);
 });
+
+test("passage word banks have a concise heading without repeated grammar instructions", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const renderPracticePassages ="), source.indexOf("  const mountPracticePassages ="));
+  const html = vm.runInNewContext(`${renderer}\nrenderPracticePassages(passages, true);`, {
+    passages: data.practice.passages,
+    esc: String,
+    B1Gender: { t: String }
+  });
+  assert.match(html, /<h4[^>]*>Možnosti<\/h4>/);
+  assert.doesNotMatch(html, /1\. pádě|infinitivu/);
+  assert.equal((html.match(/class="structured-word-bank-option /g) || []).length, 40);
+});
 test("past-tense gaps accept feminine plural when the subject permits it", () => {
   for (const [answer, alternative] of [["navštívili", "navštívily"], ["našli", "našly"], ["odjeli", "odjely"]]) {
     const exercise = data.exercises.find(item => item[1] === answer);
