@@ -980,6 +980,10 @@ window.B1Quiz = (() => {
     const hasPractice = Boolean(data.practice) || Boolean(data.homework && data.homework.sections && data.homework.sections.length);
     const hasHomework = Boolean(data.homework);
     data = { ...data, quiz: data.quiz || [], exA: data.exA || [], exB: data.exB || [], practice: data.practice || {}, homework: data.homework || {} };
+    const readingTarget = cfg.topic === "Stravování" ? "tvary ve 4. pádě"
+      : data.markLabel || "cílové tvary";
+    const modelInstructions = data.modelInstructions ||
+      `Čti nahlas. Označ ${readingTarget}. Potom odpověz na otázky ke čtení.`;
     const normalize = value => String(value).trim().toLocaleLowerCase("cs-CZ")
       .replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
     const shuffle = values => {
@@ -1026,9 +1030,9 @@ window.B1Quiz = (() => {
           </div>
           <div id="structuredVocabGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
         </article>
-        ${hasModel ? `<article ${reviewAttr("model")} ${reviewContent({ title: data.modelTitle, instructions: data.modelInstructions, model: data.model, marked: data.marked, label: data.markLabel, hint: data.markHint })} class="glass-card space-y-4 rounded-2xl p-5">
+        ${hasModel ? `<article ${reviewAttr("model")} ${reviewContent({ title: data.modelTitle, instructions: modelInstructions, model: data.model, marked: data.marked, label: data.markLabel, hint: data.markHint })} class="glass-card space-y-4 rounded-2xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div><h2 class="text-xl font-bold">${esc(data.modelTitle)}</h2><p class="mt-1 text-slate-300">${esc(data.modelInstructions || "Student čte nahlas. Přečti, označ cílové tvary a odpověz na otázky.")}</p></div>
+            <div><h2 class="text-xl font-bold">${esc(data.modelTitle)}</h2><p class="mt-1 text-slate-300">${esc(modelInstructions)}</p></div>
             <button type="button" id="structuredSpeakModel" class="rounded-lg bg-slate-800 px-3 py-2 hover:bg-slate-700"><i class="fa-solid fa-volume-high mr-2"></i>Poslechnout</button>
           </div>
           <p id="structuredModelText" class="whitespace-pre-line rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-base leading-8 text-slate-100"></p>
@@ -1108,7 +1112,7 @@ window.B1Quiz = (() => {
             ${vocabBadge(item[1])}
           </div>
           <p class="mt-2 text-sky-200">${esc(item[2])}</p>
-          <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${esc(data.vocabFormLabel || (/^(podstatné jméno|přídavné jméno)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"))}:</b> ${genderText(item[3])}</p>
+          <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${esc(data.vocabFormLabel || (/^(podstatné jméno|přídavné jméno|mužský rod|ženský rod|střední rod)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"))}:</b> ${genderText(item[3])}</p>
           <p class="mt-2 rounded-lg bg-slate-950 p-3 leading-6 text-slate-100"><b>Příklad:</b> ${genderText(item[4])}</p>
           ${item[6] ? `<p class="mt-2 text-xs leading-5 text-amber-200">${esc(item[6])}</p>` : ""}
         </article>`).join("") : `<p class="col-span-full py-8 text-center text-slate-400">Žádná slovíčka neodpovídají hledání.</p>`;

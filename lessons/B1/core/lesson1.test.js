@@ -69,6 +69,30 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
   assert.doesNotMatch(app.innerHTML, /id="checkStructuredQuiz"/);
   assert.match(app.innerHTML, /id="resetStructuredQuiz"/);
   assert.match(source, /genderText\(item\[3\]\)/);
+  assert.ok(app.innerHTML.includes(lesson.modelInstructions));
+
+  context.cfg.topic = "Stravování";
+  context.lesson = { ...lesson, modelInstructions: undefined, markLabel: undefined };
+  assert.throws(() => vm.runInNewContext("mountStructured(lesson);", context), error => error === stopAfterMarkup);
+  const instruction = "Čti nahlas. Označ tvary ve 4. pádě. Potom odpověz na otázky ke čtení.";
+  assert.ok(app.innerHTML.includes(instruction));
+  assert.match(app.innerHTML, /instructions&quot;:&quot;Čti nahlas\. Označ tvary ve 4\. pádě/);
+});
+
+test("restaurant vocabulary has gender labels, unique headwords and an unambiguous payment question", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "5_stravovani", "5_dialog_v_restauraci.html"), "utf8");
+  const restaurant = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const headwords = restaurant.vocab.map(item => item[0]);
+  assert.equal(new Set(headwords).size, headwords.length);
+  assert.ok(headwords.includes("obsazený"));
+  assert.ok(!headwords.includes("obsazenost"));
+  for (const item of restaurant.vocab.filter(item => item[5] !== "phrase")) {
+    assert.match(item[1], /^(mužský|ženský|střední) rod$/);
+  }
+  assert.ok(restaurant.marked.includes("houbovou polévku"));
+  const payment = restaurant.quiz.find(item => item.question.includes("zaplatit"));
+  assert.equal(payment.options[payment.answer], "Kartou.");
+  assert.ok(!payment.options.includes("Zvlášť."));
 });
 
 test("quiz checks selections automatically and reports only the score", () => {
