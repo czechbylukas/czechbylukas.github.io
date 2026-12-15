@@ -129,16 +129,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "audit",
-            "dotace",
-            "firma",
-            "chléb",
-            "inovace",
-            "Německo",
-            "soud",
-            "technologie"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -198,13 +189,13 @@
             }
           ],
           "answer_key": [
-            "dotaci",
+            "dotaci (dotace)",
             "audit",
-            "technologii",
+            "technologii (technologie)",
             "firma",
             "inovace",
             "chléb",
-            "Německu",
+            "Německu (Německo)",
             "soud"
           ],
           "matchingItems": [],
@@ -292,16 +283,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "během",
-            "bez předložky",
-            "do",
-            "kvůli",
-            "na",
-            "o",
-            "podle",
-            "z"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -629,16 +611,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "audit",
-            "dohoda",
-            "koncern",
-            "krytí",
-            "ministerstvo",
-            "obžaloba",
-            "posudek",
-            "sebereflexe"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -699,11 +672,11 @@
           ],
           "answer_key": [
             "audit",
-            "koncernu",
+            "koncernu (koncern)",
             "krytí",
-            "obžalobu",
+            "obžalobu (obžaloba)",
             "posudek",
-            "dohodu",
+            "dohodu (dohoda)",
             "sebereflexe",
             "ministerstvo"
           ],
@@ -792,16 +765,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "bez předložky",
-            "během",
-            "kvůli",
-            "mezi",
-            "o",
-            "od",
-            "pro",
-            "vůči"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1137,16 +1101,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "auditor",
-            "doložit",
-            "financování",
-            "formulace",
-            "inovativní",
-            "kontext",
-            "podnět",
-            "rozpor"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1206,11 +1161,11 @@
             }
           ],
           "answer_key": [
-            "podnětů",
+            "podnětů (podnět)",
             "inovativní",
             "financování",
-            "auditora",
-            "kontextu",
+            "auditora (auditor)",
+            "kontextu (kontext)",
             "rozpor",
             "doložit",
             "formulace"
@@ -1364,16 +1319,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "bez předložky",
-            "navzdory",
-            "na základě",
-            "ohledně",
-            "prostřednictvím",
-            "v důsledku",
-            "v rámci",
-            "vůči"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",

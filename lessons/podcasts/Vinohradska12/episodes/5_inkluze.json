@@ -162,16 +162,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "asistent",
-            "diagnostikovat",
-            "financování",
-            "inkluze",
-            "kapacita",
-            "doporučení",
-            "rodič",
-            "spolupráce"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -234,11 +225,11 @@
             "inkluze",
             "diagnostikovat",
             "doporučení",
-            "asistentem",
+            "asistentem (asistent)",
             "financování",
             "spolupráce",
-            "rodiče",
-            "kapacitu"
+            "rodiče (rodič)",
+            "kapacitu (kapacita)"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -325,16 +316,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "do",
-            "mezi",
-            "na",
-            "od",
-            "podle",
-            "pro",
-            "s",
-            "bez předložky"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -658,16 +640,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "aglomerace",
-            "anamnéza",
-            "byrokracie",
-            "diagnóza",
-            "důsledek",
-            "koeficient",
-            "novela",
-            "poradenský"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -727,13 +700,13 @@
             }
           ],
           "answer_key": [
-            "aglomeracích",
-            "anamnézu",
-            "byrokracii",
+            "aglomeracích (aglomerace)",
+            "anamnézu (anamnéza)",
+            "byrokracii (byrokracie)",
             "diagnóza",
             "důsledek",
-            "koeficientů",
-            "novelu",
+            "koeficientů (koeficient)",
+            "novelu (novela)",
             "poradenský"
           ],
           "matchingItems": [],
@@ -821,16 +794,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "během",
-            "do",
-            "kvůli",
-            "mezi",
-            "na",
-            "podle",
-            "prostřednictvím",
-            "s"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1154,16 +1118,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "aprobační",
-            "diskriminační",
-            "efektivní",
-            "explicitní",
-            "flexibilní",
-            "kontinuální",
-            "personální",
-            "systémový"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1225,7 +1180,7 @@
           "answer_key": [
             "diskriminační",
             "kontinuální",
-            "explicitně",
+            "explicitně (explicitní)",
             "Flexibilní",
             "systémový",
             "aprobační",
@@ -1381,25 +1336,11 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "aniž",
-            "ze",
-            "na",
-            "mezi",
-            "v",
-            "z"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
               "prompt": "Podle expertky není možné zrušit podporu, ______ by se vyřešilo, kam budou děti umístěny.",
-              "type": "single",
-              "is_multiselect": false,
-              "options": []
-            },
-            {
-              "section_title": "",
-              "prompt": "Návrhy na odmítání žáků s určitým zdravotním postižením podle Felcmanové odporují ______ Ústavě.",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -1449,7 +1390,6 @@
           ],
           "answer_key": [
             "aniž",
-            "",
             "v",
             "na",
             "mezi",

@@ -442,16 +442,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "do",
-            "k",
-            "na",
-            "od",
-            "po",
-            "pro",
-            "před",
-            "za"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -930,16 +921,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "během",
-            "pro",
-            "na",
-            "mezi",
-            "nad",
-            "o",
-            "proti",
-            "v"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1481,16 +1463,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz.",
-          "optionsList": [
-            "díky",
-            "do",
-            "kvůli",
-            "mezi",
-            "na",
-            "o",
-            "vůči",
-            "za"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",

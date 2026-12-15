@@ -125,16 +125,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "kritizovat",
-            "odpočívat",
-            "omluvit",
-            "rozhodnout se",
-            "plánovat",
-            "podepsat",
-            "přesvědčit",
-            "volit"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -194,11 +185,11 @@
             }
           ],
           "answer_key": [
-            "rozhodl",
-            "kritizovali",
+            "rozhodl (rozhodnout se)",
+            "kritizovali (kritizovat)",
             "odpočívat",
             "volit",
-            "podepsal",
+            "podepsal (podepsat)",
             "přesvědčit",
             "plánovat",
             "omluvit"
@@ -288,16 +279,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "do",
-            "na",
-            "o",
-            "od",
-            "s",
-            "v",
-            "za",
-            "bez předložky"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -621,16 +603,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "ignorovat",
-            "podmiňovat",
-            "prosazovat",
-            "vyčítat",
-            "vyhodnotit",
-            "vytěžit",
-            "zmírnit",
-            "zúčastnit se"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -690,13 +663,13 @@
             }
           ],
           "answer_key": [
-            "vyhodnotil",
-            "vyčítali",
+            "vyhodnotil (vyhodnotit)",
+            "vyčítali (vyčítat)",
             "prosazovat",
             "zmírnit",
             "ignorovat",
-            "zúčastnit",
-            "podmiňováno",
+            "zúčastnit (zúčastnit se)",
+            "podmiňováno (podmiňovat)",
             "vytěžit"
           ],
           "matchingItems": [],
@@ -784,16 +757,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "kvůli",
-            "mezi",
-            "na",
-            "o",
-            "s",
-            "vůči",
-            "z",
-            "bez předložky"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1117,16 +1081,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "legitimita",
-            "peripetie",
-            "shovívavost",
-            "svébytný",
-            "vyvinit se",
-            "vytěžit",
-            "zápolení",
-            "zpochybnit"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1188,7 +1143,7 @@
           "answer_key": [
             "legitimita",
             "zpochybnit",
-            "vyvinit",
+            "vyvinit (vyvinit se)",
             "zápolení",
             "shovívavost",
             "svébytný",
@@ -1344,16 +1299,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "kvůli",
-            "na",
-            "o",
-            "s",
-            "v",
-            "vůči",
-            "z hlediska",
-            "bez předložky"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",

@@ -473,14 +473,9 @@
         return m ? { answer: m[1].trim(), base: m[2].trim() } : { answer: entry.trim(), base: entry.trim() };
     }
 
-    // Word bank built from the answer key (basic forms, unique), used when an exercise sets bank_from_key.
+    // Word bank built from the answer key (basic forms, one chip per blank), used when an exercise sets bank_from_key.
     function bankFromAnswerKey(answerKey) {
-        const bases = [];
-        (answerKey || []).forEach(entry => {
-            const { base } = splitAnswerEntry(entry);
-            if (base && !bases.includes(base)) bases.push(base);
-        });
-        return bases;
+        return (answerKey || []).map(entry => splitAnswerEntry(entry).base).filter(Boolean);
     }
 
     // Word bank: prefer optionsList (new episodes); older episodes keep the bank as a "Slova:" line in instructions.
@@ -708,9 +703,27 @@
             card.querySelectorAll('.item-row, .item-row-vertical').forEach((row, itemIdx) => {
                 row.dataset.reviewKey = `levels.${level}.exercises[${exIdx}].items[${itemIdx}]`;
             });
+            // Remember the answer box the student used last, so a clicked word chip can be inserted into it.
+            card.addEventListener('focusin', e => {
+                if (e.target.matches('input.ex-input')) card.lastAnswerInput = e.target;
+            });
             card.querySelectorAll('.word-badge').forEach(badge => {
                 badge.addEventListener('click', () => {
                     if (String(window.getSelection()).trim() !== '') return;
+                    const input = card.lastAnswerInput;
+                    if (input && card.contains(input)) {
+                        const start = input.selectionStart ?? input.value.length;
+                        const end = input.selectionEnd ?? input.value.length;
+                        const needsSpace = start > 0 && !/\s/.test(input.value[start - 1]);
+                        const insert = (needsSpace ? ' ' : '') + badge.textContent;
+                        input.value = input.value.slice(0, start) + insert + input.value.slice(end);
+                        const caret = start + insert.length;
+                        input.focus();
+                        input.setSelectionRange(caret, caret);
+                        badge.classList.add('used');
+                        badge.setAttribute('aria-pressed', 'true');
+                        return;
+                    }
                     const isUsed = badge.classList.toggle('used');
                     badge.setAttribute('aria-pressed', String(isUsed));
                 });

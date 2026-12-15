@@ -128,16 +128,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "obdivovat",
-            "oběť",
-            "obyvatel",
-            "pomník",
-            "propaganda",
-            "společnost",
-            "vláda",
-            "vítězství"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -197,12 +188,12 @@
             }
           ],
           "answer_key": [
-            "obdivují",
+            "obdivují (obdivovat)",
             "pomník",
             "vláda",
             "společnost",
-            "obětí",
-            "propagandy",
+            "obětí (oběť)",
+            "propagandy (propaganda)",
             "obyvatel",
             "vítězství"
           ],
@@ -291,16 +282,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "bez předložky",
-            "do",
-            "na",
-            "o",
-            "podle",
-            "proti",
-            "s",
-            "v"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -628,16 +610,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "autorita",
-            "destalinizace",
-            "gulag",
-            "intelektuál",
-            "kolektivizace",
-            "kolaborace",
-            "parlamentarismus",
-            "propaganda"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -700,11 +673,11 @@
             "propaganda",
             "destalinizace",
             "gulag",
-            "intelektuálové",
+            "intelektuálové (intelektuál)",
             "kolektivizace",
-            "kolaboraci",
+            "kolaboraci (kolaborace)",
             "parlamentarismus",
-            "autoritu"
+            "autoritu (autorita)"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -791,16 +764,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "bez předložky",
-            "během",
-            "kvůli",
-            "mezi",
-            "na",
-            "o",
-            "podle",
-            "vůči"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1136,16 +1100,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "anachronický",
-            "autokrat",
-            "destalinizace",
-            "ideologie",
-            "kolektivní paměť",
-            "konvenovat",
-            "narativ",
-            "vytěsnit"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1209,7 +1164,7 @@
             "autokrat",
             "destalinizace",
             "ideologie",
-            "kolektivní paměti",
+            "kolektivní paměti (kolektivní paměť)",
             "konvenovat",
             "narativ",
             "vytěsnit"
@@ -1363,16 +1318,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "bez předložky",
-            "během",
-            "do",
-            "na",
-            "o",
-            "proti",
-            "vůči",
-            "z"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",

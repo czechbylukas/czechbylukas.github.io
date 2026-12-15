@@ -158,16 +158,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "připustit",
-            "napsat",
-            "varovat",
-            "překonat",
-            "oslavit",
-            "hrát",
-            "připomínat",
-            "zkoumat"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -321,16 +312,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "s",
-            "o",
-            "pro",
-            "v",
-            "proti",
-            "na",
-            "bez předložky",
-            "před"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -654,16 +636,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo ve správném tvaru.",
-          "optionsList": [
-            "integrovat",
-            "upozornit",
-            "používat",
-            "zhmotnit",
-            "transformovat",
-            "připouštět",
-            "překonat",
-            "varovat"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -723,14 +696,14 @@
             }
           ],
           "answer_key": [
-            "upozornila",
-            "integroval",
-            "používají",
-            "zhmotnila",
-            "varoval",
-            "transformoval",
-            "připouští",
-            "překonali"
+            "upozornila (upozornit)",
+            "integroval (integrovat)",
+            "používají (používat)",
+            "zhmotnila (zhmotnit)",
+            "varoval (varovat)",
+            "transformoval (transformovat)",
+            "připouští (připouštět)",
+            "překonali (překonat)"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -817,16 +790,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "vůči",
-            "mezi",
-            "na základě",
-            "v důsledku",
-            "o",
-            "na",
-            "na",
-            "před"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1150,16 +1114,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "stimulovat",
-            "zhmotnit",
-            "devalvovat",
-            "reinterpretovat",
-            "vytěsňovat",
-            "transformoval",
-            "participovat",
-            "rozklíčovat"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1225,7 +1180,7 @@
             "devalvovat",
             "rozklíčovat",
             "participovat",
-            "transformoval",
+            "transformoval (transformovat)",
             "reinterpretovat"
           ],
           "matchingItems": [],
@@ -1377,16 +1332,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "vůči",
-            "v",
-            "na úkor",
-            "mezi",
-            "o",
-            "na",
-            "tím",
-            "k"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",

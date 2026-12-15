@@ -119,16 +119,7 @@
         {
           "title": "Cvičení 2 – Doplň do věty",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "most",
-            "telefon",
-            "prach",
-            "práce",
-            "věže",
-            "rádio",
-            "bahno",
-            "schodiště"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -189,13 +180,13 @@
           ],
           "answer_key": [
             "manažer",
-            "telefony",
+            "telefony (telefon)",
             "kouř",
             "most",
-            "prachu",
+            "prachu (prach)",
             "schodiště",
             "rádio",
-            "bahna"
+            "bahna (bahno)"
           ]
         },
         {
@@ -274,16 +265,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "instructions": "Doplňte správnou předložku. Z vybraných možnosti: …..",
-          "optionsList": [
-            "na",
-            "do",
-            "přes",
-            "na\"",
-            "v",
-            "s",
-            "na",
-            "na"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -590,16 +572,7 @@
         {
           "title": "Cvičení 2 – Doplňte vhodné slovo (ve správném tvaru)",
           "instructions": "",
-          "optionsList": [
-            "evakuace",
-            "přetížené",
-            "sesunout",
-            "konstrukce",
-            "přeživší",
-            "trosky",
-            "vyztužené",
-            "katarze"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -659,12 +632,12 @@
             }
           ],
           "answer_key": [
-            "přetížené",
-            "přeživších",
-            "troskách",
+            "přetížené (přetížený)",
+            "přeživších (přeživší)",
+            "troskách (trosky)",
             "sesunout",
             "konstrukce",
-            "vyztužená",
+            "vyztužená (vyztužený)",
             "evakuace",
             "katarze"
           ]
@@ -745,16 +718,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "instructions": "Doplňte vhodnou předložku.",
-          "optionsList": [
-            "za",
-            "o",
-            "se",
-            "z",
-            "na",
-            "na",
-            "k",
-            "záchranářům"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1061,16 +1025,7 @@
         {
           "title": "Cvičení 2 – Doplňte vhodný výraz (ve správném tvaru)",
           "instructions": "Výrazy: následně, v důsledku, postupný, stabilita, vyztužení, zprostředkovat, nejužší tým, katarze",
-          "optionsList": [
-            "následně",
-            "v důsledku",
-            "postupný",
-            "stabilita",
-            "vyztužení",
-            "zprostředkovat",
-            "nejužší tým",
-            "katarze"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1130,8 +1085,8 @@
             }
           ],
           "answer_key": [
-            "nejužšího týmu",
-            "stabilitu",
+            "nejužšího týmu (nejužší tým)",
+            "stabilitu (stabilita)",
             "vyztužení",
             "zprostředkovat",
             "následně",
@@ -1264,15 +1219,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "na organizaci",
-            "k postupnému kolapsu",
-            "k lepší orientaci",
-            "s traumatickou zkušeností",
-            "k běžnému fungování",
-            "s určitým rizikem",
-            "nebezpečné situaci"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",

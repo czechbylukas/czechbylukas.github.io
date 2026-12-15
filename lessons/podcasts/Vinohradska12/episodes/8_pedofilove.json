@@ -132,16 +132,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "být",
-            "dostat",
-            "fungovat",
-            "najít",
-            "napsat",
-            "předat",
-            "přihlásit se",
-            "zjistit"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -201,14 +192,14 @@
             }
           ],
           "answer_key": [
-            "našly",
-            "se přihlásila",
-            "napsaly",
+            "našly (najít)",
+            "se přihlásila (přihlásit se)",
+            "napsaly (napsat)",
             "získala",
-            "předaly",
-            "fungovalo",
-            "zjistily",
-            "byli"
+            "předaly (předat)",
+            "fungovalo (fungovat)",
+            "zjistily (zjistit)",
+            "byli (být)"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -295,16 +286,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "do",
-            "na",
-            "od",
-            "o",
-            "po",
-            "pro",
-            "s",
-            "v"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -636,16 +618,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "důvěřovat",
-            "fungovat",
-            "konfrontovat",
-            "nabídnout",
-            "odhalit",
-            "předpokládat",
-            "prošetřovat",
-            "zveřejnit"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -705,14 +678,14 @@
             }
           ],
           "answer_key": [
-            "konfrontovaly",
-            "nabídla",
-            "odhalili",
-            "zveřejnily",
-            "prošetřovala",
-            "předpokládali",
+            "konfrontovaly (konfrontovat)",
+            "nabídla (nabídnout)",
+            "odhalili (odhalit)",
+            "zveřejnily (zveřejnit)",
+            "prošetřovala (prošetřovat)",
+            "předpokládali (předpokládat)",
             "získala",
-            "fungovala"
+            "fungovala (fungovat)"
           ],
           "matchingItems": [],
           "matchingOptions": [],
@@ -799,16 +772,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "během",
-            "kvůli",
-            "mezi",
-            "na",
-            "od",
-            "podle",
-            "proti",
-            "v"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1140,16 +1104,7 @@
           "title": "Cvičení 2 – Doplň do věty",
           "type": "standard",
           "instructions": "Doplňte vhodné slovo.",
-          "optionsList": [
-            "důvěryhodnost",
-            "indicie",
-            "konspirace",
-            "legitimita",
-            "narativ",
-            "prověřování",
-            "transparentnost",
-            "zodpovědnost"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1215,7 +1170,7 @@
             "legitimita",
             "narativ",
             "zodpovědnost",
-            "transparentnosti",
+            "transparentnosti (transparentnost)",
             "důvěryhodnost"
           ],
           "matchingItems": [],
@@ -1367,16 +1322,7 @@
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "type": "standard",
           "instructions": "Doplňte správnou předložku nebo výraz. Pokud je výraz bez předložky, nechte políčko prázdné.",
-          "optionsList": [
-            "navzdory",
-            "ohledně",
-            "prostřednictvím",
-            "vůči",
-            "v rámci",
-            "v souvislosti s",
-            "z hlediska",
-            "za účelem"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",

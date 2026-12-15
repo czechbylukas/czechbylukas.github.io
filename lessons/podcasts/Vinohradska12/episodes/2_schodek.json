@@ -127,16 +127,7 @@
         {
           "title": "Cvičení 2 – Doplňte do věty (ve správném tvaru)",
           "instructions": "",
-          "optionsList": [
-            "rozpočet",
-            "schodek",
-            "ekonomika",
-            "investice",
-            "daně",
-            "důchody",
-            "půjčovat",
-            "úroky"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -200,7 +191,7 @@
             "schodek",
             "ekonomika",
             "investice",
-            "daní",
+            "daní (daně)",
             "důchody",
             "půjčovat",
             "úroky"
@@ -282,16 +273,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "instructions": "Doplňte správnou předložku.",
-          "optionsList": [
-            "o",
-            "o",
-            "od",
-            "do",
-            "na",
-            "na",
-            "za",
-            "na"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -606,16 +588,7 @@
         {
           "title": "Cvičení 2 – Doplňte vhodný výraz (ve správném tvaru)",
           "instructions": "Výrazy: stagnace, úrokové sazby, dotace, pracovní síla, konsolidace, schodek, reforma, stavebnictví",
-          "optionsList": [
-            "schodek",
-            "úrokové sazby",
-            "stavebnictví",
-            "pracovní síla",
-            "stagnace",
-            "konsolidace",
-            "dotace",
-            "reforma"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -678,11 +651,11 @@
             "schodek",
             "úrokové sazby",
             "stavebnictví",
-            "pracovní sílu",
+            "pracovní sílu (pracovní síla)",
             "stagnace",
-            "konsolidací",
+            "konsolidací (konsolidace)",
             "dotace",
-            "reformy"
+            "reformy (reforma)"
           ]
         },
         {
@@ -761,16 +734,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "instructions": "Doplňte správnou předložku.",
-          "optionsList": [
-            "na",
-            "bez předložky",
-            "na",
-            "k",
-            "k",
-            "na",
-            "do",
-            "s"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1085,16 +1049,7 @@
         {
           "title": "Cvičení 2 – Doplňte výraz do věty (ve správném tvaru)",
           "instructions": "Výrazy: fiskální, mandatorní, strukturální, konsolidovat, valorizace, stagnace, transformace, konkurenceschopnost",
-          "optionsList": [
-            "fiskální",
-            "mandatorní",
-            "strukturální",
-            "konsolidovat",
-            "valorizace",
-            "stagnace",
-            "transformace",
-            "konkurenceschopnost"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
@@ -1159,7 +1114,7 @@
             "transformace",
             "mandatorní",
             "stagnace",
-            "strukturálních",
+            "strukturálních (strukturální)",
             "fiskální",
             "konkurenceschopnost"
           ]
@@ -1304,16 +1259,7 @@
         {
           "title": "Cvičení 4 – Slovní zásoba a předložky",
           "instructions": "Doplňte správnou předložku nebo vazbu.",
-          "optionsList": [
-            "určité úrovně",
-            "k",
-            "tlaku",
-            "na",
-            "z",
-            "na",
-            "na",
-            "s"
-          ],
+          "bank_from_key": true,
           "items": [
             {
               "section_title": "",
