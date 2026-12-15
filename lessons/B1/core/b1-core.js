@@ -10,6 +10,7 @@
  * Structured lessons provide vocab as [word, badge, translation, form, example, category, note?]
  * and categories as {id, label}. Model, quiz, exA, exB, practice and homework may be omitted.
  * Set grammarTopic in B1_LESSON; lesson content and answer keys remain in the page data.
+ * The header finds adjacent lessons in the current topic from B1_List_of_lessons.html.
  */
 // Speaker gender (muž / žena): one switch in the header drives every gendered text and question.
 // In content write {{masculine|feminine}}, e.g. "Včera jsem {{byl|byla}} doma."
@@ -139,6 +140,35 @@ window.B1Quiz = (() => {
     homework: { label: "Domácí úkol", icon: "fa-house-chimney-user", order: 99 }
   };
 
+  const setupLessonNavigation = async (previousLink, nextLink, status) => {
+    if (!topicMatch) return;
+    try {
+      const response = await fetch(indexUrl);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const catalogue = new DOMParser().parseFromString(await response.text(), "text/html");
+      const topic = catalogue.querySelector(`[data-topic-panel="${topicMatch[1]}"]`);
+      if (!topic) throw new Error("Okruh nebyl nalezen v přehledu lekcí.");
+      const current = new URL(window.location.href);
+      const directory = current.pathname.slice(0, current.pathname.lastIndexOf("/") + 1);
+      const lessons = [...new Set([...topic.querySelectorAll("a[href]")].map(anchor =>
+        new URL(anchor.getAttribute("href"), indexUrl).href))].map(href => new URL(href))
+        .filter(url => url.origin === current.origin &&
+          url.pathname.slice(0, url.pathname.lastIndexOf("/") + 1) === directory);
+      const index = lessons.findIndex(url => url.pathname === current.pathname);
+      if (index < 0) throw new Error("Aktuální lekce nebyla nalezena v přehledu.");
+      [[previousLink, lessons[index - 1]], [nextLink, lessons[index + 1]]].forEach(([link, lesson]) => {
+        if (lesson) {
+          link.href = lesson.href;
+          link.hidden = false;
+        }
+      });
+    } catch (error) {
+      status.textContent = "Navigaci mezi lekcemi se nepodařilo načíst. Použij přehled lekcí v okruhu.";
+      status.hidden = false;
+      console.error("Navigaci mezi lekcemi se nepodařilo načíst.", error);
+    }
+  };
+
   const mount = () => {
     document.body.classList.add("b1-lesson");
     if (loginRequired) document.body.classList.add("b1-login-only");
@@ -161,10 +191,17 @@ window.B1Quiz = (() => {
           <button type="button" data-gender="M" aria-pressed="true">Muž</button>
           <button type="button" data-gender="F" aria-pressed="false">Žena</button>
         </div>
-        <div class="flex flex-wrap gap-2">
-          ${topicUrl ? `<a href="${topicUrl}" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">← Lekce v tomto okruhu</a>` : ""}
-          <a href="${indexUrl}" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">Všechny okruhy</a>
-        </div>
+        <nav aria-label="Navigace mezi lekcemi" class="flex flex-col gap-2">
+          <div class="flex flex-wrap gap-2">
+            <a id="b1PreviousLesson" rel="prev" hidden class="rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-bold text-slate-100 hover:bg-slate-700">← Předchozí lekce</a>
+            <a id="b1NextLesson" rel="next" hidden class="rounded-lg border border-sky-700 bg-sky-900 px-3 py-2 text-sm font-bold text-sky-100 hover:bg-sky-800">Další lekce →</a>
+          </div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300">
+            ${topicUrl ? `<a href="${topicUrl}" class="underline underline-offset-4 hover:text-white">Přehled lekcí v okruhu</a>` : ""}
+            <a href="${indexUrl}" class="underline underline-offset-4 hover:text-white">Všechny okruhy</a>
+          </div>
+          <span id="b1LessonNavigationStatus" hidden role="status" class="text-sm text-amber-200"></span>
+        </nav>
         <div id="auth-status-container" class="flex items-center"></div>
       </div>
     </div>
@@ -181,6 +218,7 @@ window.B1Quiz = (() => {
       if (button) window.B1Gender.set(button.dataset.gender);
     });
     window.B1Gender.paint();
+    setupLessonNavigation(document.getElementById("b1PreviousLesson"), document.getElementById("b1NextLesson"), document.getElementById("b1LessonNavigationStatus"));
   };
 
   // ---- Teacher Live Notes: one visible field, mirrored into any legacy fields on the page ----
@@ -771,6 +809,18 @@ window.B1Quiz = (() => {
       const testResultKey = `${NOTES_KEY}:practice-test-result`;
       const testFeedback = practice.test ? get("structuredPassageTestFeedback") : null;
       const testMistakes = practice.test ? get("structuredPassageTestMistakes") : null;
+      const continueToHomework = practice.test && get("tab-homework") ? document.createElement("a") : null;
+      if (continueToHomework) {
+        continueToHomework.href = "#tab-homework";
+        continueToHomework.textContent = "Pokračovat na domácí úkol →";
+        continueToHomework.className = "b1-homework-next rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600";
+        continueToHomework.hidden = true;
+        continueToHomework.addEventListener("click", event => {
+          event.preventDefault();
+          window.switchTab("tab-homework");
+        });
+        testMistakes.insertAdjacentElement("afterend", continueToHomework);
+      }
       let testResult = null;
       let loadFailed = false;
       try {
@@ -861,6 +911,7 @@ window.B1Quiz = (() => {
       }
       const renderTestResult = () => {
         if (!testResult) return;
+        if (continueToHomework) continueToHomework.hidden = !hasValidPassageTest();
         testFeedback.textContent = `Výsledek: ${testResult.score} / ${testResult.total} bodů.`;
         testFeedback.className = `text-sm ${testResult.score === testResult.total ? "text-emerald-300" : "text-amber-300"}`;
         const mistakesMarkup = testResult.mistakes.length
@@ -878,6 +929,7 @@ window.B1Quiz = (() => {
       const invalidateTestResult = message => {
         if (!testResult) return false;
         testResult = null;
+        if (continueToHomework) continueToHomework.hidden = true;
         testFeedback.textContent = "";
         testMistakes.textContent = "";
         const summary = get("homeworkPassageTestSummary");

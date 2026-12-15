@@ -201,3 +201,97 @@ test("review fingerprints use canonical source rather than displayed option orde
     review.fingerprint("practice", review.elementContent(item({ ...passage, answers: [["šel"]] })))
   );
 });
+
+test("shared header links adjacent lessons and handles topic boundaries and load failures", async () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const navigation = source.slice(source.indexOf("  const setupLessonNavigation ="), source.indexOf("  const mount ="));
+  const hrefs = ["5_stravovani/5_dialog_v_restauraci.html", "Grammar/wip/index.html?id=akuzativ",
+    "5_stravovani/6_nakup_na_trhu.html", "5_stravovani/7_oblibene_jidlo.html"];
+  const link = { hidden: true };
+  const previous = { hidden: true };
+  const status = { hidden: true };
+  const errors = [];
+  const context = {
+    URL, link, previous, status,
+    topicMatch: ["", "5"],
+    indexUrl: "https://example.test/lessons/B1/B1_List_of_lessons.html",
+    window: { location: { href: "https://example.test/lessons/B1/5_stravovani/5_dialog_v_restauraci.html" } },
+    fetch: async () => ({ ok: true, text: async () => "" }),
+    DOMParser: class {
+      parseFromString() {
+        return { querySelector: () => ({ querySelectorAll: () => hrefs.map(href => ({ getAttribute: () => href })) }) };
+      }
+    },
+    console: { error: (...args) => errors.push(args) }
+  };
+  await vm.runInNewContext(`${navigation}\nsetupLessonNavigation(previous, link, status);`, context);
+  assert.equal(link.href, "https://example.test/lessons/B1/5_stravovani/6_nakup_na_trhu.html");
+  assert.equal(link.hidden, false);
+  assert.equal(previous.hidden, true);
+  assert.equal(status.hidden, true);
+
+  context.window.location.href = "https://example.test/lessons/B1/5_stravovani/6_nakup_na_trhu.html";
+  await vm.runInNewContext("setupLessonNavigation(previous, link, status);", context);
+  assert.equal(previous.href, "https://example.test/lessons/B1/5_stravovani/5_dialog_v_restauraci.html");
+  assert.equal(previous.hidden, false);
+  assert.equal(link.href, "https://example.test/lessons/B1/5_stravovani/7_oblibene_jidlo.html");
+
+  link.hidden = true;
+  delete link.href;
+  context.window.location.href = "https://example.test/lessons/B1/5_stravovani/7_oblibene_jidlo.html";
+  await vm.runInNewContext("setupLessonNavigation(previous, link, status);", context);
+  assert.equal(link.hidden, true);
+  assert.equal(link.href, undefined);
+  assert.equal(previous.href, "https://example.test/lessons/B1/5_stravovani/6_nakup_na_trhu.html");
+  assert.equal(errors.length, 0);
+
+  context.fetch = async () => ({ ok: false, status: 503 });
+  await vm.runInNewContext("setupLessonNavigation(previous, link, status);", context);
+  assert.equal(link.hidden, true);
+  assert.equal(status.hidden, false);
+  assert.match(status.textContent, /nepodařilo načíst/);
+  assert.equal(errors.length, 1);
+});
+
+test("checked passage tests offer homework navigation until answers change, including restored results", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const controller = source.slice(source.indexOf("  const mountPracticePassages ="), source.indexOf("  const mountStructured ="));
+  const element = () => ({ hidden: true, listeners: {}, addEventListener(name, handler) { this.listeners[name] = handler; } });
+  const field = { ...element(), value: "", dataset: { passageIndex: "0", gapIndex: "0" } };
+  const ids = Object.fromEntries(["tab-homework", "structuredPassagesStatus", "structuredPassageTestFeedback",
+    "structuredPassageTestMistakes", "homeworkPassageTestSummary", "checkStructuredPassageTest"].map(id => [id, element()]));
+  let link;
+  ids.structuredPassageTestMistakes.insertAdjacentElement = (position, node) => {
+    assert.equal(position, "afterend");
+    link = node;
+  };
+  const saved = new Map();
+  let selectedTab;
+  const context = {
+    practice: { test: true, testVersion: 1, passages: [{ title: "Objednávka", text: "A: Dám si ___.",
+      answers: [["polévku"]], wordBank: ["polévka"] }] },
+    app: { addEventListener() {}, querySelectorAll: () => [field] },
+    NOTES_KEY: "test",
+    document: { getElementById: id => ids[id], createElement: element },
+    localStorage: { getItem: key => saved.get(key) || null, setItem: (key, value) => saved.set(key, value), removeItem: key => saved.delete(key) },
+    B1Gender: { t: String }, esc: String,
+    window: { switchTab: tab => { selectedTab = tab; } }
+  };
+  vm.runInNewContext(`${controller}\nmountPracticePassages(practice, app);`, context);
+  assert.equal(link.hidden, true);
+  assert.equal(link.href, "#tab-homework");
+  field.value = "polévku";
+  field.listeners.input();
+  ids.checkStructuredPassageTest.listeners.click();
+  assert.equal(link.hidden, false);
+  link.listeners.click({ preventDefault() {} });
+  assert.equal(selectedTab, "tab-homework");
+
+  field.value = "";
+  vm.runInNewContext("mountPracticePassages(practice, app);", context);
+  assert.equal(field.value, "polévku");
+  assert.equal(link.hidden, false);
+  field.value = "čaj";
+  field.listeners.input();
+  assert.equal(link.hidden, true);
+});
