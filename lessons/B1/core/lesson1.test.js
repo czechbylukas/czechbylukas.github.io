@@ -93,6 +93,21 @@ test("restaurant vocabulary has gender labels, unique headwords and an unambiguo
   const payment = restaurant.quiz.find(item => item.question.includes("zaplatit"));
   assert.equal(payment.options[payment.answer], "Kartou.");
   assert.ok(!payment.options.includes("Zvlášť."));
+  assert.equal(restaurant.practice.test, true);
+  assert.equal(restaurant.practice.passages.length, 4);
+  let totalGaps = 0;
+  for (const passage of restaurant.practice.passages) {
+    const gapCount = (passage.text.match(/___/g) || []).length;
+    assert.equal(gapCount, passage.answers.length, passage.title);
+    assert.equal(gapCount, passage.wordBank.length, passage.title);
+    assert.ok(passage.answers.every(answers => answers.length && answers.every(answer => answer.trim())), passage.title);
+    assert.ok(passage.text.split("\n").every(line => /^[AB]: /.test(line)), passage.title);
+    totalGaps += gapCount;
+  }
+  assert.equal(totalGaps, 32);
+  assert.equal(restaurant.homework.promptBubblesMarkUsed, true);
+  assert.match(restaurant.homework.prompt, /novém řádku.*A:.*B:/);
+  assert.match(restaurant.homework.submission, /společně v jednom e-mailu/);
 });
 
 test("quiz checks selections automatically and reports only the score", () => {
