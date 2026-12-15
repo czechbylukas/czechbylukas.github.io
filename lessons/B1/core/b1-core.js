@@ -1445,6 +1445,7 @@ window.B1Quiz = (() => {
       get("structuredHomeworkWords").textContent = countLabel;
     };
     const saveHomework = () => {
+      homeworkStatus.className = "text-sm text-slate-400";
       updateHomeworkCount();
       if (homeworkLoadFailed) {
         homeworkStatus.textContent = "Text se neukládá, protože se nepodařilo načíst uložený úkol. Zkopíruj si ho před zavřením stránky.";
@@ -1465,16 +1466,19 @@ window.B1Quiz = (() => {
     const copyHomework = () => copyText(homeworkText());
     setupHomeworkPrompts(app, data.homework, homework);
     get("copyStructuredHomework").addEventListener("click", async () => {
+      homeworkStatus.className = "text-sm text-slate-400";
       homeworkStatus.textContent = !homeworkText().trim() ? "Nejdřív napiš text."
         : await copyHomework() ? "Text je zkopírovaný do schránky." : "Kopírování se nezdařilo – označ text a zkopíruj ho ručně.";
     });
     const canSubmitHomework = () => {
+      homeworkStatus.className = "text-sm text-slate-400";
       if (!hasValidPassageTest()) {
         requirePassageTest(homeworkStatus, "tab-practice");
         return false;
       }
       if (!homeworkText().trim()) {
         homeworkStatus.textContent = "Nejdřív napiš domácí úkol.";
+        homeworkStatus.className = "text-sm text-red-300";
         return false;
       }
       return true;

@@ -100,6 +100,32 @@ test("passage word banks have a concise heading without repeated grammar instruc
   assert.doesNotMatch(html, /1\. pádě|infinitivu/);
   assert.equal((html.match(/class="structured-word-bank-option /g) || []).length, 40);
 });
+
+test("empty homework submission is red and the warning clears when the student types", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const validator = source.slice(source.indexOf("    const canSubmitHomework ="), source.indexOf("    const homeworkSubmission ="));
+  const saver = source.slice(source.indexOf("    const saveHomework ="), source.indexOf("    (homeworkSentences.length ? homeworkSentences : [homework]).forEach"));
+  const homeworkStatus = {};
+  const homework = { value: "" };
+  const context = {
+    homeworkStatus, homework,
+    hasValidPassageTest: () => true,
+    homeworkText: () => homework.value,
+    updateHomeworkCount() {},
+    homeworkLoadFailed: false,
+    homeworkSentences: [],
+    homeworkKey: "fixture",
+    localStorage: { setItem() {} }
+  };
+  const actions = vm.runInNewContext(`${validator}\n${saver}\n({canSubmitHomework, saveHomework});`, context);
+  assert.equal(actions.canSubmitHomework(), false);
+  assert.equal(homeworkStatus.textContent, "Nejdřív napiš domácí úkol.");
+  assert.equal(homeworkStatus.className, "text-sm text-red-300");
+  homework.value = "Moje rodina byla doma.";
+  actions.saveHomework();
+  assert.equal(homeworkStatus.className, "text-sm text-slate-400");
+  assert.equal(actions.canSubmitHomework(), true);
+});
 test("past-tense gaps accept feminine plural when the subject permits it", () => {
   for (const [answer, alternative] of [["navštívili", "navštívily"], ["našli", "našly"], ["odjeli", "odjely"]]) {
     const exercise = data.exercises.find(item => item[1] === answer);
