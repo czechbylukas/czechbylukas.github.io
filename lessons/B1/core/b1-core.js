@@ -11,6 +11,7 @@
  * and categories as {id, label}. Model, quiz, exA, exB, practice and homework may be omitted.
  * Set grammarTopic in B1_LESSON; lesson content and answer keys remain in the page data.
  * The header finds adjacent lessons in the current topic from B1_List_of_lessons.html.
+ * Checked passage tests share the "Procvičování" tab label; homework uses "Domácí úkol".
  */
 // Speaker gender (muž / žena): one switch in the header drives every gendered text and question.
 // In content write {{masculine|feminine}}, e.g. "Včera jsem {{byl|byla}} doma."
@@ -139,6 +140,7 @@ window.B1Quiz = (() => {
     exB: { label: "Cvičení B: Tvoř věty", icon: "fa-wand-magic-sparkles", order: 2 },
     homework: { label: "Domácí úkol", icon: "fa-house-chimney-user", order: 99 }
   };
+  const PASSAGE_TEST_TAB = { label: "Procvičování", icon: "fa-comments", order: 50 };
 
   const setupLessonNavigation = async (previousLink, nextLink, status) => {
     if (!topicMatch) return;
@@ -254,7 +256,8 @@ window.B1Quiz = (() => {
     const sections = found.length ? found : [...document.querySelectorAll("[id^='tab-']")];
     const items = sections.map((section, index) => {
       const key = section.id.replace(/^tab-/, "");
-      const meta = TABS[key] || { label: (cfg.tabs && cfg.tabs[key]) || "Procvičování", icon: (cfg.toolIcons && cfg.toolIcons[key]) || "fa-comments", order: 50 };
+      const meta = section.dataset.passageTest === "true" ? PASSAGE_TEST_TAB
+        : TABS[key] || { label: (cfg.tabs && cfg.tabs[key]) || "Procvičování", icon: (cfg.toolIcons && cfg.toolIcons[key]) || "fa-comments", order: 50 };
       return { section, key, meta, index };
     }).sort((a, b) => a.meta.order - b.meta.order || a.index - b.index);
 
@@ -798,6 +801,10 @@ window.B1Quiz = (() => {
       });
     }
     const passageFields = [...app.querySelectorAll(".structured-practice-gap")];
+    if (practice.test && passageFields.length) {
+      const panel = passageFields[0].closest("[id^='tab-']");
+      if (panel) panel.dataset.passageTest = "true";
+    }
     let hasValidPassageTest = () => !practice.test;
     let getPassageTestReport = () => "";
     let invalidatePassageTest = () => {};

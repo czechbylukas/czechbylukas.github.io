@@ -257,7 +257,8 @@ test("checked passage tests offer homework navigation until answers change, incl
   const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
   const controller = source.slice(source.indexOf("  const mountPracticePassages ="), source.indexOf("  const mountStructured ="));
   const element = () => ({ hidden: true, listeners: {}, addEventListener(name, handler) { this.listeners[name] = handler; } });
-  const field = { ...element(), value: "", dataset: { passageIndex: "0", gapIndex: "0" } };
+  const panel = { dataset: {} };
+  const field = { ...element(), value: "", dataset: { passageIndex: "0", gapIndex: "0" }, closest: () => panel };
   const ids = Object.fromEntries(["tab-homework", "structuredPassagesStatus", "structuredPassageTestFeedback",
     "structuredPassageTestMistakes", "homeworkPassageTestSummary", "checkStructuredPassageTest"].map(id => [id, element()]));
   let link;
@@ -278,6 +279,7 @@ test("checked passage tests offer homework navigation until answers change, incl
     window: { switchTab: tab => { selectedTab = tab; } }
   };
   vm.runInNewContext(`${controller}\nmountPracticePassages(practice, app);`, context);
+  assert.equal(panel.dataset.passageTest, "true");
   assert.equal(link.hidden, true);
   assert.equal(link.href, "#tab-homework");
   field.value = "polévku";
@@ -294,4 +296,28 @@ test("checked passage tests offer homework navigation until answers change, incl
   field.value = "čaj";
   field.listeners.input();
   assert.equal(link.hidden, true);
+});
+
+test("gap tests share tab headings while other activities retain their own labels", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const metadata = source.slice(source.indexOf("  const TABS ="), source.indexOf("  const setupLessonNavigation ="));
+  const tabs = source.slice(source.indexOf("  const setupTabs ="), source.indexOf("  const setupFooter ="));
+  const sections = ["vocab", "exA", "exB", "practice", "homework"].map(key => ({
+    id: `tab-${key}`, dataset: {}, classList: { toggle() {} }, style: {}
+  }));
+  sections[3].dataset.passageTest = "true";
+  const nav = { querySelectorAll: () => [], addEventListener() {} };
+  const context = {
+    cfg: { tabs: { practice: "Vlastní aktivita", homework: "Vlastní úkol" } },
+    document: { getElementById: () => nav, querySelectorAll: () => sections },
+    window: { scrollTo() {} }, esc: String
+  };
+  vm.runInNewContext(`${metadata}\n${tabs}\nsetupTabs();`, context);
+  assert.match(nav.innerHTML, /4\. Procvičování/);
+  assert.match(nav.innerHTML, /5\. Domácí úkol/);
+  assert.doesNotMatch(nav.innerHTML, /Vlastní/);
+  delete sections[3].dataset.passageTest;
+  vm.runInNewContext("setupTabs();", context);
+  assert.match(nav.innerHTML, /4\. Vlastní aktivita/);
+  assert.match(nav.innerHTML, /5\. Domácí úkol/);
 });
