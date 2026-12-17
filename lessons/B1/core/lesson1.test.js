@@ -32,6 +32,335 @@ test("vocabulary supplies gender badges and past-tense agreement examples", () =
   assert.equal(lesson.vocabFormLabel, "Minulý čas");
 });
 
+test("second family lesson displays past-tense forms for every vocabulary card", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const vocabSource = html.match(/const VOCAB_DATA = (\[[\s\S]*?\n    \]);/);
+  const vocab = vm.runInNewContext(`(${vocabSource[1]})`);
+  for (const item of vocab.filter(item => item.category === "family")) {
+    assert.equal(item.past, `${item.cz} ${item.pos === "Noun (f)" ? "byla" : "byl"}`);
+  }
+  assert.equal(vocab.find(item => item.id === 12).past, "vdovec byl / vdova byla");
+  assert.equal(vocab.find(item => item.id === 13).past, "byl rozvedený / byla rozvedená");
+  assert.equal(vocab.find(item => item.id === 14).past, "byl svobodný / byla svobodná");
+  const render = html.slice(html.indexOf("    function renderVocab() {"), html.indexOf("    function filterVocab()"));
+  const grid = {};
+  vm.runInNewContext(`${render}\nrenderVocab();`, {
+    VOCAB_DATA: vocab,
+    currentVocabCategory: "all",
+    document: { getElementById: id => id === "vocabGrid" ? grid : { value: "" } },
+    B1Lesson: { vocabBadge: () => "" },
+    encodeURIComponent
+  });
+  assert.equal((grid.innerHTML.match(/<strong>Minulý čas:<\/strong>/g) || []).length, vocab.length);
+  for (const item of vocab) assert.ok(grid.innerHTML.includes(item.past || item.gen), item.cz);
+});
+
+test("family story transfer preserves existing homework and separates paragraphs", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const source = html.slice(html.indexOf("    function transferFamilyStory()"), html.indexOf("    function saveFamilyHomework()"));
+  const field = { value: "Můj původní text.", events: 0, dispatchEvent() { this.events++; }, focus() {} };
+  let accepted = false;
+  let tab;
+  const context = {
+    document: {
+      getElementById: () => field,
+      querySelectorAll: () => [{ textContent: "První odstavec." }, { textContent: "Druhý odstavec." }]
+    },
+    Event: function () {},
+    confirm: () => accepted,
+    alert: () => assert.fail("Story should not be empty"),
+    window: { switchTab: value => { tab = value; } }
+  };
+  vm.runInNewContext(source, context);
+  context.transferFamilyStory();
+  assert.equal(field.value, "Můj původní text.");
+  assert.equal(field.events, 0);
+  accepted = true;
+  context.transferFamilyStory();
+  assert.equal(field.value, "Můj původní text.\n\nPrvní odstavec.\n\nDruhý odstavec.");
+  assert.equal(field.events, 1);
+  assert.equal(tab, "tab-homework");
+});
+
+test("family homework restores drafts without overwriting conflicting text", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const source = html.slice(html.indexOf("    function saveFamilyHomework()"), html.indexOf("    async function familyTreeImage()"));
+  const field = { value: "" }, status = {};
+  const storage = new Map([["draft", "Uložený úkol."]]);
+  const context = {
+    document: { getElementById: id => id === "homeworkTextarea" ? field : status },
+    localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+    console
+  };
+  vm.runInNewContext(`const FAMILY_HOMEWORK_KEY = "draft"; let familyHomeworkLoadFailed = false;\n${source}`, context);
+  context.restoreFamilyHomework();
+  assert.equal(field.value, "Uložený úkol.");
+  field.value = "Nový úkol.";
+  context.saveFamilyHomework();
+  assert.equal(storage.get("draft"), "Nový úkol.");
+  field.value = "Jiný text v poli.";
+  context.restoreFamilyHomework();
+  context.saveFamilyHomework();
+  assert.equal(storage.get("draft"), "Nový úkol.");
+  assert.match(status.textContent, /různé texty/);
+});
+
+test("family tree restores relatives and describes another person's former partner", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const restore = html.slice(html.indexOf("    function restoreFamilyTree()"), html.indexOf("    /* STATE VARIABLES */"));
+  const story = html.slice(html.indexOf("    function generateNarrativeStory()"), html.indexOf("    function readGeneratedStory()"));
+  const elements = { name: { value: "" }, familyTreeStatus: {}, generatedStoryText: {} };
+  const data = {
+    profile: { name: "Alex" }, absences: { son: false },
+    nodes: [
+      { id: "root", firstname: "Alex", lastname: "", relation: "Já", gender: "M" },
+      { id: "aunt", firstname: "Eva", lastname: "", relation: "Teta", gender: "Z", anchorId: "root" },
+      { id: "ex", firstname: "Jan", lastname: "", relation: "Strýc", gender: "M", anchorId: "aunt", unionEnded: true }
+    ]
+  };
+  const context = {
+    document: { getElementById: id => elements[id] || { value: "" } },
+    localStorage: { getItem: () => JSON.stringify(data) },
+    placeForms() {},
+    familyRelation: node => node.relation,
+    console
+  };
+  vm.runInNewContext(`let familyNodes = []; const familyAbsences = { son: false }; const familyProfileFields = ["name"]; const FAMILY_TREE_KEY = "tree"; let familyTreeLoadFailed = false;\n${restore}\n${story}`, context);
+  context.restoreFamilyTree();
+  context.generateNarrativeStory();
+  assert.equal(elements.name.value, "Alex");
+  assert.match(elements.generatedStoryText.innerHTML, /Jan<\/strong> a Eva spolu dříve tvořili pár/);
+  assert.doesNotMatch(elements.generatedStoryText.innerHTML, /Můj bývalý partner/);
+});
+
+test("family tree places relatives by generation and links only selected parents", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const infer = html.slice(html.indexOf("    function inferRelation("), html.indexOf("    function updateStudentNode()"));
+  const graph = html.slice(html.indexOf("    function familyGeneration("), html.indexOf("    function populateOtherParent("));
+  const render = html.slice(html.indexOf("    function renderFamilyCanvas()"), html.indexOf("    function fitFamilyTreeRows()"));
+  const nodes = [
+    { id: "root", firstname: "Alex", lastname: "", relation: "Já", gender: "M" },
+    { id: "father", firstname: "Pavel", lastname: "", relation: "Otec", gender: "M", anchorId: "root", relationType: "parent" },
+    { id: "aunt", firstname: "Eva", lastname: "", relation: "Teta", gender: "Z", anchorId: "father", relationType: "sibling" },
+    { id: "cousin", firstname: "Tomáš", lastname: "", relation: "Bratranec", gender: "M", anchorId: "aunt", relationType: "child" },
+    { id: "brother", firstname: "Jan", lastname: "", relation: "Bratr", gender: "M", anchorId: "root", relationType: "sibling" },
+    { id: "ex", firstname: "Dana", lastname: "", relation: "Přítelkyně", gender: "Z", anchorId: "root", relationType: "partner", unionEnded: true },
+    { id: "child", firstname: "Adam", lastname: "", relation: "Syn", gender: "M", anchorId: "root", relationType: "child", otherParentId: "ex" },
+    { id: "grandchild", firstname: "Míla", lastname: "", relation: "Syn", gender: "M", anchorId: "child", relationType: "child" }
+  ];
+  const canvas = {};
+  const context = {
+    document: { getElementById: () => canvas },
+    populateFamilyAnchors() {},
+    requestAnimationFrame() {},
+    nodes
+  };
+  vm.runInNewContext(`let familyNodes = nodes; let selectedFamilyId = null;\n${infer}\n${graph}\n${render}`, context);
+  context.renderFamilyCanvas();
+  const rows = [...canvas.innerHTML.matchAll(/<section data-family-level="(-?\d+)"[\s\S]*?<\/section>/g)];
+  const levels = new Map(rows.flatMap(row => [...row[0].matchAll(/data-node-id="([^"]+)"/g)].map(card => [card[1], Number(row[1])])));
+  assert.equal(levels.size, nodes.length);
+  assert.equal(levels.get("cousin"), 0);
+  assert.equal(levels.get("brother"), levels.get("root"));
+  assert.equal(levels.get("child"), 1);
+  assert.equal(levels.get("grandchild"), 2);
+  assert.equal(context.familyRelation(nodes[7]), "Vnuk");
+  const generation = nodes.filter(node => context.familyGeneration(node) === 0);
+  const branches = Array.from(context.familyRowGroups(generation), group => Array.from(group, node => node.id));
+  assert.ok(branches.some(group => group.includes("root") && group.includes("brother") && group.includes("ex")));
+  assert.ok(branches.some(group => group.includes("cousin") && !group.includes("root")));
+  assert.ok(canvas.innerHTML.includes("Partner/ka: Alex"));
+  const edges = Array.from(context.familyEdges(), edge => `${edge.from}:${edge.to}`);
+  assert.ok(edges.includes("root:child"));
+  assert.ok(edges.includes("ex:child"));
+  assert.equal(edges.filter(edge => edge.endsWith(":cousin")).length, 1);
+  nodes.push({ id: "uncle", firstname: "Karel", lastname: "", gender: "M", anchorId: "cousin", relationType: "parent" });
+  assert.equal(context.familyOtherParent(nodes[3]).id, "uncle");
+  assert.equal(context.familyParentCount(nodes[3]), 2);
+  context.renderFamilyCanvas();
+  assert.match(canvas.innerHTML, /Druhý rodič: Karel/);
+});
+
+test("removing one parent preserves children linked to the other parent", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const remove = html.slice(html.indexOf("    function removeFamilyNode("), html.indexOf("    /* DYNAMIC FLUID NARRATIVE"));
+  const nodes = [
+    { id: "root" },
+    { id: "partner", anchorId: "root", relationType: "partner" },
+    { id: "child", anchorId: "partner", relationType: "child", otherParentId: "root" },
+    { id: "grandchild", anchorId: "child", relationType: "child" }
+  ];
+  const context = { nodes, renderFamilyCanvas() {}, generateNarrativeStory() {}, saveFamilyTree() {} };
+  vm.runInNewContext(`let familyNodes = nodes; let selectedFamilyId = null;\n${remove}\nfunction remaining() { return familyNodes; }`, context);
+  context.removeFamilyNode(1);
+  const remaining = context.remaining();
+  assert.deepEqual(Array.from(remaining, node => node.id), ["root", "child", "grandchild"]);
+  assert.equal(remaining[1].anchorId, "root");
+  assert.equal(remaining[1].otherParentId, undefined);
+});
+
+test("family partner links use card positions after the drawing layer is inserted", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const draw = html.slice(html.indexOf("    function drawFamilyConnections()"), html.indexOf("    function addFamilyNode()"));
+  let inserted = false;
+  const paths = [];
+  const svg = {
+    style: {},
+    setAttribute() {},
+    appendChild(path) { paths.push(path); },
+    getBoundingClientRect: () => ({ left: 10, top: 100 })
+  };
+  const card = left => ({ getBoundingClientRect: () => ({ left, top: inserted ? 150 : 126, width: 80, height: 40 }) });
+  const cards = { root: card(20), partner: card(140) };
+  const canvas = {
+    classList: { add() {} },
+    scrollWidth: 400, clientWidth: 400, scrollHeight: 200, clientHeight: 200,
+    querySelector(selector) {
+      if (selector === ".family-links") return null;
+      const match = selector.match(/data-node-id="([^"]+)"/);
+      return match && cards[match[1]];
+    },
+    prepend() { inserted = true; }
+  };
+  const context = {
+    document: {
+      getElementById: () => canvas,
+      createElementNS(namespace, tag) {
+        if (tag === "svg") return svg;
+        return { attrs: {}, setAttribute(name, value) { this.attrs[name] = value; } };
+      }
+    },
+    familyEdges: () => [{ from: "root", to: "partner", kind: "partner", former: false }]
+  };
+  vm.runInNewContext(`${draw}\ndrawFamilyConnections();`, context);
+  assert.match(paths[0].attrs.d, /^M 50 50 V /);
+  assert.match(paths[0].attrs.d, / H 170 V 50$/);
+});
+
+test("family homework requires a current downloaded tree before opening email", async () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const source = html.slice(html.indexOf("    let downloadedFamilyTreeSignature"), html.indexOf("    /* TEACHER NOTES SYNC"));
+  const field = { value: "Můj úkol." }, status = {};
+  const button = { disabled: false, focus() {} };
+  const confirmation = { checked: false, focus() {} };
+  let handler;
+  const tab = { addEventListener: (type, fn) => { handler = fn; } };
+  let linkHandler;
+  const link = { click() { this.clicked = true; }, classList: { remove() {} }, addEventListener(type, fn) { linkHandler = fn; } };
+  const familyNodes = [{ id: "root", firstname: "Alex" }];
+  const context = {
+    document: {
+      getElementById: id => ({ homeworkTextarea: field, familyShareStatus: status, downloadFamilyTree: button, familyAttachConfirmation: confirmation, familyTreeDownloadLink: link, "tab-homework": tab })[id]
+    },
+    familyNodes,
+    familyTreeImage: async () => "image",
+    URL: { createObjectURL: () => "blob:test", revokeObjectURL() {} },
+    setTimeout() {},
+    console
+  };
+  vm.runInNewContext(source, context);
+  const blocked = () => {
+    let prevented = false;
+    handler({ preventDefault() { prevented = true; } });
+    return prevented;
+  };
+  assert.equal(blocked(), true);
+  await context.downloadFamilyTreeImage();
+  assert.equal(link.href, "blob:test");
+  assert.equal(link.clicked, true);
+  assert.match(status.textContent, /přilož soubor/);
+  assert.equal(blocked(), true);
+  confirmation.checked = true;
+  assert.equal(blocked(), false);
+  familyNodes[0].firstname = "Změna";
+  assert.equal(blocked(), true);
+  let staleLinkBlocked = false;
+  linkHandler({ preventDefault() { staleLinkBlocked = true; } });
+  assert.equal(staleLinkBlocked, true);
+  context.familyTreeImage = async () => { throw new Error("export failed"); };
+  context.console = { error() {} };
+  await context.downloadFamilyTreeImage();
+  assert.match(status.textContent, /nepodařilo/);
+  assert.equal(blocked(), true);
+  field.value = "   ";
+  assert.equal(blocked(), false);
+});
+
+test("homework prerequisite blocks credit consumption before opening email", async () => {
+  const core = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const source = core.slice(core.indexOf("  const setupHomeworkCorrection ="), core.indexOf("  let familyPassageTest ="));
+  const element = () => ({ classList: { add() {} }, setAttribute() {}, insertAdjacentElement() {} });
+  let click, transactions = 0, sent = 0, permitted = false;
+  const button = { ...element(), addEventListener(type, handler) { click = handler; } };
+  const user = { uid: "student" };
+  const auth = { currentUser: user, onAuthStateChanged(handler) { handler(user); } };
+  const ref = {
+    on(type, handler) { handler({ val: () => 2 }); return handler; },
+    async transaction(update) {
+      transactions++;
+      return { committed: true, snapshot: { val: () => update(2) } };
+    }
+  };
+  const firebase = { auth: () => auth, database: () => ({ ref: () => ref }) };
+  const context = {
+    document: { createElement: element },
+    window: { firebase },
+    firebase,
+    HOMEWORK_EMAIL: "teacher@example.test",
+    sendHomework: async () => { sent++; },
+    console
+  };
+  vm.runInNewContext(`${source}\nsetupHomeworkCorrection(button, () => "Můj úkol.", {}, "", () => permitted());`, {
+    ...context, button, permitted: () => permitted
+  });
+  await click();
+  assert.equal(transactions, 0);
+  assert.equal(sent, 0);
+  permitted = true;
+  await click();
+  assert.equal(transactions, 1);
+  assert.equal(sent, 1);
+});
+
+test("second family lesson reading marks past-tense forms for both speakers", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const source = html.slice(html.indexOf("    function renderModelStory()"), html.indexOf("    function readStoryText()"));
+  for (const male of [true, false]) {
+    const container = { classList: { add() {} }, querySelectorAll: () => [] };
+    let phrases;
+    vm.runInNewContext(`${source}\nrenderModelStory();`, {
+      document: { getElementById: id => id === "storyContainer" ? container : {} },
+      B1Gender: { isMale: () => male },
+      B1Marking: { setup: (id, count, targets) => { phrases = targets; } }
+    });
+    const words = container.innerHTML.replace(/<[^>]+>/g, " ").toLocaleLowerCase("cs").match(/[A-Za-zÀ-ž0-9]+/g);
+    assert.ok(words.length >= 150, `Reading is too short: ${words.length} words`);
+    const marked = new Set();
+    for (const phrase of phrases) {
+      const parts = phrase.split(/\s+/);
+      let found = false;
+      words.forEach((word, index) => {
+        if (parts.every((part, offset) => words[index + offset] === part.replace(/^~/, ""))) {
+          found = true;
+          parts.forEach((part, offset) => { if (!part.startsWith("~")) marked.add(index + offset); });
+        }
+      });
+      assert.ok(found, phrase);
+    }
+    const ending = male ? "" : "a";
+    assert.deepEqual(words.filter((word, index) => marked.has(index)), [
+      "jsem", `navštívil${ending}`, "pomáhala", "jsem", "se", `přidal${ending}`, "přijel",
+      "jsme", "našli", "vyprávěla", "se", "narodila", "vyrůstala", "zemřel", "byla",
+      "se", "přestěhovala", "vystudovala", "přijela", "přivezl", "poslouchaly", "ptaly", "se",
+      "žila", "vyprávěla", "se", "vzali", "jsem", `vycházel${ending}`, "jsme", "se", "domluvili",
+      "jsem", "se", `vrátil${ending}`, `rozhodl${ending}`, "jsem", "se"
+    ]);
+    for (const term of ["sestřenice", "bratranec", "sourozenci", "vdova", "švagr", "synovce", "neteř", "tchýni", "tchánovi"]) {
+      assert.ok(words.includes(term), term);
+    }
+  }
+});
+
 test("shared vocabulary badges recognize Czech and legacy English gender labels", () => {
   const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
   const helper = source.slice(source.indexOf("  const genderLabels ="), source.indexOf("  const NOTES_KEY ="));
@@ -101,6 +430,7 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
     B1Grammar: { markup: () => "", loadSummaries: () => { throw stopAfterMarkup; } },
     renderHomeworkPrompts: () => "",
     renderPracticePassages: () => "",
+    exerciseActions: () => "",
     lesson
   };
   assert.throws(() => vm.runInNewContext(`${renderer}\nmountStructured(lesson);`, context), error => error === stopAfterMarkup);
@@ -212,6 +542,107 @@ test("past-tense gaps accept feminine plural when the subject permits it", () =>
     assert.ok(exercise, answer);
     assert.ok(exercise[2].includes(alternative), alternative);
   }
+});
+
+test("second family lesson accepts gender alternatives for unspecified speakers", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const source = html.match(/const DRILLS_EX_A = (\[[\s\S]*?\n    \]);/);
+  const drills = vm.runInNewContext(`(${source[1]})`);
+  for (const [answer, alternative] of [
+    ["přestěhovali", "přestěhovaly"],
+    ["narodil", "narodila"],
+    ["vyrůstala", "vyrůstal"],
+    ["vycházel", "vycházela"]
+  ]) {
+    const drill = drills.find(item => item[1] === answer);
+    assert.ok(drill[2].includes(alternative), alternative);
+  }
+  assert.equal(drills.find(item => item[1] === "rozvedli")[2], undefined);
+  assert.ok(drills.find(item => item[1] === "strýc")[2].includes("strejda"));
+});
+
+test("family lesson shares the structured exercise controls", () => {
+  const core = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const helper = core.slice(core.indexOf("  const exerciseActions ="), core.indexOf("  const genderLabels ="));
+  const actions = vm.runInNewContext(`${helper}\nexerciseActions;`, { esc: String });
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  assert.match(core, /\$\{exerciseActions\(\{ check: "checkStructuredExA"/);
+  assert.match(html, /B1Lesson\.exerciseActions\(\)/);
+  for (const id of ["checkExA", "revealExA", "resetExA", "exAFeedback"]) assert.match(actions(), new RegExp(`id="${id}"`));
+  assert.match(actions(), /exercise-actions sticky/);
+});
+
+test("second family lesson sentence-building follows five ordered changes", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const source = html.match(/const SCENARIOS_EX_B = (\[[\s\S]*?\n    \]);/);
+  const scenarios = vm.runInNewContext(`(${source[1]})`);
+  const steps = [
+    ["Moji rodiče se vzali.", "Moji rodiče se před třiceti lety vzali.", "Moji rodiče se před třiceti lety vzali na Moravě.", "Moji rodiče se před třiceti lety vzali na Moravě v kostele.", "Moji rodiče se před třiceti lety vzali na Moravě v malém kostele."],
+    ["Moje sestra se vdala.", "Moje starší sestra se vdala.", "Moje starší sestra se v červnu vdala.", "Moje starší sestra se v červnu vdala na úřadě.", "Moje starší sestra se v červnu vdala narychlo na úřadě."],
+    ["Moje babička oslavila narozeniny.", "Moje babička nedávno oslavila narozeniny.", "Moje babička nedávno oslavila osmdesáté narozeniny.", "Moje babička nedávno oslavila osmdesáté narozeniny s rodinou.", "Moje babička nedávno oslavila osmdesáté narozeniny s rodinou na zahradě."],
+    ["Můj bratranec přijel.", "Můj bratranec v sobotu přijel.", "Můj bratranec v sobotu přijel z Brna.", "Můj sympatický bratranec v sobotu přijel z Brna.", "Můj sympatický bratranec v sobotu také přijel z Brna."],
+    ["Můj strýc se rozvedl.", "Můj starý strýc se rozvedl.", "Můj starý strýc se bohužel rozvedl.", "Můj starý strýc se bohužel před dvěma lety rozvedl.", "Můj starý strýc se bohužel před dvěma lety rozvedl v Praze."],
+    ["Moje teta vystudovala medicínu.", "Moje milá teta vystudovala medicínu.", "Moje milá teta před deseti lety vystudovala medicínu.", "Moje milá teta před deseti lety vystudovala medicínu v Praze.", "Moje milá teta před deseti lety úspěšně vystudovala medicínu v Praze."],
+    ["Můj synovec dostal kolo.", "Můj synovec dostal nové kolo.", "Můj synovec dostal k narozeninám nové kolo.", "Můj synovec dostal k narozeninám nové kolo a měl z něj radost.", "Můj synovec konečně dostal k narozeninám nové kolo a měl z něj radost."],
+    ["Moje švagrová upekla koláč.", "Moje švagrová v neděli upekla koláč.", "Moje švagrová v neděli pečlivě upekla koláč.", "Moje švagrová v neděli pečlivě upekla výborný koláč.", "Moje švagrová v neděli pečlivě upekla výborný koláč, protože přijeli hosté."],
+    ["Vyrůstal jsem na vesnici.", "Vyrůstal jsem na malé vesnici.", "Vyrůstal jsem na malé vesnici s bratrem.", "Vyrůstal jsem na malé vesnici s bratrem a s kamarády.", "Vyrůstal jsem šťastně na malé vesnici s bratrem a s kamarády."],
+    ["Navštívil jsem svého tchána.", "Navštívil jsem svého tchána a tchýni.", "Navštívil jsem svého tchána a tchýni při obědě.", "Navštívil jsem nedávno svého tchána a tchýni při obědě.", "Navštívil jsem nedávno svého tchána a tchýni v neděli při obědě."]
+  ];
+  assert.equal(scenarios.length, steps.length);
+  scenarios.forEach((task, index) => {
+    let before = task.start.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, "$1");
+    assert.equal(task.changes.length, 5);
+    task.changes.forEach((change, step) => {
+      const after = steps[index][step];
+      const position = change.match(/^(Před|Za) slovo „([^“]+)“ přidej/);
+      if (position) {
+        const anchor = before.indexOf(position[2]);
+        assert.notEqual(anchor, -1, `${index + 1}.${step + 1}: ${change}`);
+        const insertion = anchor + (position[1] === "Za" ? position[2].length : 0);
+        assert.ok(after.startsWith(before.slice(0, insertion)), change);
+        assert.ok(after.endsWith(before.slice(insertion)), change);
+        const inserted = after.slice(insertion, after.length - before.slice(insertion).length);
+        assert.ok(inserted.trim(), change);
+        const literal = change.match(/přidej „([^“]+)“/);
+        if (literal) assert.ok(inserted.includes(literal[1].trim()), change);
+      } else if (change.startsWith("Na konec věty")) {
+        assert.ok(after.startsWith(before.slice(0, -1)) && after.endsWith("."), change);
+        const inserted = after.slice(before.length - 1, -1);
+        assert.ok(inserted.trim(), change);
+        const literal = change.match(/přidej „([^“]+)“/);
+        if (literal) assert.ok(inserted.includes(literal[1].trim()), change);
+      }
+      before = after;
+    });
+    assert.equal(before, task.model.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, "$1"));
+  });
+});
+
+test("family sentence checker accepts the guided answer and rejects incorrect forms", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
+  const tasks = vm.runInNewContext(`(${html.match(/const SCENARIOS_EX_B = (\[[\s\S]*?\n    \]);/)[1]})`);
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const mountSentenceBuilding ="), source.indexOf("  const mountFamily ="));
+  const handlers = {};
+  const feedback = { textContent: "", classList: { toggle() {}, remove() {} } };
+  const input = { value: "" };
+  const card = { dataset: { sentenceIndex: "3" }, querySelector: selector => selector === ".sentence-input" ? input : feedback };
+  const root = { innerHTML: "", contains: () => true, addEventListener: (type, handler) => { handlers[type] = handler; } };
+  let gender = 0;
+  vm.runInNewContext(`${renderer}\nmountSentenceBuilding(tasks);`, {
+    document: { getElementById: () => root }, esc: String, tasks,
+    B1Gender: { t: value => value.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, (_, male, female) => gender ? female : male), onChange() {} }
+  });
+  const check = answer => {
+    input.value = answer;
+    handlers.click({ target: { closest: selector => selector === "[data-sentence-index]" ? card : selector === ".sentence-check" ? {} : null } });
+    return feedback.textContent;
+  };
+  assert.equal(check("Můj sympatický bratranec v sobotu také přijel z Brna."), "Tvoje věta odpovídá modelu.");
+  assert.notEqual(check("Můj sympatický bratranec v sobota také přijel z Brno."), "Tvoje věta odpovídá modelu.");
+  card.dataset.sentenceIndex = "8";
+  gender = 1;
+  assert.equal(check("Vyrůstala jsem šťastně na malé vesnici s bratrem a s kamarády."), "Tvoje věta odpovídá modelu.");
 });
 
 test("sentence checker accepts the grammatical alternative for either speaker gender", () => {

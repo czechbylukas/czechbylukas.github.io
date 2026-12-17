@@ -114,6 +114,10 @@ window.B1Quiz = (() => {
   setTimeout(reveal, 3000);
 
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const exerciseActions = ({ check = "checkExA", reveal = "revealExA", reset = "resetExA", feedback = "exAFeedback" } = {}) => `
+    <div class="exercise-actions sticky z-10 flex flex-wrap items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-3 backdrop-blur">
+      <button type="button" id="${esc(check)}" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat</button><button type="button" id="${esc(reveal)}" class="rounded-lg bg-amber-700 px-4 py-2 font-bold">Ukázat řešení</button><button type="button" id="${esc(reset)}" class="rounded-lg bg-slate-700 px-4 py-2 font-bold">Začít znovu</button><span id="${esc(feedback)}" aria-live="polite"></span>
+    </div>`;
   const genderLabels = [
     ["mužský rod", "masculine"],
     ["ženský rod", "feminine"],
@@ -572,11 +576,13 @@ window.B1Quiz = (() => {
     // The generated Cestování pack already contains the task, so it is sent without a second header.
     const taskFor = source => (source === packField && cfg.topic === "Cestování" ? "" : taskText);
     const configureSend = (button, status, source) => {
-      const canSend = familyPassageTest ? () => {
-        if (familyPassageTest.hasValidPassageTest()) return true;
-        requirePassageTest(status, "tab-tool");
-        return false;
-      } : null;
+      const canSend = () => {
+        if (familyPassageTest && !familyPassageTest.hasValidPassageTest()) {
+          requirePassageTest(status, "tab-tool");
+          return false;
+        }
+        return section.dispatchEvent(new CustomEvent("b1:homework-before-send", { cancelable: true, detail: { status } }));
+      };
       setupHomeworkCorrection(button, () => {
         const text = source.value;
         return text.trim() && familyPassageTest ? `${familyPassageTest.getPassageTestReport()}\n\nDOMÁCÍ ÚKOL\n${text}` : text;
@@ -601,7 +607,15 @@ window.B1Quiz = (() => {
       }
       addControls(essayEditor, controls => container.appendChild(controls));
     } else {
-      addControls(field, controls => field.insertAdjacentElement("afterend", controls));
+      addControls(field, controls => {
+        const target = section.querySelector("[data-homework-send-controls]");
+        if (target) {
+          if (target.dataset.sendLabel) controls.querySelector("button").textContent = target.dataset.sendLabel;
+          target.appendChild(controls);
+        } else {
+          field.insertAdjacentElement("afterend", controls);
+        }
+      });
     }
     if (packField && packField !== field && !essayEditor) {
       addControls(packField, controls => packField.insertAdjacentElement("afterend", controls));
@@ -1199,9 +1213,7 @@ window.B1Quiz = (() => {
       ${hasExA ? `<section id="tab-exA" class="tab-panel hidden space-y-5">
         <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení A: Doplň mezery (${data.exA.length} vět)</h2><p class="mt-1 text-slate-300">${esc(data.exAInstructions || "Doplň správný tvar podle věty. Základní tvar nebo požadované množství je uvedeno v závorce.")}</p><p id="structuredExAProgress" class="mt-3 text-sky-300"></p></article>
         <div id="structuredExAList" class="space-y-3"></div>
-        <div class="exercise-actions sticky z-10 flex flex-wrap items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-3 backdrop-blur">
-          <button type="button" id="checkStructuredExA" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat</button><button type="button" id="revealStructuredExA" class="rounded-lg bg-amber-700 px-4 py-2 font-bold">Ukázat řešení</button><button type="button" id="resetStructuredExA" class="rounded-lg bg-slate-700 px-4 py-2 font-bold">Začít znovu</button><span id="structuredExAFeedback" aria-live="polite"></span>
-        </div>
+        ${exerciseActions({ check: "checkStructuredExA", reveal: "revealStructuredExA", reset: "resetStructuredExA", feedback: "structuredExAFeedback" })}
       </section>` : ""}
       ${hasExB ? `<section id="tab-exB" class="tab-panel hidden space-y-5">
         <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení B: Tvoř věty (${data.exB.length} úkolů)</h2><p class="mt-1 text-slate-300">${esc(data.exBInstructions || "U každého úkolu uprav výchozí větu podle zadání. Zkontroluj kritérium a modelovou odpověď odkryj až po vlastním pokusu.")}</p><p id="structuredExBProgress" class="mt-3 text-sky-300"></p></article>
@@ -2015,7 +2027,7 @@ window.B1Quiz = (() => {
     updateProgress();
   };
 
-  window.B1Lesson = { mount, mountStructured, mountEssay, mountFamily, mountSentenceBuilding, mountExA, vocabBadge, config: cfg, notesKey: NOTES_KEY, speakText };
+  window.B1Lesson = { mount, mountStructured, mountEssay, mountFamily, mountSentenceBuilding, mountExA, exerciseActions, vocabBadge, config: cfg, notesKey: NOTES_KEY, speakText };
 })();
 
 // Student-driven grammar marking: select words, see "selected / total", then check.
