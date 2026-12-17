@@ -622,7 +622,7 @@ window.signOutUser = function() {
 // Google sign-in. Needs the Google provider enabled in the Firebase console (Authentication > Sign-in method).
 window.handleGoogleAuth = async function() {
     try {
-        await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        // Must be the first await: any earlier await (e.g. setPersistence) makes the browser block the popup.
         const c = await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
         // New Google accounts get the same default record as email sign-ups, so they stay 'pending' until approved.
         const ref = firebase.database().ref('users/' + c.user.uid);
@@ -631,9 +631,31 @@ window.handleGoogleAuth = async function() {
             await ref.set({ name: c.user.displayName || '', email: c.user.email || '', status: 'pending' });
         }
     } catch (e) {
-        if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert(e.message);
+        if (e.code === 'auth/account-exists-with-different-credential') {
+            await linkGoogleToPasswordAccount(e);
+        } else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+            alert(e.message);
+        }
     }
 };
+
+// The email already has a password account: sign in with that password, then attach the Google credential
+// to it so the existing uid (and its paid/pending status) is kept.
+async function linkGoogleToPasswordAccount(e) {
+    try {
+        const methods = await firebase.auth().fetchSignInMethodsForEmail(e.email);
+        if (!methods.includes('password')) {
+            alert('This email already signs in with: ' + methods.join(', ') + '. Use that method instead.');
+            return;
+        }
+        const pass = prompt('This email already has a password account. Enter its password to link Google sign-in to it:');
+        if (!pass) return;
+        const c = await firebase.auth().signInWithEmailAndPassword(e.email, pass);
+        await c.user.linkWithCredential(e.credential);
+    } catch (err) {
+        alert(err.message);
+    }
+}
 
 window.handleAuth = async function() {
     const email = document.getElementById('auth-email').value;
