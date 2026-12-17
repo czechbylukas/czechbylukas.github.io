@@ -34,7 +34,36 @@ const HACZ_FREE_PAGE = /\/(vocabulary|exercise|tests)\/(1_usefulphrases|2_pastte
 const HACZ_QUIZ_PAGE = /\/exercise\/quizes\/(?!index\.html$)[^?#]+\.html$/.test(HACZ_PATH);
 const HACZ_LESSON_PAGE = /\/(vocabulary|exercise|tests)\/(?!index\.html$)[^?#]+\.html$/.test(HACZ_PATH);
 const HACZ_GRAMMAR_PAGE = /\/lessons\/B1\/Grammar\/(?!index\.html$|wip\/)[^?#]+\.html$/.test(HACZ_PATH);
-const HACZ_FREE_LINK = '<a href="/lessons/B1/B1_List_of_lessons.html" style="color: #e67e22; font-weight: 600;">See the free lessons →</a>';
+// Notice shown on paid or login-only walls; lists the free lessons that belong to the current section.
+function haczFreeNote() {
+    const origin = location.origin;
+    let intro = 'These lessons are free, you are welcome to check them:';
+    let links;
+    if (HACZ_PATH.indexOf('/lessons/B1/') !== -1) {
+        intro = 'These B1 lessons are free, you are welcome to check them:';
+        links = [
+            ['/lessons/B1/1_rodina_a_osobni_zivot/1_Moje_rodina.html', 'Lesson 1: Moje rodina'],
+            ['/lessons/B1/1_rodina_a_osobni_zivot/2_Osobni_zivot.html', 'Lesson 2: Osobní život a rodina'],
+            ['/lessons/B1/1_rodina_a_osobni_zivot/3_Rodokmen_a_rodinna_historie.html', 'Lesson 3: Rodokmen a rodinná historie']
+        ];
+    } else if (HACZ_PATH.indexOf('/exercise/quizes/') !== -1) {
+        links = [
+            ['/exercise/quizes/past_tense/Minuly_cas.html', 'Past Tense quiz'],
+            ['/exercise/quizes/animals/animals.html', 'Animals quiz']
+        ];
+    } else {
+        const section = (HACZ_PATH.match(/\/(vocabulary|exercise|tests)\//) || [, 'vocabulary'])[1];
+        links = [
+            ['/' + section + '/2_pasttense.html', '001 Past Tense'],
+            ['/' + section + '/3_questionwords.html', '002 Question Words'],
+            ['/' + section + '/4_verbs_a.html', '003 Verbs (-ám)']
+        ];
+    }
+    const items = links.map(([path, label]) => '<li><a href="' + origin + path + '">' + label + '</a></li>').join('');
+    return '<span style="display: block; color: #e67e22; font-weight: 600; font-size: 0.95rem; margin-top: 8px;">' + intro + '</span>'
+        + '<ul style="display: block; text-align: left; margin: 6px 0; font-size: 0.95rem; font-weight: 400;">' + items + '</ul>'
+        + '<span style="display: block; color: #e67e22; font-weight: 600; font-size: 0.95rem;">For more, write to lukas@hackczech.com to get premium access to the B1 course.</span>';
+}
 
 // This respects the <script>window.isLoginOnlyPage = true;</script> in your HTML
 window.isPremiumPage = window.isPremiumPage || false;
@@ -87,7 +116,7 @@ window.haczShowAccessWall = function (access) {
     if (title) {
         title.innerHTML = isLogin
             ? 'Log in to use this lesson'
-            : "Premium lesson<br><span style='font-size: 0.9rem; font-weight: normal;'>Please contact: lukas@hackczech.com</span><br>" + HACZ_FREE_LINK;
+            : "Premium lesson<br>" + haczFreeNote();
     }
     overlay.style.display = 'flex';
     const closeBtn = document.getElementById('close-x');
@@ -230,7 +259,7 @@ async function applyAccessControl(user) {
                 if (authOverlay) {
                     authOverlay.style.display = 'flex';
                     
-                    if (authTitle) authTitle.innerHTML = "Premium Access Required<br><span style='font-size: 0.9rem; font-weight: normal;'>Please contact: lukas@hackczech.com</span><br>" + HACZ_FREE_LINK;
+                    if (authTitle) authTitle.innerHTML = "Premium Access Required<br>" + haczFreeNote();
                     
                     // Hide login fields since they are already logged in, just unpaid
                     if (document.getElementById('auth-email')) document.getElementById('auth-email').style.display = 'none';
@@ -257,7 +286,7 @@ async function applyAccessControl(user) {
         if ((window.isLoginOnlyPage || window.isPremiumPage) && authOverlay) {
             authOverlay.style.display = 'flex';
             if (window.isPremiumPage && authTitle && !authTitle.querySelector('.hacz-free-link')) {
-                authTitle.insertAdjacentHTML('beforeend', '<br><span class="hacz-free-link">' + HACZ_FREE_LINK + '</span>');
+                authTitle.insertAdjacentHTML('beforeend', '<br><span class="hacz-free-link">' + haczFreeNote() + '</span>');
             }
             const closeBtn = document.getElementById('close-x');
             if (closeBtn) {
