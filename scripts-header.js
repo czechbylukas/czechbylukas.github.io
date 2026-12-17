@@ -110,7 +110,7 @@ window.haczShowAccessWall = function (access) {
     const overlay = document.getElementById('auth-overlay');
     if (!overlay) return;
     const title = document.getElementById('auth-title');
-    const fields = ['auth-email', 'auth-pass', 'toggle-link', 'auth-confirm-btn', 'google-auth-wrap'].map(id => document.getElementById(id)).filter(Boolean);
+    const fields = ['auth-email', 'auth-pass', 'toggle-link', 'forgot-link', 'auth-confirm-btn', 'google-auth-wrap'].map(id => document.getElementById(id)).filter(Boolean);
     const isLogin = access === 'login';
     fields.forEach(el => el.style.display = isLogin ? '' : 'none');
     if (title) {
@@ -267,6 +267,8 @@ async function applyAccessControl(user) {
                     const mainBtn = authOverlay.querySelector('button:not(#close-x)');
                     if (mainBtn) mainBtn.style.display = 'none';
                     if (document.getElementById('toggle-link')) document.getElementById('toggle-link').style.display = 'none';
+                    if (document.getElementById('forgot-link')) document.getElementById('forgot-link').style.display = 'none';
+                    if (document.getElementById('google-auth-wrap')) document.getElementById('google-auth-wrap').style.display = 'none';
 
                     const closeBtn = document.getElementById('close-x');
                     if (closeBtn) {
@@ -852,7 +854,7 @@ overlay.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%;
             </div>
             <p style="margin-top:20px; font-size:0.9rem;">
                 <span id="toggle-link" style="color:#3498db; cursor:pointer;" onclick="toggleAuth()">Need an account? Sign Up</span><br><br>
-                <span style="color:#e67e22; cursor:pointer; font-size:0.8rem;" onclick="forgotPassword()">Forgot Password?</span><br><br>
+                <span id="forgot-link" style="color:#e67e22; cursor:pointer; font-size:0.8rem;" onclick="forgotPassword()">Forgot Password?</span><br><br>
                 <a href="https://www.hackczech.com" style="color:#666; text-decoration:none; font-size:0.8rem; display:block; margin-top:10px;">🏠 Back to Home</a>
             </p>
         </div>`;
