@@ -450,6 +450,66 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
   assert.match(app.innerHTML, /instructions&quot;:&quot;Čti nahlas\. Označ tvary ve 4\. pádě/);
 });
 
+test("holiday lesson covers Czech public holidays and comparison homework", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "3_denni_rezim", "8_svatky_a_tradice.html"), "utf8");
+  const lesson = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const calendar = html.match(/<h3 class="font-bold text-sky-200">Státní svátky<\/h3>([\s\S]*?)<\/section>\s*<section[\s\S]*?<h3 class="font-bold text-emerald-200">Ostatní svátky<\/h3>([\s\S]*?)<\/section>/);
+  assert.ok(calendar);
+  assert.equal((calendar[1].match(/<li>/g) || []).length, 7);
+  assert.equal((calendar[2].match(/<li>/g) || []).length, 6);
+  for (const name of ["Den obnovy samostatného českého státu", "Den vítězství", "Cyrila a Metoděje", "Jana Husa", "Den české státnosti", "Den vzniku samostatného československého státu", "Den boje za svobodu a demokracii"]) assert.ok(calendar[1].includes(name), name);
+  for (const name of ["Nový rok", "Velký pátek", "Velikonoční pondělí", "Svátek práce", "Štědrý den", "1. svátek vánoční", "2. svátek vánoční"]) assert.ok(calendar[2].includes(name), name);
+  for (const [date, name] of [["1. ledna","Den obnovy"],["8. května","Den vítězství"],["5. července","Cyrila a Metoděje"],["6. července","Jana Husa"],["28. září","Den české státnosti"],["28. října","Den vzniku"],["17. listopadu","Den boje"],["1. ledna","Nový rok"],["1. května","Svátek práce"],["24. prosince","Štědrý den"],["25. prosince","1. svátek vánoční"],["26. prosince","2. svátek vánoční"]]) {
+    assert.ok(html.includes(`<strong>${date}</strong>`) && new RegExp(`<strong>${date.replace(".", "\\.")}</strong>[^<]*${name}`).test(html), `${date}: ${name}`);
+  }
+  assert.match(lesson.homework.prompt, /český svátek.*svátkem ve své zemi/i);
+  assert.ok(lesson.homework.outline.some(item => /podobnost a jeden rozdíl/.test(item)));
+  assert.ok(lesson.homework.links.some(link => link.url.includes("245")));
+  assert.equal(new Set(lesson.vocab.map(item => item[0])).size, lesson.vocab.length);
+  assert.equal(lesson.quiz.length, 3);
+  assert.deepEqual(Array.from(lesson.quiz, item => item.options[item.answer]), [
+    "Vznik Československa.", "Velký pátek a Velikonoční pondělí.", "Rodiny slaví různě a někteří lidé o svátcích pracují."
+  ]);
+  assert.match(lesson.model, /vznik Československa/);
+  assert.match(lesson.model, /Velký pátek a Velikonoční pondělí/);
+  assert.match(lesson.model, /každá rodina slaví jinak/);
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "B1_List_of_lessons.html"), "utf8"), /3_denni_rezim\/8_svatky_a_tradice\.html/);
+});
+
+test("holiday sentence-building instructions lead to the model answers", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "3_denni_rezim", "8_svatky_a_tradice.html"), "utf8");
+  const lesson = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const steps = [
+    ["V prosinci slavíme svátek.", "V prosinci slavíme oblíbený svátek.", "V prosinci slavíme oblíbený svátek s rodinou.", "V prosinci obvykle slavíme oblíbený svátek s rodinou.", "V prosinci obvykle slavíme oblíbený svátek s rodinou a společně večeříme."],
+    ["V říjnu mluvíme o události.", "V říjnu mluvíme o důležité události.", "V říjnu mluvíme o důležité události z českých dějin.", "V říjnu každý rok mluvíme o důležité události z českých dějin.", "V říjnu každý rok mluvíme o důležité události z českých dějin a čteme o historii."],
+    ["Před Vánocemi zdobíme stromeček.", "Před Vánocemi zdobíme vánoční stromeček.", "Před Vánocemi zdobíme vánoční stromeček s dětmi.", "Před Vánocemi společně zdobíme vánoční stromeček s dětmi.", "Před Vánocemi společně zdobíme vánoční stromeček s dětmi a posloucháme hudbu."],
+    ["O svátku navštěvuji rodinu.", "O svátku navštěvuji moji rodinu.", "O svátku navštěvuji moji rodinu v Brně.", "O svátku často navštěvuji moji rodinu v Brně.", "O svátku často navštěvuji moji rodinu v Brně a společně odpočíváme."],
+    ["V naší zemi máme tradici.", "V naší zemi máme podobnou tradici.", "V naší zemi máme podobnou tradici jako v Česku.", "V naší zemi také máme podobnou tradici jako v Česku.", "V naší zemi také máme podobnou tradici jako v Česku a slavíme s přáteli."]
+  ];
+  assert.equal(lesson.sharedSentenceBuilding, true);
+  lesson.exB.forEach((task, index) => {
+    let before = task.start;
+    assert.equal(task.changes.length, 5);
+    task.changes.forEach((change, step) => {
+      const after = steps[index][step];
+      const position = change.match(/^(Před|Za) slovo „([^“]+)“ přidej/);
+      if (position) {
+        const anchor = before.indexOf(position[2]);
+        assert.notEqual(anchor, -1, change);
+        const insertion = anchor + (position[1] === "Za" ? position[2].length : 0);
+        assert.ok(after.startsWith(before.slice(0, insertion)) && after.endsWith(before.slice(insertion)), change);
+      } else if (change.startsWith("Na konec věty")) {
+        assert.ok(after.startsWith(before.slice(0, -1)) && after.endsWith("."), change);
+      } else {
+        assert.ok(change.startsWith("Na začátek věty"), change);
+        assert.ok(after.toLocaleLowerCase("cs").endsWith(before.toLocaleLowerCase("cs")), change);
+      }
+      before = after;
+    });
+    assert.equal(before, task.model);
+  });
+});
+
 test("restaurant vocabulary has gender labels, unique headwords and an unambiguous payment question", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "5_stravovani", "5_dialog_v_restauraci.html"), "utf8");
   const restaurant = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);

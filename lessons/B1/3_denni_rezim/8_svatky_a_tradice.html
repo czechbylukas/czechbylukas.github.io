@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Czech B1 Mastery: Lekce 8 – Svátky a tradice</title>
+  <meta name="description" content="České svátky, tradice a srovnání se svátky ve vlastní zemi.">
+  <link rel="canonical" href="https://www.hackczech.com/lessons/B1/3_denni_rezim/8_svatky_a_tradice.html"><link rel="icon" href="/images/hackczech-logo.png">
+  <script>window.B1_LESSON = {topic:"Denní režim",number:8,title:"Svátky a tradice",icon:"fa-calendar-days",notesKey:"czechB1.daily.lesson8.notes",homeworkKey:"b1:daily:8:homework",grammarTopic:"present",review:true,tabs:{practice:"Srovnání svátků"}};</script>
+  <script>window.B1_LESSON_REVIEW = {};</script>
+  <script src="../core/b1-site.js"></script><script src="../core/b1-grammar.js"></script><script src="../core/b1-core.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script><script src="/js/czech-speech.js"></script><script src="../../../scripts-header.js"></script>
+</head>
+<body class="min-h-full flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script>B1Lesson.mount();</script><main id="dailyLessonApp" class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 pb-32 sm:px-6 lg:px-8"></main>
+  <script>
+window.B1_LESSON_DATA = {
+  title:"Svátky a tradice",modelTitle:"Modelový text: Svátky během roku",
+  modelInstructions:"Student čte nahlas. Označ slovesa v přítomném čase; se a si neoznačuj. Potom odpověz na otázky.",
+  categories:[{id:"calendar",label:"Kalendář a historie"},{id:"traditions",label:"Oslavy a tradice"},{id:"comparison",label:"Srovnání"}],vocabFormLabel:"Slovníkový tvar",
+  vocab:[
+    ["státní svátek","podstatné jméno (m)","state holiday","státní svátek","Den české státnosti je státní svátek.","calendar"],
+    ["ostatní svátek","podstatné jméno (m)","other public holiday","ostatní svátek","Svátek práce patří mezi ostatní svátky.","calendar"],
+    ["den pracovního klidu","podstatné jméno (m)","public holiday / day of rest","den pracovního klidu","Státní svátky jsou dny pracovního klidu.","calendar"],
+    ["významný den","podstatné jméno (m)","commemorative day","významný den","Významný den není automaticky dnem pracovního klidu.","calendar"],
+    ["volno","podstatné jméno (s)","time off","volno","O svátku mám často volno.","calendar"],
+    ["datum","podstatné jméno (s)","date","datum","Datum Velikonoc se každý rok mění.","calendar"],
+    ["výročí","podstatné jméno (s)","anniversary","výročí","Připomínáme si výročí důležité události.","calendar"],
+    ["událost","podstatné jméno (ž)","event","událost","Tato událost je důležitá pro české dějiny.","calendar"],
+    ["vznik","podstatné jméno (m)","foundation / establishment","vznik","V říjnu si připomínáme vznik Československa.","calendar"],
+    ["svoboda","podstatné jméno (ž)","freedom","svoboda","V listopadu mluvíme o svobodě a demokracii.","calendar"],
+    ["demokracie","podstatné jméno (ž)","democracy","demokracie","Demokracie je důležitým tématem svátku.","calendar"],
+    ["tradice","podstatné jméno (ž)","tradition","tradice","Každá rodina má jiné tradice.","traditions"],
+    ["zvyk","podstatné jméno (m)","custom","zvyk","Tento zvyk znám od dětství.","traditions"],
+    ["oslava","podstatné jméno (ž)","celebration","oslava","Na oslavě se setkává rodina.","traditions"],
+    ["slavit","sloveso","to celebrate","slavit","Některé rodiny slaví Vánoce společně.","traditions"],
+    ["připomínat si","sloveso","to commemorate / remember","připomínat si","Připomínáme si důležité události.","traditions"],
+    ["setkávat se","sloveso","to meet","setkávat se","O svátcích se setkáváme s přáteli.","traditions"],
+    ["zdobit","sloveso","to decorate","zdobit","Některé rodiny zdobí vánoční stromek.","traditions"],
+    ["dárek","podstatné jméno (m)","gift","dárek","Děti dostávají dárek.","traditions"],
+    ["stromeček","podstatné jméno (m)","Christmas tree","stromeček","Doma zdobíme vánoční stromeček.","traditions"],
+    ["vánoční cukroví","podstatné jméno (s)","Christmas cookies","vánoční cukroví","Před Vánocemi pečeme cukroví.","traditions"],
+    ["Velikonoce","podstatné jméno, množné číslo","Easter","Velikonoce","O Velikonocích zdobíme vajíčka.","traditions"],
+    ["podobný","přídavné jméno","similar","podobný","Máme podobný svátek.","comparison"],
+    ["odlišný","přídavné jméno","different","odlišný","V naší zemi máme odlišné zvyky.","comparison"],
+    ["zatímco","spojka","whereas / while","zatímco","V Česku slavíme v prosinci, zatímco u nás máme jinou tradici.","comparison"],
+    ["na rozdíl od","předložkový výraz","unlike","na rozdíl od + 2. pád","Na rozdíl od pracovního dne mám o svátku volno.","comparison"]
+  ],
+  model:"Svátky mění náš běžný denní režim. V Česku rozlišujeme státní svátky a ostatní svátky. Obě skupiny jsou dny pracovního klidu, ale někteří lidé například v nemocnicích pracují i tehdy. Významné dny nejsou automaticky dny pracovního klidu. Prvního ledna si lidé připomínají vznik samostatné České republiky a zároveň slaví Nový rok. Osmého května si připomínáme konec druhé světové války v Evropě. Dvacátého osmého října si připomínáme vznik Československa v roce 1918. Sedmnáctého listopadu si připomínáme boj za svobodu a demokracii a také Mezinárodní den studentstva.\n\nO Velikonocích mají Velký pátek a Velikonoční pondělí každý rok jiné datum. Některé rodiny zdobí vajíčka nebo navštěvují příbuzné, ale každá rodina slaví jinak. V prosinci se někteří lidé připravují na Vánoce, pečou cukroví a zdobí stromeček. Na Štědrý den se rodina často schází u večeře a rozdává dárky. Někdo tráví svátky s přáteli, jiný odpočívá nebo pracuje. Ne všichni dodržují stejné zvyky. Svátky jsou příležitostí mluvit o historii, tradicích a o tom, co je pro nás důležité.",
+  marked:["mění","rozlišujeme","jsou","pracují","nejsou","připomínají","slaví","připomínáme","mají","zdobí","navštěvují","slaví","připravují","pečou","schází","rozdává","tráví","odpočívá","pracuje","dodržují","je"],markLabel:"sloves v přítomném čase",
+  quizInstructions:"Odpověz na každou otázku.",
+  quiz:[
+    {question:"Co si lidé připomínají 28. října?",options:["Vznik Československa.","Vznik Evropské unie.","Konec školního roku.","Začátek jara."],answer:0},
+    {question:"Které velikonoční svátky jsou dny pracovního klidu?",options:["Velký pátek a Velikonoční pondělí.","Zelený čtvrtek a Bílá sobota.","Květná neděle a Zelený čtvrtek.","Pouze Velikonoční neděle."],answer:0},
+    {question:"Co podle textu platí o svátečních zvycích?",options:["Rodiny slaví různě a někteří lidé o svátcích pracují.","Každá rodina slaví stejně.","Všichni lidé mají vždy volno.","Významné dny jsou vždy dny pracovního klidu."],answer:0}
+  ],
+  exAInstructions:"Doplň správné slovo nebo tvar slovesa podle nápovědy.",
+  exA:[
+    ["Prvního ledna slavíme Nový ___.","rok"],
+    ["Osmého května je Den ___.","vítězství"],
+    ["Dvacátého osmého září je Den české ___.","státnosti"],
+    ["Dvacátého osmého října si připomínáme vznik ___.","Československa"],
+    ["Sedmnáctého listopadu si připomínáme boj za svobodu a ___.","demokracii"],
+    ["Velký ___ a Velikonoční pondělí mají pohyblivé datum.","pátek"],
+    ["Dvacátého čtvrtého prosince je Štědrý ___.","den"],
+    ["Zdobení stromečku a vajíček patří mezi sváteční ___. (tradice, množné číslo)","tradice"],
+    ["Každá rodina má jiné ___. (zvyk, množné číslo)","zvyky"],
+    ["O svátcích se často ___ (setkávat se – my) s rodinou.","setkáváme"],
+    ["Na Štědrý den někteří lidé ___ (zdobit) stromeček.","zdobí"],
+    ["Před Vánocemi doma ___ (péct – my) cukroví.","pečeme"],
+    ["Děti pod stromečkem ___ (dostávat) dárky.","dostávají"],
+    ["V listopadu si ___ (připomínat si – my) boj za svobodu.","připomínáme"],
+    ["V mojí rodině ___ (slavit – my) svátek společně.","slavíme"],
+    ["Moje sestra o svátku ___ (odpočívat) doma.","odpočívá"],
+    ["Moji rodiče ___ (navštěvovat) přátele.","navštěvují"],
+    ["Já ___ (trávit) svátky s přáteli.","trávím"],
+    ["Významný den není automaticky dnem pracovního ___.","klidu"],
+    ["V Česku máme Velikonoce, ___ v mé zemi je jiný důležitý svátek. (spojka pro srovnání)","zatímco"]
+  ],
+  sharedSentenceBuilding:true,
+  exBInstructions:"Postupně proveď všech pět změn. Napiš celou větu a zkontroluj ji.",
+  exB:[
+    {start:"Slavíme svátek.",changes:["Na začátek věty přidej „V prosinci“.","Před slovo „svátek“ přidej přídavné jméno „oblíbený“.","Za slovo „svátek“ přidej „s rodinou“.","Před slovo „slavíme“ přidej příslovce „obvykle“.","Na konec věty (před tečku) přidej „a společně večeříme“."],model:"V prosinci obvykle slavíme oblíbený svátek s rodinou a společně večeříme."},
+    {start:"Mluvíme o události.",changes:["Na začátek věty přidej „V říjnu“.","Před slovo „události“ přidej přídavné jméno „důležitý“.","Za slovo „události“ přidej „z českých dějin“.","Před slovo „mluvíme“ přidej „každý rok“.","Na konec věty (před tečku) přidej „a čteme o historii“."],model:"V říjnu každý rok mluvíme o důležité události z českých dějin a čteme o historii."},
+    {start:"Zdobíme stromeček.",changes:["Na začátek věty přidej „Před Vánocemi“.","Před slovo „stromeček“ přidej přídavné jméno „vánoční“.","Za slovo „stromeček“ přidej „s dětmi“.","Před slovo „zdobíme“ přidej příslovce „společně“.","Na konec věty (před tečku) přidej „a posloucháme hudbu“."],model:"Před Vánocemi společně zdobíme vánoční stromeček s dětmi a posloucháme hudbu."},
+    {start:"Navštěvuji rodinu.",changes:["Na začátek věty přidej „O svátku“.","Před slovo „rodinu“ přidej přivlastňovací zájmeno „můj“.","Za slovo „rodinu“ přidej „v Brně“.","Před slovo „navštěvuji“ přidej příslovce „často“.","Na konec věty (před tečku) přidej „a společně odpočíváme“."],model:"O svátku často navštěvuji moji rodinu v Brně a společně odpočíváme.",alternatives:["O svátku často navštěvuji mou rodinu v Brně a společně odpočíváme."]},
+    {start:"Máme tradici.",changes:["Na začátek věty přidej „V naší zemi“.","Před slovo „tradici“ přidej přídavné jméno „podobný“.","Za slovo „tradici“ přidej „jako v Česku“.","Před slovo „máme“ přidej příslovce „také“.","Na konec věty (před tečku) přidej „a slavíme s přáteli“."],model:"V naší zemi také máme podobnou tradici jako v Česku a slavíme s přáteli."}
+  ],
+  practice:{
+    title:"Porovnáváme svátky",instructions:"Prohlédni si kalendář v první záložce. Vyber jeden český svátek a jeden svátek ve své zemi. Odpověz nahlas nebo si zapiš poznámky. Můžeš popsat i svátek, který osobně neslavíš.",
+    sections:[
+      {title:"Český svátek",items:["Jak se jmenuje a kdy připadá? Má každý rok stejné datum?","Co si lidé připomínají nebo jaké zvyky se s ním mohou spojovat?"]},
+      {title:"Svátek v mé zemi",items:["Jak se svátek jmenuje a kdy se slaví? Je to den pracovního klidu?","Co mají oba svátky společného a v čem se liší? Jak se mění běžný den?"]}
+    ],
+    phrases:["V Česku si připomínáme…","V mé zemi slavíme…","Oba svátky jsou podobné, protože…","Na rozdíl od Česka…","Zatímco v Česku…, u nás…"],editorLabel:"Moje poznámky ke srovnání"
+  },
+  homework:{
+    title:"Svátky v Česku a v mé zemi",
+    prompt:"Napiš 120–150 slov v přítomném čase. Porovnej alespoň jeden český svátek s jedním svátkem ve své zemi. Můžeš psát o svátcích, které osobně neslavíš, nebo si vybrat jinou zemi, kterou dobře znáš.",
+    outline:["Představ oba svátky: jak se jmenují a kdy se slaví?","Vysvětli, co si lidé připomínají nebo jaké tradice se se svátky spojují.","Porovnej alespoň jednu podobnost a jeden rozdíl, například datum, zvyky nebo den pracovního klidu.","Popiš, jak svátek mění běžný den lidí, a napiš svůj názor."],
+    phrases:["V Česku se … slaví dne…","V mé zemi si připomínáme…","Oba svátky mají společné…","Na rozdíl od … se u nás…","Zatímco v Česku…, v mé zemi…","Podle mě je zajímavé, že…"],
+    links:[{label:"Přehled českých svátků – zákon č. 245/2000 Sb.",url:"https://www.zakonyprolidi.cz/cs/2000-245"},{label:"Státní svátky Česka – další informace",url:"https://cs.wikipedia.org/wiki/St%C3%A1tn%C3%AD_sv%C3%A1tky_%C4%8Ceska"}],
+    wordCount:"120–150 slov",submission:"Tlačítko otevře e-mailový program; zprávu je potřeba odeslat samostatně."
+  }
+};
+  </script>
+  <script>
+    B1Lesson.mountStructured(window.B1_LESSON_DATA,"dailyLessonApp");
+    document.getElementById("structuredModelText").closest("article").insertAdjacentHTML("beforebegin", `
+      <article class="glass-card space-y-4 rounded-2xl p-5">
+        <div><h2 class="text-xl font-bold"><i class="fa-solid fa-calendar-days mr-2 text-sky-400"></i>Kalendář českých svátků</h2>
+        <p class="mt-2 text-slate-300">Státní i ostatní svátky jsou dny pracovního klidu. Některé profese však pracují i o svátcích. Významné dny nejsou automaticky dny pracovního klidu.</p></div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <section class="rounded-xl border border-sky-800 bg-sky-950/30 p-4"><h3 class="font-bold text-sky-200">Státní svátky</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-200">
+              <li><strong>1. ledna</strong> – Den obnovy samostatného českého státu (vznik ČR v roce 1993)</li>
+              <li><strong>8. května</strong> – Den vítězství (konec druhé světové války v Evropě)</li>
+              <li><strong>5. července</strong> – Den slovanských věrozvěstů Cyrila a Metoděje</li>
+              <li><strong>6. července</strong> – Den upálení mistra Jana Husa</li>
+              <li><strong>28. září</strong> – Den české státnosti (svatý Václav)</li>
+              <li><strong>28. října</strong> – Den vzniku samostatného československého státu (1918)</li>
+              <li><strong>17. listopadu</strong> – Den boje za svobodu a demokracii a Mezinárodní den studentstva (1939 a 1989)</li>
+            </ul>
+          </section>
+          <section class="rounded-xl border border-emerald-800 bg-emerald-950/30 p-4"><h3 class="font-bold text-emerald-200">Ostatní svátky</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-200">
+              <li><strong>1. ledna</strong> – Nový rok (stejný den jako státní svátek)</li>
+              <li><strong>Pohyblivé datum</strong> – Velký pátek a Velikonoční pondělí</li>
+              <li><strong>1. května</strong> – Svátek práce</li>
+              <li><strong>24. prosince</strong> – Štědrý den</li>
+              <li><strong>25. prosince</strong> – 1. svátek vánoční</li>
+              <li><strong>26. prosince</strong> – 2. svátek vánoční</li>
+            </ul>
+            <p class="mt-3 text-sm text-slate-300">Datum Velikonoc se mění. Pokud svátek připadne na víkend, volno se automaticky nepřesouvá na pondělí.</p>
+          </section>
+        </div>
+        <p class="text-sm text-slate-400">Zdroje: <a class="text-sky-300 underline" href="https://www.zakonyprolidi.cz/cs/2000-245" target="_blank" rel="noopener noreferrer">zákon č. 245/2000 Sb.</a> a <a class="text-sky-300 underline" href="https://cs.wikipedia.org/wiki/St%C3%A1tn%C3%AD_sv%C3%A1tky_%C4%8Ceska" target="_blank" rel="noopener noreferrer">Státní svátky Česka</a>.</p>
+      </article>`);
+    B1LessonReview.mount("dailyLessonApp");
+  </script>
+</body>
+</html>

@@ -82,8 +82,12 @@ window.B1Quiz = (() => {
 
   // ---- Head resources: added dynamically so a slow CDN never blocks parsing ----
   window.b1ManualAd = true;
-  if (loginRequired) {
-    window.isLoginOnlyPage = true; // read by scripts-header.js, which each page loads right after this file
+  // Topic lessons (B1/<n>_topic/<lesson>.html) are paid; free lessons set login: false on their page.
+  const paidLesson = loginRequired && /\/B1\/\d+_[^/]+\/[^/]+\.html$/.test(window.location.pathname);
+  if (paidLesson) {
+    window.isPremiumPage = true; // read by scripts-header.js, which each page loads right after this file
+  } else if (loginRequired) {
+    window.isLoginOnlyPage = true;
   }
   const addLink = (rel, href) => {
     const link = document.createElement("link");

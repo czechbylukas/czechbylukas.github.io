@@ -25,10 +25,96 @@ if (!firebase.apps.length) {
 // ------------------------------
 
 
-// --- LOGIC GATE CONFIG ---
+// --- ACCESS TIERS (freemium) ---
+// Free: no login needed. Quizzes (except the index): login required. B1 topic lessons: paid (set in b1-core.js).
+// Study tool and games are open to everyone; each lesson is checked with haczLessonAccess().
+const HACZ_FREE_LESSONS = ['001 Minulý čas', '002 Tázací slova', '003 Přítomný čas (-ám)', '004 Přítomný čas (-ím)', '005 Přítomný čas (-u)'];
+const HACZ_PATH = decodeURI(location.pathname);
+const HACZ_FREE_PAGE = /\/(vocabulary|exercise|tests)\/(2_pasttense|3_questionwords|4_verbs_a|5_verbs_i|6_verbs_e)\.html$|\/exercise\/quizes\/(past_tense\/Minuly_cas|animals\/animals)\.html$|\/(VocabSQL_database\/test|learn\/games)\.html$/.test(HACZ_PATH);
+const HACZ_QUIZ_PAGE = /\/exercise\/quizes\/(?!index\.html$)[^?#]+\.html$/.test(HACZ_PATH);
+const HACZ_GRAMMAR_PAGE = /\/lessons\/B1\/Grammar\/[^?#]+\.html$/.test(HACZ_PATH);
+
 // This respects the <script>window.isLoginOnlyPage = true;</script> in your HTML
 window.isPremiumPage = window.isPremiumPage || false;
 window.isLoginOnlyPage = window.isLoginOnlyPage || false;
+if (HACZ_FREE_PAGE) {
+    window.isLoginOnlyPage = false;
+    window.isPremiumPage = false;
+} else if (HACZ_QUIZ_PAGE) {
+    window.isLoginOnlyPage = true;
+}
+
+const haczAccessStyle = document.createElement('style');
+haczAccessStyle.textContent = `
+html.hacz-free .content-layout { display: block !important; }
+html.hacz-teaser body:not(.logged-in) .hacz-locked { filter: blur(6px); pointer-events: none; user-select: none; }
+body.logged-in .hacz-unlock-banner { display: none; }
+.hacz-unlock-banner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 12px 0; padding: 12px 16px; border-radius: 8px; background: #fff7e6; border: 1px solid #f5c26b; font-family: sans-serif; color: #333; }
+.hacz-unlock-banner button { cursor: pointer; padding: 6px 14px; border: none; border-radius: 6px; background: #e67e22; color: #fff; font-weight: 600; }
+`;
+document.head.appendChild(haczAccessStyle);
+if (HACZ_FREE_PAGE) document.documentElement.classList.add('hacz-free');
+if (HACZ_GRAMMAR_PAGE) document.documentElement.classList.add('hacz-teaser');
+
+// Returns 'ok' when the lesson may be used, 'login' when the visitor must log in, or 'paid' when the account is not paid.
+window.haczLessonAccess = async function (lesson) {
+    if (HACZ_FREE_LESSONS.includes(lesson)) return 'ok';
+    const user = firebase.auth().currentUser;
+    if (!user) return 'login';
+    let status = sessionStorage.getItem('userStatus');
+    if (!status) {
+        const snapshot = await firebase.database().ref('users/' + user.uid + '/status').get();
+        status = snapshot.val();
+        sessionStorage.setItem('userStatus', status);
+    }
+    return status === 'paid' ? 'ok' : 'paid';
+};
+
+// Shows the login overlay ('login') or the premium notice ('paid') for a lesson that is not free.
+window.haczShowAccessWall = function (access) {
+    ensureAuthOverlay();
+    const overlay = document.getElementById('auth-overlay');
+    if (!overlay) return;
+    const title = document.getElementById('auth-title');
+    const fields = ['auth-email', 'auth-pass', 'toggle-link', 'auth-confirm-btn', 'google-auth-wrap'].map(id => document.getElementById(id)).filter(Boolean);
+    const isLogin = access === 'login';
+    fields.forEach(el => el.style.display = isLogin ? '' : 'none');
+    if (title) {
+        title.innerHTML = isLogin
+            ? 'Log in to use this lesson'
+            : "Premium lesson<br><span style='font-size: 0.9rem; font-weight: normal;'>Please contact: lukas@hackczech.com</span>";
+    }
+    overlay.style.display = 'flex';
+    const closeBtn = document.getElementById('close-x');
+    if (closeBtn) {
+        closeBtn.style.display = 'block';
+        closeBtn.onclick = () => overlay.style.display = 'none';
+    }
+};
+
+// Grammar pages: the intro stays free; everything after it is wrapped in .hacz-locked (blurred for logged-out visitors).
+function addHaczUnlockBanner() {
+    const main = document.querySelector('main.page-content');
+    const intro = main && [...main.querySelectorAll('h2')].find(h => h.textContent.trim() === 'Úvod');
+    const introP = intro && intro.nextElementSibling;
+    if (!introP || document.querySelector('.hacz-locked')) return;
+
+    // Collect every node after the intro paragraph, at each level up to <main>, so the wrapper keeps document order.
+    const following = [];
+    for (let cur = introP; cur && cur !== main; cur = cur.parentElement) {
+        for (let s = cur.nextSibling; s; s = s.nextSibling) following.push(s);
+    }
+    const locked = document.createElement('div');
+    locked.className = 'hacz-locked';
+    introP.after(locked);
+    locked.append(...following);
+
+    const banner = document.createElement('div');
+    banner.className = 'hacz-unlock-banner';
+    banner.innerHTML = '<span>🔒 Log in to see the rest of this lesson.</span><button type="button">Log in</button>';
+    banner.querySelector('button').onclick = () => { const icon = document.getElementById('auth-icon'); if (icon) icon.click(); };
+    locked.before(banner);
+}
 
 
 
@@ -199,6 +285,7 @@ async function applyAccessControl(user) {
 document.addEventListener('DOMContentLoaded', function() {
     // 1. Prepare the overlay in the background
     ensureAuthOverlay();
+    if (HACZ_GRAMMAR_PAGE) addHaczUnlockBanner();
 
     if (typeof firebase !== 'undefined') {
         // 2. This is the official Firebase "Observer"
@@ -523,6 +610,22 @@ window.signOutUser = function() {
 };
 
 
+// Google sign-in. Needs the Google provider enabled in the Firebase console (Authentication > Sign-in method).
+window.handleGoogleAuth = async function() {
+    try {
+        await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        const c = await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
+        // New Google accounts get the same default record as email sign-ups, so they stay 'pending' until approved.
+        const ref = firebase.database().ref('users/' + c.user.uid);
+        const snapshot = await ref.get();
+        if (!snapshot.exists()) {
+            await ref.set({ name: c.user.displayName || '', email: c.user.email || '', status: 'pending' });
+        }
+    } catch (e) {
+        if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert(e.message);
+    }
+};
+
 window.handleAuth = async function() {
     const email = document.getElementById('auth-email').value;
     const pass = document.getElementById('auth-pass').value;
@@ -682,7 +785,11 @@ overlay.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%;
             </div>
             <input type="email" id="auth-email" placeholder="Email" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ddd; border-radius:5px; box-sizing:border-box;">
             <input type="password" id="auth-pass" placeholder="Password" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:5px; box-sizing:border-box;">
-            <button onclick="handleAuth()" style="width:100%; padding:12px; background:#2b593e; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px;">Confirm</button>
+            <button id="auth-confirm-btn" onclick="handleAuth()" style="width:100%; padding:12px; background:#2b593e; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px;">Confirm</button>
+            <div id="google-auth-wrap" style="margin-top:12px;">
+                <div style="color:#888; font-size:0.85rem; margin-bottom:10px;">or</div>
+                <button id="google-auth-btn" onclick="handleGoogleAuth()" style="width:100%; padding:12px; background:white; color:#333; border:1px solid #ddd; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px;">Continue with Google</button>
+            </div>
             <p style="margin-top:20px; font-size:0.9rem;">
                 <span id="toggle-link" style="color:#3498db; cursor:pointer;" onclick="toggleAuth()">Need an account? Sign Up</span><br><br>
                 <span style="color:#e67e22; cursor:pointer; font-size:0.8rem;" onclick="forgotPassword()">Forgot Password?</span><br><br>

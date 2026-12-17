@@ -601,20 +601,12 @@ async function getRandomWord() {
     }
         */
 
-// 2. Permission Check -> Logged in users get everything for free
-const user = auth.currentUser;
-
-if (!user) {
-    // If NOT logged in, show the login overlay
-    document.getElementById('auth-overlay').style.display = 'flex';
-    document.getElementById('auth-title').innerText = "Please log in to use the Study Tool";
-    return; 
+// 2. Permission Check -> free lessons for everyone, other lessons need login (and paid status)
+const access = await window.haczLessonAccess(lesson);
+if (access !== 'ok') {
+    window.haczShowAccessWall(access);
+    return;
 }
-
-// Treat every logged-in user as a "paid" user for the sake of logic
-const isUserPaid = true;
-
-
 
     // 3. Build Query
     const posVal = document.getElementById('pos-select').value;
