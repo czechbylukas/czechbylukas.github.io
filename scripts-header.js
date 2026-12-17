@@ -28,11 +28,13 @@ if (!firebase.apps.length) {
 // --- ACCESS TIERS (freemium) ---
 // Free: no login needed. Quizzes (except the index): login required. B1 topic lessons: paid (set in b1-core.js).
 // Study tool and games are open to everyone; each lesson is checked with haczLessonAccess().
-const HACZ_FREE_LESSONS = ['001 Minulý čas', '002 Tázací slova', '003 Přítomný čas (-ám)', '004 Přítomný čas (-ím)', '005 Přítomný čas (-u)'];
+const HACZ_FREE_LESSONS = ['000 Užitečná slova', '001 Minulý čas', '002 Tázací slova', '003 Přítomný čas (-ám)'];
 const HACZ_PATH = decodeURI(location.pathname);
-const HACZ_FREE_PAGE = /\/(vocabulary|exercise|tests)\/(2_pasttense|3_questionwords|4_verbs_a|5_verbs_i|6_verbs_e)\.html$|\/exercise\/quizes\/(past_tense\/Minuly_cas|animals\/animals)\.html$|\/(VocabSQL_database\/test|learn\/games)\.html$/.test(HACZ_PATH);
+const HACZ_FREE_PAGE = /\/(vocabulary|exercise|tests)\/(1_usefulphrases|2_pasttense|3_questionwords|4_verbs_a)\.html$|\/exercise\/quizes\/(past_tense\/Minuly_cas|animals\/animals)\.html$|\/(VocabSQL_database\/test|learn\/games)\.html$/.test(HACZ_PATH);
 const HACZ_QUIZ_PAGE = /\/exercise\/quizes\/(?!index\.html$)[^?#]+\.html$/.test(HACZ_PATH);
-const HACZ_GRAMMAR_PAGE = /\/lessons\/B1\/Grammar\/[^?#]+\.html$/.test(HACZ_PATH);
+const HACZ_LESSON_PAGE = /\/(vocabulary|exercise|tests)\/(?!index\.html$)[^?#]+\.html$/.test(HACZ_PATH);
+const HACZ_GRAMMAR_PAGE = /\/lessons\/B1\/Grammar\/(?!index\.html$|wip\/)[^?#]+\.html$/.test(HACZ_PATH);
+const HACZ_FREE_LINK = '<a href="/lessons/B1/B1_List_of_lessons.html" style="color: #e67e22; font-weight: 600;">See the free lessons →</a>';
 
 // This respects the <script>window.isLoginOnlyPage = true;</script> in your HTML
 window.isPremiumPage = window.isPremiumPage || false;
@@ -42,6 +44,9 @@ if (HACZ_FREE_PAGE) {
     window.isPremiumPage = false;
 } else if (HACZ_QUIZ_PAGE) {
     window.isLoginOnlyPage = true;
+} else if (HACZ_LESSON_PAGE && !HACZ_FREE_PAGE) {
+    // Every other vocabulary, practice and test lesson is paid.
+    window.isPremiumPage = true;
 }
 
 const haczAccessStyle = document.createElement('style');
@@ -82,7 +87,7 @@ window.haczShowAccessWall = function (access) {
     if (title) {
         title.innerHTML = isLogin
             ? 'Log in to use this lesson'
-            : "Premium lesson<br><span style='font-size: 0.9rem; font-weight: normal;'>Please contact: lukas@hackczech.com</span>";
+            : "Premium lesson<br><span style='font-size: 0.9rem; font-weight: normal;'>Please contact: lukas@hackczech.com</span><br>" + HACZ_FREE_LINK;
     }
     overlay.style.display = 'flex';
     const closeBtn = document.getElementById('close-x');
@@ -95,7 +100,8 @@ window.haczShowAccessWall = function (access) {
 // Grammar pages: the intro stays free; everything after it is wrapped in .hacz-locked (blurred for logged-out visitors).
 function addHaczUnlockBanner() {
     const main = document.querySelector('main.page-content');
-    const intro = main && [...main.querySelectorAll('h2')].find(h => h.textContent.trim() === 'Úvod');
+    // The review badge ("Čeká na revizi") is text inside the heading, so match the end of the heading text.
+    const intro = main && [...main.querySelectorAll('h2')].find(h => h.textContent.trim().endsWith('Úvod'));
     const introP = intro && intro.nextElementSibling;
     if (!introP || document.querySelector('.hacz-locked')) return;
 
@@ -224,7 +230,7 @@ async function applyAccessControl(user) {
                 if (authOverlay) {
                     authOverlay.style.display = 'flex';
                     
-                    if (authTitle) authTitle.innerHTML = "Premium Access Required<br><span style='font-size: 0.9rem; font-weight: normal;'>Please contact: lukas@hackczech.com</span>";
+                    if (authTitle) authTitle.innerHTML = "Premium Access Required<br><span style='font-size: 0.9rem; font-weight: normal;'>Please contact: lukas@hackczech.com</span><br>" + HACZ_FREE_LINK;
                     
                     // Hide login fields since they are already logged in, just unpaid
                     if (document.getElementById('auth-email')) document.getElementById('auth-email').style.display = 'none';
@@ -250,6 +256,9 @@ async function applyAccessControl(user) {
         document.body.classList.remove('logged-in');
         if ((window.isLoginOnlyPage || window.isPremiumPage) && authOverlay) {
             authOverlay.style.display = 'flex';
+            if (window.isPremiumPage && authTitle && !authTitle.querySelector('.hacz-free-link')) {
+                authTitle.insertAdjacentHTML('beforeend', '<br><span class="hacz-free-link">' + HACZ_FREE_LINK + '</span>');
+            }
             const closeBtn = document.getElementById('close-x');
             if (closeBtn) {
                 closeBtn.style.display = 'block';

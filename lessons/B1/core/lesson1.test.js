@@ -465,6 +465,7 @@ test("holiday lesson covers Czech public holidays and comparison homework", () =
   assert.match(lesson.homework.prompt, /český svátek.*svátkem ve své zemi/i);
   assert.ok(lesson.homework.outline.some(item => /podobnost a jeden rozdíl/.test(item)));
   assert.ok(lesson.homework.links.some(link => link.url.includes("245")));
+  assert.equal(lesson.vocab.length, 21);
   assert.equal(new Set(lesson.vocab.map(item => item[0])).size, lesson.vocab.length);
   assert.equal(lesson.quiz.length, 3);
   assert.deepEqual(Array.from(lesson.quiz, item => item.options[item.answer]), [
