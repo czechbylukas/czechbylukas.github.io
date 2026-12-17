@@ -1259,7 +1259,8 @@ window.B1Quiz = (() => {
           ${data.practice.phrases && !essaySections && !data.practice.test ? `<div class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.practice.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           ${!data.practice.test && !data.practice.menu ? `<label for="structuredPracticeText" class="block font-semibold text-slate-100">${esc(data.practice.editorLabel || "Poznámky k aktivitě")}</label>
           <textarea id="structuredPracticeText" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.practice.placeholder || "Zapiš si nápady nebo svou přípravu…")}"></textarea>
-          <div class="flex flex-wrap items-center gap-2"><button type="button" id="speakStructuredPractice" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Poslechnout text</button><button type="button" id="clearStructuredPractice" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat</button><span id="structuredPracticeWords" class="text-slate-400" aria-live="polite">0 slov</span>          <span id="structuredPracticeStatus" class="text-slate-400" aria-live="polite"></span></div>` : ""}`}
+          <div class="flex flex-wrap items-center gap-2"><button type="button" id="speakStructuredPractice" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Poslechnout text</button><button type="button" id="clearStructuredPractice" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat</button><span id="structuredPracticeWords" class="text-slate-400" aria-live="polite">0 slov</span>                    <span id="structuredPracticeStatus" class="text-slate-400" aria-live="polite"></span></div>` : ""}`}
+                    ${hasHomework && !data.practice.test && !data.practice.menu ? `<button type="button" id="structuredPracticeHomework" class="mt-5 rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
         </article>
       </section>` : ""}
       ${hasHomework ? `<section id="tab-homework" class="tab-panel hidden space-y-5">
@@ -1569,6 +1570,8 @@ window.B1Quiz = (() => {
       get("speakStructuredPractice").addEventListener("click", () => speakText(practice.value, "structuredPracticeStatus"));
       get("clearStructuredPractice").addEventListener("click", () => { practice.value = ""; updatePracticeCount(); });
     }
+    const practiceHomeworkButton = get("structuredPracticeHomework");
+    if (practiceHomeworkButton) practiceHomeworkButton.addEventListener("click", () => window.switchTab("tab-homework"));
     if (essaySections) {
       mountEssay(data.homework, app);
       return;
