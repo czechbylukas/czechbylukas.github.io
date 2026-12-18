@@ -65,58 +65,60 @@
     <section id="tab-vocab" class="tab-content block space-y-6">
       <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
       <script>B1Grammar.mount("b1Grammar", "genitive");</script>
-      <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
+      <article class="glass-card space-y-4 rounded-2xl p-5">
+      <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
         <div>
-          <h2 class="text-xl font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-list-check text-sky-400"></i> B1 Travel Narrative Vocab & 2. pád Triggers
+          <h2 class="text-xl font-bold">
+            <i class="fa-solid fa-book-open mr-2 text-sky-400"></i>Slovní zásoba: 21 výrazů
           </h2>
-          <p class="text-xs text-slate-400 mt-1">
-            21 essential verbs, nouns, and prepositional triggers for describing past trips and vacations.
+          <p class="mt-1 text-slate-400">
+            Hledej výraz nebo si zobraz vybranou kategorii.
           </p>
         </div>
-        
-        <!-- Search & Filter Controls -->
-        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-          <div class="relative flex-1 md:w-64">
-            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-            <input type="text" id="vocabSearch" oninput="filterVocab()" placeholder="Search vocab..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl pl-9 pr-3 py-2 focus:outline-none focus:border-sky-500">
-          </div>
-          <div class="flex items-center bg-slate-900 border border-slate-800 p-1 rounded-xl text-xs">
-            <button onclick="setVocabFilter('all')" id="vfilter-all" class="vfilter-btn px-3 py-1 rounded-lg text-white bg-sky-600 font-medium">All</button>
-            <button onclick="setVocabFilter('verb')" id="vfilter-verb" class="vfilter-btn px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200">Verbs</button>
-            <button onclick="setVocabFilter('noun')" id="vfilter-noun" class="vfilter-btn px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200">Nouns</button>
-            <button onclick="setVocabFilter('adj')" id="vfilter-adj" class="vfilter-btn px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200">Adj/Prep</button>
-          </div>
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <input type="search" id="vocabSearch" oninput="filterVocab()" placeholder="Hledat výraz…" aria-label="Hledat slovní zásobu" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
+          <select id="vocabCategory" onchange="setVocabFilter(this.value)" aria-label="Filtrovat kategorii" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
+            <option value="all">Všechny kategorie</option>
+            <option value="verb">Slovesa</option>
+            <option value="noun">Podstatná jména</option>
+            <option value="adj">Další výrazy</option>
+          </select>
         </div>
       </div>
 
-      <!-- Vocabulary Grid -->
-      <div id="vocabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div id="vocabGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <!-- Rendered dynamically via JS -->
       </div>
+      </article>
 
-      <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-        <div>
-          <h3 class="text-lg font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-book-open text-amber-400"></i> Modelový text: Moje poslední dovolená
-          </h3>
-          <p class="text-xs text-slate-400 mt-1">Přečti, označ 2. pád a odpověz na otázky.</p>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div><span id="genitiveMarkCount"></span></div>
-        </div>
-        <div id="readingText" class="text-sm text-slate-200 leading-relaxed bg-slate-900/80 p-5 rounded-xl border border-slate-800">
+      <template id="readingSource">
           <p>
-            Minulé léto jsem {{strávil|strávila}} týden v Českém Krumlově. Do města jsme jeli vlakem z Prahy a z nádraží jsme pokračovali autobusem. Ubytovali jsme se v malém penzionu blízko řeky. Každé ráno jsme snídali u hotelu a potom jsme procházeli uličkami uprostřed historického centra. Jedno odpoledne jsme vyjeli na výlet do okolních vesnic. Během pobytu jsme ochutnali místní jídla a navštívili zámek. Počasí bylo příjemné, takže jsme nemuseli zůstávat uvnitř. Na konci dovolené jsme se vrátili domů unavení, ale plní krásných zážitků.
+            Minulé léto jsem {{strávil|strávila}} týden v Českém Krumlově s kamarádkou. Do města jsme {{jeli|jely}} vlakem z Prahy a z nádraží jsme {{pokračovali|pokračovaly}} autobusem. Cesta trvala několik hodin, ale obešla se bez problémů. {{Ubytovali|Ubytovaly}} jsme se v malém penzionu blízko řeky. Majitel penzionu nám dal mapu města a doporučil několik zajímavých míst.
           </p>
-        </div>
+          <p>
+            Každé ráno jsme {{snídali|snídaly}} u hotelu a potom jsme {{procházeli|procházely}} uličkami uprostřed historického centra. {{Navštívili|Navštívily}} jsme zámek a z jeho zahrady jsme {{obdivovali|obdivovaly}} výhled na město. Od místního průvodce jsme se {{dozvěděli|dozvěděly}} zajímavosti z historie. Jedno odpoledne jsme {{vyjeli|vyjely}} na výlet do okolních vesnic a cestou zpět jsme se {{zastavili|zastavily}} u jezera.
+          </p>
+          <p>
+            Během pobytu jsme {{ochutnali|ochutnaly}} místní jídla a {{koupili|koupily}} několik pohlednic pro rodinu. Počasí bylo příjemné, takže jsme {{nemuseli|nemusely}} zůstávat uvnitř. Na konci dovolené jsme se {{vrátili|vrátily}} domů {{unavení|unavené}}, ale {{plní|plné}} krásných zážitků. {{Rád|Ráda}} bych se tam někdy {{vrátil|vrátila}} a {{poznal|poznala}} další místa v okolí.
+          </p>
+      </template>
+      <article id="readingCard" class="glass-card space-y-4 rounded-2xl p-5"></article>
+      <script>
+        document.getElementById("readingCard").innerHTML = B1Lesson.modelTextLayout({
+          title: "Modelový text: Moje poslední dovolená",
+          instructions: "Čti nahlas. Označ výrazy ve 2. pádě. Potom stiskni Zkontrolovat a odpověz na otázky ke čtení.",
+          textId: "readingText", countId: "genitiveMarkCount", speakId: "speakReading",
+          textHtml: [...document.getElementById("readingSource").content.querySelectorAll("p")].map(p => `<p>${p.innerHTML.trim()}</p>`).join("")
+        }) + '<p id="readingSpeechStatus" class="text-sm text-amber-200" aria-live="polite"></p>';
+      </script>
+      <article class="glass-card space-y-4 rounded-2xl p-5">
         <div>
           <h4 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
             <i class="fa-solid fa-circle-question"></i> Krátký test porozumění textu
           </h4>
           <div id="readingQuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-3">
             <!-- Questions and shuffled A–D options are rendered via JS -->
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -124,42 +126,15 @@
     <section id="tab-exA" class="tab-content hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-6">
-          <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-pen-ruler text-emerald-400"></i> Exercise A: 25 Past Travel Genitive Drills
-            </h2>
-            <p class="text-xs text-slate-400 mt-1">
-              Decline the words in brackets into correct 2. pád forms.
-            </p>
-          </div>
-
-          <!-- Controls -->
-          <div class="flex items-center gap-2">
-            <button id="checkExA" class="px-3 py-1.5 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-300 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-check-double"></i> Check All
-            </button>
-            <button id="revealExA" class="px-3 py-1.5 bg-sky-600/30 hover:bg-sky-600/50 border border-sky-500/40 text-sky-300 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-eye"></i> Fill / Reveal All
-            </button>
-            <button id="resetExA" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-rotate-left"></i> Reset
-            </button>
-          </div>
-        </div>
-
-        <!-- Feedback and progress -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-          <span id="exAFeedback" class="text-sm font-bold text-slate-300"></span>
-          <span id="exAProgress" class="text-xs font-bold text-emerald-400 whitespace-nowrap"></span>
-        </div>
-          </div>
+          <div id="exAIntro"></div>
+          <script>document.getElementById("exAIntro").outerHTML = B1Lesson.exerciseIntro({ count: 25, instructions: "Doplň správný tvar ve 2. pádě.", progressId: "exAProgress" });</script>
 
           <!-- Sentences Container -->
           <div id="exAList" class="space-y-3">
             <!-- Rendered via JS -->
           </div>
+          <div id="exAActions"></div>
+          <script>document.getElementById("exAActions").outerHTML = B1Lesson.exerciseActions();</script>
         </div>
         <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col h-[320px] lg:sticky lg:top-[180px] lg:self-start">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
@@ -209,6 +184,7 @@
           </div>
           <div class="grid grid-cols-1 gap-6 items-start">
           <div id="structuredEssayBuilder"></div>
+          <button type="button" onclick="switchTab('tab-homework')" class="rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>
 
         <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col">
           <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
@@ -280,7 +256,7 @@
       { id: 1, cz: "odjet z / do", type: "verb", pos: "Verb (+ 2. pád)", en: "to depart from / to", rule: "z + Genitive (z domova) / do + Genitive (do Itálie)", ex: "Odjeli jsme z Prahy do Itálie brzy ráno." },
       { id: 2, cz: "dorazit do", type: "verb", pos: "Verb (+ 2. pád)", en: "to arrive in/at", rule: "do + Genitive (do hotelu)", ex: "Konečně jsme dorazili do cíle." },
       { id: 3, cz: "vystoupit z", type: "verb", pos: "Verb (+ 2. pád)", en: "to get off / exit from", rule: "z + Genitive (z vlaku)", ex: "Vystoupili jsme z autobusu v centru." },
-      { id: 4, cz: "nastoupit do", type: "verb", pos: "Verb (+ 2. pád)", en: "to get on / enter", rule: "do + Genitive (do letadla)", ex: "Nastoupili jsme do letadla včas." },
+      { id: 4, cz: "nastoupit do", type: "verb", pos: "Verb (+ 2. pád)", en: "to get on / to board", rule: "do + Genitive (do letadla)", ex: "Nastoupili jsme do letadla včas." },
       { id: 5, cz: "ubytovat se v / u", type: "verb", pos: "Verb (u + 2. pád)", en: "to check in / stay at", rule: "u + Genitive (u moře / u známých)", ex: "Ubytovali jsme se v hotelu u známých na venkově." },
       { id: 6, cz: "vrátit se z / do", type: "verb", pos: "Verb (+ 2. pád)", en: "to return from / to", rule: "z + Genitive (z dovolené) / do + Gen (do práce)", ex: "Včera jsme se vrátili z dovolené do Prahy." },
       { id: 7, cz: "zapomenout doma / bez", type: "verb", pos: "Verb (+ 2. pád bez)", en: "to forget / without", rule: "bez + Genitive (bez pasu)", ex: "Zapomněl jsem kufr a odjel bez pasu." },
@@ -399,114 +375,123 @@
 
     const SCENARIOS_EX_B = [
       {
-        "start": "Jeli jsme do města.",
+        "start": "{{Jeli|Jely}} jsme do města.",
         "changes": [
-          "Doplň, odkud: z + Praha.",
-          "Popiš město jako malé.",
-          "Uveď dopravu: vlak.",
-          "Doplň čas: minulý rok.",
-          "Vysvětli proč ->  „protože“, jste chtěli poznat jeho památky."
+          "Před slovo „do“ přidej „z + Praha“.",
+          "Před slovo „města“ přidej přídavné jméno „malý“.",
+          "Před slovo „z“ přidej podstatné jméno „vlak“.",
+          "Na začátek věty přidej „minulý rok“. Sloveso „jet“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „protože jsme + chtít poznat + jeho památky“."
         ],
-        "model": "Minulý rok jsme jeli vlakem z Prahy do malého města, protože jsme chtěli poznat jeho památky."
+        "model": "Minulý rok jsme {{jeli|jely}} vlakem z Prahy do malého města, protože jsme {{chtěli|chtěly}} poznat jeho památky.",
+        "alternatives": [
+          "Minulý rok jsme jeli vlakem z Prahy do malého města, protože jsme chtěli poznat jeho památky.",
+          "Minulý rok jsme jely vlakem z Prahy do malého města, protože jsme chtěly poznat jeho památky.",
+          "Minulý rok jsme jely vlakem z Prahy do malého města, protože jsme chtěli poznat jeho památky."
+        ]
       },
       {
-        "start": "Bydleli jsme v hotelu.",
+        "start": "Hotel stál blízko centra.",
         "changes": [
-          "Popiš hotel jako malý.",
-          "Doplň, že byl blízko centra.",
-          "Popiš centrum jako historické.",
-          "Uveď čas: během týdenní dovolené.",
-          "Přidej větu s „odkud“: chodili jste odtud na výlety."
+          "Před slovo „centra“ přidej přídavné jméno „historický“.",
+          "Za slovo „stál“ přidej „už od + rok 1900“.",
+          "Před slovo „Hotel“ přidej přídavné jméno „malý“. Slovo „hotel“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „a + mít výhled na + řeka“.",
+          "Za slovo „řeku“ přidej „z + terasa“."
         ],
-        "model": "Během týdenní dovolené jsme bydleli v malém hotelu blízko historického centra, odkud jsme chodili na výlety."
+        "model": "Malý hotel stál už od roku 1900 blízko historického centra a měl výhled na řeku z terasy."
       },
       {
-        "start": "Navštívili jsme muzeum.",
+        "start": "Muzeum stálo nedaleko náměstí.",
         "changes": [
-          "Popiš muzeum jako místní.",
-          "Doplň polohu: nedaleko náměstí.",
-          "Uveď čas: první den pobytu.",
-          "Připoj důvod pomocí „protože“.",
-          "Řekni, že jste se zajímali o historii."
+          "Před slovo „náměstí“ přidej přídavné jméno „starý“.",
+          "Před slovo „Muzeum“ přidej přídavné jméno „místní“. Slovo „muzeum“ napiš s malým písmenem.",
+          "Za slovo „stálo“ přidej „už dlouho“.",
+          "Na konec věty (před tečku) přidej „a + být otevřený + každý den“.",
+          "Za slovo „otevřené“ přidej „od + ráno“."
         ],
-        "model": "První den pobytu jsme navštívili místní muzeum nedaleko náměstí, protože jsme se zajímali o historii."
+        "model": "Místní muzeum stálo už dlouho nedaleko starého náměstí a bylo otevřené od rána každý den."
       },
       {
-        "start": "Šli jsme k řece.",
+        "start": "{{Šli|Šly}} jsme k řece.",
         "changes": [
-          "Nahraď „šli“ slovesem „prošli se“.",
-          "Doplň začátek cesty: od hotelu.",
-          "Popiš řeku jako širokou.",
-          "Uveď čas: po snídani.",
-          "Přidej větu s „kde“: udělali jste několik fotografií."
+          "Nahraď sloveso „jít“ slovesem „projít se“.",
+          "Před slovo „k“ přidej „od + hotel“.",
+          "Před slovo „hotelu“ přidej přídavné jméno „malý“.",
+          "Před slovo „řece“ přidej přídavné jméno „široký“.",
+          "Na konec věty (před tečku) přidej „a my + udělat si + několik + fotografie“."
         ],
-        "model": "Po snídani jsme se prošli od hotelu k široké řece, kde jsme si udělali několik fotografií."
+        "model": "{{Prošli|Prošly}} jsme se od malého hotelu k široké řece a {{udělali|udělaly}} jsme si několik fotografií.",
+        "alternatives": [
+          "Prošli jsme se od malého hotelu k široké řece a udělali jsme si několik fotografií.",
+          "Prošly jsme se od malého hotelu k široké řece a udělaly jsme si několik fotografií."
+        ]
       },
       {
-        "start": "Koupili jsme suvenýr.",
+        "start": "Obchod stál blízko nádraží.",
         "changes": [
-          "Místo jednoho suvenýru kup několik suvenýrů.",
-          "Popiš je jako místní.",
-          "Doplň místo: na trhu.",
-          "Řekni, pro koho jsou: pro rodinu.",
-          "Uveď čas: na konci dovolené."
+          "Před slovo „nádraží“ přidej přídavné jméno „hlavní“.",
+          "Před slovo „Obchod“ přidej přídavné jméno „malý“. Slovo „obchod“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „a + být otevřený“.",
+          "Za slovo „otevřený“ přidej „během + dovolená“.",
+          "Před slovo „dovolené“ přidej přídavné jméno „celý“."
         ],
-        "model": "Na konci dovolené jsme na trhu koupili několik místních suvenýrů pro rodinu."
+        "model": "Malý obchod stál blízko hlavního nádraží a byl otevřený během celé dovolené."
       },
       {
         "start": "Cesta trvala dlouho.",
         "changes": [
-          "Doplň začátek: z nádraží.",
-          "Doplň cíl: do hotelu.",
-          "Změň „dlouho“ na „déle než obvykle“.",
-          "Přidej důvod pomocí „protože“.",
-          "Řekni, že jste čekali na autobus."
+          "Za slovo „Cesta“ přidej „z + nádraží“.",
+          "Za slovo „nádraží“ přidej „do + hotel“.",
+          "Před slovo „hotelu“ přidej přídavné jméno „malý“.",
+          "Před slovo „nádraží“ přidej přídavné jméno „hlavní“.",
+          "Na konec věty (před tečku) přidej „kvůli + doprava“."
         ],
-        "model": "Cesta z nádraží do hotelu trvala déle než obvykle, protože jsme čekali na autobus."
+        "model": "Cesta z hlavního nádraží do malého hotelu trvala dlouho kvůli dopravě."
       },
       {
-        "start": "Ochutnali jsme jídlo.",
+        "start": "Restaurace byla poblíž náměstí.",
         "changes": [
-          "Popiš jídlo jako místní.",
-          "Doplň místo: v restauraci.",
-          "Upřesni polohu restaurace: poblíž náměstí.",
-          "Uveď čas: večer.",
-          "Přidej větu s „které“: jídlo vám velmi chutnalo."
+          "Před slovo „náměstí“ přidej přídavné jméno „historický“.",
+          "Před slovo „Restaurace“ přidej přídavné jméno „místní“. Slovo „restaurace“ napiš s malým písmenem.",
+          "Za slovo „byla“ přidej přídavné jméno „otevřený“.",
+          "Za slovo „otevřená“ přidej „do + večer“.",
+          "Na konec věty (před tečku) přidej „a + nabízet + dobrý + jídlo“."
         ],
-        "model": "Večer jsme v restauraci poblíž náměstí ochutnali místní jídlo, které nám velmi chutnalo."
+        "model": "Místní restaurace byla otevřená do večera poblíž historického náměstí a nabízela dobré jídlo."
       },
       {
-        "start": "Vydali jsme se na výlet.",
+        "start": "Výlet vedl do vesnice.",
         "changes": [
-          "Doplň cíl: do vesnic.",
-          "Popiš vesnice jako okolní.",
-          "Řekni, že výlet byl jednodenní.",
-          "Doplň čas: během pobytu.",
-          "Řekni, že jste šli bez průvodce."
+          "Před slovo „vesnice“ přidej přídavné jméno „malý“.",
+          "Za slovo „vedl“ přidej „z + město“.",
+          "Před slovo „města“ přidej přídavné jméno „krásný“.",
+          "Před slovo „Výlet“ přidej přídavné jméno „jednodenní“. Slovo „výlet“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „bez + průvodce“."
         ],
-        "model": "Během pobytu jsme se bez průvodce vydali na jednodenní výlet do okolních vesnic."
+        "model": "Jednodenní výlet vedl z krásného města do malé vesnice bez průvodce."
       },
       {
-        "start": "Vrátili jsme se domů.",
+        "start": "Cesta vedla kolem jezera.",
         "changes": [
-          "Uveď, odkud: z dovolené.",
-          "Doplň čas: po týdnu.",
-          "Řekni, že jste byli plní zážitků.",
-          "Připoj důvod pomocí „protože“.",
-          "Řekni, že jste viděli mnoho krásných míst."
+          "Před slovo „jezera“ přidej přídavné jméno „krásný“.",
+          "Za slovo „vedla“ přidej „z + vesnice“.",
+          "Za slovo „jezera“ přidej „do + les“.",
+          "Před slovo „lesa“ přidej přídavné jméno „hustý“.",
+          "Před slovo „vesnice“ přidej přídavné jméno „malý“."
         ],
-        "model": "Po týdnu jsme se vrátili z dovolené domů plní zážitků, protože jsme viděli mnoho krásných míst."
+        "model": "Cesta vedla z malé vesnice kolem krásného jezera do hustého lesa."
       },
       {
         "start": "Prohlížím si fotografie.",
         "changes": [
-          "Doplň, že fotografie jsou z dovolené.",
-          "Upřesni, že jde o poslední dovolenou.",
-          "Uveď čas: po návratu.",
-          "Doplň, že si je prohlížíš často.",
-          "Vysvětli pomocí „protože“, že ti připomínají společné zážitky."
+          "Za slovo „fotografie“ přidej „z + dovolená“.",
+          "Před slovo „dovolené“ přidej přídavné jméno „poslední“.",
+          "Před slovo „fotografie“ přidej přídavné jméno „společný“.",
+          "Před slovo „společné“ přidej „často“.",
+          "Na konec věty (před tečku) přidej „a + vzpomínat na + cesta“."
         ],
-        "model": "Po návratu si často prohlížím fotografie z poslední dovolené, protože mi připomínají společné zážitky."
+        "model": "Prohlížím si často společné fotografie z poslední dovolené a vzpomínám na cestu."
       }
     ];
 
@@ -650,48 +635,21 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 text-xs">No vocabulary matched your search.</div>`;
+        grid.innerHTML = `<p class="col-span-full py-8 text-center text-slate-400">Žádná slovíčka neodpovídají hledání.</p>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => `
-        <div class="glass-card glass-card-hover rounded-2xl p-4 border border-slate-800 transition flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <button onclick="speakText('${item.cz}')" class="w-8 h-8 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-400 border border-sky-500/30 transition flex items-center justify-center flex-shrink-0" title="Listen Czech">
-                  <i class="fa-solid fa-volume-high text-xs"></i>
-                </button>
-                <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${item.cz}</h3>
-              </div>
-              ${B1Lesson.vocabBadge(item.pos)}
-            </div>
-
-            <p class="text-xs text-sky-300/90 font-medium mt-1.5">${item.en}</p>
-          </div>
-
-          <div class="space-y-1.5 pt-2 border-t border-slate-800/80 text-xs">
-            <div class="flex items-start gap-1.5 text-slate-400">
-              <i class="fa-solid fa-shield-halved text-emerald-400 text-[10px] mt-0.5"></i>
-              <span class="text-[11px] font-mono text-emerald-300">${item.rule}</span>
-            </div>
-            <p class="text-[11px] text-slate-400 italic">"${item.ex}"</p>
-          </div>
-        </div>
-      `).join('');
+      grid.innerHTML = filtered.map(item => B1Lesson.vocabCard({
+        word: item.cz,
+        badge: item.type === 'verb' ? 'sloveso' : item.type === 'noun' ? item.pos : item.pos === 'Adjective' ? 'přídavné jméno' : 'předložkový výraz',
+        translation: item.en, formLabel: '2. pád',
+        form: item.rule.replace(/\bGenitive\b|\bGen\b/g, '2. pád'), example: item.ex
+      })).join('');
     }
 
     function setVocabFilter(type) {
       currentVocabCategory = type;
-      document.querySelectorAll('.vfilter-btn').forEach(btn => {
-        btn.classList.remove('bg-sky-600', 'text-white');
-        btn.classList.add('text-slate-400');
-      });
-      const activeBtn = document.getElementById('vfilter-' + type);
-      if (activeBtn) {
-        activeBtn.classList.add('bg-sky-600', 'text-white');
-        activeBtn.classList.remove('text-slate-400');
-      }
+      document.getElementById('vocabCategory').value = type;
       renderVocab();
     }
 
@@ -739,9 +697,16 @@
       renderVocab();
       renderReadingQuiz();
       B1Marking.setup('readingText', 'genitiveMarkCount', [
-        'Do města', 'z Prahy', 'z nádraží', 'blízko řeky', 'u hotelu', 'uprostřed historického centra',
-        'do okolních vesnic', 'Během pobytu', 'dovolené', 'krásných zážitků'
-      ]);
+        'Do města', 'z Prahy', 'z nádraží', '~několik hodin', 'bez problémů', 'blízko řeky',
+        '~majitel penzionu', '~mapu města', '~několik zajímavých míst', 'u hotelu', 'uprostřed historického centra',
+        'z jeho zahrady', 'od místního průvodce', 'z historie', 'do okolních vesnic', 'u jezera',
+        'během pobytu', '~několik pohlednic', '~konci dovolené', 'krásných zážitků'
+      ], "slov ve 2. pádě", "");
+      document.getElementById('vocabGrid').addEventListener('click', event => {
+        const button = event.target.closest('.structured-speak');
+        if (button) speakText(button.dataset.word);
+      });
+      document.getElementById('speakReading').addEventListener('click', () => B1Lesson.speakText(document.getElementById('readingText').textContent, 'readingSpeechStatus'));
       renderExA();
       renderExB();
       B1Lesson.mountEssay(ESSAY_HOMEWORK, document);

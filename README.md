@@ -123,7 +123,11 @@ student report. Students may submit any answered questions for review. Each
 submission, including a later resubmission, uses one of the same homework
 correction credits; `unlimited` does not use a credit.
 Exercise items can list additional accepted spellings in `alternativeAnswers`;
-these appear alongside the primary answer when feedback is sent.
+these appear alongside the primary answer when feedback is sent. An item can also
+set `feedbackRule` to prefill the teacher comment from a rule in
+`PRACTICE_FEEDBACK_RULES` (`reports/index.html`). Rules with `appliesTo: "correct"`
+(such as `both-forms`) prefill for correct answers and are shown in a distinct
+green; rules with `appliesTo: "incorrect"` prefill for wrong answers only.
 
 The teacher console lists pending submissions. Each request stores a snapshot
 of the submitted answers at `users/<uid>/grammar_practice/review_requests/<testId>`,

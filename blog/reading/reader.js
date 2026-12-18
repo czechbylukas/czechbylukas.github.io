@@ -1,5 +1,6 @@
 (() => {
   const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+  const FREE_PARAGRAPHS = 4;
   const MISSING = "not translated";
   const lower = word => word.toLocaleLowerCase("cs-CZ");
 
@@ -64,6 +65,8 @@
   }
   text.paragraphs.forEach((paragraph, p) => {
     const element = document.createElement("p");
+    // Paragraphs from FREE_PARAGRAPHS on are blurred for visitors who are not logged in (see scripts-header.js).
+    if (p >= FREE_PARAGRAPHS) element.classList.add("hacz-locked");
     let last = 0;
     let index = 0;
     for (const match of paragraph.matchAll(WORD)) {
@@ -84,8 +87,21 @@
     }
     if (last < paragraph.length) element.append(paragraph.slice(last));
     body.append(element);
-    if (placeAfter[p]) body.append(placeAfter[p]);
+    if (placeAfter[p]) {
+      if (p >= FREE_PARAGRAPHS) placeAfter[p].classList.add("hacz-locked");
+      body.append(placeAfter[p]);
+    }
   });
+
+  const firstLocked = body.querySelector(".hacz-locked");
+  if (firstLocked) {
+    document.documentElement.classList.add("hacz-teaser");
+    const banner = document.createElement("div");
+    banner.className = "hacz-unlock-banner";
+    banner.innerHTML = "<span>🔒 Log in to read the rest of this text.</span><button type=\"button\">Log in</button>";
+    banner.querySelector("button").onclick = () => { const icon = document.getElementById("auth-icon"); if (icon) icon.click(); };
+    firstLocked.before(banner);
+  }
 
   const translationOf = key => text.vocab[key] || null;
 

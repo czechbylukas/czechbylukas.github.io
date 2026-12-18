@@ -50,20 +50,26 @@
     <section id="tab-vocab" class="tab-content space-y-6">
       <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
       <script>B1Grammar.mount("b1Grammar", "genitive");</script>
-      <div class="glass-card flex flex-col items-start justify-between gap-4 rounded-2xl p-5 md:flex-row md:items-center">
-        <div>
-          <h2 class="text-xl font-bold text-white"><i class="fa-solid fa-list-check mr-2 text-sky-400"></i>Slovní zásoba B1 – vyprávění o dovolené (21 nových výrazů)</h2>
-          <p class="mt-1 text-sm text-slate-400">Nová slovní zásoba pro vzpomínky na výlet, městské zážitky a přátelský dopis. Karty ukazují také genitivní tvary a vazby.</p>
+
+      <article class="glass-card space-y-4 rounded-2xl p-5">
+        <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+          <div>
+            <h2 class="text-xl font-bold"><i class="fa-solid fa-book-open mr-2 text-sky-400"></i>Slovní zásoba: 21 výrazů</h2>
+            <p class="mt-1 text-slate-400">Hledej výraz nebo si zobraz vybranou kategorii.</p>
+          </div>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <input type="search" id="vocabSearch" oninput="filterVocab()" placeholder="Hledat výraz…" aria-label="Hledat slovní zásobu" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
+            <select id="vocabCategory" onchange="setVocabFilter(this.value)" aria-label="Filtrovat kategorii" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
+              <option value="all">Všechny kategorie</option>
+            <option value="letter">Dopis a vzpomínky</option>
+            <option value="planning">Cesta a vybavení</option>
+            <option value="activities">Místa a zážitky</option>
+            </select>
+          </div>
         </div>
-        <div class="flex w-full flex-wrap gap-2 md:w-auto">
-          <label class="sr-only" for="vocabSearch">Hledat slovíčko</label>
-          <input id="vocabSearch" type="search" oninput="renderVocab()" placeholder="Hledat výraz…" class="min-w-48 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white md:flex-none">
-          <select id="vocabCategory" onchange="renderVocab()" aria-label="Filtrovat kategorii" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
-            <option value="all">Všechny kategorie</option><option value="letter">Dopis a vzpomínky</option><option value="planning">Cesta a vybavení</option><option value="activities">Místa a zážitky</option>
-          </select>
-        </div>
-      </div>
-      <div id="vocabGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <p id="vocabSpeechStatus" class="text-sm text-slate-400" aria-live="polite"></p>
+        <div id="vocabGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+      </article>
       <div class="glass-card grid gap-4 rounded-2xl p-5 md:grid-cols-2">
         <div>
           <h3 class="font-bold text-sky-300"><i class="fa-solid fa-bullseye mr-2"></i>Genitiv v cestovních vazbách</h3>
@@ -105,22 +111,12 @@
     </section>
 
     <section id="tab-exA" class="tab-content hidden space-y-5" hidden>
-      <div class="glass-card rounded-2xl p-5">
-        <h2 class="text-xl font-bold"><i class="fa-solid fa-pen-to-square mr-2 text-sky-400"></i>Cvičení A: Genitiv ve vzpomínkách na cestu (25 vět)</h2>
-        <p class="mt-1 text-sm text-slate-400">Doplňte genitiv do vět o cestě do Barcelony, kterou jste naplánovali v minulé lekci. Základní tvar najdete v závorce.</p>
-      </div>
-      <div class="glass-card flex flex-wrap items-center justify-between gap-3 rounded-xl p-3">
-        <div class="flex flex-wrap gap-2">
-          <button id="checkExA" type="button" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-bold hover:bg-sky-500">Zkontrolovat</button>
-          <button id="revealExA" type="button" class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold hover:bg-slate-600">Odkrýt vše</button>
-          <button id="resetExA" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold hover:bg-slate-800">Resetovat</button>
-        </div>
-        <div class="flex items-center gap-3 text-xs font-bold text-sky-300">
-          <span id="exAProgress">Vyplněno 0 z 25</span>
-          <span id="exAFeedback"></span>
-        </div>
-      </div>
-      <div id="drillList" class="space-y-3"></div>
+      <div id="exAIntro"></div>
+          <script>document.getElementById("exAIntro").outerHTML = B1Lesson.exerciseIntro({ count: 25, instructions: "Doplňte genitiv do vět o cestě do Barcelony, kterou jste naplánovali v minulé lekci. Základní tvar najdete v závorce.", progressId: "exAProgress" });</script>
+
+          <div id="drillList" class="space-y-3"></div>
+      <div id="exAActions"></div>
+      <script>document.getElementById("exAActions").outerHTML = B1Lesson.exerciseActions();</script>
     </section>
 
     <section id="tab-exB" class="tab-content hidden space-y-5" hidden>
@@ -154,6 +150,7 @@
           <p id="plannerStatus" class="text-xs text-slate-500" aria-live="polite">Koncept se ukládá pouze v tomto prohlížeči.</p>
           <button type="button" onclick="clearPlannerDraft()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800"><i class="fa-solid fa-rotate-right mr-1"></i>Vymazat koncept</button>
         </div>
+        <button type="button" onclick="transferPlannerDraft()" class="mt-4 rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Přenést koncept do domácího úkolu →</button>
       </div>
     </section>
 
@@ -262,114 +259,154 @@
 
     const UPGRADES = [
       {
-        "start": "Přijeli jsme domů.",
+        "start": "Po dvou týdnech jsme se {{vrátili|vrátily}} domů.",
         "changes": [
-          "Nahraď „přijet“ slovesem „vrátit se“.",
-          "Doplň, odkud: z Barcelony.",
-          "Uveď, že to bylo po dvou týdnech.",
-          "Přidej, že jste byli plní zážitků.",
-          "Vysvětli pomocí „protože“, že jste navštívili mnoho krásných míst."
+          "Před slovo „domů“ přidej „z + Barcelona“.",
+          "Na konec věty (před tečku) přidej „plný + zážitky“.",
+          "Na konec věty (před tečku) přidej „protože jsme + navštívit mnoho míst“.",
+          "Před slovo „míst“ přidej přídavné jméno „krásný“.",
+          "Za výraz „protože jsme“ přidej „tam“."
         ],
-        "model": "Po dvou týdnech jsme se vrátili z Barcelony domů plní zážitků, protože jsme tam navštívili mnoho krásných míst."
+        "model": "Po dvou týdnech jsme se {{vrátili|vrátily}} z Barcelony domů {{plní|plné}} zážitků, protože jsme tam {{navštívili|navštívily}} mnoho krásných míst.",
+        "alternatives": [
+          "Po dvou týdnech jsme se vrátili z Barcelony domů plní zážitků, protože jsme tam navštívili mnoho krásných míst.",
+          "Po dvou týdnech jsme se vrátily z Barcelony domů plné zážitků, protože jsme tam navštívily mnoho krásných míst."
+        ]
       },
       {
-        "start": "Letěli jsme do Španělska.",
+        "start": "Na konci září jsme {{letěli|letěly}} do Španělska.",
         "changes": [
-          "Doplň, odkud jste letěli: z Prahy.",
-          "Uveď, že to bylo na konci září.",
-          "Přidej, že jste letěli bez přestupu.",
-          "Doplň, že odlet byl brzy ráno.",
-          "Vysvětli pomocí „protože“, že jste chtěli ušetřit čas."
+          "Před slovo „do“ přidej „z + Praha“.",
+          "Před slovo „z“ přidej „brzy ráno“.",
+          "Na konec věty (před tečku) přidej „bez + přestup“.",
+          "Na konec věty (před tečku) přidej „protože jsme + chtít ušetřit“.",
+          "Na konec věty (před tečku) přidej „čas“."
         ],
-        "model": "Na konci září jsme letěli brzy ráno z Prahy do Španělska bez přestupu, protože jsme chtěli ušetřit čas."
+        "model": "Na konci září jsme {{letěli|letěly}} brzy ráno z Prahy do Španělska bez přestupu, protože jsme {{chtěli|chtěly}} ušetřit čas.",
+        "alternatives": [
+          "Na konci září jsme letěli brzy ráno z Prahy do Španělska bez přestupu, protože jsme chtěli ušetřit čas.",
+          "Na konci září jsme letěly brzy ráno z Prahy do Španělska bez přestupu, protože jsme chtěly ušetřit čas."
+        ]
       },
       {
-        "start": "Navštívili jsme kostel.",
+        "start": "Během pobytu jsme {{navštívili|navštívily}} baziliku.",
         "changes": [
-          "Místo kostela uveď baziliku Sagrada Família.",
-          "Doplň, že návštěva byla během pobytu.",
-          "Přidej, že byla bez průvodce.",
-          "Uveď, že jste tam šli první den.",
-          "Vysvětli pomocí „protože“, že vás zajímala její architektura."
+          "Nahraď slovo „baziliku“ výrazem „bazilika Sagrada Família“.",
+          "Za slovo „jsme“ přidej „první den“.",
+          "Na konec věty (před tečku) přidej „bez + průvodce“.",
+          "Na konec věty (před tečku) přidej „protože nás zajímala architektura“.",
+          "Před slovo „architektura“ přidej přivlastňovací zájmeno „její“."
         ],
-        "model": "Během pobytu jsme první den navštívili baziliku Sagrada Família bez průvodce, protože nás zajímala její architektura."
+        "model": "Během pobytu jsme první den {{navštívili|navštívily}} baziliku Sagrada Família bez průvodce, protože nás zajímala její architektura.",
+        "alternatives": [
+          "Během pobytu jsme první den navštívili baziliku Sagrada Família bez průvodce, protože nás zajímala její architektura.",
+          "Během pobytu jsme první den navštívily baziliku Sagrada Família bez průvodce, protože nás zajímala její architektura."
+        ]
       },
       {
-        "start": "Dívali jsme se na město.",
+        "start": "Za slunečného počasí jsme {{fotografovali|fotografovaly}} město.",
         "changes": [
-          "Nahraď „dívat se na“ slovesem „fotografovat“.",
-          "Doplň, že jste fotografovali z věže.",
-          "Uveď, že bylo slunečné počasí.",
-          "Přidej, že jste fotografovali dlouho.",
-          "Vysvětli pomocí „protože“, že odtud byl nádherný výhled."
+          "Za slovo „jsme“ přidej „z + věž“.",
+          "Za slovo „věže“ přidej „dlouho“.",
+          "Na konec věty (před tečku) přidej „protože odtud byl výhled“.",
+          "Před slovo „výhled“ přidej přídavné jméno „nádherný“.",
+          "Před slovo „věže“ přidej přídavné jméno „vyhlídkový“."
         ],
-        "model": "Za slunečného počasí jsme z věže dlouho fotografovali město, protože odtud byl nádherný výhled."
+        "model": "Za slunečného počasí jsme z vyhlídkové věže dlouho {{fotografovali|fotografovaly}} město, protože odtud byl nádherný výhled.",
+        "alternatives": [
+          "Za slunečného počasí jsme z vyhlídkové věže dlouho fotografovali město, protože odtud byl nádherný výhled.",
+          "Za slunečného počasí jsme z vyhlídkové věže dlouho fotografovaly město, protože odtud byl nádherný výhled."
+        ]
       },
       {
-        "start": "Koupili jsme dárek.",
+        "start": "Poslední den jsme {{koupili|koupily}} několik suvenýrů.",
         "changes": [
-          "Místo dárku kup několik suvenýrů.",
-          "Přidej místo: na trhu.",
-          "Doplň, že jsou pro vaše přátele.",
-          "Uveď, že jste je koupili poslední den.",
-          "Přidej vedlejší větu: suvenýry vám připomínají dovolenou."
+          "Za slovo „jsme“ přidej „na + trh“.",
+          "Za slovo „trhu“ přidej „pro + naši přátelé“.",
+          "Na konec věty (před tečku) přidej „které nám připomínají dovolenou“.",
+          "Před slovo „suvenýrů“ přidej přídavné jméno „pěkný“.",
+          "Před slovo „dovolenou“ přidej přídavné jméno „společný“."
         ],
-        "model": "Poslední den jsme na trhu pro naše přátele koupili několik suvenýrů, které nám připomínají dovolenou."
+        "model": "Poslední den jsme na trhu pro naše přátele {{koupili|koupily}} několik pěkných suvenýrů, které nám připomínají společnou dovolenou.",
+        "alternatives": [
+          "Poslední den jsme na trhu pro naše přátele koupili několik pěkných suvenýrů, které nám připomínají společnou dovolenou.",
+          "Poslední den jsme na trhu pro naše přátele koupily několik pěkných suvenýrů, které nám připomínají společnou dovolenou."
+        ]
       },
       {
-        "start": "Jedli jsme večeři.",
+        "start": "Poslední večer jsme {{ochutnali|ochutnaly}} jídlo.",
         "changes": [
-          "Nahraď „jíst večeři“ výrazem „ochutnat místní jídlo“.",
-          "Doplň, že jste byli v malé restauraci.",
-          "Uveď, že restaurace byla nedaleko centra.",
-          "Přidej, že to bylo poslední večer.",
-          "Připoj další činnost: povídali jste si o svých zážitcích."
+          "Před slovo „jídlo“ přidej přídavné jméno „místní“.",
+          "Za slovo „jsme“ přidej „v + restaurace“.",
+          "Před slovo „restauraci“ přidej přídavné jméno „malý“.",
+          "Za slovo „restauraci“ přidej „nedaleko + centrum“.",
+          "Na konec věty (před tečku) přidej „a my + povídat si o svých zážitcích (minulý čas)“."
         ],
-        "model": "Poslední večer jsme v malé restauraci nedaleko centra ochutnali místní jídlo a povídali jsme si o svých zážitcích."
+        "model": "Poslední večer jsme v malé restauraci nedaleko centra {{ochutnali|ochutnaly}} místní jídlo a {{povídali|povídaly}} jsme si o svých zážitcích.",
+        "alternatives": [
+          "Poslední večer jsme v malé restauraci nedaleko centra ochutnali místní jídlo a povídali jsme si o svých zážitcích.",
+          "Poslední večer jsme v malé restauraci nedaleko centra ochutnaly místní jídlo a povídaly jsme si o svých zážitcích."
+        ]
       },
       {
-        "start": "Zaplatili jsme vstupné.",
+        "start": "Cena vstupného byla nízká.",
         "changes": [
-          "Přeformuluj větu tak, aby jejím podmětem byla cena vstupného.",
-          "Upřesni, že šlo o vstupné do muzea.",
-          "Použij druhý stupeň přídavného jména „nízká“.",
-          "Porovnej cenu s tím, co jste čekali.",
-          "Přidej důsledek pomocí „takže“: zbylo vám víc peněz na večeři."
+          "Za slovo „vstupného“ přidej „do + muzeum“.",
+          "Nahraď slovo „nízká“ přídavným jménem „nízký (2. stupeň)“.",
+          "Na konec věty (před tečku) přidej „než jsme + čekat“.",
+          "Na konec věty (před tečku) přidej „takže nám zbylo víc + peníze“.",
+          "Na konec věty (před tečku) přidej „na + večeře“."
         ],
-        "model": "Cena vstupného do muzea byla nižší, než jsme čekali, takže nám zbylo víc peněz na večeři."
+        "model": "Cena vstupného do muzea byla nižší, než jsme {{čekali,|čekaly,}} takže nám zbylo víc peněz na večeři.",
+        "alternatives": [
+          "Cena vstupného do muzea byla nižší, než jsme čekali, takže nám zbylo víc peněz na večeři.",
+          "Cena vstupného do muzea byla nižší, než jsme čekaly, takže nám zbylo víc peněz na večeři."
+        ]
       },
       {
-        "start": "Sledovali jsme západ slunce.",
+        "start": "Na konci dne jsme {{sledovali|sledovaly}} západ slunce.",
         "changes": [
-          "Doplň místo pozorování: z balkonu.",
-          "Přidej čas: na konci dne.",
-          "Uveď, že slunce zapadalo nad mořem.",
-          "Přidej, že jste ho sledovali společně.",
-          "Přidej vedlejší větu: na ten západ slunce nikdy nezapomenete."
+          "Za slovo „jsme“ přidej „společně“.",
+          "Za slovo „společně“ přidej „z + balkon“.",
+          "Za slovo „slunce“ přidej „nad + moře“.",
+          "Na konec věty (před tečku) přidej „na který nikdy nezapomeneme“.",
+          "Před slovo „balkonu“ přidej přídavné jméno „malý“."
         ],
-        "model": "Na konci dne jsme společně z balkonu sledovali západ slunce nad mořem, na který nikdy nezapomeneme."
+        "model": "Na konci dne jsme společně z malého balkonu {{sledovali|sledovaly}} západ slunce nad mořem, na který nikdy nezapomeneme.",
+        "alternatives": [
+          "Na konci dne jsme společně z malého balkonu sledovali západ slunce nad mořem, na který nikdy nezapomeneme.",
+          "Na konci dne jsme společně z malého balkonu sledovaly západ slunce nad mořem, na který nikdy nezapomeneme."
+        ]
       },
       {
-        "start": "{{Koupil|Koupila}} jsem fotografii.",
+        "start": "Po návratu jsem {{poslal|poslala}} fotografii.",
         "changes": [
-          "Nahraď sloveso „koupit“ slovesem „poslat“.",
-          "Místo jedné fotografie pošli několik fotografií.",
-          "Uveď, že jsou z dovolené.",
-          "Doplň, že jsi je poslal/a kamarádce.",
-          "Přidej, že to bylo po návratu."
+          "Nahraď slovo „fotografii“ výrazem „několik + fotografie“.",
+          "Za slovo „fotografií“ přidej „z + dovolená“.",
+          "Před slovo „fotografií“ přidej přídavné jméno „společný“.",
+          "Za slovo „jsem“ přidej „kamarádka“.",
+          "Před slovo „dovolené“ přidej přídavné jméno „poslední“."
         ],
-        "model": "Po návratu jsem kamarádce {{poslal|poslala}} několik fotografií z dovolené."
+        "model": "Po návratu jsem kamarádce {{poslal|poslala}} několik společných fotografií z poslední dovolené.",
+        "alternatives": [
+          "Po návratu jsem kamarádce poslal několik společných fotografií z poslední dovolené.",
+          "Po návratu jsem kamarádce poslala několik společných fotografií z poslední dovolené."
+        ]
       },
       {
         "start": "Mám vzpomínku.",
         "changes": [
-          "Popiš vzpomínku jako krásnou.",
-          "Doplň, že je to vzpomínka na společnou cestu.",
-          "Uveď cíl cesty: do Barcelony.",
-          "Přidej, že vzpomínku máš dodnes.",
-          "Vysvětli pomocí „protože“, že jste během pobytu zažili mnoho zajímavého."
+          "Před slovo „vzpomínku“ přidej přídavné jméno „krásný“.",
+          "Za slovo „vzpomínku“ přidej „na + společná cesta“.",
+          "Za slovo „cestu“ přidej „do + Barcelona“.",
+          "Na začátek věty přidej „Dodnes“. Slovo „Mám“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „protože jsme + během pobytu zažít mnoho zajímavého“."
         ],
-        "model": "Dodnes mám krásnou vzpomínku na společnou cestu do Barcelony, protože jsme během pobytu zažili mnoho zajímavého."
+        "model": "Dodnes mám krásnou vzpomínku na společnou cestu do Barcelony, protože jsme během pobytu {{zažili|zažily}} mnoho zajímavého.",
+        "alternatives": [
+          "Dodnes mám krásnou vzpomínku na společnou cestu do Barcelony, protože jsme během pobytu zažili mnoho zajímavého.",
+          "Dodnes mám krásnou vzpomínku na společnou cestu do Barcelony, protože jsme během pobytu zažily mnoho zajímavého."
+        ]
       }
     ];
 
@@ -379,15 +416,15 @@
     const countWords = value => value.trim() ? value.trim().split(/\s+/).length : 0;
 
     function renderVocab() {
-      const query = document.getElementById("vocabSearch").value.trim().toLocaleLowerCase("cs");
-      const category = document.getElementById("vocabCategory").value;
-      const items = VOCAB.filter(item => (category === "all" || item.category === category) && `${item.cz} ${item.en} ${item.gen} ${item.pattern} ${item.ex}`.toLocaleLowerCase("cs").includes(query));
-      document.getElementById("vocabGrid").innerHTML = items.map(item => `
-        <article data-review-key="vocab-${encodeURIComponent(item.cz)}" class="glass-card rounded-xl p-4">
-          <div class="flex items-start justify-between gap-2"><h3 class="font-bold text-sky-300">${item.cz}</h3><button type="button" onclick="speakText(${JSON.stringify(item.cz)})" aria-label="Přehrát ${item.cz}" class="shrink-0 rounded-lg bg-slate-800 px-2 py-1 text-sky-300 hover:bg-slate-700"><i class="fa-solid fa-volume-high"></i></button></div>
-          <div class="mt-1">${B1Lesson.vocabBadge(item.pos)}</div><p class="mt-1 text-xs text-slate-400">${item.en}</p><p class="mt-3 text-xs text-amber-200"><span class="font-bold">Genitiv:</span> ${item.gen}</p><p class="mt-1 text-xs text-sky-200"><span class="font-bold">Vazba:</span> ${item.pattern}</p><p class="mt-2 text-sm leading-5 text-slate-200">${item.ex}</p>
-        </article>`).join("") || '<p class="text-sm text-slate-400">Žádný výraz neodpovídá hledání.</p>';
+      B1Lesson.renderTravelVocab(VOCAB, "category");
     }
+
+    function setVocabFilter(category) {
+      document.getElementById("vocabCategory").value = category;
+      renderVocab();
+    }
+
+    function filterVocab() { renderVocab(); }
 
     function getLetterParts() {
       return LETTER.map(part => {
@@ -399,7 +436,8 @@
 
     function renderLetter() {
       document.getElementById("modelLetter").innerHTML = getLetterParts().map((part, index) => `<p class="${index === 0 || index === getLetterParts().length - 1 ? "font-semibold text-white" : "mt-3"}">${part.replace(/\n/g, "<br>")}</p>`).join("");
-      B1Marking.setup("modelLetter", "genitiveMarkCount", ["z Barcelony", "do Barcelony", "z Prahy", "z jejího vrcholu", "~střechy domů", "během komentované prohlídky", "~mnoho zajímavostí", "z lodi", "~několik suvenýrů", "pouličního hudebníka", "z balkonu", "slunce", "~několik fotografií", "~18 ~000 korun"]);
+      B1Lesson.formatModelText("modelLetter", "genitiveMarkCount");
+      B1Marking.setup("modelLetter", "genitiveMarkCount", ["z Barcelony", "do Barcelony", "z Prahy", "z jejího vrcholu", "~střechy domů", "během komentované prohlídky", "~mnoho zajímavostí", "z lodi", "~několik suvenýrů", "pouličního hudebníka", "z balkonu", "slunce", "~několik fotografií", "~18 ~000 korun"], "slov ve 2. pádě", "");
     }
 
     function renderQuiz() {
@@ -493,6 +531,18 @@
     function clearPlannerDraft() {
       document.getElementById("letterDraft").value = "";
       savePlannerDraft();
+    }
+
+    function transferPlannerDraft() {
+      const draft = document.getElementById("letterDraft").value;
+      const submission = document.getElementById("studentSubmission");
+      if (draft.trim() && submission.value.trim() && submission.value !== draft &&
+          !confirm("V domácím úkolu už máš jiný text. Chceš ho nahradit konceptem?")) return;
+      if (draft.trim()) {
+        submission.value = draft;
+        submission.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      switchTab("tab-homework");
     }
 
     function saveHomework() {

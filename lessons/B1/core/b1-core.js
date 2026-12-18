@@ -149,6 +149,68 @@ window.B1Quiz = (() => {
       ? `<span class="b1-gender-badge b1-gender-badge--${gender.color}">${esc(gender.text)}</span>`
       : `<span class="rounded-full bg-slate-800 px-2 py-1 ${fallbackSize} text-slate-300">${esc(label)}</span>`;
   };
+  const vocabCard = ({ word, badge, translation, form, formLabel, example, note = "", reviewAttributes = "" }) => {
+    const genderText = value => `<span data-gender-source="${esc(value)}">${esc(B1Gender.t(value))}</span>`;
+    return `<article ${reviewAttributes} class="glass-card rounded-xl p-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-start gap-2"><button type="button" class="structured-speak rounded-lg bg-sky-900/60 px-2.5 py-2 text-sky-300" data-word="${esc(word)}" aria-label="Přehrát ${esc(word)}"><i class="fa-solid fa-volume-high"></i></button><h3 class="text-lg font-bold text-sky-300">${esc(word)}</h3></div>
+        ${vocabBadge(badge)}
+      </div>
+      <p class="mt-2 text-sky-200">${esc(translation)}</p>
+      <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${esc(formLabel)}:</b> ${genderText(form)}</p>
+      <p class="mt-2 rounded-lg bg-slate-950 p-3 leading-6 text-slate-100"><b>Příklad:</b> ${genderText(example)}</p>
+      ${note ? `<p class="mt-2 text-xs leading-5 text-amber-200">${esc(note)}</p>` : ""}
+    </article>`;
+  };
+  const renderTravelVocab = (items, categoryField = "category") => {
+    const grid = document.getElementById("vocabGrid");
+    const query = document.getElementById("vocabSearch").value.trim().toLocaleLowerCase("cs");
+    const category = document.getElementById("vocabCategory").value;
+    if (!grid.dataset.speechBound) {
+      grid.addEventListener("click", event => {
+        const button = event.target.closest(".structured-speak");
+        if (button && grid.contains(button)) speakText(button.dataset.word, "vocabSpeechStatus");
+      });
+      grid.dataset.speechBound = "true";
+    }
+    const matches = items.filter(item => (category === "all" || item[categoryField] === category) &&
+      [item.cz, item.en, item.rule, item.gen, item.pattern, item.ex].filter(Boolean).join(" ").toLocaleLowerCase("cs").includes(query));
+    grid.innerHTML = matches.map(item => {
+      const rule = item.gen || item.rule;
+      const badge = /^verb/i.test(item.pos) ? "sloveso"
+        : /^adjective/i.test(item.pos) ? "přídavné jméno"
+        : /^adverb/i.test(item.pos) ? "příslovce"
+        : /^preposition/i.test(item.pos) ? "předložka" : item.pos;
+      return vocabCard({
+        word: item.cz, badge, translation: item.en,
+        formLabel: item.rule && !/genitive|\bgen\b|2\.\s*pád/i.test(item.rule) ? "Vazba / tvar" : "2. pád",
+        form: rule.replace(/\bGenitive\b|\bGen\b/gi, "2. pád"),
+        example: item.ex,
+        note: item.pattern ? `Vazba: ${item.pattern}` : "",
+        reviewAttributes: `data-review-key="vocab-${encodeURIComponent(item.cz)}"`
+      });
+    }).join("") || '<p class="col-span-full py-8 text-center text-slate-400">Žádná slovíčka neodpovídají hledání.</p>';
+  };
+  const modelTextClass = "space-y-4 whitespace-pre-line rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-base leading-8 text-slate-100";
+  const modelTextLayout = ({ title, instructions, textId, countId, speakId, textHtml = "" }) => `
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div><h2 class="text-xl font-bold">${esc(title)}</h2><p class="mt-1 text-slate-300">${esc(instructions)}</p></div>
+      <button type="button" id="${esc(speakId)}" class="rounded-lg bg-slate-800 px-3 py-2 hover:bg-slate-700"><i class="fa-solid fa-volume-high mr-2"></i>Poslechnout</button>
+    </div>
+    <div id="${esc(textId)}" class="${modelTextClass}">${textHtml}</div>
+    <div><span id="${esc(countId)}"></span></div>`;
+  const formatModelText = (textId, countId) => {
+    const text = document.getElementById(textId);
+    let controls = document.getElementById(countId).parentElement;
+    while (controls.parentElement !== text.parentElement) controls = controls.parentElement;
+    text.className = modelTextClass;
+    text.insertAdjacentElement("afterend", controls);
+  };
+  const exerciseIntro = ({ count, instructions, progressId }) => `
+    <article class="glass-card space-y-4 rounded-2xl border border-slate-800 p-5">
+      <div><h2 class="flex items-center gap-2 text-xl font-bold"><i class="fa-solid fa-pen-ruler text-emerald-400"></i>Cvičení A: Doplň mezery (${esc(count)} vět)</h2><p class="mt-1 text-xs text-slate-400">${esc(instructions)}</p></div>
+      <div class="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-3 sm:flex-row sm:items-center"><span id="${esc(progressId)}" class="whitespace-nowrap text-xs font-bold text-emerald-400"></span></div>
+    </article>`;
   const NOTES_KEY = cfg.notesKey || `cz_b1_l${cfg.number}_notes`;
   const isNotesField = el => el.tagName === "TEXTAREA" && /teacherNotes/i.test(`${el.id} ${el.className}`);
   const store = {
@@ -1201,12 +1263,7 @@ window.B1Quiz = (() => {
           <div id="structuredVocabGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
         </article>
         ${hasModel ? `<article ${reviewAttr("model")} ${reviewContent({ title: data.modelTitle, instructions: modelInstructions, model: data.model, marked: data.marked, label: data.markLabel, hint: data.markHint })} class="glass-card space-y-4 rounded-2xl p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div><h2 class="text-xl font-bold">${esc(data.modelTitle)}</h2><p class="mt-1 text-slate-300">${esc(modelInstructions)}</p></div>
-            <button type="button" id="structuredSpeakModel" class="rounded-lg bg-slate-800 px-3 py-2 hover:bg-slate-700"><i class="fa-solid fa-volume-high mr-2"></i>Poslechnout</button>
-          </div>
-          <p id="structuredModelText" class="whitespace-pre-line rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-base leading-8 text-slate-100"></p>
-          <div><span id="structuredMarkCount"></span></div>
+          ${modelTextLayout({ title: data.modelTitle, instructions: modelInstructions, textId: "structuredModelText", countId: "structuredMarkCount", speakId: "structuredSpeakModel" })}
         </article>` : ""}
         ${hasQuiz ? `<article class="glass-card space-y-4 rounded-2xl p-5">
           <div><h2 class="text-xl font-bold">Kvíz k porozumění</h2><p class="mt-1 text-slate-400">${esc(data.quizInstructions || "Odpověz na každou otázku. Možnosti A–D se při načtení stránky zamíchají.")}</p></div>
@@ -1215,7 +1272,7 @@ window.B1Quiz = (() => {
         </article>` : ""}
       </section>
       ${hasExA ? `<section id="tab-exA" class="tab-panel hidden space-y-5">
-        <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení A: Doplň mezery (${data.exA.length} vět)</h2><p class="mt-1 text-slate-300">${esc(data.exAInstructions || "Doplň správný tvar podle věty. Základní tvar nebo požadované množství je uvedeno v závorce.")}</p><p id="structuredExAProgress" class="mt-3 text-sky-300"></p></article>
+        ${exerciseIntro({ count: data.exA.length, instructions: data.exAInstructions || "Doplň správný tvar podle věty. Základní tvar nebo požadované množství je uvedeno v závorce.", progressId: "structuredExAProgress" })}
         <div id="structuredExAList" class="space-y-3"></div>
         ${exerciseActions({ check: "checkStructuredExA", reveal: "revealStructuredExA", reset: "resetStructuredExA", feedback: "structuredExAFeedback" })}
       </section>` : ""}
@@ -1297,17 +1354,11 @@ window.B1Quiz = (() => {
       const category = get("structuredCategory").value;
       const items = data.vocab.filter(item => (category === "all" || item[5] === category) &&
         [...item.slice(0, 5), item[6] || ""].some(value => value.toLocaleLowerCase("cs-CZ").includes(query)));
-      get("structuredVocabGrid").innerHTML = items.length ? items.map(item => `
-        <article ${reviewAttr(`vocab-${item[0]}`)} class="glass-card rounded-xl p-4">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-start gap-2"><button type="button" class="structured-speak rounded-lg bg-sky-900/60 px-2.5 py-2 text-sky-300" data-word="${esc(item[0])}" aria-label="Přehrát ${esc(item[0])}"><i class="fa-solid fa-volume-high"></i></button><h3 class="text-lg font-bold text-sky-300">${esc(item[0])}</h3></div>
-            ${vocabBadge(item[1])}
-          </div>
-          <p class="mt-2 text-sky-200">${esc(item[2])}</p>
-          <p class="mt-2 rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100"><b>${esc(data.vocabFormLabel || (/^(podstatné jméno|přídavné jméno|mužský rod|ženský rod|střední rod)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"))}:</b> ${genderText(item[3])}</p>
-          <p class="mt-2 rounded-lg bg-slate-950 p-3 leading-6 text-slate-100"><b>Příklad:</b> ${genderText(item[4])}</p>
-          ${item[6] ? `<p class="mt-2 text-xs leading-5 text-amber-200">${esc(item[6])}</p>` : ""}
-        </article>`).join("") : `<p class="col-span-full py-8 text-center text-slate-400">Žádná slovíčka neodpovídají hledání.</p>`;
+      get("structuredVocabGrid").innerHTML = items.length ? items.map(item => vocabCard({
+        word: item[0], badge: item[1], translation: item[2], form: item[3],
+        formLabel: data.vocabFormLabel || (/^(podstatné jméno|přídavné jméno|mužský rod|ženský rod|střední rod)/.test(item[1]) ? "4. pád" : "Slovníkový tvar"),
+        example: item[4], note: item[6], reviewAttributes: reviewAttr(`vocab-${item[0]}`)
+      })).join("") : `<p class="col-span-full py-8 text-center text-slate-400">Žádná slovíčka neodpovídají hledání.</p>`;
     };
     let quizChecked = false;
     const renderQuiz = (preserve = false) => {
@@ -2034,7 +2085,7 @@ window.B1Quiz = (() => {
     updateProgress();
   };
 
-  window.B1Lesson = { mount, mountStructured, mountEssay, mountFamily, mountSentenceBuilding, mountExA, exerciseActions, vocabBadge, config: cfg, notesKey: NOTES_KEY, speakText };
+  window.B1Lesson = { mount, mountStructured, mountEssay, mountFamily, mountSentenceBuilding, mountExA, exerciseActions, exerciseIntro, modelTextLayout, formatModelText, vocabBadge, vocabCard, renderTravelVocab, config: cfg, notesKey: NOTES_KEY, speakText };
 })();
 
 // Student-driven grammar marking: select words, see "selected / total", then check.

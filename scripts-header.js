@@ -46,6 +46,12 @@ function haczFreeNote() {
             ['/lessons/B1/1_rodina_a_osobni_zivot/2_Osobni_zivot.html', 'Lesson 2: Osobní život a rodina'],
             ['/lessons/B1/1_rodina_a_osobni_zivot/3_Rodokmen_a_rodinna_historie.html', 'Lesson 3: Rodokmen a rodinná historie']
         ];
+    } else if (HACZ_PATH.indexOf('/lessons/podcasts/') !== -1) {
+        intro = 'These podcast episodes are free, you are welcome to check them:';
+        links = [
+            ['/lessons/podcasts/Vinohradska12/index.html?episode=1_dvojcata.json', 'Dvojčata mizela v oblacích prachu'],
+            ['/lessons/podcasts/Vinohradska12/index.html?episode=2_schodek.json', 'Extrémní schodek?']
+        ];
     } else if (HACZ_PATH.indexOf('/exercise/quizes/') !== -1) {
         links = [
             ['/exercise/quizes/past_tense/Minuly_cas.html', 'Past Tense quiz'],
@@ -62,7 +68,8 @@ function haczFreeNote() {
     const items = links.map(([path, label]) => '<li><a href="' + origin + path + '">' + label + '</a></li>').join('');
     return '<span style="display: block; color: #e67e22; font-weight: 600; font-size: 0.95rem; margin-top: 8px;">' + intro + '</span>'
         + '<ul style="display: block; text-align: left; margin: 6px 0; font-size: 0.95rem; font-weight: 400;">' + items + '</ul>'
-        + '<span style="display: block; color: #e67e22; font-weight: 600; font-size: 0.95rem;">For more, write to lukas@hackczech.com to get premium access to the B1 course.</span>';
+        + '<span style="display: block; color: #e67e22; font-weight: 600; font-size: 0.95rem;">For more, write to lukas@hackczech.com to get premium access'
+        + (HACZ_PATH.indexOf('/lessons/podcasts/') !== -1 ? '.</span>' : ' to the B1 course.</span>');
 }
 
 // This respects the <script>window.isLoginOnlyPage = true;</script> in your HTML
@@ -91,9 +98,12 @@ if (HACZ_FREE_PAGE) document.documentElement.classList.add('hacz-free');
 if (HACZ_GRAMMAR_PAGE) document.documentElement.classList.add('hacz-teaser');
 
 // Returns 'ok' when the lesson may be used, 'login' when the visitor must log in, or 'paid' when the account is not paid.
-window.haczLessonAccess = async function (lesson) {
-    if (HACZ_FREE_LESSONS.includes(lesson)) return 'ok';
-    const user = firebase.auth().currentUser;
+window.haczLessonAccess = async function (lesson, isFree) {
+    if (isFree || HACZ_FREE_LESSONS.includes(lesson)) return 'ok';
+    // On page load currentUser can still be null, so wait for the first auth state.
+    const user = firebase.auth().currentUser || await new Promise(resolve => {
+        const unsubscribe = firebase.auth().onAuthStateChanged(u => { unsubscribe(); resolve(u); });
+    });
     if (!user) return 'login';
     let status = sessionStorage.getItem('userStatus');
     if (!status) {

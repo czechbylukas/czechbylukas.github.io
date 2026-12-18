@@ -75,35 +75,25 @@
     <section id="tab-vocab" class="tab-content block space-y-8">
       <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
       <script>B1Grammar.mount("b1Grammar", "genitive");</script>
-      
-      <!-- Vocabulary Header -->
-      <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
-        <div>
-          <h2 class="text-xl font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-passport text-sky-400"></i> Nová slovní zásoba – Země, národnosti a 2. pád (21 výrazů)
-          </h2>
-          <p class="text-xs text-slate-400 mt-1">
-            Vazby <em>„jsem z... / ze...“</em> (2. pád), názvy zemí, obyvatel a přídavných jmen.
-          </p>
-        </div>
-        
-        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-          <div class="relative flex-1 md:w-64">
-            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-            <input type="text" id="vocabSearch" oninput="filterVocab()" placeholder="Hledat zemi nebo tvar..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl pl-9 pr-3 py-2 focus:outline-none focus:border-sky-500">
-          </div>
-          <div class="flex items-center bg-slate-900 border border-slate-800 p-1 rounded-xl text-xs">
-            <button onclick="setVocabFilter('all')" id="vfilter-all" class="vfilter-btn px-3 py-1 rounded-lg text-white bg-sky-600 font-medium">            Vše (21)</button>
-            <button onclick="setVocabFilter('europe')" id="vfilter-europe" class="vfilter-btn px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200">Evropa</button>
-            <button onclick="setVocabFilter('world')" id="vfilter-world" class="vfilter-btn px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200">Svět</button>
-          </div>
-        </div>
-      </div>
 
-      <!-- Vocabulary Grid -->
-      <div id="vocabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- JS Rendered -->
-      </div>
+      <article class="glass-card space-y-4 rounded-2xl p-5">
+        <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+          <div>
+            <h2 class="text-xl font-bold"><i class="fa-solid fa-book-open mr-2 text-sky-400"></i>Slovní zásoba: 21 výrazů</h2>
+            <p class="mt-1 text-slate-400">Hledej výraz nebo si zobraz vybranou kategorii.</p>
+          </div>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <input type="search" id="vocabSearch" oninput="filterVocab()" placeholder="Hledat výraz…" aria-label="Hledat slovní zásobu" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
+            <select id="vocabCategory" onchange="setVocabFilter(this.value)" aria-label="Filtrovat kategorii" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
+              <option value="all">Všechny kategorie</option>
+            <option value="europe">Evropa</option>
+            <option value="world">Svět</option>
+            </select>
+          </div>
+        </div>
+        <p id="vocabSpeechStatus" class="text-sm text-slate-400" aria-live="polite"></p>
+        <div id="vocabGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+      </article>
 
       <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-5">
         <h3 class="text-base font-bold text-amber-300 flex items-center gap-2 border-b border-slate-800 pb-3">
@@ -205,10 +195,14 @@
           </div>
         </div>
         <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-          <div>
-            <h3 class="text-lg font-bold text-emerald-300"><i class="fa-solid fa-book-open mr-2"></i>Krátký text: Návštěva rodiny v zahraničí</h3>
-            <p class="mt-1 text-xs text-slate-400">Přečti, označ 2. pád a odpověz na otázky.</p>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-bold">Krátký text: Návštěva rodiny v zahraničí</h3>
+              <p class="mt-1 text-slate-300">Přečti, označ 2. pád a odpověz na otázky.</p>
+            </div>
+            <button type="button" onclick="B1Lesson.speakText(document.getElementById('readingText').textContent, 'readingSpeechStatus')" class="rounded-lg bg-slate-800 px-3 py-2 hover:bg-slate-700"><i class="fa-solid fa-volume-high mr-2"></i>Poslechnout</button>
           </div>
+          <p id="readingSpeechStatus" class="text-sm text-slate-400" aria-live="polite"></p>
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div><span id="genitiveMarkCount"></span></div>
           </div>
@@ -296,26 +290,12 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         <div class="lg:col-span-2 space-y-6">
-          <div class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-white">Cvičení A: Doplňte 2. pád (25 vět)</h2>
-              <p class="text-sm text-slate-400 mt-1">Doplňte správný tvar země, města nebo výrazu v 2. pádě.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="checkExA" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
-              <button id="revealExA" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Odkrýt vše</button>
-              <button id="resetExA" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
-            </div>
-          </div>
+          <div id="exAIntro"></div>
+          <script>document.getElementById("exAIntro").outerHTML = B1Lesson.exerciseIntro({ count: 25, instructions: "Doplňte správný tvar země, města nebo výrazu v 2. pádě.", progressId: "exAProgress" });</script>
 
-          <!-- Feedback and progress -->
-          <div class="glass-card rounded-xl p-3 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span id="exAFeedback" class="text-sm font-bold text-slate-300"></span>
-            <span id="exAProgress" class="text-xs font-mono font-bold text-sky-400 whitespace-nowrap"></span>
-          </div>
-
-          <!-- DRILLS LIST -->
           <div id="exAList" class="space-y-4"></div>
+          <div id="exAActions"></div>
+          <script>document.getElementById("exAActions").outerHTML = B1Lesson.exerciseActions();</script>
         </div>
 
         <!-- Right Col: Compact Teacher Live Notes -->
@@ -481,114 +461,122 @@
 
     const SCENARIOS_EX_B = [
       {
-        "start": "Pocházím z Česka.",
+        "start": "Pocházím z města.",
         "changes": [
-          "Upřesni, že pocházíš z města.",
-          "Popiš město jako malé.",
-          "Doplň polohu: na severu Česka.",
-          "Přidej protiklad pomocí „ale“.",
-          "Řekni, že teď žiješ v Praze."
+          "Před slovo „města“ přidej přídavné jméno „malý“.",
+          "Za slovo „města“ přidej „na severu + Česko“.",
+          "Na konec věty (před tečku) přidej „ale já + žít v Praze“.",
+          "Před slovo „žiju“ přidej „teď“.",
+          "Před slovo „Praze“ přidej přídavné jméno „krásný“."
         ],
-        "model": "Pocházím z malého města na severu Česka, ale teď žiju v Praze."
+        "model": "Pocházím z malého města na severu Česka, ale teď žiju v krásné Praze."
       },
       {
         "start": "Jedeme do Francie.",
         "changes": [
-          "Doplň, odkud jedete: z Prahy.",
-          "Upřesni, že jedete do jižní Francie.",
-          "Uveď dopravu: vlakem.",
-          "Doplň čas: v létě.",
-          "Vysvětli pomocí „protože“, že chcete navštívit přátele."
+          "Za slovo „Jedeme“ přidej „z + Praha“.",
+          "Před slovo „Francie“ přidej přídavné jméno „jižní“.",
+          "Na konec věty (před tečku) přidej „vlak“.",
+          "Na začátek věty přidej „v + léto“. Slovo „Jedeme“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „protože my + chtít navštívit přátele“."
         ],
         "model": "V létě jedeme z Prahy do jižní Francie vlakem, protože chceme navštívit přátele."
       },
       {
-        "start": "Sestra žije v Austrálii.",
+        "start": "Moje sestra studuje v Austrálii.",
         "changes": [
-          "Řekni, čí sestra to je.",
-          "Místo života řekni, že v Austrálii studuje.",
-          "Přidej, že se vrací z Austrálie.",
-          "Doplň cíl návratu: do Česka.",
-          "Řekni, že se vrací každý rok."
+          "Na konec věty (před tečku) přidej „a každý rok se vracet“.",
+          "Na konec věty (před tečku) přidej „z + Austrálie“.",
+          "Na konec věty (před tečku) přidej „do + Česko“.",
+          "Na konec věty (před tečku) přidej „během + léto“.",
+          "Před slovo „sestra“ přidej přídavné jméno „mladý (2. stupeň)“."
         ],
-        "model": "Moje sestra studuje v Austrálii a každý rok se vrací z Austrálie do Česka."
+        "model": "Moje mladší sestra studuje v Austrálii a každý rok se vrací z Austrálie do Česka během léta."
       },
       {
         "start": "Letíme do USA.",
         "changes": [
-          "Doplň, odkud letíte: z Prahy.",
-          "Uveď čas: příští týden.",
-          "Řekni, že letíte bez přestupu.",
-          "Připoj účel pomocí „aby“.",
-          "Řekni, že chcete navštívit rodinu."
+          "Za slovo „Letíme“ přidej „z + Praha“.",
+          "Na začátek věty přidej „Příští týden“. Slovo „Letíme“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „bez + přestup“.",
+          "Na konec věty (před tečku) přidej „aby my + navštívit rodinu“.",
+          "Před slovo „rodinu“ přidej přivlastňovací zájmeno „náš“."
         ],
-        "model": "Příští týden letíme z Prahy do USA bez přestupu, abychom navštívili rodinu."
+        "model": "Příští týden letíme z Prahy do USA bez přestupu, abychom {{navštívili|navštívily}} naši rodinu.",
+        "alternatives": [
+          "Příští týden letíme z Prahy do USA bez přestupu, abychom navštívili naši rodinu.",
+          "Příští týden letíme z Prahy do USA bez přestupu, abychom navštívily naši rodinu."
+        ]
       },
       {
-        "start": "Kamarádka je z Itálie.",
+        "start": "Kamarádka pochází z Itálie.",
         "changes": [
-          "Řekni, čí kamarádka to je.",
-          "Nahraď „je z“ slovesem „pochází“.",
-          "Přidej protiklad pomocí „ale“.",
-          "Řekni, že už pět let žije v Brně.",
-          "Doplň, že mluví česky."
+          "Před slovo „Kamarádka“ přidej „moje“. Slovo „Kamarádka“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „ale ona + žít v Brně“.",
+          "Před slovo „žije“ přidej „už pět let“.",
+          "Na konec věty (před tečku) přidej „a mluvit česky“.",
+          "Před slovo „Itálie“ přidej přídavné jméno „jižní“."
         ],
-        "model": "Moje kamarádka pochází z Itálie, ale už pět let žije v Brně a mluví česky."
+        "model": "Moje kamarádka pochází z jižní Itálie, ale už pět let žije v Brně a mluví česky."
       },
       {
-        "start": "Vrátili jsme se ze Slovenska.",
+        "start": "Po týdnu jsme se {{vrátili|vrátily}} ze Slovenska.",
         "changes": [
-          "Doplň cíl: do Prahy.",
-          "Uveď čas: po týdnu.",
-          "Doplň dopravu: vlakem.",
-          "Připoj důvod pomocí „protože“.",
-          "Řekni, že jste nechtěli řídit."
+          "Na konec věty (před tečku) přidej „do + Praha“.",
+          "Na konec věty (před tečku) přidej „vlak“.",
+          "Na konec věty (před tečku) přidej „protože jsme + nechtít řídit“.",
+          "Před slovo „týdnu“ přidej číslovku „jeden“.",
+          "Před slovo „Slovenska“ přidej přídavné jméno „severní“."
         ],
-        "model": "Po týdnu jsme se ze Slovenska vrátili do Prahy vlakem, protože jsme nechtěli řídit."
+        "model": "Po jednom týdnu jsme se {{vrátili|vrátily}} ze severního Slovenska do Prahy vlakem, protože jsme {{nechtěli|nechtěly}} řídit.",
+        "alternatives": [
+          "Po jednom týdnu jsme se vrátili ze severního Slovenska do Prahy vlakem, protože jsme nechtěli řídit.",
+          "Po jednom týdnu jsme se vrátily ze severního Slovenska do Prahy vlakem, protože jsme nechtěly řídit."
+        ]
       },
       {
         "start": "Jedu do Německa.",
         "changes": [
-          "Doplň začátek: z Brna.",
-          "Uveď čas: zítra.",
-          "Doplň účel: na pracovní cestu.",
-          "Přidej, že se vrátíš domů.",
-          "Řekni, že návrat bude večer."
+          "Za slovo „Jedu“ přidej „z + Brno“.",
+          "Na začátek věty přidej „Zítra“. Slovo „Jedu“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „na + pracovní cesta“.",
+          "Na konec věty (před tečku) přidej „a večer se vrátit“.",
+          "Na konec věty (před tečku) přidej „domů“."
         ],
         "model": "Zítra jedu z Brna do Německa na pracovní cestu a večer se vrátím domů."
       },
       {
-        "start": "Prarodiče jsou ze Slovenska.",
+        "start": "Prarodiče pocházejí z Polska.",
         "changes": [
-          "Řekni, čí prarodiče to jsou.",
-          "Nahraď „jsou z“ slovesem „pocházejí“.",
-          "Přidej protiklad pomocí „ale“.",
-          "Řekni, že mnoho let žijí v Česku.",
-          "Doplň, že žijí poblíž Brna."
+          "Před slovo „Prarodiče“ přidej „naši“. Slovo „Prarodiče“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „ale žít v Česku“.",
+          "Před slovo „žijí“ přidej „mnoho let“.",
+          "Na konec věty (před tečku) přidej „poblíž + Brno“.",
+          "Před slovo „Polska“ přidej přídavné jméno „východní“."
         ],
-        "model": "Naši prarodiče pocházejí ze Slovenska, ale mnoho let žijí v Česku poblíž Brna."
+        "model": "Naši prarodiče pocházejí z východního Polska, ale mnoho let žijí v Česku poblíž Brna."
       },
       {
-        "start": "Přátelé přijeli z Japonska.",
+        "start": "Naši přátelé přijeli z Japonska.",
         "changes": [
-          "Řekni, čí přátelé to jsou.",
-          "Doplň cíl: do Prahy.",
-          "Uveď čas: minulý měsíc.",
-          "Přidej větu s „kde“.",
-          "Řekni, že navštívili několik muzeí."
+          "Za slovo „Japonska“ přidej „do + Praha“.",
+          "Na začátek věty přidej „Minulý měsíc“. Slovo „Naši“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „kde oni + navštívit muzea (minulý čas)“.",
+          "Před slovo „muzea“ přidej přídavné jméno „místní“.",
+          "Před slovo „přátelé“ přidej přídavné jméno „japonský“."
         ],
-        "model": "Minulý měsíc přijeli naši přátelé z Japonska do Prahy, kde navštívili několik muzeí."
+        "model": "Minulý měsíc naši japonští přátelé přijeli z Japonska do Prahy, kde navštívili místní muzea."
       },
       {
         "start": "Plánujeme cestu.",
         "changes": [
-          "Doplň začátek: z Česka.",
-          "Doplň cíl: do Norska.",
-          "Uveď čas: na příští rok.",
-          "Připoj důvod pomocí „protože“.",
-          "Řekni, že chcete poznat sever Evropy."
+          "Za slovo „cestu“ přidej „z + Česko“.",
+          "Za slovo „Česka“ přidej „do + Norsko“.",
+          "Na začátek věty přidej „na + příští rok“. Slovo „Plánujeme“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „protože my + chtít poznat sever Evropy“.",
+          "Před slovo „sever“ přidej přídavné jméno „krásný“."
         ],
-        "model": "Na příští rok plánujeme cestu z Česka do Norska, protože chceme poznat sever Evropy."
+        "model": "Na příští rok plánujeme cestu z Česka do Norska, protože chceme poznat krásný sever Evropy."
       }
     ];
 
@@ -603,7 +591,6 @@
        APP STATE & GLOBAL LOGIC
        ========================================================================== */
 
-    let currentVocabCategory = 'all';
     let leafletMap = null;
     let mapMarkers = [];
 
@@ -762,59 +749,13 @@
     }
 
     /* VOCABULARY GRID RENDER */
-    function setVocabFilter(cat) {
-      currentVocabCategory = cat;
-      document.querySelectorAll('.vfilter-btn').forEach(btn => {
-        btn.classList.remove('bg-sky-600', 'text-white');
-        btn.classList.add('text-slate-400');
-      });
-      const active = document.getElementById('vfilter-' + cat);
-      if (active) {
-        active.classList.add('bg-sky-600', 'text-white');
-        active.classList.remove('text-slate-400');
-      }
-      renderVocab();
+    function renderVocab() {
+      B1Lesson.renderTravelVocab(VOCAB_DATA, "category");
     }
 
-    function renderVocab() {
-      const grid = document.getElementById('vocabGrid');
-      const query = document.getElementById('vocabSearch').value.toLowerCase().trim();
-
-      const filtered = VOCAB_DATA.filter(item => {
-        const matchesCategory = (currentVocabCategory === 'all') || (item.category === currentVocabCategory);
-        const matchesSearch = item.cz.toLowerCase().includes(query) || 
-                              item.en.toLowerCase().includes(query) || 
-                              item.ex.toLowerCase().includes(query) ||
-                              item.gen.toLowerCase().includes(query);
-        return matchesCategory && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 text-xs">Žádná slovíčka neodpovídají vyhledávání.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => `
-        <div class="glass-card glass-card-hover rounded-2xl p-4 border border-slate-800 transition flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <button onclick="speakText('${item.cz}')" class="w-8 h-8 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-400 border border-sky-500/30 transition flex items-center justify-center flex-shrink-0">
-                  <i class="fa-solid fa-volume-high text-xs"></i>
-                </button>
-                <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${item.cz}</h3>
-              </div>
-              ${B1Lesson.vocabBadge(item.pos)}
-            </div>
-            <p class="text-xs text-sky-300 font-medium mt-1.5">${item.en}</p>
-          </div>
-
-          <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800/80 text-xs space-y-1">
-            <div class="text-slate-400 font-mono text-[11px]"><strong class="text-amber-400">2. pád (Genitiv):</strong> ${item.gen}</div>
-            <div class="text-slate-300 italic">"${item.ex}"</div>
-          </div>
-        </div>
-      `).join('');
+    function setVocabFilter(category) {
+      document.getElementById("vocabCategory").value = category;
+      renderVocab();
     }
 
     function filterVocab() { renderVocab(); }
@@ -889,7 +830,7 @@ Kam? Pojedu na Slovensko. (4. pád)`;
     /* INIT */
     const reviewModels = [{ id: "readingText", source: document.getElementById('readingText').innerHTML }];
     const reviewGrammar = (() => {
-      const grammar = document.querySelector("#vocabGrid + .glass-card").cloneNode(true);
+      const grammar = document.getElementById("vocabGrid").parentElement.nextElementSibling.cloneNode(true);
       grammar.querySelector("#readingText").closest(".glass-card").remove();
       return [B1Grammar.content("genitive"), grammar.innerHTML];
     })();
@@ -900,7 +841,8 @@ Kam? Pojedu na Slovensko. (4. pád)`;
       renderExerciseB();
       B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuiz", items: READING_QUIZ }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#b1Grammar", grammarSource: reviewGrammar, practiceTab: "world", practice: [reviewPractice, REAL_MAP_DATA, renderCountryCard.toString()], resetVocabFilter: () => setVocabFilter("all") });
       renderReadingQuiz();
-      B1Marking.setup('readingText', 'genitiveMarkCount', ['z Česka', 'z Austrálie', 'ze Slovenska', 'do USA', 'z USA', 'do Evropy', 'během letu']);
+      B1Lesson.formatModelText("readingText", "genitiveMarkCount");
+      B1Marking.setup('readingText', 'genitiveMarkCount', ['z Česka', 'z Austrálie', 'ze Slovenska', 'do USA', 'z USA', 'do Evropy', 'během letu'], "slov ve 2. pádě", "");
       B1Gender.onChange(() => { renderReadingQuiz(); });
 
       const savedNotes = localStorage.getItem('cz_b1_l6_notes');

@@ -419,6 +419,7 @@ test("child vocabulary distinguishes neuter singular from feminine plural agreem
 
 test("shared vocabulary renders gender-aware forms and sentence building has no duplicate check", () => {
   const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const helpers = source.slice(source.indexOf("  const vocabCard ="), source.indexOf("  const NOTES_KEY ="));
   const renderer = source.slice(source.indexOf("  const mountStructured ="), source.indexOf("  const mountSentenceBuilding ="));
   const app = { dataset: {}, innerHTML: "" };
   const stopAfterMarkup = new Error("Markup captured");
@@ -433,13 +434,13 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
     exerciseActions: () => "",
     lesson
   };
-  assert.throws(() => vm.runInNewContext(`${renderer}\nmountStructured(lesson);`, context), error => error === stopAfterMarkup);
+  assert.throws(() => vm.runInNewContext(`${helpers}\n${renderer}\nmountStructured(lesson);`, context), error => error === stopAfterMarkup);
   assert.doesNotMatch(app.innerHTML, /checkStructuredExBProgress|Zkontrolovat postup/);
   assert.doesNotMatch(app.innerHTML, /id="resetStructuredExB"/);
   assert.doesNotMatch(source, /get\("resetStructuredExB"\)/);
   assert.doesNotMatch(app.innerHTML, /id="checkStructuredQuiz"/);
   assert.match(app.innerHTML, /id="resetStructuredQuiz"/);
-  assert.match(source, /genderText\(item\[3\]\)/);
+  assert.match(source, /genderText\(form\)/);
   assert.ok(app.innerHTML.includes(lesson.modelInstructions));
 
   context.cfg.topic = "Stravování";
@@ -631,6 +632,312 @@ test("family lesson shares the structured exercise controls", () => {
   assert.match(html, /B1Lesson\.exerciseActions\(\)/);
   for (const id of ["checkExA", "revealExA", "resetExA", "exAFeedback"]) assert.match(actions(), new RegExp(`id="${id}"`));
   assert.match(actions(), /exercise-actions sticky/);
+});
+
+test("travel essay sentence-building instructions lead to their models in five steps", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "2_Esej_Moje_posledni_dovolena.html"), "utf8");
+  const tasks = vm.runInNewContext(`(${html.match(/const SCENARIOS_EX_B = (\[[\s\S]*?\n    \]);/)[1]})`);
+  const steps = [
+    ["Jeli jsme z Prahy do města.", "Jeli jsme z Prahy do malého města.", "Jeli jsme vlakem z Prahy do malého města.", "Minulý rok jsme jeli vlakem z Prahy do malého města.", "Minulý rok jsme jeli vlakem z Prahy do malého města, protože jsme chtěli poznat jeho památky."],
+    ["Hotel stál blízko historického centra.", "Hotel stál už od roku 1900 blízko historického centra.", "Malý hotel stál už od roku 1900 blízko historického centra.", "Malý hotel stál už od roku 1900 blízko historického centra a měl výhled na řeku.", "Malý hotel stál už od roku 1900 blízko historického centra a měl výhled na řeku z terasy."],
+    ["Muzeum stálo nedaleko starého náměstí.", "Místní muzeum stálo nedaleko starého náměstí.", "Místní muzeum stálo už dlouho nedaleko starého náměstí.", "Místní muzeum stálo už dlouho nedaleko starého náměstí a bylo otevřené každý den.", "Místní muzeum stálo už dlouho nedaleko starého náměstí a bylo otevřené od rána každý den."],
+    ["Prošli jsme se k řece.", "Prošli jsme se od hotelu k řece.", "Prošli jsme se od malého hotelu k řece.", "Prošli jsme se od malého hotelu k široké řece.", "Prošli jsme se od malého hotelu k široké řece a udělali jsme si několik fotografií."],
+    ["Obchod stál blízko hlavního nádraží.", "Malý obchod stál blízko hlavního nádraží.", "Malý obchod stál blízko hlavního nádraží a byl otevřený.", "Malý obchod stál blízko hlavního nádraží a byl otevřený během dovolené.", "Malý obchod stál blízko hlavního nádraží a byl otevřený během celé dovolené."],
+    ["Cesta z nádraží trvala dlouho.", "Cesta z nádraží do hotelu trvala dlouho.", "Cesta z nádraží do malého hotelu trvala dlouho.", "Cesta z hlavního nádraží do malého hotelu trvala dlouho.", "Cesta z hlavního nádraží do malého hotelu trvala dlouho kvůli dopravě."],
+    ["Restaurace byla poblíž historického náměstí.", "Místní restaurace byla poblíž historického náměstí.", "Místní restaurace byla otevřená poblíž historického náměstí.", "Místní restaurace byla otevřená do večera poblíž historického náměstí.", "Místní restaurace byla otevřená do večera poblíž historického náměstí a nabízela dobré jídlo."],
+    ["Výlet vedl do malé vesnice.", "Výlet vedl z města do malé vesnice.", "Výlet vedl z krásného města do malé vesnice.", "Jednodenní výlet vedl z krásného města do malé vesnice.", "Jednodenní výlet vedl z krásného města do malé vesnice bez průvodce."],
+    ["Cesta vedla kolem krásného jezera.", "Cesta vedla z vesnice kolem krásného jezera.", "Cesta vedla z vesnice kolem krásného jezera do lesa.", "Cesta vedla z vesnice kolem krásného jezera do hustého lesa.", "Cesta vedla z malé vesnice kolem krásného jezera do hustého lesa."],
+    ["Prohlížím si fotografie z dovolené.", "Prohlížím si fotografie z poslední dovolené.", "Prohlížím si společné fotografie z poslední dovolené.", "Prohlížím si často společné fotografie z poslední dovolené.", "Prohlížím si často společné fotografie z poslední dovolené a vzpomínám na cestu."]
+  ];
+  const male = value => value.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, "$1");
+  assert.equal(tasks.length, steps.length);
+  tasks.forEach((task, index) => {
+    let before = male(task.start);
+    assert.equal(task.changes.length, 5);
+    task.changes.forEach((raw, step) => {
+      const change = male(raw);
+      const after = steps[index][step];
+      const position = change.match(/^(Před|Za) slovo „([^“]+)“ přidej/);
+      if (position) {
+        const anchor = before.indexOf(position[2]);
+        assert.notEqual(anchor, -1, `${index + 1}.${step + 1}: ${change}`);
+        const insertion = anchor + (position[1] === "Za" ? position[2].length : 0);
+        const prefix = before.slice(0, insertion).toLocaleLowerCase("cs-CZ");
+        const suffix = before.slice(insertion).toLocaleLowerCase("cs-CZ");
+        assert.ok(after.toLocaleLowerCase("cs-CZ").startsWith(prefix), change);
+        assert.ok(after.toLocaleLowerCase("cs-CZ").endsWith(suffix), change);
+        assert.ok(after.length > before.length, change);
+      } else if (change.startsWith("Na konec věty")) {
+        assert.ok(after.startsWith(before.slice(0, -1)) && after.endsWith("."), change);
+      } else if (change.startsWith("Nahraď")) {
+        assert.equal(before, "Šli jsme k řece.");
+        assert.equal(after, "Prošli jsme se k řece.");
+      }
+      const literal = change.match(/přidej „([^“]+)“/);
+      if (literal && !literal[1].includes("+")) {
+        assert.ok(after.toLocaleLowerCase("cs-CZ").includes(literal[1].toLocaleLowerCase("cs-CZ")), change);
+      }
+      before = after;
+    });
+    assert.equal(before, male(task.model));
+  });
+});
+
+test("travel essay accepts plural gender variants but rejects incorrect genitives", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "2_Esej_Moje_posledni_dovolena.html"), "utf8");
+  const tasks = vm.runInNewContext(`(${html.match(/const SCENARIOS_EX_B = (\[[\s\S]*?\n    \]);/)[1]})`);
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const mountSentenceBuilding ="), source.indexOf("  const mountFamily ="));
+  const handlers = {}, feedback = { textContent: "", classList: { toggle() {}, remove() {} } }, input = { value: "" };
+  const card = { dataset: { sentenceIndex: "0" }, querySelector: selector => selector === ".sentence-input" ? input : feedback };
+  const root = { innerHTML: "", contains: () => true, addEventListener: (type, handler) => { handlers[type] = handler; } };
+  let gender = 0;
+  vm.runInNewContext(`${renderer}\nmountSentenceBuilding(tasks);`, {
+    document: { getElementById: () => root }, esc: String, tasks,
+    B1Gender: { t: value => value.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, (_, male, female) => gender ? female : male), onChange() {} }
+  });
+  const check = answer => {
+    input.value = answer;
+    handlers.click({ target: { closest: selector => selector === "[data-sentence-index]" ? card : selector === ".sentence-check" ? {} : null } });
+    return feedback.textContent === "Tvoje věta odpovídá modelu.";
+  };
+  for (gender of [0, 1]) {
+    assert.ok(check("Minulý rok jsme jeli vlakem z Prahy do malého města, protože jsme chtěli poznat jeho památky."));
+    assert.ok(check("Minulý rok jsme jely vlakem z Prahy do malého města, protože jsme chtěly poznat jeho památky."));
+    assert.ok(check("Minulý rok jsme jely vlakem z Prahy do malého města, protože jsme chtěli poznat jeho památky."));
+    assert.equal(check("Minulý rok jsme jely vlakem z Prahy do malý město, protože jsme chtěly poznat jeho památky."), false);
+  }
+});
+
+test("remaining travel lessons have ordered sentence-building instructions", () => {
+  const folder = path.join(__dirname, "..", "4_cestovani");
+  const cases = {
+    1: [2, ["Balím si do kufru oblečení.", "Balím si do malého kufru oblečení.", "Balím si do malého kufru teplé oblečení.", "Balím si do malého kufru teplé oblečení na týdenní dovolenou.", "Balím si do malého kufru teplé oblečení na týdenní dovolenou, protože má být chladno."]],
+    3: [0, ["Potřebuji zpáteční jízdenku.", "Potřebuji zpáteční jízdenku z Prahy.", "Potřebuji zpáteční jízdenku z Prahy do Brna.", "Potřebuji zpáteční jízdenku z Prahy do Brna na zítřejší ráno.", "Potřebuji zpáteční jízdenku z Prahy do Brna na zítřejší ráno bez přestupu."]],
+    4: [4, ["Během pobytu jsme si v půjčovně kol půjčili kolo.", "Během pobytu jsme si v půjčovně kol půjčili kolo na jeden den.", "Během pobytu jsme si v půjčovně kol půjčili kolo na jeden den a jeli.", "Během pobytu jsme si v půjčovně kol půjčili kolo na jeden den a jeli podél řeky.", "Během pobytu jsme si v půjčovně kol půjčili kolo na jeden den a jeli podél široké řeky."]],
+    5: [8, ["Potřebujeme zjistit cenu dopravního spojení.", "Potřebujeme zjistit cenu přímého dopravního spojení.", "Potřebujeme zjistit cenu přímého dopravního spojení z Brna.", "Potřebujeme zjistit cenu přímého dopravního spojení z Brna do Prahy.", "Před cestou potřebujeme zjistit cenu přímého dopravního spojení z Brna do Prahy."]],
+    6: [5, ["Po týdnu jsme se vrátili ze Slovenska do Prahy.", "Po týdnu jsme se vrátili ze Slovenska do Prahy vlakem.", "Po týdnu jsme se vrátili ze Slovenska do Prahy vlakem, protože jsme nechtěli řídit.", "Po jednom týdnu jsme se vrátili ze Slovenska do Prahy vlakem, protože jsme nechtěli řídit.", "Po jednom týdnu jsme se vrátili ze severního Slovenska do Prahy vlakem, protože jsme nechtěli řídit."]],
+    7: [4, ["Pojedeme vlakem z Prahy.", "Pojedeme vlakem z Prahy do Brna.", "V pátek ráno pojedeme vlakem z Prahy do Brna.", "V pátek ráno pojedeme vlakem z Prahy do Brna bez přestupu.", "V pátek ráno pojedeme vlakem z Prahy do Brna bez přestupu, abychom se vyhnuli dopravní zácpě."]],
+    8: [1, ["Na konci září jsme letěli z Prahy do Španělska.", "Na konci září jsme letěli brzy ráno z Prahy do Španělska.", "Na konci září jsme letěli brzy ráno z Prahy do Španělska bez přestupu.", "Na konci září jsme letěli brzy ráno z Prahy do Španělska bez přestupu, protože jsme chtěli ušetřit.", "Na konci září jsme letěli brzy ráno z Prahy do Španělska bez přestupu, protože jsme chtěli ušetřit čas."]]
+  };
+  const male = value => value.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, "$1");
+  for (const [number, [index, steps]] of Object.entries(cases)) {
+    const file = fs.readdirSync(folder).find(name => name.startsWith(`${number}_`) && name.endsWith(".html"));
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const source = html.match(/const (?:SCENARIOS_EX_B|UPGRADES) = (\[[\s\S]*?\n    \]);/);
+    const tasks = vm.runInNewContext(`(${source[1]})`);
+    assert.equal(tasks.length, 10, file);
+    tasks.forEach((task, taskIndex) => {
+      assert.equal(task.changes.length, 5, `${file}, task ${taskIndex + 1}`);
+      for (const change of task.changes) {
+        assert.match(change, /^(Před|Za|Nahraď|Na začátek věty|Na konec věty)/, `${file}: ${change}`);
+      }
+    });
+    const task = tasks[index];
+    let before = male(task.start);
+    task.changes.forEach((change, step) => {
+      const after = steps[step];
+      const position = change.match(/^(Před|Za) (?:slovo|výraz) „([^“]+)“ přidej/);
+      if (position) {
+        const escaped = position[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const anchor = before.search(new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "u"));
+        assert.notEqual(anchor, -1, `${file}: ${change}`);
+        const insertion = anchor + (position[1] === "Za" ? position[2].length : 0);
+        assert.ok(after.toLocaleLowerCase("cs-CZ").startsWith(before.slice(0, insertion).toLocaleLowerCase("cs-CZ")), change);
+        assert.ok(after.toLocaleLowerCase("cs-CZ").endsWith(before.slice(insertion).toLocaleLowerCase("cs-CZ")), change);
+      } else if (change.startsWith("Na začátek věty")) {
+        assert.ok(after.toLocaleLowerCase("cs-CZ").endsWith(before.toLocaleLowerCase("cs-CZ")), change);
+      } else {
+        assert.match(change, /^Na konec věty/);
+        assert.ok(after.startsWith(before.slice(0, -1)) && after.endsWith(before.slice(-1)), change);
+      }
+      before = after;
+    });
+    assert.equal(before, male(task.model), file);
+  }
+});
+
+test("all rewritten travel sentence models accept both permitted genders", () => {
+  const folder = path.join(__dirname, "..", "4_cestovani");
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const mountSentenceBuilding ="), source.indexOf("  const mountFamily ="));
+  for (const file of fs.readdirSync(folder).filter(name => /^[1345678]_.*\.html$/.test(name))) {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const tasks = vm.runInNewContext(`(${html.match(/const (?:SCENARIOS_EX_B|UPGRADES) = (\[[\s\S]*?\n    \]);/)[1]})`);
+    const handlers = {}, feedback = { textContent: "", classList: { toggle() {}, remove() {} } }, input = { value: "" };
+    const card = { dataset: { sentenceIndex: "0" }, querySelector: selector => selector === ".sentence-input" ? input : feedback };
+    const root = { innerHTML: "", contains: () => true, addEventListener: (type, handler) => { handlers[type] = handler; } };
+    let gender = 0;
+    const resolve = value => value.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, (_, male, female) => gender ? female : male);
+    vm.runInNewContext(`${renderer}\nmountSentenceBuilding(tasks);`, {
+      document: { getElementById: () => root }, esc: String, tasks,
+      B1Gender: { t: resolve, onChange() {} }
+    });
+    tasks.forEach((task, index) => {
+      card.dataset.sentenceIndex = String(index);
+      for (gender of [0, 1]) {
+        for (const answer of [resolve(task.model), ...(task.alternatives || [])]) {
+          input.value = answer;
+          handlers.click({ target: { closest: selector => selector === "[data-sentence-index]" ? card : selector === ".sentence-check" ? {} : null } });
+          assert.equal(feedback.textContent, "Tvoje věta odpovídá modelu.", `${file}, task ${index + 1}: ${answer}`);
+        }
+      }
+    });
+  }
+});
+
+test("travel essay story length and shared actions match the lesson design", () => {
+  const folder = path.join(__dirname, "..", "4_cestovani");
+  const html = fs.readFileSync(path.join(folder, "2_Esej_Moje_posledni_dovolena.html"), "utf8");
+  const reading = html.match(/<template id="readingSource">([\s\S]*?)<\/template>/)[1]
+    .replace(/<[^>]+>/g, " ").replace(/\{\{([^|]*)\|([^}]*)\}\}/g, "$1").trim();
+  const count = reading.split(/\s+/).length;
+  assert.ok(count >= 135 && count <= 165, `Model text has ${count} words`);
+  assert.match(html, /B1Lesson\.modelTextLayout\(/);
+  assert.match(html, /B1Lesson\.vocabCard\(/);
+  assert.match(html, /B1Lesson\.exerciseIntro\(/);
+  assert.match(html, /onclick="switchTab\('tab-homework'\)"[^>]*>Pokračovat na domácí úkol/);
+  for (const file of fs.readdirSync(folder).filter(file => /\.html$/.test(file))) {
+    const lesson = fs.readFileSync(path.join(folder, file), "utf8");
+    assert.match(lesson, /B1Lesson\.exerciseActions\(\)/, file);
+    assert.doesNotMatch(lesson, /id="(?:checkExA|revealExA|resetExA|exAFeedback)"/, file);
+  }
+});
+
+test("structured and travel lessons use the same vocabulary and reading layouts", () => {
+  const core = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const helpers = core.slice(core.indexOf("  const vocabCard ="), core.indexOf("  const NOTES_KEY ="));
+  const { vocabCard, modelTextLayout, exerciseIntro } = vm.runInNewContext(`${helpers}\n({ vocabCard, modelTextLayout, exerciseIntro });`, {
+    esc: String, vocabBadge: label => `<span>${label}</span>`, B1Gender: { t: value => value }
+  });
+  const card = vocabCard({ word: "pobyt", badge: "mužský rod", translation: "stay", formLabel: "2. pád", form: "během pobytu", example: "Během pobytu jsme cestovali." });
+  assert.match(card, /<b>2\. pád:<\/b>.*během pobytu/);
+  assert.match(card, /<b>Příklad:<\/b>.*Během pobytu/);
+  assert.ok(card.indexOf("2. pád:") < card.indexOf("Příklad:"));
+  const model = modelTextLayout({ title: "Modelový text", instructions: "Čti.", textId: "text", countId: "count", speakId: "speak" });
+  assert.ok(model.indexOf('id="speak"') < model.indexOf('id="text"'));
+  assert.ok(model.indexOf('id="text"') < model.indexOf('id="count"'));
+  assert.match(exerciseIntro({ count: 25, instructions: "Doplň.", progressId: "progress" }), /bg-slate-900\/80/);
+  assert.match(core, /items\.map\(item => vocabCard\(/);
+  assert.match(core, /\$\{modelTextLayout\(\{ title: data\.modelTitle/);
+  assert.match(core, /\$\{exerciseIntro\(\{ count: data\.exA\.length/);
+});
+
+test("travel vocabulary uses shared cards while preserving filtering, speech and review keys", () => {
+  const folder = path.join(__dirname, "..", "4_cestovani");
+  const core = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const helpers = core.slice(core.indexOf("  const vocabCard ="), core.indexOf("  const modelTextClass ="));
+  for (const file of fs.readdirSync(folder).filter(file => /^[1345678]_.*\.html$/.test(file))) {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const source = html.match(/const VOCAB(?:_DATA)? = (\[[\s\S]*?\n[ \t]*\]);/);
+    const vocab = vm.runInNewContext(`(${source[1]})`);
+    const categoryField = file.startsWith("1_") ? "type" : "category";
+    const grid = { dataset: {}, innerHTML: "", listeners: [], addEventListener(type, handler) { this.listeners.push(handler); }, contains: () => true };
+    const search = { value: "" }, category = { value: "all" }, spoken = [];
+    const context = {
+      document: { getElementById: id => ({ vocabGrid: grid, vocabSearch: search, vocabCategory: category })[id] },
+      esc: String, vocabBadge: label => `<span>${label}</span>`, B1Gender: { t: value => value },
+      speakText: word => spoken.push(word), encodeURIComponent
+    };
+    const render = vm.runInNewContext(`${helpers}\nrenderTravelVocab;`, context);
+    render(vocab, categoryField);
+    assert.equal((grid.innerHTML.match(/<article /g) || []).length, 21, file);
+    assert.match(grid.innerHTML, /<b>Příklad:<\/b>/, file);
+    assert.match(grid.innerHTML, /data-review-key="vocab-/, file);
+    category.value = vocab[0][categoryField];
+    render(vocab, categoryField);
+    assert.equal((grid.innerHTML.match(/<article /g) || []).length, vocab.filter(item => item[categoryField] === category.value).length, file);
+    category.value = "all";
+    search.value = "výraz-který-neexistuje";
+    render(vocab, categoryField);
+    assert.match(grid.innerHTML, /Žádná slovíčka/, file);
+    assert.equal(grid.listeners.length, 1, file);
+    grid.listeners[0]({ target: { closest: () => ({ dataset: { word: vocab[0].cz } }) } });
+    assert.equal(spoken[0], vocab[0].cz, file);
+    if (vocab[0].pattern) {
+      search.value = vocab[0].pattern;
+      render(vocab, categoryField);
+      assert.ok(grid.innerHTML.includes(vocab[0].pattern), file);
+    }
+    assert.match(html, /B1Lesson\.exerciseIntro\(/, file);
+    assert.match(html, /B1Lesson\.formatModelText\(/, file);
+  }
+});
+
+test("travel letter planner transfers its draft without silently overwriting homework", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "8_Dopis_spolecna_dovolena.html"), "utf8");
+  const source = html.slice(html.indexOf("    function transferPlannerDraft()"), html.indexOf("    function saveHomework()"));
+  const draft = { value: "Ahoj, vzpomínám na dovolenou." };
+  const submission = { value: "Můj původní dopis.", events: 0, dispatchEvent() { this.events++; } };
+  let approved = false, tab = "";
+  const context = {
+    document: { getElementById: id => id === "letterDraft" ? draft : submission },
+    confirm: () => approved, Event: function () {}, switchTab: value => { tab = value; }
+  };
+  vm.runInNewContext(source, context);
+  context.transferPlannerDraft();
+  assert.equal(submission.value, "Můj původní dopis.");
+  assert.equal(tab, "");
+  approved = true;
+  context.transferPlannerDraft();
+  assert.equal(submission.value, draft.value);
+  assert.equal(submission.events, 1);
+  assert.equal(tab, "tab-homework");
+  draft.value = "";
+  submission.value = "Zachovaný dopis.";
+  context.transferPlannerDraft();
+  assert.equal(submission.value, "Zachovaný dopis.");
+});
+
+test("travel sentence checker accepts feminine plural without accepting incorrect agreement", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "8_Dopis_spolecna_dovolena.html"), "utf8");
+  const tasks = vm.runInNewContext(`(${html.match(/const UPGRADES = (\[[\s\S]*?\n    \]);/)[1]})`);
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const mountSentenceBuilding ="), source.indexOf("  const mountFamily ="));
+  const handlers = {}, feedback = { textContent: "", classList: { toggle() {}, remove() {} } }, input = { value: "" };
+  const card = { dataset: { sentenceIndex: "1" }, querySelector: selector => selector === ".sentence-input" ? input : feedback };
+  const root = { innerHTML: "", contains: () => true, addEventListener: (type, handler) => { handlers[type] = handler; } };
+  vm.runInNewContext(`${renderer}\nmountSentenceBuilding(tasks);`, {
+    document: { getElementById: () => root }, esc: String, tasks,
+    B1Gender: { t: value => value.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, "$1"), onChange() {} }
+  });
+  const check = answer => {
+    input.value = answer;
+    handlers.click({ target: { closest: selector => selector === "[data-sentence-index]" ? card : selector === ".sentence-check" ? {} : null } });
+    return feedback.textContent === "Tvoje věta odpovídá modelu.";
+  };
+  assert.ok(check("Na konci září jsme letěly brzy ráno z Prahy do Španělska bez přestupu, protože jsme chtěly ušetřit čas."));
+  assert.equal(check("Na konci září jsme letěly brzy ráno z Prahy do Španělska bez přestupu, protože jsme chtěli ušetřit čas."), false);
+});
+
+test("travel reading audio uses the displayed text rather than a separate transcript", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "3_Role_play_Cesta_do_zahranici.html"), "utf8");
+  const source = html.slice(html.indexOf("    function readStoryText()"), html.indexOf("    /* VOCABULARY FILTERING */"));
+  let spoken;
+  vm.runInNewContext(`${source}\nreadStoryText();`, {
+    document: { getElementById: () => ({ textContent: "Koupila jsem půl litru vody." }) },
+    B1Lesson: { speakText: text => { spoken = text; } }
+  });
+  assert.equal(spoken, "Koupila jsem půl litru vody.");
+});
+
+test("shopping lessons avoid duplicate model instructions and use coherent corrected prompts", () => {
+  const folder = path.join(__dirname, "..", "2_nakupovani");
+  const lessons = fs.readdirSync(folder).filter(file => /\.html$/.test(file)).map(file => {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const match = html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/);
+    return vm.runInNewContext(`(${match[1]})`);
+  });
+  assert.equal(lessons.length, 7);
+  for (const data of lessons) {
+    assert.equal(data.markHint, "");
+    assert.equal(data.quizInstructions, "Odpověz na každou otázku.");
+  }
+  const models = lessons.flatMap(data => data.exB.map(task => task.model));
+  assert.ok(models.includes("Dnes si konečně kupuji novou knihu ve slevě, kterou dlouho hledám."));
+  assert.ok(models.includes("Na jaře si obvykle raději kupuji koženou kabelku na každý den."));
+  assert.ok(models.includes("Jana z Liberce často kupuje online levné knihy, které jsou hezké a dodají se rychle."));
+  assert.doesNotMatch(models.join("\n"), /\b(?:Včera|Minulý týden)\b[^\n.]*(?:kupuji|vracím|objednávám|radí|balí)\b/);
 });
 
 test("second family lesson sentence-building follows five ordered changes", () => {

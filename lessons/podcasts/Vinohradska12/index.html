@@ -337,7 +337,8 @@
     fetch("../../../../footer.html").then(r => r.text()).then(d => { document.getElementById("footer-placeholder").innerHTML = d; });
 
     let selectedEpisodeFile = '';
-
+    // Only these episodes are free; the others need a paid account.
+    const PODCAST_FREE_EPISODES = ['1_dvojcata.json', '2_schodek.json'];
     async function loadEpisodeIndex() {
         const menu = document.getElementById('dropdown-menu');
         try {
@@ -413,6 +414,13 @@
     async function loadSelectedEpisode() {
         if (!selectedEpisodeFile) return;
         const marker = document.querySelector('[data-review-status]');
+        const access = await haczLessonAccess(selectedEpisodeFile, PODCAST_FREE_EPISODES.includes(selectedEpisodeFile));
+        if (access !== 'ok') {
+            document.getElementById('episode-details').style.display = 'none';
+            marker.hidden = true;
+            haczShowAccessWall(access);
+            return;
+        }
         delete marker.dataset.reviewState;
         marker.hidden = false;
         marker.textContent = 'Načítá se stav revize…';

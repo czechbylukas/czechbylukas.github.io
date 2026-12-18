@@ -82,6 +82,9 @@
         <input type="email" id="auth-email" placeholder="Email">
         <input type="password" id="auth-pass" placeholder="Password">
         <button class="test-btn" style="width:100%; margin-top:10px;" onclick="handleAuth()">Confirm</button>
+        <div id="google-auth-wrap" style="margin-top:12px;">
+            <button id="google-auth-btn" onclick="handleGoogleAuth()" style="width:100%; padding:12px; background:white; color:#333; border:1px solid #ddd; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px;">Continue with Google</button>
+        </div>
         <p style="margin-top:15px; font-size:0.8rem;">
             <span id="toggle-link" style="color:#3498db; cursor:pointer;" onclick="toggleAuth()">Need an account? Sign Up</span><br><br>
             <span style="color:#e67e22; cursor:pointer;" onclick="forgotPassword()">Forgot Password?</span>

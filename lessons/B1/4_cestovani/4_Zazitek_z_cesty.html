@@ -60,33 +60,25 @@
       <!-- Vocabulary Header -->
       <div id="b1Grammar" class="glass-card rounded-2xl border border-sky-500/20 bg-slate-900/50 p-4 sm:p-5"></div>
       <script>B1Grammar.mount("b1Grammar", "genitive");</script>
-      <div class="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
-        <div>
-          <h2 class="text-xl font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-list-check text-sky-400"></i> Nová slovní zásoba – Lekce 4 (21 výrazů)
-          </h2>
-          <p class="text-xs text-slate-400 mt-1">
-            Cestování, ztracená zavazadla, letiště a předložky 2. pádu.
-          </p>
-        </div>
-        
-        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-          <div class="relative flex-1 md:w-64">
-            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-            <input type="text" id="vocabSearch" oninput="filterVocab()" placeholder="Hledat výraz nebo pád..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl pl-9 pr-3 py-2 focus:outline-none focus:border-sky-500">
-          </div>
-          <div class="flex items-center bg-slate-900 border border-slate-800 p-1 rounded-xl text-xs">
-            <button onclick="setVocabFilter('all')" id="vfilter-all" class="vfilter-btn px-3 py-1 rounded-lg text-white bg-sky-600 font-medium">All (21)</button>
-            <button onclick="setVocabFilter('airport')" id="vfilter-airport" class="vfilter-btn px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200">Airport &amp; Luggage</button>
-            <button onclick="setVocabFilter('travel')" id="vfilter-travel" class="vfilter-btn px-3 py-1 rounded-lg text-slate-400 hover:text-slate-200">Travel &amp; Trips</button>
-          </div>
-        </div>
-      </div>
 
-      <!-- Vocabulary Grid -->
-      <div id="vocabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- JS Rendered -->
-      </div>
+      <article class="glass-card space-y-4 rounded-2xl p-5">
+        <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+          <div>
+            <h2 class="text-xl font-bold"><i class="fa-solid fa-book-open mr-2 text-sky-400"></i>Slovní zásoba: 21 výrazů</h2>
+            <p class="mt-1 text-slate-400">Hledej výraz nebo si zobraz vybranou kategorii.</p>
+          </div>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <input type="search" id="vocabSearch" oninput="filterVocab()" placeholder="Hledat výraz…" aria-label="Hledat slovní zásobu" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
+            <select id="vocabCategory" onchange="setVocabFilter(this.value)" aria-label="Filtrovat kategorii" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2">
+              <option value="all">Všechny kategorie</option>
+            <option value="airport">Letiště a zavazadla</option>
+            <option value="travel">Cesty a výlety</option>
+            </select>
+          </div>
+        </div>
+        <p id="vocabSpeechStatus" class="text-sm text-slate-400" aria-live="polite"></p>
+        <div id="vocabGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+      </article>
 
       <!-- READING ARTICLES CONTAINER (BOTH ARTICLES WITH DEDICATED QUIZZES) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
@@ -181,25 +173,12 @@
         
         <!-- Left 2 Cols: Main Drills -->
         <div class="lg:col-span-2 space-y-6">
-          <div class="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-white">Exercise A: Doplňování 2. pádu (25 prompts)</h2>
-              <p class="text-sm text-slate-400 mt-1">Obsahuje cvičení z textů <strong>„Moje poslední cesta“</strong> i <strong>„Ztracený kufr na cestě“</strong>.</p>
-            </div>
-            <div class="flex flex-col items-end gap-2">
-              <div class="flex items-center gap-2">
-                <button id="checkExA" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm transition">Zkontrolovat</button>
-                <button id="revealExA" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-sm border border-slate-700 transition">Okrýt vše</button>
-                <button id="resetExA" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl text-sm border border-slate-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
-              </div>
-              <div class="flex items-center gap-3 text-xs font-mono font-bold text-sky-400">
-                <span id="exAProgress">Vyplněno 0 z 25</span>
-                <span id="exAFeedback"></span>
-              </div>
-            </div>
-          </div>
+          <div id="exAIntro"></div>
+          <script>document.getElementById("exAIntro").outerHTML = B1Lesson.exerciseIntro({ count: 25, instructions: "Obsahuje cvičení z textů „Moje poslední cesta“ i „Ztracený kufr na cestě“.", progressId: "exAProgress" });</script>
 
           <div id="exAList" class="space-y-4"></div>
+          <div id="exAActions"></div>
+          <script>document.getElementById("exAActions").outerHTML = B1Lesson.exerciseActions();</script>
         </div>
 
         <!-- Right Col: Compact Teacher Live Notes -->
@@ -459,114 +438,134 @@
 
     const SCENARIOS_EX_B = [
       {
-        "start": "Ztratil se kufr.",
+        "start": "Kufr se ztratil.",
         "changes": [
-          "Popiš kufr jako velký.",
-          "Řekni, že patřil tvému bratrovi.",
-          "Uveď čas: po příletu.",
-          "Doplň, odkud jste přiletěli: z Prahy.",
-          "Přidej důsledek: šli jste na informace."
+          "Před slovo „Kufr“ přidej přídavné jméno „velký“. Slovo „Kufr“ napiš s malým písmenem.",
+          "Za slovo „kufr“ přidej „můj bratr“.",
+          "Na konec věty (před tečku) přidej „po + přílet“.",
+          "Za slovo „příletu“ přidej „z + Praha“.",
+          "Na konec věty (před tečku) přidej „takže jsme + jít na informace“."
         ],
-        "model": "Po příletu z Prahy se ztratil velký kufr mého bratra, takže jsme šli na informace."
+        "model": "Velký kufr mého bratra se ztratil po příletu z Prahy, takže jsme {{šli|šly}} na informace.",
+        "alternatives": [
+          "Velký kufr mého bratra se ztratil po příletu z Prahy, takže jsme šli na informace.",
+          "Velký kufr mého bratra se ztratil po příletu z Prahy, takže jsme šly na informace."
+        ]
       },
       {
         "start": "Hledáme zavazadlo.",
         "changes": [
-          "Uveď místo: na letišti.",
-          "Upřesni místo: na oddělení ztrát a nálezů.",
-          "Připoj důvod pomocí „protože“.",
-          "Řekni, že zavazadlo nepřiletělo.",
-          "Uveď, odkud mělo přiletět: z Prahy."
+          "Na začátek věty přidej „na + letiště“. Slovo „Hledáme“ napiš s malým písmenem.",
+          "Na konec věty (před tečku) přidej „na + oddělení“.",
+          "Za slovo „oddělení“ přidej „ztráty a nálezy“.",
+          "Na konec věty (před tečku) přidej „protože nepřiletělo“.",
+          "Na konec věty (před tečku) přidej „z + Praha“."
         ],
         "model": "Na letišti hledáme zavazadlo na oddělení ztrát a nálezů, protože nepřiletělo z Prahy."
       },
       {
-        "start": "Kontroluji pas.",
+        "start": "Před odletem si kontroluji pas.",
         "changes": [
-          "Změň předmět na platnost pasu.",
-          "Upřesni, že jde o cestovní pas.",
-          "Doplň čas: před odletem.",
-          "Přidej slovo „raději“.",
-          "Vysvětli, že nechceš problémy při odbavení."
+          "Nahraď slovo „pas“ výrazem „platnost + pas“.",
+          "Před slovo „pasu“ přidej přídavné jméno „cestovní“.",
+          "Před slovo „kontroluji“ přidej „raději“.",
+          "Na konec věty (před tečku) přidej „aby já + nemít problémy“.",
+          "Na konec věty (před tečku) přidej „při + odbavení“."
         ],
-        "model": "Před odletem si raději kontroluji platnost cestovního pasu, abych neměl{{|a}} problémy při odbavení."
+        "model": "Před odletem si raději kontroluji platnost cestovního pasu, abych {{neměl|neměla}} problémy při odbavení.",
+        "alternatives": [
+          "Před odletem si raději kontroluji platnost cestovního pasu, abych neměl problémy při odbavení.",
+          "Před odletem si raději kontroluji platnost cestovního pasu, abych neměla problémy při odbavení."
+        ]
       },
       {
         "start": "Čekáme na autobus.",
         "changes": [
-          "Změň předmět na odjezd autobusu.",
-          "Upřesni, že autobus je náhradní.",
-          "Doplň místo: u letiště.",
-          "Uveď cíl autobusu: do centra.",
-          "Doplň důvod: kvůli zpoždění letu."
+          "Nahraď slovo „autobus“ výrazem „odjezd + autobus“.",
+          "Před slovo „autobusu“ přidej přídavné jméno „náhradní“.",
+          "Za slovo „Čekáme“ přidej „u + letiště“.",
+          "Za slovo „autobusu“ přidej „do + centrum“.",
+          "Na začátek věty přidej „kvůli + zpoždění letu“. Slovo „Čekáme“ napiš s malým písmenem."
         ],
         "model": "Kvůli zpoždění letu čekáme u letiště na odjezd náhradního autobusu do centra."
       },
       {
-        "start": "Půjčili jsme si kolo.",
+        "start": "Během pobytu jsme si {{půjčili|půjčily}} kolo.",
         "changes": [
-          "Doplň místo: v půjčovně kol.",
-          "Uveď čas: během pobytu.",
-          "Řekni, že jste kolo měli na jeden den.",
-          "Přidej, že jste jeli.",
-          "Doplň trasu: podél řeky."
+          "Za slovo „si“ přidej „v + půjčovna kol“.",
+          "Na konec věty (před tečku) přidej „na jeden den“.",
+          "Na konec věty (před tečku) přidej „a jet (minulý čas)“.",
+          "Na konec věty (před tečku) přidej „podél + řeka“.",
+          "Před slovo „řeky“ přidej přídavné jméno „široký“."
         ],
-        "model": "Během pobytu jsme si v půjčovně kol půjčili kolo na jeden den a jeli podél řeky."
+        "model": "Během pobytu jsme si v půjčovně kol {{půjčili|půjčily}} kolo na jeden den a {{jeli|jely}} podél široké řeky.",
+        "alternatives": [
+          "Během pobytu jsme si v půjčovně kol půjčili kolo na jeden den a jeli podél široké řeky.",
+          "Během pobytu jsme si v půjčovně kol půjčily kolo na jeden den a jely podél široké řeky."
+        ]
       },
       {
         "start": "Kufr se našel.",
         "changes": [
-          "Doplň čas: po dvou hodinách čekání.",
-          "Uveď místo: vedle letadla.",
-          "Přidej důsledek pomocí „takže“.",
-          "Řekni, že jste mohli pokračovat.",
-          "Doplň cíl: do hotelu."
+          "Za slovo „našel“ přidej „po + dvě hodiny čekání“.",
+          "Na konec věty (před tečku) přidej „vedle + letadlo“.",
+          "Na konec věty (před tečku) přidej „takže jsme + moci pokračovat“.",
+          "Na konec věty (před tečku) přidej „do + hotel“.",
+          "Před slovo „hotelu“ přidej přídavné jméno „malý“."
         ],
-        "model": "Po dvou hodinách čekání se kufr našel vedle letadla, takže jsme mohli pokračovat do hotelu."
+        "model": "Kufr se našel po dvou hodinách čekání vedle letadla, takže jsme {{mohli|mohly}} pokračovat do malého hotelu.",
+        "alternatives": [
+          "Kufr se našel po dvou hodinách čekání vedle letadla, takže jsme mohli pokračovat do malého hotelu.",
+          "Kufr se našel po dvou hodinách čekání vedle letadla, takže jsme mohly pokračovat do malého hotelu."
+        ]
       },
       {
-        "start": "Prohlížíme si město.",
+        "start": "Během prohlídky centra si prohlížíme město.",
         "changes": [
-          "Doplň čas: během prohlídky centra.",
-          "Popiš centrum jako historické.",
-          "Řekni, že jste bez průvodce.",
-          "Doplň, že postupujete podle mapy.",
-          "Upřesni, že jde o mapu města."
+          "Před slovo „centra“ přidej přídavné jméno „historický“.",
+          "Na konec věty (před tečku) přidej „bez + průvodce“.",
+          "Na konec věty (před tečku) přidej „podle + mapa“.",
+          "Za slovo „mapy“ přidej „město“.",
+          "Před slovo „města“ přidej přivlastňovací zájmeno „náš“."
         ],
-        "model": "Během prohlídky historického centra si prohlížíme město bez průvodce podle mapy města."
+        "model": "Během prohlídky historického centra si prohlížíme město bez průvodce podle mapy našeho města."
       },
       {
-        "start": "Potřebuji kartáček.",
+        "start": "Po příletu si potřebuji koupit kartáček.",
         "changes": [
-          "Doplň, že si ho potřebuješ koupit.",
-          "Popiš kartáček jako nový.",
-          "Upřesni: kartáček na zuby.",
-          "Uveď čas: po příletu.",
-          "Vysvětli pomocí „protože“, že ho nemáš v příručním zavazadle."
+          "Před slovo „kartáček“ přidej přídavné jméno „nový“.",
+          "Za slovo „kartáček“ přidej „na + zuby“.",
+          "Na konec věty (před tečku) přidej „protože ho nemít v zavazadle“.",
+          "Před slovo „zavazadle“ přidej přídavné jméno „příruční“.",
+          "Za slovo „příletu“ přidej „z + Praha“."
         ],
-        "model": "Po příletu si potřebuji koupit nový kartáček na zuby, protože ho nemám v příručním zavazadle."
+        "model": "Po příletu z Prahy si potřebuji koupit nový kartáček na zuby, protože ho nemám v příručním zavazadle."
       },
       {
-        "start": "Jak dlouho pojedeme?",
+        "start": "Jak dlouho trvá cesta?",
         "changes": [
-          "Ptej se na délku cesty.",
-          "Uveď dopravu: taxíkem.",
-          "Doplň začátek: z letiště.",
-          "Doplň cíl: do hotelu.",
-          "Přidej otázku na přibližnou cenu."
+          "Za slovo „cesta“ přidej „taxík“.",
+          "Za slovo „taxíkem“ přidej „z + letiště“.",
+          "Za slovo „letiště“ přidej „do + hotel“.",
+          "Před slovo „hotelu“ přidej přivlastňovací zájmeno „náš“.",
+          "Na konec věty (před otazník) přidej „a kolik přibližně stojí“."
         ],
-        "model": "Jak dlouho trvá cesta taxíkem z letiště do hotelu a kolik přibližně stojí?"
+        "model": "Jak dlouho trvá cesta taxíkem z letiště do našeho hotelu a kolik přibližně stojí?"
       },
       {
         "start": "Zkontrolujeme kolo.",
         "changes": [
-          "Změň předmět na stav pneumatik kola.",
-          "Řekni, že kolo je vaše.",
-          "Uveď čas: před začátkem výletu.",
-          "Přidej slovo „raději“.",
-          "Vysvětli pomocí „aby“, že chcete předejít problémům."
+          "Nahraď slovo „kolo“ výrazem „stav pneumatik + kolo“.",
+          "Před slovo „kola“ přidej přivlastňovací zájmeno „náš“.",
+          "Na začátek věty přidej „před + začátek výletu“. Slovo „Zkontrolujeme“ napiš s malým písmenem.",
+          "Před slovo „zkontrolujeme“ přidej „raději“.",
+          "Na konec věty (před tečku) přidej „aby my + předejít problémům“."
         ],
-        "model": "Před začátkem výletu raději zkontrolujeme stav pneumatik našeho kola, abychom předešli problémům."
+        "model": "Před začátkem výletu raději zkontrolujeme stav pneumatik našeho kola, abychom {{předešli|předešly}} problémům.",
+        "alternatives": [
+          "Před začátkem výletu raději zkontrolujeme stav pneumatik našeho kola, abychom předešli problémům.",
+          "Před začátkem výletu raději zkontrolujeme stav pneumatik našeho kola, abychom předešly problémům."
+        ]
       }
     ];
 
@@ -614,7 +613,6 @@
        APP STATE & GLOBAL LOGIC
        ========================================================================== */
 
-    let currentVocabCategory = 'all';
     let renderedQuiz1Data = [];
     let renderedQuiz2Data = [];
     
@@ -660,7 +658,8 @@
         <p>Během letu jsem ${isM ? 'četl' : 'četla'} průvodce od <strong class="text-sky-300">Honzy</strong> a ${isM ? 'připravoval' : 'připravovala'} se na návštěvu místních <strong class="text-sky-300">muzeí a galerií</strong>. Po přistání jsem si ${isM ? 'vzal' : 'vzala'} taxi z <strong class="text-sky-300">letiště</strong> k hotelu, kde jsem ${isM ? 'měl' : 'měla'} rezervaci do <strong class="text-sky-300">pátku</strong>.</p>
         <p>Další den jsem si ${isM ? 'půjčil' : 'půjčila'} kolo v půjčovně <strong class="text-sky-300">kol</strong> vedle <strong class="text-sky-300">hotelu</strong> a ${isM ? 'projel' : 'projela'} cyklostezku kolem <strong class="text-sky-300">řeky</strong>. ${isM ? 'Kontroloval' : 'Kontrolovala'} jsem stav pneumatik svého <strong class="text-sky-300">kola</strong> a ${isM ? 'koupil' : 'koupila'} suvenýr z <strong class="text-sky-300">plastu</strong>. Při plánování mi pomohl bratr <strong class="text-sky-300">Lukáše</strong>.</p>
       `;
-      B1Marking.setup('story1Container', 'genitiveMarkCount1', ['do krás Česka', 'letu', 'během', 'pasu', 'cestovního pojištění', 'zavazadel', 'města', 'od Honzy', 'místních muzeí', 'galerií', 'z letiště', 'do pátku', 'kol', 'vedle hotelu', 'kolem řeky', 'pneumatik', 'svého kola', 'z plastu', 'Lukáše']);
+      B1Lesson.formatModelText("story1Container", "genitiveMarkCount1");
+      B1Marking.setup('story1Container', 'genitiveMarkCount1', ['do krás Česka', 'letu', 'během', 'pasu', 'cestovního pojištění', 'zavazadel', 'města', 'od Honzy', 'místních muzeí', 'galerií', 'z letiště', 'do pátku', 'kol', 'vedle hotelu', 'kolem řeky', 'pneumatik', 'svého kola', 'z plastu', 'Lukáše'], "slov ve 2. pádě", "");
     }
 
     async function handleAudio1() {
@@ -700,7 +699,8 @@
         <p>Při odbavení se pracovník zeptal na velikost <strong class="text-amber-300">zavazadla</strong> a chtěl vidět kopii <strong class="text-amber-300">pasu</strong>. Po příletu jsem si ${isM ? 'nevšiml' : 'nevšimla'} svého <strong class="text-amber-300">kufru</strong>! Kufr totiž nepřiletěl z <strong class="text-amber-300">Prahy</strong>.</p>
         <p>${isM ? 'Šel' : 'Šla'} jsem tedy na oddělení <strong class="text-amber-300">ztrát a nálezů</strong>. Pracovnice se ptala na číslo <strong class="text-amber-300">zavazadlového lístku</strong> a barvu <strong class="text-amber-300">tašky</strong>. Kufr zůstal na ploše vedle <strong class="text-amber-300">letadla</strong>. Po dvou hodinách jsem se ${isM ? 'dočkal' : 'dočkala'} návratu <strong class="text-amber-300">zavazadla</strong>. ${isM ? 'Neměl' : 'Neměla'} jsem kartáček ani mapu <strong class="text-amber-300">města</strong>, ale další den jsem se již ${isM ? 'mohl' : 'mohla'} vydat na prohlídku <strong class="text-amber-300">památek</strong>.</p>
       `;
-      B1Marking.setup('story2Container', 'genitiveMarkCount2', ['do města', 'města', 'u nádraží', 'letenky', 'zavazadla', 'pasu', 'svého kufru', 'z Prahy', 'ztrát', 'nálezů', 'zavazadlového lístku', 'tašky', 'vedle letadla', 'návratu', 'památek']);
+      B1Lesson.formatModelText("story2Container", "genitiveMarkCount2");
+      B1Marking.setup('story2Container', 'genitiveMarkCount2', ['do města', 'města', 'u nádraží', 'letenky', 'zavazadla', 'pasu', 'svého kufru', 'z Prahy', 'ztrát', 'nálezů', 'zavazadlového lístku', 'tašky', 'vedle letadla', 'návratu', 'památek'], "slov ve 2. pádě", "");
     }
 
     async function handleAudio2() {
@@ -733,59 +733,13 @@
     }
 
     /* VOCABULARY GRID RENDER */
-    function setVocabFilter(cat) {
-      currentVocabCategory = cat;
-      document.querySelectorAll('.vfilter-btn').forEach(btn => {
-        btn.classList.remove('bg-sky-600', 'text-white');
-        btn.classList.add('text-slate-400');
-      });
-      const active = document.getElementById('vfilter-' + cat);
-      if (active) {
-        active.classList.add('bg-sky-600', 'text-white');
-        active.classList.remove('text-slate-400');
-      }
-      renderVocab();
+    function renderVocab() {
+      B1Lesson.renderTravelVocab(VOCAB_DATA, "category");
     }
 
-    function renderVocab() {
-      const grid = document.getElementById('vocabGrid');
-      const query = document.getElementById('vocabSearch').value.toLowerCase().trim();
-
-      const filtered = VOCAB_DATA.filter(item => {
-        const matchesCategory = (currentVocabCategory === 'all') || (item.category === currentVocabCategory);
-        const matchesSearch = item.cz.toLowerCase().includes(query) || 
-                              item.en.toLowerCase().includes(query) || 
-                              item.ex.toLowerCase().includes(query) ||
-                              item.gen.toLowerCase().includes(query);
-        return matchesCategory && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 text-xs">Žádná slovíčka neodpovídají vyhledávání.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => `
-        <div class="glass-card glass-card-hover rounded-2xl p-4 border border-slate-800 transition flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <button onclick="speakText('${item.cz}')" class="w-8 h-8 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-400 border border-sky-500/30 transition flex items-center justify-center flex-shrink-0">
-                  <i class="fa-solid fa-volume-high text-xs"></i>
-                </button>
-                <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${item.cz}</h3>
-              </div>
-              ${B1Lesson.vocabBadge(item.pos)}
-            </div>
-            <p class="text-xs text-sky-300 font-medium mt-1.5">${item.en}</p>
-          </div>
-
-          <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800/80 text-xs space-y-1">
-            <div class="text-slate-400 font-mono text-[11px]"><strong class="text-amber-400">2. pád tvar:</strong> ${item.gen}</div>
-            <div class="text-slate-300 italic">"${item.ex}"</div>
-          </div>
-        </div>
-      `).join('');
+    function setVocabFilter(category) {
+      document.getElementById("vocabCategory").value = category;
+      renderVocab();
     }
 
     function filterVocab() { renderVocab(); }
