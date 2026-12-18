@@ -42,6 +42,7 @@
         .group-row { background: #ecf0f1; font-weight: bold; text-align: left !important; }
         .page-row td:first-child { color: #7f8c8d; padding-left: 25px; text-align: left !important; }
         .matrix-table td.practice-result-correct { color: #18794e; background: #eaf7ef; font-weight: bold; }
+        .matrix-table td.practice-result-both-correct { color: #0b5d3b; background: #d4f5e0; font-weight: bold; }
         .matrix-table td.practice-result-incorrect { color: #b42318; background: #fff0ef; font-weight: bold; }
         .practice-comment-cell { min-width: 230px; }
         .practice-comment-cell textarea { width: 100%; min-height: 64px; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; resize: vertical; }
@@ -782,6 +783,26 @@ if (u.mistakes) {
         return practiceCorrectAnswers(item).some(answer => normalizePracticeAnswer(value) === normalizePracticeAnswer(answer));
     }
 
+    const PRACTICE_FEEDBACK_RULES = {
+        'both-forms': { appliesTo: 'correct', text: item => 'Both forms are correct. ' + item.answer.charAt(0).toLocaleUpperCase() + item.answer.slice(1) + ' is preferred!' },
+        'movable-e': { appliesTo: 'incorrect', text: 'Movable "e" will disappear for better pronunciation.' },
+        'masculine-ista': { appliesTo: 'incorrect', text: 'Fotbalista is a masculine noun and is declined like "předseda": fotbalistovi.' },
+        'softened-h': { appliesTo: 'incorrect', text: 'The combination "hě" does not exist in Czech, so the "h" must be softened to "z": knize.' },
+        'e-after-l': { appliesTo: 'incorrect', text: 'Ě is never written after "l", so the ending is "e": kapele (not kapelě).' },
+        'softened-k': { appliesTo: 'incorrect', text: 'Feminine nouns ending in -ka soften before this ending: k → c (linka → lince, atletika → atletice).' },
+        'softened-ch-h': { appliesTo: 'incorrect', text: 'After -cha, "ch" softens to "š" and after -ha, "h" softens to "z": sprcha → sprše, podlaha → podlaze.' },
+        'adjective-u-o': { appliesTo: 'incorrect', text: 'The adjective must be declined too: kulturnímu domu. Also, ů changes to o in these cases (dům → domu).' },
+        'foreign-um': { appliesTo: 'incorrect', text: 'Foreign nouns ending in -um lose the -um in the dative: muzeum → muzeu.' }
+    };
+
+    function practiceAutoFeedback(item, value) {
+        const rule = PRACTICE_FEEDBACK_RULES[item.feedbackRule];
+        if (!rule || !String(value || '').trim()) return '';
+        const correct = isPracticeAnswerCorrect(item, value);
+        if ((rule.appliesTo === 'correct') !== correct) return '';
+        return typeof rule.text === 'function' ? rule.text(item) : rule.text;
+    }
+
     function renderGrammarPracticeAnswers(testId, uid, savedTests, legacyComments, publishedFeedback, reviewRequests) {
         const container = document.getElementById('grammar-practice-answers');
         container.replaceChildren();
@@ -887,10 +908,11 @@ if (u.mistakes) {
                 ? [String(index + 1), item.base, question, hasResponse ? response.value : '—', practiceCorrectAnswers(item).join(' / ') || '—', result]
                 : [String(index + 1), question, hasResponse ? response.value : '—', practiceCorrectAnswers(item).join(' / ') || '—', result];
             const resultColumn = test.group === 'shopping' ? 5 : 4;
+            const bothFormsCorrect = item.feedbackRule === 'both-forms' && result === 'Correct';
             rowValues.forEach((value, columnIndex) => {
                 const cell = document.createElement('td');
                 cell.textContent = value;
-                if (columnIndex === resultColumn && value === 'Correct') cell.className = 'practice-result-correct';
+                if (columnIndex === resultColumn && value === 'Correct') cell.className = bothFormsCorrect ? 'practice-result-both-correct' : 'practice-result-correct';
                 if (columnIndex === resultColumn && value === 'Incorrect') cell.className = 'practice-result-incorrect';
                 if (columnIndex === resultColumn && value === 'Manual review') cell.className = 'practice-result-manual';
                 row.appendChild(cell);
@@ -903,7 +925,9 @@ if (u.mistakes) {
             commentInput.className = 'practice-comment-input';
             commentInput.dataset.itemId = item.id;
             commentInput.setAttribute('aria-label', 'Teacher comment for question ' + (index + 1));
-            commentInput.value = comments[item.id] || '';
+            commentInput.value = Object.prototype.hasOwnProperty.call(comments, item.id)
+                ? comments[item.id]
+                : practiceAutoFeedback(item, response && response.value);
             commentInputs.set(item.id, commentInput);
             commentInput.addEventListener('input', () => {
                 draftStatus.textContent = 'Saving private draft…';
