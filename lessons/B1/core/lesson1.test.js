@@ -1398,3 +1398,127 @@ test("menu editor saves, restores and includes its contents in the homework subm
   assert.match(preview.innerHTML, /&lt;b&gt;polévka&lt;\/b&gt;/);
   assert.doesNotMatch(preview.innerHTML, /<b>polévka<\/b>/);
 });
+
+function travelRoleplayHarness(saved = new Map(), storage = {}) {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "3_Role_play_Cesta_do_zahranici.html"), "utf8");
+  const source = html.slice(html.indexOf("    const ROLEPLAY_KEY ="), html.indexOf("    function syncTeacherNotes("));
+  const elements = {};
+  function element(tag = "div") {
+    const node = {
+      tag, value: "", textContent: "", children: [], listeners: {},
+      append(...children) { this.children.push(...children); },
+      appendChild(child) { this.children.push(child); },
+      replaceChildren() { this.children = []; },
+      addEventListener(name, fn) { this.listeners[name] = fn; },
+      focus() {}
+    };
+    Object.defineProperty(node, "id", { set(value) { elements[value] = node; } });
+    return node;
+  }
+  for (const id of ["rpType", "rpDest", "roleplayStatus", "roleplayOutput", "studentSubmission", "homeworkSaveStatus", "startRolePlay", "tab-homework"]) {
+    elements[id] = element();
+  }
+  const context = {
+    document: { getElementById: id => elements[id], createElement: element },
+    localStorage: {
+      getItem: key => storage.failGet ? (() => { throw Error("unavailable"); })() : saved.get(key) || null,
+      setItem: (key, value) => { if (storage.failSet) throw Error("unavailable"); saved.set(key, value); }
+    },
+    window: { switchTab: tab => { context.tab = tab; } },
+    confirm: () => context.confirmed,
+    confirmed: true,
+    console: { error() {} }
+  };
+  vm.runInNewContext(`${source}\ninitRoleplay();`, context);
+  const findButton = text => {
+    const find = node => node.tag === "button" && node.textContent === text ? node : node.children.map(find).find(Boolean);
+    return find(elements.roleplayOutput);
+  };
+  const start = type => {
+    elements.rpType.value = type;
+    elements.rpDest.value = "Vídeň";
+    elements.startRolePlay.listeners.click();
+  };
+  const reply = text => {
+    const input = elements.roleplayReply;
+    input.value = text;
+    input.listeners.input();
+    findButton("Odeslat odpověď").listeners.click();
+  };
+  const beforeSend = () => {
+    const event = { detail: { status: {} }, prevented: false, preventDefault() { this.prevented = true; } };
+    elements["tab-homework"].listeners["b1:homework-before-send"](event);
+    return event;
+  };
+  return { context, elements, findButton, start, reply, beforeSend };
+}
+
+test("travel role play routes all five scenarios and transfers actual replies", () => {
+  const types = ["ticket_purchase", "transfer_info", "airport_checkin", "airport_security", "lost_property"];
+  const transcripts = new Set();
+  for (const type of types) {
+    const h = travelRoleplayHarness();
+    h.start(type);
+    assert.equal(h.beforeSend().prevented, true);
+    h.reply("Moje první odpověď <test>.");
+    h.reply("Moje druhá odpověď.");
+    h.reply("Moje třetí odpověď.");
+    h.findButton("Přenést rozhovor do domácího úkolu").listeners.click();
+    const text = h.elements.studentSubmission.value;
+    assert.match(text, /Cestující: Moje první odpověď <test>\./);
+    assert.match(text, /Cestující: Moje třetí odpověď\./);
+    assert.match(text, /Pracovník:/);
+    assert.equal(h.beforeSend().prevented, false);
+    assert.equal(h.context.tab, "tab-homework");
+    transcripts.add(text.split("\n")[0]);
+  }
+  assert.equal(transcripts.size, 5);
+});
+
+test("travel role play restores drafts, avoids overwrites and requires the current dialogue", () => {
+  const saved = new Map();
+  let h = travelRoleplayHarness(saved);
+  h.start("lost_property");
+  h.reply("");
+  assert.match(h.elements.roleplayStatus.textContent, /Nejdřív napiš odpověď/);
+  h.reply("Ztratil se mi kufr.");
+  h.elements.roleplayReply.value = "Rozpracovaná odpověď";
+  h.elements.roleplayReply.listeners.input();
+  h = travelRoleplayHarness(saved);
+  assert.equal(h.elements.roleplayReply.value, "Rozpracovaná odpověď");
+  h.reply("Je červený.");
+  h.reply("Viděla jsem ho u vchodu.");
+  h.elements.studentSubmission.value = "Můj původní text.";
+  h.elements.studentSubmission.listeners.input();
+  h.context.confirmed = false;
+  h.findButton("Přenést rozhovor do domácího úkolu").listeners.click();
+  assert.equal(h.elements.studentSubmission.value, "Můj původní text.");
+  h.context.confirmed = true;
+  h.findButton("Přenést rozhovor do domácího úkolu").listeners.click();
+  const transferred = h.elements.studentSubmission.value;
+  assert.match(transferred, /^Můj původní text\.\n\nSituace: Ztracené zavazadlo/);
+  h.findButton("Přenést rozhovor do domácího úkolu").listeners.click();
+  assert.equal(h.elements.studentSubmission.value, transferred);
+  h = travelRoleplayHarness(saved);
+  assert.equal(h.elements.studentSubmission.value, transferred);
+  assert.equal(h.beforeSend().prevented, false);
+  h.elements.studentSubmission.value = "Jen poznámka, bez rozhovoru.";
+  assert.equal(h.beforeSend().prevented, true);
+  h.elements.studentSubmission.value = transferred;
+  h.start("ticket_purchase");
+  assert.equal(h.beforeSend().prevented, true);
+  assert.equal(h.elements.studentSubmission.value, transferred);
+});
+
+test("travel role play reports storage failures without overwriting unread drafts", () => {
+  const h = travelRoleplayHarness(new Map(), { failGet: true });
+  assert.match(h.elements.roleplayStatus.textContent, /nepodařilo načíst/);
+  assert.match(h.elements.homeworkSaveStatus.textContent, /nepodařilo načíst/);
+  h.start("airport_checkin");
+  assert.match(h.elements.roleplayStatus.textContent, /neukládá/);
+  const unavailable = travelRoleplayHarness(new Map(), { failSet: true });
+  unavailable.start("airport_checkin");
+  assert.match(unavailable.elements.roleplayStatus.textContent, /nepodařilo uložit/);
+  unavailable.elements.studentSubmission.listeners.input();
+  assert.match(unavailable.elements.homeworkSaveStatus.textContent, /nepodařilo uložit/);
+});

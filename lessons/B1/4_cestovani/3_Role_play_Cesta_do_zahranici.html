@@ -157,7 +157,7 @@
 
                     
           <button onclick="switchTab('tab-homework')" class="mt-2.5 w-full py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-arrow-right"></i> Homework Pack
+            <i class="fa-solid fa-arrow-right"></i> Domácí úkol
           </button>
         </div>
 
@@ -198,143 +198,59 @@
 
                     
           <button onclick="switchTab('tab-homework')" class="mt-2.5 w-full py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-arrow-right"></i> Homework Pack
+            <i class="fa-solid fa-arrow-right"></i> Domácí úkol
           </button>
         </div>
 
       </div>
     </section>
 
-    <!-- TAB 4: DYNAMIC ROLE PLAY SIMULATOR -->
     <section id="tab-exC" class="tab-content hidden space-y-8">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <div class="lg:col-span-2 space-y-8">
-          <!-- Controls Container -->
-          <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
-                  <i class="fa-solid fa-comments text-indigo-400"></i> Dynamic Role Play Generator
-                </h2>
-                <p class="text-base text-slate-300 mt-1">
-                  Interaktivní trenažér konverzace s automatickým časovačem a zpětnou vazbou.
-                </p>
-              </div>
-
-              <!-- Speaker Timer -->
-              <div class="flex items-center gap-4 bg-slate-900 border border-slate-800 px-5 py-3 rounded-xl">
-                <i class="fa-solid fa-stopwatch text-indigo-400 text-2xl"></i>
-                <div>
-                  <div id="timerDisplay" class="text-2xl font-mono font-bold text-white leading-tight">01:00</div>
-                  <p class="text-xs text-slate-400 uppercase tracking-wider font-bold">Časovač</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Filters Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800 text-sm sm:text-base">
-              <div>
-                <label class="block text-slate-300 font-bold mb-1.5">1. Cílová destinace:</label>
-                <select id="rpDest" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-100 focus:outline-none focus:border-sky-500">
-                  <option value="" disabled selected>Vyberte destinaci...</option>
-                  <option value="Vídeň">Vídeň (do + 2. pád)</option>
-                  <option value="Berlín">Berlín (do + 2. pád)</option>
-                  <option value="Londýn">Londýn (do + 2. pád)</option>
-                  <option value="Paříž">Paříž (do + 2. pád)</option>
-                  <option value="Německo">Německo (do + 2. pád)</option>
-                  <option value="Slovensko">Slovensko (na + 4. pád)</option>
-                  <option value="Ukrajina">Ukrajina (na + 4. pád)</option>
-                  <option value="Polsko">Polsko (do + 2. pád)</option>
-                  <option value="Itálie">Itálie (do + 2. pád)</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-slate-300 font-bold mb-1.5">2. Cestovní scenář:</label>
-                <select id="rpType" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-100 focus:outline-none focus:border-sky-500">
-                  <option value="" disabled selected>Vyberte scenář...</option>
-                  <option value="ticket_purchase">Nádraží: Nákup jízdenky a informace o řádu/zpoždění</option>
-                  <option value="transfer_info">Nádraží: Dotaz na přestup a polohu nástupiště</option>
-                  <option value="airport_checkin">Letiště: Odbavení a zavazadla</option>
-                  <option value="airport_security">Letiště: Pasová a bezpečnostní kontrola</option>
-                  <option value="lost_property">Informace: Ztracená zavazadla a úschovna</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-slate-300 font-bold mb-1.5">3. Volby:</label>
-                <select id="rpClass" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-100 focus:outline-none focus:border-sky-500">
-                  <option value="" disabled selected>Vyberte volbu...</option>
-                  <option value="passengers_5">Skupina 5 pasažérů (Genitiv plural)</option>
-                  <option value="window_seat">Místenka blízko okna (blízko + 2. pád)</option>
-                  <option value="water_liters">2 litry vody v tašce (partitiv)</option>
-                  <option value="brother_luggage">Zavazadlo mého bratra (posesiv)</option>
-                  <option value="no_delay">Cesta bez zpoždění (bez + 2. pád)</option>
-                </select>
-              </div>
-            </div>
-
-            <button onclick="startRolePlaySession()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-base sm:text-lg transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25">
-              <i class="fa-solid fa-play"></i> Spustit simulaci (Start Role Play)
-            </button>
-          </div>
-
-          <!-- Roleplay Canvas Output -->
-          <div id="roleplayOutput" class="space-y-5">
-            <div class="glass-card rounded-2xl p-8 border border-slate-800 text-center text-slate-400">
-              <i class="fa-solid fa-comments text-4xl mb-3 text-slate-600"></i>
-              <p class="text-base font-medium">Vyberte 3 filtry nahoře a klikněte na <strong>„Spustit simulaci“</strong> pro zahájení rozhovoru.</p>
-            </div>
-          </div>
+      <div class="glass-card rounded-2xl border border-slate-800 p-5 sm:p-6 space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold text-white"><i class="fa-solid fa-comments mr-2 text-indigo-400"></i>Rozhovor na cestách</h2>
+          <p class="mt-2 text-slate-300">Vyber situaci a destinaci. Napiš vlastní odpovědi a dokončený rozhovor přenes na kartu 5.</p>
+          <p class="mt-2 text-sm text-slate-400">Odpovědi pracovníka jsou předem připravené. Simulace nerozumí tvému textu ani ho nekontroluje; učitel ho může opravit v domácím úkolu.</p>
         </div>
-
-        <!-- Right Col: Teacher Live Notes Pad -->
-        <div class="teacher-notes-panel glass-card rounded-2xl p-6 border border-slate-800 flex flex-col h-full min-h-[500px] lg:sticky lg:top-[180px] lg:self-start">
-          <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
-            <h3 class="font-bold text-white text-lg flex items-center gap-2">
-              <i class="fa-solid fa-pen-to-square text-sky-400"></i> Teacher Live Notes
-            </h3>
-            <span class="text-xs text-slate-400 font-bold">Auto-saved</span>
-          </div>
-
-          <p class="text-base text-slate-300 mb-4">
-            Write student corrections or great 2. pád phrases during class.
-          </p>
-
-          <textarea class="teacherNotesArea w-full flex-1 bg-slate-900 border border-slate-800 rounded-xl p-4 text-slate-100 focus:outline-none focus:border-sky-500 resize-none font-mono" 
-                    oninput="syncTeacherNotes(this)" 
-                    placeholder="e.g.&#10;+ Great phrase: 'Přestoupili jsme do rychlíku.'&#10;- Correction: 'místo vlak' -> 'místo vlaku' (2. pád)"></textarea>
-
-          <button onclick="switchTab('tab-homework')" class="mt-5 w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-base font-bold rounded-xl transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-arrow-right"></i> View Formatted Homework Pack
-          </button>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label for="rpType" class="font-bold text-slate-300">Situace
+            <select id="rpType" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 p-3 font-normal text-slate-100">
+              <option value="">Vyber situaci…</option>
+              <option value="ticket_purchase">Nádraží: koupě jízdenky</option>
+              <option value="transfer_info">Nádraží: nástupiště a přestup</option>
+              <option value="airport_checkin">Letiště: odbavení</option>
+              <option value="airport_security">Letiště: bezpečnostní kontrola</option>
+              <option value="lost_property">Ztracené zavazadlo</option>
+            </select>
+          </label>
+          <label for="rpDest" class="font-bold text-slate-300">Destinace
+            <select id="rpDest" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 p-3 font-normal text-slate-100">
+              <option value="">Vyber destinaci…</option>
+              <option value="Vídeň">Vídeň</option><option value="Berlín">Berlín</option>
+              <option value="Londýn">Londýn</option><option value="Paříž">Paříž</option>
+              <option value="Německo">Německo</option><option value="Slovensko">Slovensko</option>
+              <option value="Ukrajina">Ukrajina</option><option value="Polsko">Polsko</option>
+              <option value="Itálie">Itálie</option>
+            </select>
+          </label>
         </div>
-
+        <button id="startRolePlay" type="button" class="rounded-xl bg-indigo-700 px-5 py-3 font-bold hover:bg-indigo-600">Začít rozhovor</button>
+        <p id="roleplayStatus" class="text-sm text-slate-300" aria-live="polite">Rozhovor se ukládá jen v tomto prohlížeči.</p>
       </div>
+      <div id="roleplayOutput" class="space-y-4"></div>
     </section>
 
-    
-    <!-- TAB 5: HOMEWORK & SUMMARY GUIDE -->
     <section id="tab-homework" class="tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-2">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-circle-info text-emerald-400"></i> How Tab 5 Works
-        </h2>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          This tab compiles your <strong>Teacher Live Notes</strong> from tab 4 with the 21 target 2. pád vocabulary items (covering prepositions, quantities, possessives, and high numbers). Copy and send this message directly to your student!
-        </p>
-      </div>
-
-      <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Ready-to-Send Student Follow-Up Pack</span>
-          <button onclick="copyHomeworkToClipboard()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
-            <i class="fa-solid fa-copy"></i> Copy to Clipboard
-          </button>
+      <div class="glass-card rounded-2xl border border-slate-800 p-5 space-y-4">
+        <div data-homework-task>
+          <h2 class="text-xl font-bold text-white">Domácí úkol: Rozhovor na cestách</h2>
+          <p class="mt-2 text-slate-300">Na kartě 4 dokonči rozhovor a přenes ho sem. Přečti si své odpovědi, případně je oprav nebo doplň, a odešli rozhovor učiteli k opravě.</p>
         </div>
-
-        <textarea id="homeworkTextarea" rows="18" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 font-mono focus:outline-none focus:border-emerald-500"></textarea>
+        <label for="studentSubmission" class="block font-bold">Tvůj rozhovor</label>
+        <textarea id="studentSubmission" rows="14" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm leading-7 text-slate-100" placeholder="Dokonči rozhovor na kartě 4 a přenes ho sem."></textarea>
+        <p id="homeworkSaveStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
+        <div data-homework-send-controls></div>
+        <p class="text-xs text-slate-400">Tlačítko otevře tvůj e-mailový program s připraveným rozhovorem.</p>
       </div>
     </section>
 
@@ -586,12 +502,6 @@
       }
     ];
 
-    /* STATE & INIT */
-    let currentStep = 0;
-    let currentDialogue = [];
-    let timerInterval = null;
-    let timerSeconds = 60;
-
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -606,9 +516,6 @@
         activeBtn.classList.remove('text-slate-400');
       }
 
-      if (tabId === 'tab-homework') {
-        updateHomeworkPack();
-      }
     }
 
     function speakText(text) {
@@ -640,313 +547,270 @@
     function renderExerciseB() {
       B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
     }
+    const ROLEPLAY_KEY = "b1:travel:3:conversation";
+    const ROLEPLAY_HOMEWORK_KEY = "b1:travel:3:conversation-homework";
+    const ROLEPLAY_DESTINATIONS = {
+      "Vídeň": "do Vídně", "Berlín": "do Berlína", "Londýn": "do Londýna",
+      "Paříž": "do Paříže", "Německo": "do Německa", "Slovensko": "na Slovensko",
+      "Ukrajina": "na Ukrajinu", "Polsko": "do Polska", "Itálie": "do Itálie"
+    };
+    const ROLEPLAY_SCENARIOS = {
+      ticket_purchase: {
+        title: "Koupě jízdenky",
+        turns: [
+          { clerk: "Dobrý den, kam cestujete?", task: "Pozdrav a řekni, kam chceš cestovat.", hint: "Dobrý den, chtěl(a) bych jet {destination}." },
+          { clerk: "Přejete si jednosměrnou, nebo zpáteční jízdenku?", task: "Vyber jízdenku a požádej také o místenku blízko okna.", hint: "Prosím zpáteční jízdenku a místenku blízko okna." },
+          { clerk: "Děkuji. Máte ještě nějaký dotaz k cestě nebo k platbě?", task: "Zeptej se, jestli můžeš platit kartou.", hint: "Mohu zaplatit kartou?" }
+        ],
+        closing: "Ano, můžete platit kartou i hotově. Šťastnou cestu!"
+      },
+      transfer_info: {
+        title: "Nástupiště a přestup",
+        turns: [
+          { clerk: "Dobrý den, jak vám mohu pomoci?", task: "Zeptej se, ze kterého nástupiště jede tvůj vlak.", hint: "Ze kterého nástupiště jede vlak {destination}?" },
+          { clerk: "Vlak odjíždí ze třetího nástupiště. Co dalšího potřebujete vědět?", task: "Zeptej se, jestli musíš během cesty přestupovat.", hint: "Musím během cesty přestupovat?" },
+          { clerk: "Ne, vlak jede přímo. Máte ještě nějaký dotaz?", task: "Zeptej se, kde je nástupiště a jestli má vlak zpoždění.", hint: "Kde je nástupiště? Má vlak zpoždění?" }
+        ],
+        closing: "Nástupiště je na konci haly a zpoždění zatím není hlášené. Šťastnou cestu!"
+      },
+      airport_checkin: {
+        title: "Odbavení na letišti",
+        turns: [
+          { clerk: "Dobrý den, kam dnes letíte?", task: "Pozdrav a řekni, kam letíš.", hint: "Dobrý den, letím {destination}." },
+          { clerk: "Děkuji. Máte zavazadlo k odbavení?", task: "Odpověz a popiš svá zavazadla.", hint: "Ano, mám jeden kufr a malé příruční zavazadlo." },
+          { clerk: "Děkuji. Máte nějaký dotaz k odletu?", task: "Zeptej se, kde najdeš informace o odletové bráně.", hint: "Kde najdu číslo odletové brány?" }
+        ],
+        closing: "Číslo brány najdete na odletové tabuli. Šťastnou cestu!"
+      },
+      airport_security: {
+        title: "Bezpečnostní kontrola",
+        turns: [
+          { clerk: "Dobrý den, položte příruční zavazadlo do boxu. Co máte v tašce?", task: "Pozdrav a řekni, co máš v příručním zavazadle.", hint: "Mám v tašce počítač a láhev vody." },
+          { clerk: "Děkuji. Máte otázku k bezpečnostní kontrole?", task: "Zeptej se na pravidla pro tekutiny.", hint: "Kolik tekutin si mohu vzít do letadla?" },
+          { clerk: "Limity se mohou podle letiště lišit; aktuální pravidla najdete na stránkách letiště. Máte další dotaz?", task: "Zeptej se, kudy se po kontrole dostaneš k odletovým bránám.", hint: "Kudy se dostanu k odletovým bránám?" }
+        ],
+        closing: "Brány jsou za bezpečnostní kontrolou. Šťastnou cestu!"
+      },
+      lost_property: {
+        title: "Ztracené zavazadlo",
+        turns: [
+          { clerk: "Dobrý den, jak vám mohu pomoci?", task: "Vysvětli, že se při cestě ztratilo tvoje zavazadlo.", hint: "Dobrý den, při cestě {destination} se mi ztratil kufr." },
+          { clerk: "To mě mrzí. Můžete zavazadlo popsat?", task: "Popiš zavazadlo, například jeho barvu a velikost.", hint: "Je to velký černý kufr se zelenou visačkou." },
+          { clerk: "Děkuji. Kde jste ho viděl(a) naposledy?", task: "Řekni, kde jsi zavazadlo naposledy viděl(a).", hint: "Naposledy jsem ho viděl(a) u odbavovací přepážky." }
+        ],
+        closing: "Zapíšeme tyto informace do hlášení o ztrátě. Na shledanou."
+      }
+    };
+    let roleplay = null;
+    let roleplayLoadFailed = false;
+    let roleplayHomeworkLoadFailed = false;
 
-
-
-
-    /* DYNAMIC ROLEPLAY GENERATOR */
-    function startRolePlaySession() {
-      generateRolePlay();
+    function roleplayText(text) {
+      return text.replaceAll("{destination}", ROLEPLAY_DESTINATIONS[roleplay.destination]);
     }
 
-    let completedSteps = []; // Ukládá historii předchozích kroků
+    function roleplaySignature() {
+      return JSON.stringify([roleplay.type, roleplay.destination, roleplay.answers]);
+    }
 
-    function generateRolePlay() {
-      const destName = document.getElementById('rpDest').value;
-      const type = document.getElementById('rpType').value;
-      const option = document.getElementById('rpClass').value;
-
-      // Kontrola, zda uživatel vybral všechny 3 filtry
-      if (!destName || !type || !option) {
-        alert("Prosím vyberte všechny 3 parametry (Destinaci, Scenář i Volbu) před spuštěním simulace.");
+    function saveRoleplay() {
+      if (roleplayLoadFailed) {
+        document.getElementById("roleplayStatus").textContent = "Rozhovor se neukládá. Před zavřením stránky ho přenes a zkopíruj.";
         return;
       }
-
-      currentStep = 0;
-      completedSteps = [];
-
-      const prep = (destName === 'Slovensko' || destName === 'Ukrajina') ? 'na' : 'do';
-      let destGen = destName;
-      if (destName === 'Vídeň') destGen = 'Vídně';
-      else if (destName === 'Berlín') destGen = 'Berlína';
-      else if (destName === 'Londýn') destGen = 'Londýna';
-      else if (destName === 'Paříž') destGen = 'Paříže';
-      else if (destName === 'Německo') destGen = 'Německa';
-      else if (destName === 'Slovensko') destGen = 'Slovensko';
-      else if (destName === 'Ukrajina') destGen = 'Ukrajinu';
-      else if (destName === 'Polsko') destGen = 'Polska';
-      else if (destName === 'Itálie') destGen = 'Itálie';
-
-      const fullDest = `${prep} ${destGen}`;
-
-      let optTaskText = "zpáteční jízdenka pro 5 pasažérů";
-      let optHintText = "zpáteční jízdenka / pro (akuzativ) / 5 (genitiv pl.) / pasažér";
-      let optStudentModel = "zpáteční jízdenky pro skupinu pěti pasažérů";
-
-      if (option === 'window_seat') {
-        optTaskText = "jednosměrná jízdenka + místenka blízko okno";
-        optHintText = "jednosměrná jízdenka / místenka / blízko (2. pád) / okno";
-        optStudentModel = "jednosměrnou jízdenku s místenkou blízko okna";
-      } else if (option === 'water_liters') {
-        optTaskText = "jízdenka + mít v taška 2 litry čistá voda";
-        optHintText = "jízdenka / mít v tašce / 2 litry (partitiv 2. pád) / čistá voda";
-        optStudentModel = "jízdenku a zeptat se, zda si mohu vzít dva litry čisté vody";
-      } else if (option === 'brother_luggage') {
-        optTaskText = "jízdenka + cestovat bez velký kufr (mít jen taška mého bratra)";
-        optHintText = "jízdenka / bez (2. pád) / velký kufr / taška mého bratra";
-        optStudentModel = "jízdenku s tím, že cestujeme bez velkého kufru, máme jen tašku mého bratra";
-      } else if (option === 'no_delay') {
-        optTaskText = "jízdenka + zeptat se, zda vlak jet bez zpoždění";
-        optHintText = "jízdenka / zeptat se / vlak / jet / bez (2. pád) / zpoždění";
-        optStudentModel = "jízdenku a ujištění, že vlak jede bez zpoždění";
+      try {
+        localStorage.setItem(ROLEPLAY_KEY, JSON.stringify(roleplay));
+      } catch (error) {
+        document.getElementById("roleplayStatus").textContent = "Rozhovor se nepodařilo uložit. Před zavřením stránky ho přenes a zkopíruj.";
+        console.error("Rozhovor se nepodařilo uložit.", error);
       }
+    }
 
-      if (type === 'ticket_purchase') {
-        currentDialogue = [
-          { 
-            task: `Pozdravit a požádat o: ${optTaskText} / cílová stanice: ${destName} / podle: jízdní řád.`,
-            studentHint: `podle (2. pád) / jízdní řád / ${prep} (2./4. pád) / ${optHintText}`,
-            studentModel: `Dobrý den, chtěl/a bych ${optStudentModel} ${fullDest} přesně podle jízdního řádu.`,
-            clerkResponse: `Dobrý den! Ano, spoj ${fullDest} odjíždí v 10:00 přesně podle řádu. Mám vám vypsat místenku?`
-          },
-          { 
-            task: `Odpovědět na místenku a vysvětlit, že cestovat bez: velký kufr (mít jen taška mého bratra).`,
-            studentHint: "blízko (2. pád) / okno / bez (2. pád) / velký kufr / taška mého bratra",
-            studentModel: `Ano, prosím místenku blízko okna. Cestujeme bez velkého kufru, máme jen tašku mého bratra.`,
-            clerkResponse: `Rozumím, místenka je připravena. Přejete si platit kartou nebo hotově?`
-          },
-          { 
-            task: `Zeptat se na místo odjezdu náhradní autobus z důvodu opravy trati u stanice.`,
-            studentHint: "odjezd / náhradní autobus / z důvodu (2. pád) / oprava trati / u (2. pád) / stanice",
-            studentModel: `Zaplatím kartou. Odjíždí náhradní autobus z důvodu opravy trati hned u stanice?`,
-            clerkResponse: `Ano, autobusy odjíždějí přímo u hlavního vchodu vedle stanice metra. Šťastnou cestu!`
-          }
-        ];
-      } else if (type === 'transfer_info') {
-        currentDialogue = [
-          { 
-            task: `Zeptat se na: poloha / nástupiště pro vlak / ${destName} / uprostřed: hlavní hala.`,
-            studentHint: `nástupiště / pro vlak / ${prep} (2./4. pád) / uprostřed (2. pád) / hlavní hala`,
-            studentModel: `Dobrý den, kde přesně najdu nástupiště pro vlak ${fullDest} uprostřed hlavní haly?`,
-            clerkResponse: `Dobrý den, nástupiště se nachází na konci haly, hned vedle zákaznické přepážky.`
-          },
-          { 
-            task: `Zeptat se, zda muset: během cesta / někde / přestupovat do druhý rychlík.`,
-            studentHint: "během (2. pád) / cesta / přestupovat / do (2. pád) / druhý rychlík",
-            studentModel: `Děkuji. A musíme během cesty ${fullDest} přestupovat do druhého rychlíku?`,
-            clerkResponse: `Ne, je to přímý spoj bez jakéhokoli přestupování až do cíle.`
-          },
-          { 
-            task: `Zeptat se na možnost koupit pití (2 litry čistá voda) blízko nástupiště.`,
-            studentHint: "koupit / 2 litry (partitiv 2. pád) / čistá voda / blízko (2. pád) / nástupiště",
-            studentModel: `To je skvělé. Je možné si koupit dva litry čisté vody ještě blízko nástupiště?`,
-            clerkResponse: `Ano, hned vedle vstupu na nástupiště je malý obchod s občerstvením. Šťastnou cestu!`
-          }
-        ];
-      } else {
-        currentDialogue = [
-          { 
-            task: `Vysvětlit: hledat / odbavovací přepážka / let / ${destName} / a cestovat / bez: příruční zavazadlo.`,
-            studentHint: `odbavovací přepážka / let / ${prep} (2./4. pád) / bez (2. pád) / příruční zavazadlo`,
-            studentModel: `Dobrý den, hledám odbavovací přepážku na let ${fullDest}. Cestuji bez příručního zavazadla.`,
-            clerkResponse: `Dobrý den, odbavení pro váš let probíhá u přepážky číslo 5 uprostřed haly.`
-          },
-          { 
-            task: `Zeptat se na: mít v taška / 2 litry / čistá voda / před: bezpečnostní prohlídka.`,
-            studentHint: "mít v tašce / 2 litry (partitiv 2. pád) / čistá voda / před (instrumentál) / bezpečnostní prohlídka",
-            studentModel: `Děkuji. Mám v tašce dva litry čisté vody. Mohu s tím projít přes kontrolu?`,
-            clerkResponse: `Bohužel ne, dva litry vody musíte nechat před vstupem do bezpečnostní prohlídky.`
-          },
-          { 
-            task: `Vysvětlit, že váš mladší bratr zapomenout kufr v úschovna zavazadel blízko vchod.`,
-            studentHint: "můj mladší bratr / zapomenout kufr / v (lokál) / úschovna zavazadel / blízko (2. pád) / vchod",
-            studentModel: `Aha, rozumím. Můj mladší bratr ještě zapomněl kufr v úschovně zavazadel blízko vchodu.`,
-            clerkResponse: `Pospěšte si, úschovna zavazadel zavírá za 10 minut. Na shledanou u gatu!`
-          }
-        ];
+    function saveRoleplayHomework() {
+      if (roleplayHomeworkLoadFailed) return;
+      const status = document.getElementById("homeworkSaveStatus");
+      try {
+        localStorage.setItem(ROLEPLAY_HOMEWORK_KEY, document.getElementById("studentSubmission").value);
+        status.textContent = "Text se automaticky ukládá jen v tomto prohlížeči.";
+      } catch (error) {
+        status.textContent = "Úkol se nepodařilo uložit. Před zavřením stránky si text zkopíruj.";
+        console.error("Domácí úkol se nepodařilo uložit.", error);
       }
-
-      renderStepByStepDialogue();
     }
 
-    function renderStepByStepDialogue() {
-      const container = document.getElementById('roleplayOutput');
-      const step = currentDialogue[currentStep];
-
-      // Generování předchozích hotových kroků
-      const historyHtml = completedSteps.map((s, idx) => `
-        <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2 opacity-80">
-          <div class="text-xs font-bold text-slate-500 uppercase">Krok ${idx + 1} - Dokončeno</div>
-          <p class="text-sm text-emerald-400 font-medium">💬 Student: "${s.studentModel}"</p>
-          <p class="text-sm text-indigo-300 font-medium">🗣️ Přepážka: "${s.clerkResponse}"</p>
-        </div>
-      `).join('');
-
-      container.innerHTML = `
-        <!-- Historie rozhovoru -->
-        ${historyHtml ? `<div class="space-y-3 mb-4">${historyHtml}</div>` : ''}
-
-        <!-- Aktuální aktivní krok -->
-        <div class="glass-card rounded-2xl p-6 border border-sky-500/40 bg-sky-950/20 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-            <span class="text-sm font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-user-pen"></i> Úkol pro studenta (Krok ${currentStep + 1} / ${currentDialogue.length})
-            </span>
-            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-mono font-bold">1 min na odpověď</span>
-          </div>
-
-          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700">
-            <div class="text-xs font-bold text-slate-400 uppercase mb-1">Instrukce (Základní tvary):</div>
-            <p class="text-base sm:text-lg font-bold text-white leading-relaxed">${step.task}</p>
-          </div>
-          
-          <div class="text-sm text-amber-300 bg-amber-950/40 p-3 rounded-xl border border-amber-900/40 font-mono">
-            💡 <strong>Cílové gramatické tvary (2. pád):</strong> ${step.studentHint}
-          </div>
-
-          <button onclick="revealRolePlayAnswer()" id="revealRpBtn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-base font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
-            <i class="fa-solid fa-check-circle"></i> Zkontrolovat studenta & Odpověď zaměstnance
-          </button>
-
-          <div id="rpAnswerBox" class="hidden space-y-4 pt-3 border-t border-slate-800">
-            <div class="p-4 bg-slate-900/90 rounded-xl border border-emerald-500/40 space-y-1">
-              <div class="text-xs font-bold text-emerald-400 uppercase">Modelová formulace studenta:</div>
-              <p class="text-base text-slate-100 font-medium">"${step.studentModel}"</p>
-            </div>
-
-            <div class="p-4 bg-indigo-950/40 rounded-xl border border-indigo-500/40 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-indigo-300 uppercase">Zaměstnanec přepážky:</span>
-                <button onclick="speakText('${step.clerkResponse.replace(/'/g, "\\'")}')" class="p-1 text-slate-400 hover:text-sky-400 transition">
-                  <i class="fa-solid fa-volume-high text-sm"></i>
-                </button>
-              </div>
-              <p class="text-base font-medium text-slate-100">"${step.clerkResponse}"</p>
-            </div>
-
-            ${currentStep < currentDialogue.length - 1 ? `
-              <button onclick="nextRolePlayStep()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-base font-bold transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-arrow-right"></i> Pokračovat na krok ${currentStep + 2}
-              </button>
-            ` : `
-              <div class="p-3 bg-emerald-950/60 border border-emerald-800 rounded-xl text-center text-emerald-300 text-sm font-bold">
-                🎉 Dialog dokončen! Můžete vygenerovat nový scénář nahoře.
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-
-      startOneMinuteTimer();
+    function roleplayTranscript() {
+      const scenario = ROLEPLAY_SCENARIOS[roleplay.type];
+      const lines = [`Situace: ${scenario.title}`, `Destinace: ${roleplay.destination}`, ""];
+      scenario.turns.forEach((turn, index) => {
+        lines.push(`Pracovník: ${roleplayText(turn.clerk)}`, `Cestující: ${roleplay.answers[index]}`, "");
+      });
+      lines.push(`Pracovník: ${roleplayText(scenario.closing)}`);
+      return lines.join("\n");
     }
 
-    function revealRolePlayAnswer() {
-      document.getElementById('rpAnswerBox').classList.remove('hidden');
-      document.getElementById('revealRpBtn').classList.add('hidden');
-      stopTimer();
+    function startRolePlaySession() {
+      const type = document.getElementById("rpType").value;
+      const destination = document.getElementById("rpDest").value;
+      const status = document.getElementById("roleplayStatus");
+      if (!ROLEPLAY_SCENARIOS[type] || !ROLEPLAY_DESTINATIONS[destination]) {
+        status.textContent = "Nejdřív vyber situaci a destinaci.";
+        return;
+      }
+      if (roleplay && (roleplay.answers.length || roleplay.draft.trim()) &&
+          !confirm("Začít nový rozhovor? Rozepsaný rozhovor na kartě 4 se nahradí. Text na kartě 5 zůstane zachovaný.")) return;
+      roleplay = { type, destination, answers: [], draft: "", transferred: "" };
+      status.textContent = "Rozhovor se ukládá jen v tomto prohlížeči.";
+      saveRoleplay();
+      renderRoleplay();
     }
 
-    function nextRolePlayStep() {
-      // Uložit dokončený krok do historie
-      completedSteps.push(currentDialogue[currentStep]);
-      currentStep++;
-      renderStepByStepDialogue();
-    }
-
-    /* TIMER LOGIKA */
-    function startOneMinuteTimer() {
-      clearInterval(timerInterval);
-      timerSeconds = 60;
-      updateTimerDisplay();
-
-      timerInterval = setInterval(() => {
-        if (timerSeconds > 0) {
-          timerSeconds--;
-          updateTimerDisplay();
-        } else {
-          clearInterval(timerInterval);
-          alert("Čas 1 minuta vypršel! Zkontrolujte větu studenta.");
+    function renderRoleplay() {
+      const output = document.getElementById("roleplayOutput");
+      output.replaceChildren();
+      if (!roleplay) return;
+      const scenario = ROLEPLAY_SCENARIOS[roleplay.type];
+      const message = (speaker, text, student) => {
+        const card = document.createElement("div");
+        card.className = `rounded-xl border p-4 ${student ? "border-sky-800 bg-sky-950/30" : "border-indigo-800 bg-indigo-950/30"}`;
+        const label = document.createElement("strong");
+        label.className = student ? "text-sky-300" : "text-indigo-300";
+        label.textContent = speaker;
+        const content = document.createElement("p");
+        content.className = "mt-1 whitespace-pre-wrap text-slate-100";
+        content.textContent = text;
+        card.append(label, content);
+        output.appendChild(card);
+      };
+      scenario.turns.forEach((turn, index) => {
+        if (index > roleplay.answers.length) return;
+        message("Pracovník", roleplayText(turn.clerk), false);
+        if (index < roleplay.answers.length) message("Ty", roleplay.answers[index], true);
+      });
+      if (roleplay.answers.length === scenario.turns.length) {
+        message("Pracovník", roleplayText(scenario.closing), false);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "rounded-xl bg-emerald-700 px-5 py-3 font-bold hover:bg-emerald-600";
+        button.textContent = "Přenést rozhovor do domácího úkolu";
+        button.addEventListener("click", transferRoleplay);
+        output.appendChild(button);
+        return;
+      }
+      const turn = scenario.turns[roleplay.answers.length];
+      const card = document.createElement("div");
+      card.className = "glass-card space-y-3 rounded-2xl border border-slate-800 p-5";
+      const label = document.createElement("label");
+      label.htmlFor = "roleplayReply";
+      label.className = "block font-bold text-white";
+      label.textContent = `${roleplay.answers.length + 1}/${scenario.turns.length}: ${turn.task}`;
+      const hint = document.createElement("details");
+      hint.className = "text-sm text-slate-300";
+      const summary = document.createElement("summary");
+      summary.className = "cursor-pointer text-sky-300";
+      summary.textContent = "Nápověda";
+      const example = document.createElement("p");
+      example.className = "mt-2";
+      example.textContent = roleplayText(turn.hint);
+      hint.append(summary, example);
+      const input = document.createElement("textarea");
+      input.id = "roleplayReply";
+      input.rows = 3;
+      input.className = "w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-slate-100";
+      input.placeholder = "Napiš vlastní odpověď…";
+      input.value = roleplay.draft;
+      input.addEventListener("input", () => {
+        roleplay.draft = input.value;
+        saveRoleplay();
+      });
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "rounded-xl bg-indigo-700 px-5 py-3 font-bold hover:bg-indigo-600";
+      button.textContent = "Odeslat odpověď";
+      button.addEventListener("click", () => {
+        const answer = input.value.trim();
+        if (!answer) {
+          document.getElementById("roleplayStatus").textContent = "Nejdřív napiš odpověď.";
+          input.focus();
+          return;
         }
-      }, 1000);
+        roleplay.answers.push(answer);
+        roleplay.draft = "";
+        document.getElementById("roleplayStatus").textContent = "Rozhovor se ukládá jen v tomto prohlížeči.";
+        saveRoleplay();
+        renderRoleplay();
+        const next = document.getElementById("roleplayReply");
+        if (next) next.focus();
+      });
+      card.append(label, hint, input, button);
+      output.appendChild(card);
     }
 
-    function stopTimer() {
-      clearInterval(timerInterval);
+    function transferRoleplay() {
+      if (!roleplay || roleplay.answers.length !== ROLEPLAY_SCENARIOS[roleplay.type].turns.length) return;
+      const field = document.getElementById("studentSubmission");
+      const signature = roleplaySignature();
+      if (roleplay.transferred !== signature || !field.value.includes("Pracovník:") || !field.value.includes("Cestující:")) {
+        if (field.value.trim() && !confirm("Na kartě 5 už máš text. Přidat dokončený rozhovor na jeho konec?")) return;
+        field.value = [field.value.trim(), roleplayTranscript()].filter(Boolean).join("\n\n");
+        saveRoleplayHomework();
+        roleplay.transferred = signature;
+        saveRoleplay();
+      }
+      window.switchTab("tab-homework");
+      field.focus();
     }
 
-    function updateTimerDisplay() {
-      const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
-      const s = (timerSeconds % 60).toString().padStart(2, '0');
-      document.getElementById('timerDisplay').innerText = `${m}:${s}`;
+    function initRoleplay() {
+      const status = document.getElementById("roleplayStatus");
+      const field = document.getElementById("studentSubmission");
+      try {
+        const stored = localStorage.getItem(ROLEPLAY_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          const scenario = ROLEPLAY_SCENARIOS[parsed.type];
+          if (!scenario || !ROLEPLAY_DESTINATIONS[parsed.destination] || !Array.isArray(parsed.answers) ||
+              parsed.answers.length > scenario.turns.length || !parsed.answers.every(answer => typeof answer === "string" && answer.trim()) ||
+              typeof parsed.draft !== "string" || typeof parsed.transferred !== "string") throw new Error("Neplatný uložený rozhovor.");
+          roleplay = parsed;
+          document.getElementById("rpType").value = roleplay.type;
+          document.getElementById("rpDest").value = roleplay.destination;
+        }
+      } catch (error) {
+        roleplayLoadFailed = true;
+        status.textContent = "Uložený rozhovor se nepodařilo načíst. Nový rozhovor se v tomto prohlížeči neuloží.";
+        console.error("Uložený rozhovor se nepodařilo načíst.", error);
+      }
+      try {
+        field.value = localStorage.getItem(ROLEPLAY_HOMEWORK_KEY) || "";
+      } catch (error) {
+        roleplayHomeworkLoadFailed = true;
+        document.getElementById("homeworkSaveStatus").textContent = "Úkol se nepodařilo načíst. Nový text se neuloží; před zavřením stránky si ho zkopíruj.";
+        console.error("Uložený domácí úkol se nepodařilo načíst.", error);
+      }
+      document.getElementById("startRolePlay").addEventListener("click", startRolePlaySession);
+      field.addEventListener("input", saveRoleplayHomework);
+      document.getElementById("tab-homework").addEventListener("b1:homework-before-send", event => {
+        if (!roleplay || roleplay.answers.length !== ROLEPLAY_SCENARIOS[roleplay.type].turns.length ||
+            roleplay.transferred !== roleplaySignature() || !field.value.includes("Pracovník:") || !field.value.includes("Cestující:")) {
+          event.preventDefault();
+          const warning = "Nejdřív dokonči rozhovor na kartě 4 a přenes ho do domácího úkolu.";
+          event.detail.status.textContent = warning;
+          status.textContent = warning;
+          window.switchTab("tab-exC");
+        }
+      });
+      renderRoleplay();
     }
 
-    /* TEACHER NOTES SYNC (ALL TABS) */
     function syncTeacherNotes(sender) {
       const text = sender.value;
       localStorage.setItem('cz_b1_l3_notes', text);
       
-      // Mirror text instantly across all textareas in Tab 2, Tab 3, and Tab 4
       document.querySelectorAll('.teacherNotesArea').forEach(area => {
         if (area !== sender) {
           area.value = text;
         }
       });
-      updateHomeworkPack();
-    }
-
-    function updateHomeworkPack() {
-      const savedNotes = localStorage.getItem('cz_b1_l3_notes');
-      const notes = (savedNotes && savedNotes.trim() !== '') ? savedNotes : "žádné konkrétní chyby nezaznamenány";
-      
-      const pack = `CZECH B1 MASTERY - LESSON 3 SUMMARY & HOMEWORK
-    Téma: Cesta do zahraničí & Kompletní 2. pád (21 výrazů)
-
-    ==================================================
-    1. CHYBY A POZNÁMKY Z HODINY (TEACHER NOTES):
-    ${notes}
-
-    ==================================================
-    2. PREPOSITIONS & GENITIVE PATTERNS REVIEW:
-    - bez: bez palubního lístku, bez jednosměrné jízdenky, bez místenky
-    - během: během bezpečnostní prohlídky, během zpoždění z důvodu
-    - blízko: blízko stanice metra
-    - do: do Vídně, do Německa, přestoupit do rychlíku
-    - kolem: kolem vstupu do letištního salónku vedle gatu B4
-    - kromě: kromě příručního zavazadla, kromě mého bratra
-    - místo: místo zpáteční jízdenky, místo rychlíku
-    - od: od pasové kontroly
-    - podle: podle letového řádu
-    - u: u odbavovací přepážky
-    - uprostřed: uprostřed haly
-    - vedle: vedle pasové kontroly
-    - z / ze: z Prahy, ze Slovenska, z úschovny zavazadel, vlak z Brna
-    - Genitive Plural (5+): skupina 5 pasažérů, 10 minut zpoždění
-    - Partitive: dva litry vody, odjezd přímého spoje
-    - Possessive: zavazadlo mého bratra
-
-    ==================================================
-    3. DOMÁCÍ ÚKOL (15 MINUT):
-    Cvičení 1: Doplňte správné tvary 2. pádu:
-    1. Odletíme přesně podle letového _______ (řád).
-    2. Informace se nacházejí uprostřed _______ (hala).
-    3. Přestoupili jsme do _______ (rychlík) směrem do Vídně.
-    4. Na letišti stála skupina pěti _______ (pasažér - pl.).
-
-    Cvičení 2: Přečtěte si krátký text v aplikaci („Dobrodružná cesta na letiště v Paříži“) a napište 3-4 věty o vašem posledním letu nebo cestě vlakem s použitím předložek 2. pádu.
-
-    Pošlete odpovědi před příští hodinou!`;
-
-      const hwElem = document.getElementById('homeworkTextarea');
-      if (hwElem) {
-        hwElem.value = pack;
-      }
-    }
-
-    function copyHomeworkToClipboard() {
-      const textarea = document.getElementById('homeworkTextarea');
-      textarea.select();
-      document.execCommand('copy');
-      alert('Homework summary copied to clipboard!');
     }
 
     /* INIT */
@@ -967,17 +831,16 @@
       ], "slov ve 2. pádě", "");
       renderExerciseA();
       renderExerciseB();
-      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuizContainer", items: READING_QUIZ_DATA }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, generateRolePlay.toString(), renderStepByStepDialogue.toString()], resetVocabFilter: () => setVocabFilter("all") });
+      B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "readingQuizContainer", items: READING_QUIZ_DATA }], exercises: [{ id: "exAList", items: DRILLS_EX_A }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, ROLEPLAY_SCENARIOS, renderRoleplay.toString()], resetVocabFilter: () => setVocabFilter("all") });
       B1Gender.onChange(() => { renderReadingQuiz(); });
 
-      // Pre-load saved notes into all live note textareas across all tabs
-      const savedNotes = localStorage.getItem('cz_b1_l3_notes');
-      if (savedNotes) {
-        document.querySelectorAll('.teacherNotesArea').forEach(area => {
-          area.value = savedNotes;
-        });
+      try {
+        const savedNotes = localStorage.getItem('cz_b1_l3_notes');
+        if (savedNotes) document.querySelectorAll('.teacherNotesArea').forEach(area => { area.value = savedNotes; });
+      } catch (error) {
+        console.error("Poznámky učitele se nepodařilo načíst.", error);
       }
-      updateHomeworkPack();
+      initRoleplay();
     };
 
   </script>
