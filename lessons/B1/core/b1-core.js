@@ -973,7 +973,24 @@ window.B1Quiz = (() => {
           const actual = responses[passageIndex] || [];
           const correctGaps = passage.answers.map((accepted, i) =>
             accepted.some(value => normalize(B1Gender.t(value)) === normalize(actual[i] || "")));
-          const expected = passage.answers.map((values, i) => correctGaps[i] ? actual[i] : B1Gender.t(values[0]));
+          const distinctGroups = passage.distinctGaps || [];
+          distinctGroups.forEach(group => {
+            const used = new Set();
+            group.forEach(i => {
+              if (!correctGaps[i]) return;
+              const answer = normalize(actual[i]);
+              if (used.has(answer)) correctGaps[i] = false;
+              else used.add(answer);
+            });
+          });
+          const expected = passage.answers.map((_, i) => correctGaps[i] ? actual[i] : "");
+          passage.answers.forEach((values, i) => {
+            if (correctGaps[i]) return;
+            const group = distinctGroups.find(indices => indices.includes(i)) || [];
+            const used = new Set(group.map(index => normalize(expected[index])).filter(Boolean));
+            const options = values.map(value => B1Gender.t(value));
+            expected[i] = options.find(value => !used.has(normalize(value))) || options[0];
+          });
           passage.answers.forEach((accepted, currentGap) => {
             if (correctGaps[currentGap]) {
               score++;
@@ -1063,7 +1080,11 @@ window.B1Quiz = (() => {
           Array.isArray(passage.answers) &&
           passage.answers.length === (passage.text.match(/___/g) || []).length &&
           passage.answers.every(values => Array.isArray(values) && values.length > 0 && values.every(value => typeof value === "string")) &&
-          Array.isArray(passage.wordBank) && passage.wordBank.length === passage.answers.length);
+          Array.isArray(passage.wordBank) && passage.wordBank.length === passage.answers.length &&
+          (passage.distinctGaps === undefined || (Array.isArray(passage.distinctGaps) &&
+            passage.distinctGaps.every(group => Array.isArray(group) && group.length > 1 &&
+              group.every(index => Number.isInteger(index) && index >= 0 && index < passage.answers.length)) &&
+            new Set(passage.distinctGaps.flat()).size === passage.distinctGaps.flat().length)));
         if (!keysValid) {
           status.textContent = "Test se nepodařilo načíst: zkontrolujte seznamy slov a správných odpovědí.";
           console.error("Test cvičení neodpovídá počtu mezer nebo možností.");
@@ -1305,6 +1326,7 @@ window.B1Quiz = (() => {
           ${data.practice.sections && !data.practice.test ? cardList(data.practice.sections) : ""}
           ${data.practice.passages ? `${practicePassages(data.practice.passages)}<p id="structuredPassagesStatus" class="text-sm text-slate-400" aria-live="polite">Odpovědi se ukládají jen v tomto prohlížeči.</p>` : ""}
           ${data.practice.test ? `<div class="flex flex-wrap items-center gap-2"><button type="button" id="checkStructuredPassageTest" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Zkontrolovat test</button><span id="structuredPassageTestFeedback" class="text-sm text-slate-300" aria-live="polite"></span></div><div id="structuredPassageTestMistakes" class="space-y-3" aria-live="polite"></div>` : ""}
+          ${data.practice.recipe ? `<div id="structuredRecipeBuilder"></div>` : ""}
           ${data.practice.menu ? `<section id="structuredMenuBuilder" class="b1-menu-builder">
             <h3 class="b1-menu-heading">${esc(data.practice.menu.title)}</h3>
             <p class="b1-menu-intro">${esc(data.practice.menu.instructions)}</p>
@@ -1318,10 +1340,10 @@ window.B1Quiz = (() => {
             ${hasHomework ? `<button type="button" id="structuredMenuHomework" class="b1-menu-next rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
           </section>` : ""}
           ${data.practice.phrases && !essaySections && !data.practice.test ? `<div class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.practice.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
-          ${!data.practice.test && !data.practice.menu ? `<label for="structuredPracticeText" class="block font-semibold text-slate-100">${esc(data.practice.editorLabel || "Poznámky k aktivitě")}</label>
+          ${!data.practice.test && !data.practice.menu && !data.practice.recipe ? `<label for="structuredPracticeText" class="block font-semibold text-slate-100">${esc(data.practice.editorLabel || "Poznámky k aktivitě")}</label>
           <textarea id="structuredPracticeText" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.practice.placeholder || "Zapiš si nápady nebo svou přípravu…")}"></textarea>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="speakStructuredPractice" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Poslechnout text</button><button type="button" id="clearStructuredPractice" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat</button><span id="structuredPracticeWords" class="text-slate-400" aria-live="polite">0 slov</span>                    <span id="structuredPracticeStatus" class="text-slate-400" aria-live="polite"></span></div>` : ""}`}
-                    ${hasHomework && !data.practice.test && !data.practice.menu ? `<button type="button" id="structuredPracticeHomework" class="mt-5 rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
+                    ${hasHomework && !data.practice.test && !data.practice.menu && !data.practice.recipe ? `<button type="button" id="structuredPracticeHomework" class="mt-5 rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
         </article>
       </section>` : ""}
       ${hasHomework ? `<section id="tab-homework" class="tab-panel hidden space-y-5">
@@ -1615,7 +1637,7 @@ window.B1Quiz = (() => {
       });
       renderSort();
     }
-    if (hasPractice && !essaySections && !data.practice.test && !data.practice.menu) {
+    if (hasPractice && !essaySections && !data.practice.test && !data.practice.menu && !data.practice.recipe) {
       const practice = get("structuredPracticeText");
       const updatePracticeCount = () => {
         const count = practice.value.trim() ? practice.value.trim().split(/\s+/).length : 0;

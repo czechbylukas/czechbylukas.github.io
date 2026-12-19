@@ -543,6 +543,127 @@ test("restaurant vocabulary has gender labels, unique headwords and an unambiguo
   assert.match(restaurant.homework.submission, /společně v jednom e-mailu/);
 });
 
+test("market and recipe lessons give clear number and sentence-building instructions", () => {
+  const folder = path.join(__dirname, "..", "5_stravovani");
+  for (const file of ["6_nakup_na_trhu.html", "7_oblibene_jidlo.html"]) {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+    const numbered = data.exA.filter(item => /-\s*(?:pl\.,\s*)?\d/.test(item[0]));
+    assert.equal(numbered.length, file.startsWith("6_") ? 15 : 5);
+    for (const [prompt, answer] of numbered) {
+      assert.match(prompt, answer.startsWith("250 ") ? /250, číslicemi/ : /\d(?:\/\d)?, slovy/);
+    }
+    if (file.startsWith("6_")) {
+      assert.equal(data.exA.find(item => item[0].includes("250"))[1], "250 gramů mouky");
+    }
+    assert.equal(data.exB.length, 10);
+    for (const task of data.exB) {
+      assert.equal(task.changes.length, 5);
+      assert.doesNotMatch(task.changes.join(" "), /shoduj|malým písmenem/);
+    }
+    assert.ok(data.marked.includes("zbytek"));
+  }
+  const recipe = fs.readFileSync(path.join(folder, "7_oblibene_jidlo.html"), "utf8");
+  const data = vm.runInNewContext(`(${recipe.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  assert.ok(data.marked.includes("čistou pokličku"));
+  assert.ok(data.marked.includes("směs"));
+  assert.ok(data.marked.includes("hrnek"));
+  assert.ok(!data.marked.includes("hrnek rýže"));
+  assert.match(data.exB[0].changes.join(" "), /na \+ prkénko/);
+  assert.equal(data.exB[0].model, "Nakrájím nejdřív na prkénku malou cibuli na malé kostičky, které potom osmahnu.");
+});
+
+test("market dialogue test has a complete answer key and linked homework", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "5_stravovani", "6_nakup_na_trhu.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  assert.equal(data.practice.test, true);
+  assert.equal(data.practice.passages.length, 3);
+  assert.match(data.practice.passages[0].text, /Anna:.*Petře/);
+  assert.match(data.practice.passages[0].text, /nákupní|připravila/i);
+  assert.match(data.practice.passages[1].title, /Na trhu/);
+  for (const passage of data.practice.passages) {
+    const count = (passage.text.match(/___/g) || []).length;
+    assert.equal(count, passage.answers.length);
+    assert.equal(count, passage.wordBank.length);
+    assert.ok(passage.answers.every(answers => answers.length && answers.every(answer => answer.trim())));
+  }
+  assert.match(data.homework.submission, /test.*domácí úkol/i);
+});
+
+test("market test accepts either produce order without crediting duplicate choices", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "5_stravovani", "6_nakup_na_trhu.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const passage = data.practice.passages[0];
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const evaluate = source.slice(source.indexOf("      const evaluateTest ="), source.indexOf("      const testReport =", source.indexOf("      const evaluateTest =")));
+  const context = {
+    practice: { passages: [passage] }, passageFields: Array(passage.answers.length),
+    B1Gender: { t: String }, esc: String,
+    normalize: value => String(value).trim().toLocaleLowerCase("cs-CZ").replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ")
+  };
+  vm.runInNewContext(`${evaluate}\nthis.evaluate = evaluateTest;`, context);
+  const answers = passage.answers.map(choices => choices[0]);
+  assert.equal(context.evaluate([answers]).score, 7);
+  const reversed = [...answers];
+  [reversed[2], reversed[3]] = [reversed[3], reversed[2]];
+  assert.equal(context.evaluate([reversed]).score, 7);
+  const duplicate = [...answers];
+  duplicate[3] = duplicate[2];
+  const result = context.evaluate([duplicate]);
+  assert.equal(result.score, 6);
+  assert.match(result.mistakes[0].correctSentence, /dvě kila rajčat na salát a dvě mrkve do polévky/);
+  const partial = [...reversed];
+  partial[2] = "";
+  const missing = context.evaluate([partial]);
+  assert.equal(missing.score, 6);
+  assert.match(missing.mistakes[0].correctSentence, /dvě mrkve na salát a dvě kila rajčat do polévky/);
+});
+
+test("recipe generator respects entered steps and preserves custom sentence order", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "5_stravovani", "7_oblibene_jidlo.html"), "utf8");
+  const generator = html.slice(html.indexOf("    const sentence = text =>"), html.indexOf('    get("recipeGenerate").addEventListener'));
+  const preview = { value: "" }, status = { textContent: "" };
+  let recipe = { name: "", ingredients: "", steps: [] };
+  const context = { values: () => recipe, preview, status, loadFailed: false, saveFailed: false };
+  vm.runInNewContext(`${generator}\nthis.generate = generate;`, context);
+  assert.equal(context.generate(), "");
+  assert.match(status.textContent, /Vyplň/);
+  recipe = { name: "rizoto", ingredients: "rýži a cibuli", steps: [
+    { verb: "Nakrájím", detail: "cibuli" },
+    { verb: "other", detail: "Připravím si vývar." },
+    { verb: "Promíchám", detail: "rýži s vývarem" }
+  ] };
+  assert.equal(context.generate(), "Moje oblíbené jídlo: rizoto.\n\nPotřebuji rýži a cibuli.\n\nNejdřív nakrájím cibuli. Připravím si vývar. Nakonec promíchám rýži s vývarem.");
+  context.saveFailed = true;
+  context.generate();
+  assert.match(status.textContent, /neukládá/);
+  recipe.steps[0].detail = "";
+  assert.equal(context.generate(), "");
+});
+
+test("recipe transfer never silently replaces existing homework", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "5_stravovani", "7_oblibene_jidlo.html"), "utf8");
+  const transfer = html.slice(html.indexOf('    get("recipeTransfer").addEventListener'), html.indexOf("  })();", html.indexOf('    get("recipeTransfer").addEventListener')));
+  const homework = { value: "Můj úvod.", events: 0, dispatchEvent() { this.events++; }, focus() {} };
+  let handler, allow = false, tab = "";
+  const context = {
+    get: id => id === "recipeTransfer" ? { addEventListener: (_, fn) => { handler = fn; } } : homework,
+    generate: () => "Můj recept.", status: {}, confirm: () => allow,
+    Event: function () {}, window: { switchTab: value => { tab = value; } }
+  };
+  vm.runInNewContext(transfer, context);
+  handler();
+  assert.equal(homework.value, "Můj úvod.");
+  assert.equal(homework.events, 0);
+  allow = true;
+  handler();
+  assert.equal(homework.value, "Můj úvod.\n\nMůj recept.");
+  assert.equal(homework.events, 1);
+  assert.equal(tab, "tab-homework");
+  handler();
+  assert.equal(homework.events, 1);
+});
+
 test("quiz checks selections automatically and reports only the score", () => {
   const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
   const checker = source.slice(source.indexOf("    const checkStructuredQuiz ="), source.indexOf("    if (hasQuiz) {", source.indexOf("    const checkStructuredQuiz =")));

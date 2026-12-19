@@ -30,7 +30,7 @@
   }
 }
   </script>
-  <script>window.B1_LESSON = { topic: "Stravování", number: 7, title: "Postup přípravy oblíbeného jídla", icon: "fa-kitchen-set", notesKey: "czechB1.food.lesson7.notes", homeworkKey: "b1:food:7:homework", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Stravování", number: 7, title: "Postup přípravy oblíbeného jídla", icon: "fa-kitchen-set", notesKey: "czechB1.food.lesson7.notes", homeworkKey: "b1:food:7:homework", review: true, tabs: { practice: "Tvůrce receptu" } };</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-site.js"></script>
@@ -237,16 +237,21 @@ window.B1_LESSON_DATA = {
   "marked": [
     "všechny potřebné suroviny",
     "sezónní zeleninu",
+    "čistou pokličku",
     "jednu velkou cibuli",
     "dvě čerstvé mrkve",
     "slunečnicový olej",
     "cibuli",
     "mrkev",
     "zeleninu",
-    "hrnek rýže",
+    "ostatní zeleninu",
+    "hrnek",
     "teplý zeleninový vývar",
     "rýži",
+    "část",
+    "směs",
     "ji",
+    "zbytek",
     "nastrouhaný sýr",
     "čerstvou petržel",
     "hotové rizoto",
@@ -254,15 +259,19 @@ window.B1_LESSON_DATA = {
     "pepř",
     "hrnec",
     "jídlo",
+    "dvě minuty",
     "malé porce",
     "~podávám je",
     "pečená rajčata",
     "množství",
     "čerstvý chléb",
+    "Zbylé jídlo",
+    "Druhý den",
     "ho",
     "zelený salát",
     "opečený chléb",
-    "přílohu"
+    "přílohu",
+    "Recept"
   ],
   "quiz": [
     {
@@ -302,7 +311,7 @@ window.B1_LESSON_DATA = {
       "malou cibuli"
     ],
     [
-      "Potom oloupu ___ (čerstvá mrkev - pl., 2).",
+      "Potom oloupu ___ (čerstvá mrkev - pl., 2, slovy).",
       "dvě čerstvé mrkve"
     ],
     [
@@ -366,19 +375,19 @@ window.B1_LESSON_DATA = {
       "čerstvý česnek"
     ],
     [
-      "K večeři připravím ___ (malá cibule - 1).",
+      "K večeři připravím ___ (malá cibule - 1, slovy).",
       "jednu malou cibuli"
     ],
     [
-      "Do salátu nakrájím ___ (čerstvá okurka - pl., 2).",
+      "Do salátu nakrájím ___ (čerstvá okurka - pl., 2, slovy).",
       "dvě čerstvé okurky"
     ],
     [
-      "Na plech dám ___ (nová brambora - pl., 4).",
+      "Na plech dám ___ (nová brambora - pl., 4, slovy).",
       "čtyři nové brambory"
     ],
     [
-      "Do těsta přidám ___ (čerstvé vejce - pl., 2).",
+      "Do těsta přidám ___ (čerstvé vejce - pl., 2, slovy).",
       "dvě čerstvá vejce"
     ],
     [
@@ -402,187 +411,126 @@ window.B1_LESSON_DATA = {
     {
       "start": "Nakrájím cibuli.",
       "changes": [
-        "Před slovo „cibuli“ přidej přídavné jméno „malý“ (shoduj se s „cibuli“).",
-        "Na začátek věty přidej „Nejdřív“ (slovo „Nakrájím“ napiš s malým písmenem).",
-        "Za slovo „Nejdřív“ přidej „na prkénku“.",
-        "Za slovo „cibuli“ přidej „, kterou“.",
-        "Za slovo „kterou“ přidej sloveso „osmahnout“ (tvar pro 1. osobu, přítomný čas)."
+        "Před slovo „cibuli“ přidej přídavné jméno „malý“.",
+        "Za slovo „Nakrájím“ přidej „na + prkénko“.",
+        "Za slovo „Nakrájím“ přidej „nejdřív“.",
+        "Za slovo „cibuli“ přidej „na + malá kostička“ (množné číslo).",
+        "Na konec věty (před tečku) přidej „, které potom osmahnu“."
       ],
-      "model": "Nejdřív na prkénku nakrájím malou cibuli, kterou osmahnu."
+      "model": "Nakrájím nejdřív na prkénku malou cibuli na malé kostičky, které potom osmahnu."
     },
     {
       "start": "Oloupu mrkev.",
       "changes": [
-        "Před slovo „mrkev“ přidej přídavné jméno „čerstvý“ (shoduj se s „mrkev“).",
-        "Na začátek věty přidej „Před vařením“ (slovo „Oloupu“ napiš s malým písmenem).",
+        "Před slovo „mrkev“ přidej přídavné jméno „čerstvý“.",
+        "Za slovo „Oloupu“ přidej „před + vaření“.",
         "Za slovo „mrkev“ přidej „, kterou“.",
-        "Za slovo „kterou“ přidej sloveso „nakrájet“ (tvar pro 1. osobu, přítomný čas).",
-        "Na konec věty (před tečku) přidej „ do polévky“."
+        "Za slovo „kterou“ přidej sloveso „nakrájet“ (1. osoba jednotného čísla).",
+        "Na konec věty (před tečku) přidej „do + polévka“."
       ],
-      "model": "Před vařením oloupu čerstvou mrkev, kterou nakrájím do polévky."
+      "model": "Oloupu před vařením čerstvou mrkev, kterou nakrájím do polévky."
     },
     {
       "start": "Přidám sýr.",
       "changes": [
-        "Před slovo „sýr“ přidej přídavné jméno „nastrouhaný“ (shoduj se s „sýr“).",
-        "Na začátek věty přidej „Nakonec“ (slovo „Přidám“ napiš s malým písmenem).",
-        "Za slovo „sýr“ přidej „do“.",
-        "Za slovo „do“ přidej podstatné jméno „rizoto“ (ve 2. pádě).",
+        "Před slovo „sýr“ přidej přídavné jméno „nastrouhaný“.",
+        "Za slovo „Přidám“ přidej „nakonec“.",
+        "Za slovo „sýr“ přidej „do + rizoto“.",
+        "Před slovo „rizota“ přidej přídavné jméno „hotový“.",
         "Na konec věty (před tečku) přidej „, protože mu dodá výraznou chuť“."
       ],
-      "model": "Nakonec přidám nastrouhaný sýr do rizota, protože mu dodá výraznou chuť."
+      "model": "Přidám nakonec nastrouhaný sýr do hotového rizota, protože mu dodá výraznou chuť."
     },
     {
       "start": "Připravím zeleninu.",
       "changes": [
-        "Před slovo „zeleninu“ přidej přídavné jméno „čerstvý“ (shoduj se s „zeleninu“).",
-        "Na začátek věty přidej „Na začátku“ (slovo „Připravím“ napiš s malým písmenem).",
-        "Za slovo „zeleninu“ přidej „na rizoto“.",
-        "Na konec věty (před tečku) přidej „ a důkladně ji“.",
-        "Za slovo „ji“ přidej sloveso „umýt“ (tvar pro 1. osobu, přítomný čas)."
+        "Před slovo „zeleninu“ přidej přídavné jméno „čerstvý“.",
+        "Za slovo „Připravím“ přidej „nejdřív“.",
+        "Za slovo „zeleninu“ přidej „na + rizoto“.",
+        "Na konec věty (před tečku) přidej „a důkladně ji“.",
+        "Za slovo „ji“ přidej sloveso „umýt“ (1. osoba jednotného čísla)."
       ],
-      "model": "Na začátku připravím čerstvou zeleninu na rizoto a důkladně ji umyji."
+      "model": "Připravím nejdřív čerstvou zeleninu na rizoto a důkladně ji umyji."
     },
     {
       "start": "Do hrnce dám rýži.",
       "changes": [
-        "Před slovo „hrnce“ přidej přídavné jméno „velký“ (shoduj se s „hrnce“).",
-        "Slovo „dám“ nahraď slovem „nasypat“ (tvar pro 1. osobu, přítomný čas).",
+        "Před slovo „hrnce“ přidej přídavné jméno „velký“.",
+        "Slovo „dám“ nahraď slovesem „nasypat“ (1. osoba jednotného čísla).",
         "Za slovo „hrnce“ přidej „nejdřív“.",
         "Na konec věty (před tečku) přidej „ a přidám“.",
-        "Za slovo „přidám“ přidej podstatné jméno „vývar“ (ve 4. pádě)."
+        "Za slovo „přidám“ přidej podstatné jméno „vývar“."
       ],
       "model": "Do velkého hrnce nejdřív nasypu rýži a přidám vývar."
     },
     {
       "start": "Peču koláč.",
       "changes": [
-        "Před slovo „koláč“ přidej přídavné jméno „jablečný“ (shoduj se s „koláč“).",
-        "Před slovo „jablečný“ přidej přídavné jméno „domácí“ (shoduj se s „koláč“).",
-        "Na začátek věty přidej „V neděli“ (slovo „Peču“ napiš s malým písmenem).",
-        "Za slovo „koláč“ přidej „pro rodinu“.",
+        "Před slovo „koláč“ přidej přídavné jméno „jablečný“.",
+        "Před slovo „jablečný“ přidej přídavné jméno „domácí“.",
+        "Za slovo „Peču“ přidej „v + neděle“.",
+        "Za slovo „koláč“ přidej „pro + rodina“.",
         "Na konec věty (před tečku) přidej „, protože všem chutná“."
       ],
-      "model": "V neděli peču domácí jablečný koláč pro rodinu, protože všem chutná."
+      "model": "Peču v neděli domácí jablečný koláč pro rodinu, protože všem chutná."
     },
     {
       "start": "Dochutím polévku.",
       "changes": [
-        "Před slovo „polévku“ přidej přídavné jméno „teplý“ (shoduj se s „polévku“).",
-        "Před slovo „polévku“ přidej přídavné jméno „zeleninový“ (shoduj se s „polévku“).",
-        "Na začátek věty přidej „Nakonec“ (slovo „Dochutím“ napiš s malým písmenem).",
-        "Za slovo „polévku“ přidej „solí a pepřem“.",
-        "Na konec věty (před tečku) přidej „, aby nebyla příliš nevýrazná“."
+        "Před slovo „polévku“ přidej přídavné jméno „zeleninový“.",
+        "Před slovo „zeleninovou“ přidej přídavné jméno „teplý“.",
+        "Za slovo „Dochutím“ přidej „nakonec“.",
+        "Za slovo „polévku“ přidej „sůl a pepř“.",
+        "Na konec věty (před tečku) přidej „podle + chuť“."
       ],
-      "model": "Nakonec dochutím teplou zeleninovou polévku solí a pepřem, aby nebyla příliš nevýrazná."
+      "model": "Dochutím nakonec teplou zeleninovou polévku solí a pepřem podle chuti."
     },
     {
       "start": "Přidám vejce.",
       "changes": [
-        "Před slovo „vejce“ přidej přídavné jméno „čerstvý“ (shoduj se s „vejce“).",
-        "Na začátek věty přidej „Do těsta“ (slovo „Přidám“ napiš s malým písmenem).",
-        "Před slovo „přidám“ přidej příslovce „postupně“.",
+        "Před slovo „vejce“ přidej přídavné jméno „čerstvý“ (množné číslo).",
+        "Za slovo „Přidám“ přidej „do + těsto“.",
+        "Za slovo „Přidám“ přidej „postupně“.",
         "Za slovo „vejce“ přidej „a potom“.",
-        "Za slovo „potom“ přidej sloveso „promíchat“ (tvar pro 1. osobu, budoucí čas)."
+        "Za slovo „potom“ přidej „promíchat + směs“ (1. osoba jednotného čísla)."
       ],
-      "model": "Do těsta postupně přidám čerstvá vejce a potom promíchám."
+      "model": "Přidám postupně do těsta čerstvá vejce a potom promíchám směs."
     },
     {
       "start": "Na pánvi smažím cibuli.",
       "changes": [
-        "Před slovo „pánvi“ přidej přídavné jméno „velký“ (shoduj se s „pánvi“).",
-        "Před slovo „cibuli“ přidej přídavné jméno „nakrájený“ (shoduj se s „cibuli“).",
+        "Před slovo „pánvi“ přidej přídavné jméno „velký“.",
+        "Před slovo „cibuli“ přidej přídavné jméno „nakrájený“.",
         "Za slovo „smažím“ přidej příslovce „pomalu“.",
-        "Na konec věty (před tečku) přidej „, dokud“.",
-        "Za slovo „dokud“ přidej sloveso „změknout“ (tvar pro 3. osobu, přítomný čas)."
+        "Na konec věty (před tečku) přidej „, dokud nezměkne“.",
+        "Před slovo „nezměkne“ přidej „úplně“."
       ],
-      "model": "Na velké pánvi smažím pomalu nakrájenou cibuli, dokud změkne."
+      "model": "Na velké pánvi smažím pomalu nakrájenou cibuli, dokud úplně nezměkne."
     },
     {
       "start": "Připravím porci.",
       "changes": [
-        "Před slovo „porci“ přidej přídavné jméno „malý“ (shoduj se s „porci“).",
-        "Na začátek věty přidej „Nakonec“ (slovo „Připravím“ napiš s malým písmenem).",
-        "Za slovo „porci“ přidej podstatné jméno „rizoto“ (ve 2. pádě).",
+        "Před slovo „porci“ přidej přídavné jméno „malý“.",
+        "Za slovo „Připravím“ přidej „nakonec“.",
+        "Za slovo „porci“ přidej podstatné jméno „rizoto“.",
         "Na konec věty (před tečku) přidej „, kterou“.",
-        "Za slovo „kterou“ přidej sloveso „podávat“ (tvar pro 1. osobu, přítomný čas)."
+        "Za slovo „kterou“ přidej „podávat + s + čerstvý salát“ (1. osoba jednotného čísla)."
       ],
-      "model": "Nakonec připravím malou porci rizota, kterou podávám."
+      "model": "Připravím nakonec malou porci rizota, kterou podávám s čerstvým salátem."
     }
   ],
   "practice": {
-    "title": "Receptář: ingredience a postup",
-    "instructions": "Použij editor k seřazení ingrediencí a krátkých kroků přípravy. Nahlas si přečti svůj postup a zkontroluj předměty ve 4. pádě.",
-    "sections": [
-      {
-        "title": "Spojovací výrazy – postup a čas",
-        "items": [
-          "Nejdříve, napřed",
-          "Potom, pak, poté",
-          "Následně, nato",
-          "Mezitím, během toho",
-          "Nakonec, na závěr"
-        ]
-      },
-      {
-        "title": "Přidávání a vysvětlení",
-        "items": [
-          "A, také, i, kromě toho",
-          "Navíc, dokonce",
-          "Nejen … ale i …",
-          "Protože, jelikož, poněvadž",
-          "Neboť, vzhledem k tomu, že",
-          "Díky tomu, proto"
-        ]
-      },
-      {
-        "title": "Podmínka a kontrast",
-        "items": [
-          "Jestli, pokud, když",
-          "V případě, že",
-          "Za předpokladu, že",
-          "Ale, avšak, však",
-          "Zatímco, kdežto",
-          "I když, přestože"
-        ]
-      },
-      {
-        "title": "Cíl a příklady",
-        "items": [
-          "Aby, proto, kvůli tomu",
-          "Za účelem, pro to",
-          "Například, třeba",
-          "Jako, stejně jako"
-        ]
-      },
-      {
-        "title": "Vzorové věty",
-        "items": [
-          "Nejdříve nakrájím cibuli, potom přidám maso.",
-          "Mezitím si připravím omáčku, nakonec všechno smíchám dohromady.",
-          "Používám rajčata, protože dodají jídlu lepší chuť.",
-          "Můžete přidat smetanu, pokud chcete jemnější omáčku.",
-          "Mám rád/a ostrá jídla, ale moje sestra je nemá ráda."
-        ]
-      }
-    ],
-    "phrases": [
-      "Nakrájím zeleninu.",
-      "Přidám koření.",
-      "Osolím jídlo.",
-      "Všechno promíchám dohromady.",
-      "Ingredience přidávám postupně.",
-      "Dochutím jídlo podle chuti."
-    ]
+    "title": "Vytvoř si recept",
+    "instructions": "Vyber jídlo, napiš suroviny a postupně přidej jednotlivé kroky. Pomocník z nich sestaví text, který na kartě 5 upravíš a doplníš.",
+    "recipe": true
   },
   "homework": {
-    "title": "Postup přípravy mého oblíbeného jídla",
-    "prompt": "Napiš souvislý text ve formě receptu v rozsahu přibližně 120–150 slov. Popiš krok za krokem, jak připravuješ své oblíbené jídlo. Použij slovesa jako sníst, napít se, připravit, krájet a míchat; správně doplň 4. pád u surovin a ingrediencí a použij spojovací výrazy. Můžeš si vybrat jídlo, které dobře znáš.",
+    "title": "Moje oblíbené jídlo a jeho příprava",
+    "prompt": "Na kartě 4 si připrav recept a přenes ho sem. Zkontroluj suroviny a postup. Na začátek přidej, proč máš jídlo rád/a a kdy ho jíš; na konec napiš, jak ho podáváš a komu chutná. Výsledný text uprav do souvislého vyprávění (přibližně 120–150 slov).",
     "outline": [
-      "Úvod: jaké jídlo připravuješ a proč.",
-      "Ingredience: vyjmenuj suroviny ve 4. pádě.",
-      "Postup přípravy: seřaď kroky pomocí spojek.",
-      "Závěr: popiš výsledek nebo způsob podávání."
+      "Úvod: proč máš jídlo rád/a a kdy ho jíš.",
+      "Suroviny a postup: zkontroluj přenesený recept a doplň podrobnosti.",
+      "Závěr: jak jídlo podáváš a komu chutná."
     ],
     "phrases": [
       "Nejdříve, potom, pak, poté, následně, nakonec",
@@ -591,18 +539,187 @@ window.B1_LESSON_DATA = {
       "Nejdříve nakrájím cibuli, potom přidám maso.",
       "Můžete přidat smetanu, pokud chcete jemnější omáčku."
     ],
-    "links": [
-      {
-        "label": "Ukázkový recept: Svíčková na smetaně – Toprecepty",
-        "url": "https://www.toprecepty.cz/recept/2856-svickova-na-smetane/"
-      }
-    ],
-    "submission": "Až text dokončíš, odešli ho učiteli e-mailem.",
+    "submission": "Po kontrole a doplnění text připrav k odeslání učiteli e-mailem.",
     "wordCount": "120–150"
   }
 };
 </script>
+  <template id="recipeBuilderTemplate">
+    <div class="space-y-5 rounded-xl border border-sky-900/60 bg-sky-950/20 p-4">
+      <label class="block font-semibold">1. Jaké jídlo chceš připravit?
+        <input id="recipeName" type="text" class="mt-2 w-full rounded-lg border border-slate-600 bg-slate-950 p-3" placeholder="Např. zeleninové rizoto">
+      </label>
+      <label class="block font-semibold">2. Jaké suroviny potřebuješ?
+        <span class="mt-1 block text-sm font-normal text-slate-300">Napiš je ve 4. pádě, případně přidej množství.</span>
+        <textarea id="recipeIngredients" rows="2" class="mt-2 w-full rounded-lg border border-slate-600 bg-slate-950 p-3" placeholder="Např. rýži, dvě mrkve, cibuli a sýr"></textarea>
+      </label>
+      <div>
+        <h3 class="font-semibold">3. Jak postupuješ?</h3>
+        <p class="mt-1 text-sm text-slate-300">Přidej kroky v pořadí přípravy. Vyber sloveso a doplň, co s čím děláš; tvary napiš sám/sama.</p>
+        <div id="recipeSteps" class="mt-3 space-y-3"></div>
+        <button id="recipeAddStep" type="button" class="mt-3 rounded-lg bg-slate-800 px-4 py-2">+ Přidat krok</button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="recipeGenerate" type="button" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Vytvořit postup</button>
+        <button id="recipeTransfer" type="button" class="rounded-lg bg-emerald-700 px-4 py-2 font-bold">Přenést do domácího úkolu →</button>
+      </div>
+      <p id="recipeStatus" class="text-sm text-slate-300" aria-live="polite">Recept se ukládá jen v tomto prohlížeči.</p>
+      <label class="block font-semibold">Náhled postupu
+        <textarea id="recipePreview" rows="7" readonly class="mt-2 w-full rounded-lg border border-slate-600 bg-slate-950 p-3 font-normal" placeholder="Tady se zobrazí tvůj recept."></textarea>
+      </label>
+    </div>
+  </template>
+  <template id="recipeStepTemplate">
+    <div class="recipe-step rounded-lg border border-slate-700 bg-slate-950/60 p-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h4 class="recipe-step-title font-bold text-sky-200"></h4>
+        <div class="flex gap-2">
+          <button type="button" data-recipe-action="up" class="rounded bg-slate-800 px-2 py-1" aria-label="Posunout krok nahoru">↑</button>
+          <button type="button" data-recipe-action="down" class="rounded bg-slate-800 px-2 py-1" aria-label="Posunout krok dolů">↓</button>
+          <button type="button" data-recipe-action="remove" class="rounded bg-slate-800 px-2 py-1">Odebrat krok</button>
+        </div>
+      </div>
+      <label class="mt-2 block text-sm">Co děláš?
+        <select class="recipe-verb mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 p-2">
+          <option value="">Vyber činnost</option>
+          <option>Nakrájím</option><option>Oloupu</option><option>Umyji</option>
+          <option>Osmahnu</option><option>Smažím</option><option>Vařím</option>
+          <option>Uvařím</option><option>Peču</option><option>Dusím</option>
+          <option>Přidám</option><option>Promíchám</option><option>Dochutím</option>
+          <option>Podávám</option><option value="other">Napíšu vlastní větu</option>
+        </select>
+      </label>
+      <label class="mt-2 block text-sm">Co, kde nebo jak? <span class="text-slate-400">(u vlastní věty napiš celý krok)</span>
+        <input type="text" class="recipe-detail mt-1 w-full rounded-lg border border-slate-600 bg-slate-950 p-2" placeholder="Např. jednu cibuli na malé kostičky">
+      </label>
+    </div>
+  </template>
   <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "foodLessonApp");</script>
+  <script>
+  (() => {
+    const root = document.getElementById("structuredRecipeBuilder");
+    root.append(document.getElementById("recipeBuilderTemplate").content.cloneNode(true));
+    const get = id => document.getElementById(id);
+    const steps = get("recipeSteps");
+    const name = get("recipeName");
+    const ingredients = get("recipeIngredients");
+    const preview = get("recipePreview");
+    const status = get("recipeStatus");
+    const key = `${window.B1_LESSON.homeworkKey}:recipe`;
+    let loadFailed = false;
+    let saveFailed = false;
+    const rows = () => [...steps.querySelectorAll(".recipe-step")];
+    const values = () => ({
+      name: name.value,
+      ingredients: ingredients.value,
+      steps: rows().map(row => ({ verb: row.querySelector(".recipe-verb").value, detail: row.querySelector(".recipe-detail").value }))
+    });
+    const renumber = () => rows().forEach((row, index, all) => {
+      row.querySelector(".recipe-step-title").textContent = `Krok ${index + 1}`;
+      row.querySelector('[data-recipe-action="up"]').disabled = index === 0;
+      row.querySelector('[data-recipe-action="down"]').disabled = index === all.length - 1;
+    });
+    const addStep = (step = { verb: "", detail: "" }) => {
+      const row = get("recipeStepTemplate").content.firstElementChild.cloneNode(true);
+      row.querySelector(".recipe-verb").value = step.verb;
+      row.querySelector(".recipe-detail").value = step.detail;
+      steps.append(row);
+      renumber();
+    };
+    const save = () => {
+      preview.value = "";
+      if (loadFailed) {
+        status.textContent = "Recept se neukládá, protože se nepodařilo načíst uložená data. Zkopíruj si ho před zavřením stránky.";
+        return;
+      }
+      try {
+        localStorage.setItem(key, JSON.stringify(values()));
+        saveFailed = false;
+        status.textContent = "Recept se automaticky ukládá jen v tomto prohlížeči.";
+      } catch (error) {
+        saveFailed = true;
+        status.textContent = "Recept se nepodařilo uložit. Vytvoř návrh a zkopíruj si ho před zavřením stránky.";
+        console.error("Recept se nepodařilo uložit.", error);
+      }
+    };
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null) {
+        const data = JSON.parse(saved);
+        const allowed = [...get("recipeStepTemplate").content.querySelector(".recipe-verb").options].map(option => option.value);
+        if (!data || typeof data.name !== "string" || typeof data.ingredients !== "string" ||
+            !Array.isArray(data.steps) || !data.steps.length ||
+            data.steps.some(step => !step || !allowed.includes(step.verb) || typeof step.detail !== "string")) {
+          throw new Error("Neplatný formát uloženého receptu.");
+        }
+        name.value = data.name;
+        ingredients.value = data.ingredients;
+        data.steps.forEach(addStep);
+      }
+    } catch (error) {
+      loadFailed = true;
+      status.textContent = "Uložený recept se nepodařilo načíst. Před zavřením stránky si zkopíruj nový text.";
+      console.error("Uložený recept se nepodařilo načíst.", error);
+    }
+    if (!rows().length) addStep();
+    root.addEventListener("input", save);
+    root.addEventListener("change", event => { if (event.target.matches("select")) save(); });
+    get("recipeAddStep").addEventListener("click", () => { addStep(); save(); });
+    steps.addEventListener("click", event => {
+      const button = event.target.closest("[data-recipe-action]");
+      if (!button) return;
+      const row = button.closest(".recipe-step");
+      if (button.dataset.recipeAction === "remove") {
+        if (rows().length === 1) {
+          status.textContent = "Recept musí mít alespoň jeden krok.";
+          return;
+        }
+        row.remove();
+      } else if (button.dataset.recipeAction === "up" && row.previousElementSibling) {
+        steps.insertBefore(row, row.previousElementSibling);
+      } else if (button.dataset.recipeAction === "down" && row.nextElementSibling) {
+        steps.insertBefore(row.nextElementSibling, row);
+      }
+      renumber();
+      save();
+    });
+    const sentence = text => `${text.trim().replace(/[.!?…]+$/, "")}.`;
+    const generate = () => {
+      const data = values();
+      if (!data.name.trim() || !data.ingredients.trim() || data.steps.some(step => !step.verb || !step.detail.trim())) {
+        status.textContent = "Vyplň název jídla, suroviny a činnost i doplnění u každého kroku.";
+        return "";
+      }
+      const instructions = data.steps.map((step, index) => {
+        const action = step.verb === "other" ? step.detail.trim() : `${step.verb} ${step.detail.trim()}`;
+        if (step.verb === "other") return sentence(action);
+        const connector = index === 0 ? "Nejdřív" : index === data.steps.length - 1 ? "Nakonec" : "Potom";
+        return sentence(`${connector} ${action.charAt(0).toLocaleLowerCase("cs-CZ")}${action.slice(1)}`);
+      });
+      const text = [`Moje oblíbené jídlo: ${sentence(data.name)}`, sentence(`Potřebuji ${data.ingredients}`), instructions.join(" ")].join("\n\n");
+      preview.value = text;
+      status.textContent = loadFailed || saveFailed
+        ? "Návrh je připravený, ale recept se neukládá. Před zavřením stránky si ho zkopíruj."
+        : "Návrh je připravený. Po přenesení ho můžeš upravit a doplnit.";
+      return text;
+    };
+    get("recipeGenerate").addEventListener("click", generate);
+    get("recipeTransfer").addEventListener("click", () => {
+      const text = generate();
+      if (!text) return;
+      const homework = get("structuredHomeworkText");
+      if (homework.value.includes(text)) {
+        status.textContent = "Tento návrh už je v domácím úkolu.";
+      } else {
+        if (homework.value.trim() && !confirm("V domácím úkolu už máš text. Přidat recept na jeho konec?")) return;
+        homework.value = homework.value.trim() ? `${homework.value.trimEnd()}\n\n${text}` : text;
+        homework.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      window.switchTab("tab-homework");
+      homework.focus();
+    });
+  })();
+  </script>
   <script>B1LessonReview.mount("foodLessonApp");</script>
 </body>
 </html>

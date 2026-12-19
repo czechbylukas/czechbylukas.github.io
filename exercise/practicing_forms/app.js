@@ -23,6 +23,8 @@
     let feedbackRef;
     let submitting = false;
     let requestsLoaded = false;
+    let questionRows = [];
+    let answerEntries = new Map();
 
     function setMessage(message, isError) {
         statusEl.textContent = message;
@@ -36,13 +38,76 @@
         return answers && answers[itemId] ? answers[itemId] : null;
     }
 
+    // The word after the adjective is shown filled in, so only the adjective is typed.
+    function nounOf(answer) {
+        return String(answer || '').split(' ').slice(1).join(' ');
+    }
+
+    function expandForm(item, form) {
+        return Object.assign({}, item, form, { forms: undefined, noun: nounOf(form.answer) });
+    }
+
     function getTestItems(test) {
         return test.items.flatMap(function (item) {
             if (!Array.isArray(item.forms)) return [item];
             return item.forms.map(function (form) {
-                return Object.assign({}, item, form);
+                return expandForm(item, form);
             });
         });
+    }
+
+    function isUsableTenseForm(item) {
+        return item.type !== 'aspect' && item.answer && item.answer !== '-';
+    }
+
+    function selectionRank(test, item) {
+        const key = currentUser.uid + ':' + test.id + ':' + item.id;
+        let hash = 2166136261;
+        for (let i = 0; i < key.length; i += 1) {
+            hash = Math.imul(hash ^ key.charCodeAt(i), 16777619);
+        }
+        return hash >>> 0;
+    }
+
+    function requiredTenseIds(test) {
+        const byVerb = new Map();
+        test.items.forEach(function (item) {
+            if (!isUsableTenseForm(item)) return;
+            if (!byVerb.has(item.verb)) byVerb.set(item.verb, []);
+            byVerb.get(item.verb).push(item);
+        });
+        const required = new Set();
+        byVerb.forEach(function (items) {
+            items.sort(function (a, b) {
+                return selectionRank(test, a) - selectionRank(test, b) || a.id.localeCompare(b.id);
+            });
+            items.slice(0, test.id === 'present-tense' ? 2 : 1).forEach(function (item) {
+                required.add(item.id);
+            });
+        });
+        test.items.forEach(function (item) {
+            if (item.type === 'aspect') required.add(item.id);
+        });
+        return required;
+    }
+
+    function getCountedItems(test) {
+        const items = getTestItems(test);
+        if (test.group !== 'tenses') return items;
+        const required = requiredTenseIds(test);
+        return items.filter(function (item) { return required.has(item.id); });
+    }
+
+    function composeAnswer(item, typed) {
+        const text = String(typed || '').trim();
+        if (!text) return '';
+        return item.noun ? text + ' ' + item.noun : text;
+    }
+
+    function typedPart(item, savedValue) {
+        const value = String(savedValue || '').trim();
+        const suffix = item.noun ? ' ' + item.noun : '';
+        return suffix && value.endsWith(suffix) ? value.slice(0, -suffix.length) : value;
     }
 
     function getPublishedReview(testId, itemId, answerValue) {
@@ -55,7 +120,8 @@
         let answered = 0;
         let reviewed = 0;
         let correct = 0;
-        getTestItems(test).forEach(function (item) {
+        const counted = getCountedItems(test);
+        counted.forEach(function (item) {
             const answer = getSavedAnswer(test.id, item.id);
             if (answer && String(answer.value || '').trim()) {
                 answered += 1;
@@ -66,7 +132,7 @@
                 }
             }
         });
-        return { answered: answered, total: getTestItems(test).length, reviewed: reviewed, correct: correct };
+        return { answered: answered, total: counted.length, reviewed: reviewed, correct: correct };
     }
 
     function getTestLabel(test) {
@@ -80,6 +146,63 @@
         return test.title;
     }
 
+    function createTestCard(test) {
+        const progress = getProgress(test);
+        const complete = progress.answered === progress.total;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'exercise-card' + (complete ? ' is-complete' : '');
+        button.setAttribute('aria-label', getTestLabel(test) + ': ' + progress.answered + ' of ' + progress.total + ' answered');
+
+        const check = document.createElement('span');
+        check.className = 'check-mark';
+        check.textContent = complete ? '✓' : '';
+        const copy = document.createElement('span');
+        copy.className = 'exercise-card-copy';
+        const title = document.createElement('strong');
+        title.textContent = getTestLabel(test);
+        const detail = document.createElement('span');
+        detail.textContent = progress.answered + ' / ' + progress.total + ' answered';
+        copy.append(title, detail);
+        button.append(check, copy);
+        button.addEventListener('click', function () {
+            openTest(test);
+        });
+        return button;
+    }
+
+    // One row per case, with columns: singular, plural, adjective singular, adjective plural.
+    function renderCaseGrid(list, tests) {
+        list.classList.add('case-grid');
+        ['', 'Singular', 'Plural', 'Adjective singular', 'Adjective plural'].forEach(function (label) {
+            const head = document.createElement('span');
+            head.className = 'case-grid-head';
+            head.textContent = label;
+            list.appendChild(head);
+        });
+        const caseIds = [];
+        tests.forEach(function (test) {
+            if (caseIds.indexOf(test.caseId) === -1) caseIds.push(test.caseId);
+        });
+        caseIds.forEach(function (caseId) {
+            const caseTests = tests.filter(function (test) {
+                return test.caseId === caseId;
+            });
+            const label = document.createElement('span');
+            label.className = 'case-grid-label';
+            label.textContent = caseTests[0].caseTitle;
+            list.appendChild(label);
+            ['singular', 'plural', 'adjective-singular', 'adjective-plural'].forEach(function (stage) {
+                const test = caseTests.find(function (item) {
+                    return item.stage === stage;
+                }) || (stage === 'singular' ? caseTests.find(function (item) {
+                    return item.stage === 'names';
+                }) : null);
+                list.appendChild(test ? createTestCard(test) : document.createElement('span'));
+            });
+        });
+    }
+
     function renderChecklist() {
         groupsEl.replaceChildren();
         exerciseData.groups.forEach(function (group) {
@@ -91,7 +214,7 @@
             const list = document.createElement('div');
             list.className = 'exercise-list';
 
-            exerciseData.tests.filter(function (test) {
+            const tests = exerciseData.tests.filter(function (test) {
                 return test.group === group.id;
             }).sort(function (left, right) {
                 if (group.id !== 'cases') return 0;
@@ -100,69 +223,124 @@
                 if (leftCase !== rightCase) return leftCase - rightCase;
                 const stages = ['singular', 'plural', 'adjective-singular', 'adjective-plural', 'names'];
                 return stages.indexOf(left.stage) - stages.indexOf(right.stage);
-            }).forEach(function (test) {
-                const progress = getProgress(test);
-                const complete = progress.answered === progress.total;
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'exercise-card' + (complete ? ' is-complete' : '');
-                button.setAttribute('aria-label', getTestLabel(test) + ': ' + progress.answered + ' of ' + progress.total + ' answered');
-
-                const check = document.createElement('span');
-                check.className = 'check-mark';
-                check.textContent = complete ? '✓' : '';
-                const copy = document.createElement('span');
-                copy.className = 'exercise-card-copy';
-                const title = document.createElement('strong');
-                title.textContent = getTestLabel(test);
-                const detail = document.createElement('span');
-                detail.textContent = progress.answered + ' / ' + progress.total + ' answered';
-                copy.append(title, detail);
-                button.append(check, copy);
-                button.addEventListener('click', function () {
-                    openTest(test);
-                });
-                list.appendChild(button);
             });
+            if (group.id === 'cases') {
+                renderCaseGrid(list, tests);
+            } else {
+                tests.forEach(function (test) {
+                    list.appendChild(createTestCard(test));
+                });
+            }
 
             groupSection.append(heading, list);
             groupsEl.appendChild(groupSection);
         });
     }
 
+    function isAdjectiveTest(test) {
+        return test.group === 'cases' && test.stage.indexOf('adjective') !== -1;
+    }
+
+    function formsOf(item) {
+        if (!Array.isArray(item.forms)) return [item];
+        return item.forms.map(function (form) {
+            return expandForm(item, form);
+        });
+    }
+
+    function prepText(item, test) {
+        return test.stage === 'names' ? 'Oslovte' : (item.prep || '');
+    }
+
     function itemPrompt(item, test) {
         if (test.group === 'tenses') {
-            return item.person + ' + ' + item.verb;
+            return item.type === 'aspect' ? 'Aspect: ' + item.verb : item.person + ' + ' + item.verb;
         }
         if (test.group === 'shopping') {
             return item.question;
         }
-        if (test.stage === 'names') {
-            return 'Oslovte: ' + item.base;
-        }
-        const adjective = item.adjective ? ' (' + item.adjective + ')' : '';
-        return item.prep + adjective + ' ____';
+        return prepText(item, test) + ' ' + item.base;
     }
 
-    function itemHint(item, test) {
-        if (test.group === 'tenses') {
-            return item.meaning || item.aspect || '';
-        }
+    function itemHint(item) {
         return item.base + (item.pattern ? ' · ' + item.pattern : '');
+    }
+
+    function getHeaders(test) {
+        if (test.group === 'shopping') {
+            return ['#', 'Slovíčko', 'Otázka', 'Tvoje odpověď', 'Správná odpověď', 'Komentář učitele'];
+        }
+        if (test.group === 'tenses') {
+            return ['#', 'Write the form of the word', 'Your answer', 'Correct answer', 'Teacher feedback'];
+        }
+        if (isAdjectiveTest(test)) {
+            const adjectives = formsOf(test.items[0]).map(function (form) {
+                return '(' + form.adjective + ')';
+            });
+            adjectives[0] = 'Case: ' + adjectives[0];
+            return ['#', 'Word'].concat(adjectives, ['Word in case', 'Correct answer', 'Teacher feedback']);
+        }
+        return ['#', 'Word', 'Case: your answer', 'Correct answer', 'Teacher feedback'];
+    }
+
+    function textCell(text, className) {
+        const cell = document.createElement('td');
+        if (className) cell.className = className;
+        cell.textContent = text || '';
+        return cell;
+    }
+
+    function createAnswerControl(item, saved, label) {
+        if (item.type === 'aspect') {
+            const select = document.createElement('select');
+            select.className = 'answer-input';
+            select.id = 'answer-' + item.id;
+            select.setAttribute('aria-label', label);
+            ['', 'perfective', 'imperfective', 'motion verb'].forEach(function (value) {
+                const option = document.createElement('option');
+                option.value = value;
+                option.textContent = value || 'Choose…';
+                select.appendChild(option);
+            });
+            select.value = saved ? saved.value : '';
+            return select;
+        }
+        const input = document.createElement('input');
+        input.className = 'answer-input';
+        input.id = 'answer-' + item.id;
+        input.type = 'text';
+        input.maxLength = 200;
+        input.autocomplete = 'off';
+        input.value = saved ? typedPart(item, saved.value) : '';
+        input.setAttribute('aria-label', 'Answer for ' + label);
+        return input;
+    }
+
+    // The value stored for an answer: the select value, or the typed text plus the filled-in noun.
+    function valueFor(entry) {
+        if (entry.control.tagName === 'SELECT') return entry.control.value;
+        return composeAnswer(entry.item, entry.control.value);
+    }
+
+    function addPreposition(cell, prep) {
+        if (!prep) return;
+        const prefix = document.createElement('span');
+        prefix.className = 'answer-prep';
+        prefix.textContent = prep;
+        cell.prepend(prefix);
     }
 
     function renderQuestionPage() {
         const test = currentTest;
         questionsEl.replaceChildren();
+        answerEntries = new Map();
+        questionRows = [];
 
         const table = document.createElement('table');
         table.className = 'question-table';
         const head = document.createElement('thead');
         const headingRow = document.createElement('tr');
-        const headers = test.group === 'shopping'
-            ? ['#', 'Slovíčko', 'Otázka', 'Tvoje odpověď', 'Správná odpověď', 'Komentář učitele']
-            : ['#', 'Prompt', 'Word / hint', 'Your answer', 'Correct answer', 'Teacher feedback'];
-        headers.forEach(function (label) {
+        getHeaders(test).forEach(function (label) {
             const cell = document.createElement('th');
             cell.scope = 'col';
             cell.textContent = label;
@@ -172,63 +350,93 @@
         table.appendChild(head);
 
         const body = document.createElement('tbody');
-        getTestItems(test).forEach(function (item, index) {
-            const saved = getSavedAnswer(test.id, item.id);
-            const review = saved && getPublishedReview(test.id, item.id, saved.value);
+        const required = test.group === 'tenses' ? requiredTenseIds(test) : null;
+        const tenseGroups = new Map();
+        if (required) {
+            test.items.forEach(function (item) {
+                if (item.type !== 'aspect' && !isUsableTenseForm(item)) return;
+                if (!tenseGroups.has(item.verb)) tenseGroups.set(item.verb, []);
+                tenseGroups.get(item.verb).push(item);
+            });
+        }
+        const displayedItems = required
+            ? Array.from(tenseGroups.values()).flatMap(function (items) {
+                return items.filter(function (item) { return required.has(item.id); })
+                    .concat(items.filter(function (item) { return !required.has(item.id); }));
+            })
+            : test.items;
+        let verbNumber = 0;
+        const seenVerbs = new Set();
+        const optionalRows = new Map();
+        displayedItems.forEach(function (item, index) {
             const row = document.createElement('tr');
-            setStudentReviewRow(row, review);
-            const number = document.createElement('td');
-            number.className = 'question-number';
-            number.textContent = String(index + 1);
-
-            const promptCell = document.createElement('td');
-            const prompt = document.createElement('label');
-            prompt.className = 'question-prompt';
-            prompt.htmlFor = 'answer-' + item.id;
-            prompt.textContent = itemPrompt(item, test);
-            promptCell.appendChild(prompt);
-
-            const hint = document.createElement('td');
-            hint.className = 'question-hint';
-            hint.textContent = itemHint(item, test) || '—';
-
-            const input = document.createElement('input');
-            input.className = 'answer-input';
-            input.id = 'answer-' + item.id;
-            input.type = 'text';
-            input.maxLength = 200;
-            input.autocomplete = 'off';
-            input.value = saved ? saved.value : '';
-            input.setAttribute('aria-label', 'Answer for ' + itemPrompt(item, test));
-
-            const answerCell = document.createElement('td');
-            answerCell.className = 'answer-cell';
-            answerCell.appendChild(input);
-
-            const correctAnswerCell = document.createElement('td');
-            correctAnswerCell.className = 'correct-answer-cell';
-            correctAnswerCell.textContent = review ? review.correctAnswer || '' : '';
-
-            const feedbackCell = document.createElement('td');
-            feedbackCell.className = 'teacher-feedback-cell';
-            feedbackCell.textContent = review ? review.comment || '' : '';
-
-            input.addEventListener('input', function () {
-                const value = input.value;
-                queueSave(test, item, value);
-                updateQuestionRow(row, test, item, value, correctAnswerCell, feedbackCell);
-                updateTestProgress();
-            });
-
-            input.addEventListener('blur', function () {
-                saveQuestion(test, item, input.value);
-            });
-
-            if (test.group === 'shopping') {
-                row.append(number, hint, promptCell, answerCell, correctAnswerCell, feedbackCell);
-            } else {
-                row.append(number, promptCell, hint, answerCell, correctAnswerCell, feedbackCell);
+            row.dataset.pattern = item.pattern || '';
+            const firstForVerb = required && !seenVerbs.has(item.verb);
+            if (firstForVerb) {
+                seenVerbs.add(item.verb);
+                verbNumber += 1;
             }
+            const number = textCell(required ? (firstForVerb ? String(verbNumber) : '') : String(index + 1), 'question-number');
+            const entries = formsOf(item).map(function (form) {
+                const label = itemPrompt(form, test);
+                return { item: form, control: createAnswerControl(form, getSavedAnswer(test.id, form.id), label) };
+            });
+            const answerCells = entries.map(function (entry) {
+                const cell = document.createElement('td');
+                cell.className = 'answer-cell';
+                cell.appendChild(entry.control);
+                return cell;
+            });
+            const correctCell = textCell('', 'correct-answer-cell');
+            const feedbackCell = textCell('', 'teacher-feedback-cell');
+
+            let cells;
+            if (test.group === 'shopping') {
+                cells = [number, textCell(itemHint(item), 'question-hint'), textCell(itemPrompt(item, test), 'question-prompt')]
+                    .concat(answerCells);
+            } else if (test.group === 'tenses') {
+                const prompt = textCell(itemPrompt(item, test), 'question-prompt');
+                if (firstForVerb) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'optional-toggle';
+                    button.textContent = 'Show remaining forms (optional)';
+                    button.setAttribute('aria-expanded', 'false');
+                    button.addEventListener('click', function () {
+                        const expanded = button.getAttribute('aria-expanded') === 'true';
+                        button.setAttribute('aria-expanded', String(!expanded));
+                        button.textContent = expanded ? 'Show remaining forms (optional)' : 'Hide optional forms';
+                        (optionalRows.get(item.verb) || []).forEach(function (optionalRow) {
+                            optionalRow.dataset.collapsed = expanded ? 'yes' : 'no';
+                        });
+                        applyQuestionFilter();
+                    });
+                    prompt.appendChild(button);
+                }
+                if (!required.has(item.id)) {
+                    row.dataset.collapsed = 'yes';
+                    if (!optionalRows.has(item.verb)) optionalRows.set(item.verb, []);
+                    optionalRows.get(item.verb).push(row);
+                }
+                cells = [number, prompt].concat(answerCells);
+            } else if (isAdjectiveTest(test)) {
+                addPreposition(answerCells[0], prepText(item, test));
+                cells = [number, textCell('(' + item.base + ')', 'question-word')]
+                    .concat(answerCells, [textCell(formsOf(item)[0].noun, 'question-word')]);
+            } else {
+                const answerCell = answerCells[0];
+                addPreposition(answerCell, prepText(item, test));
+                cells = [number, textCell('(' + item.base + ')', 'question-word'), answerCell];
+            }
+            row.append.apply(row, cells.concat([correctCell, feedbackCell]));
+
+            const state = { test: test, row: row, entries: entries, correctCell: correctCell, feedbackCell: feedbackCell };
+            entries.forEach(function (entry) {
+                answerEntries.set(entry.item.id, entry);
+                wireControl(state, entry);
+            });
+            questionRows.push(state);
+            updateRowState(state);
             body.appendChild(row);
         });
 
@@ -240,50 +448,72 @@
         updateTestProgress();
     }
 
-    function applyQuestionFilter() {
-        const filter = document.getElementById('question-filter').value;
-        questionsEl.querySelectorAll('tbody tr').forEach(function (row) {
-            row.hidden = filter === 'comment'
-                ? row.dataset.comment !== 'yes'
-                : filter !== 'all' && row.dataset.review !== filter;
+    function wireControl(state, entry) {
+        const test = state.test;
+        const item = entry.item;
+        if (entry.control.tagName === 'SELECT') {
+            entry.control.addEventListener('change', function () {
+                saveQuestion(test, item, valueFor(entry));
+                updateRowState(state);
+                updateTestProgress();
+            });
+            return;
+        }
+        entry.control.addEventListener('input', function () {
+            queueSave(test, item, valueFor(entry));
+            updateRowState(state);
+            updateTestProgress();
+        });
+        entry.control.addEventListener('blur', function () {
+            saveQuestion(test, item, valueFor(entry));
         });
     }
 
-    function setStudentReviewRow(row, review) {
+
+    function updateRowState(state) {
+        const test = state.test;
+        const decided = [];
+        const corrects = [];
+        const comments = [];
+        state.entries.forEach(function (entry) {
+            const review = getPublishedReview(test.id, entry.item.id, valueFor(entry));
+            if (!review) return;
+            if (review.result === 'correct' || review.result === 'incorrect') decided.push(review);
+            if (review.correctAnswer) corrects.push(review.correctAnswer);
+            if (review.comment) comments.push(review.comment);
+        });
+        let result = 'pending';
+        if (decided.some(function (review) { return review.result === 'incorrect'; })) result = 'incorrect';
+        else if (decided.length === state.entries.length) result = 'correct';
+
+        const row = state.row;
         row.classList.remove('is-approved-correct', 'is-approved-incorrect');
-        row.dataset.review = review ? review.result : 'pending';
-        row.dataset.comment = review && review.comment ? 'yes' : 'no';
-        if (review && review.result === 'correct') row.classList.add('is-approved-correct');
-        if (review && review.result === 'incorrect') row.classList.add('is-approved-incorrect');
+        if (result === 'correct') row.classList.add('is-approved-correct');
+        if (result === 'incorrect') row.classList.add('is-approved-incorrect');
+        row.dataset.review = result;
+        row.dataset.comment = comments.length ? 'yes' : 'no';
+        state.correctCell.textContent = corrects.join(' / ');
+        state.feedbackCell.textContent = comments.join('\n');
+        applyQuestionFilter();
     }
 
-    function updateQuestionRow(row, test, item, value, correctAnswerCell, feedbackCell) {
-        const review = getPublishedReview(test.id, item.id, value);
-        setStudentReviewRow(row, review);
-        correctAnswerCell.textContent = review ? review.correctAnswer || '' : '';
-        feedbackCell.textContent = review ? review.comment || '' : '';
-        applyQuestionFilter();
+    function applyQuestionFilter() {
+        const filter = document.getElementById('question-filter').value;
+        questionsEl.querySelectorAll('tbody tr').forEach(function (row) {
+            row.hidden = (filter === 'all' && row.dataset.collapsed === 'yes') || (filter === 'comment'
+                ? row.dataset.comment !== 'yes'
+                : filter !== 'all' && row.dataset.review !== filter);
+        });
     }
 
     function syncCurrentTestFeedback() {
         if (currentTest) {
-            const items = getTestItems(currentTest);
-            questionsEl.querySelectorAll('tbody tr').forEach(function (row, index) {
-                const item = items[index];
-                const input = row.querySelector('.answer-input');
-                updateQuestionRow(
-                    row,
-                    currentTest,
-                    item,
-                    input.value,
-                    row.querySelector('.correct-answer-cell'),
-                    row.querySelector('.teacher-feedback-cell')
-                );
-            });
+            questionRows.forEach(updateRowState);
             updateTestProgress();
         }
         renderChecklist();
     }
+
 
     function watchPublishedFeedback(uid) {
         feedbackRef = firebase.database().ref(userRoot + '/' + uid + '/grammar_practice/teacher_feedback');
@@ -298,15 +528,14 @@
 
     function updateTestProgress() {
         if (!currentTest) return;
-        const items = getTestItems(currentTest);
-        const rows = questionsEl.querySelectorAll('tbody tr');
+        const counted = getCountedItems(currentTest);
         let answered = 0;
         let reviewed = 0;
         let correct = 0;
-        items.forEach(function (item, index) {
-            const input = rows[index] && rows[index].querySelector('.answer-input');
+        counted.forEach(function (item) {
+            const entry = answerEntries.get(item.id);
             const saved = getSavedAnswer(currentTest.id, item.id);
-            const value = input ? input.value : saved && saved.value;
+            const value = entry ? valueFor(entry) : saved && saved.value;
             if (!String(value || '').trim()) return;
             answered += 1;
             const review = getPublishedReview(currentTest.id, item.id, value);
@@ -315,7 +544,7 @@
                 if (review.result === 'correct') correct += 1;
             }
         });
-        let score = answered + ' / ' + items.length + ' answered';
+        let score = answered + ' / ' + counted.length + ' answered';
         if (publishedFeedback[currentTest.id]) {
             score += reviewed
                 ? ' · Score ' + correct + ' / ' + reviewed
@@ -325,15 +554,54 @@
         }
         document.getElementById('test-score').textContent = score;
         document.getElementById('test-progress-bar').style.width =
-            (items.length ? answered / items.length * 100 : 0) + '%';
+            (counted.length ? answered / counted.length * 100 : 0) + '%';
     }
+
+    function renderGrammarOverview(test) {
+        const details = document.getElementById('grammar-overview');
+        const images = document.getElementById('grammar-overview-images');
+        const singularImages = {
+            'case-2': '2_2_p%C3%A1d.png',
+            'case-3': '5_3_p%C3%A1d.png',
+            'case-4': '3_4_p%C3%A1d.png',
+            'case-6': '6_6_p%C3%A1d.png',
+            'case-7': '4_7_p%C3%A1d.png'
+        };
+        images.replaceChildren();
+        details.open = false;
+        details.hidden = test.group !== 'cases' || !singularImages[test.caseId] || test.stage === 'names';
+        if (details.hidden) return;
+
+        const plural = test.stage.endsWith('plural');
+        const references = [{
+            file: plural ? '9_5_%20podstatna_jmena_A4-page-001.jpg' : singularImages[test.caseId],
+            label: test.caseTitle + (plural ? ' — plural' : ' — singular')
+        }];
+        if (isAdjectiveTest(test)) {
+            references.push(
+                { file: '12_mlad%C3%BD%20-%20komplet.png', label: 'Adjective: mladý' },
+                { file: '13_jarn%C3%AD%20-%20komplet.png', label: 'Adjective: jarní' }
+            );
+        }
+        references.forEach(function (reference) {
+            const figure = document.createElement('figure');
+            const caption = document.createElement('figcaption');
+            caption.textContent = reference.label;
+            const image = document.createElement('img');
+            image.src = '/Overviews/' + reference.file;
+            image.alt = reference.label + ' overview';
+            image.loading = 'lazy';
+            figure.append(caption, image);
+            images.appendChild(figure);
+        });
+    }
+
 
     function openTest(test) {
         currentTest = test;
         const url = new URL(window.location.href);
         url.searchParams.set('exercise', test.id);
         history.replaceState(null, '', url.href);
-        document.getElementById('exercise-link').value = url.href;
         document.getElementById('test-category').textContent =
             test.group === 'cases'
                 ? test.caseTitle
@@ -341,7 +609,13 @@
                     ? 'Nakupování'
                     : 'Verb tenses';
         document.getElementById('test-title').textContent = getTestLabel(test);
-        document.getElementById('test-description').textContent = test.description;
+        document.getElementById('test-description').textContent = test.description +
+            (test.group === 'tenses'
+                ? (test.id === 'present-tense' ? ' Complete two forms per verb.' : ' Complete one form per verb.') +
+                    (test.id === 'future-tense' ? ' Choose the verb type too.' : '') +
+                    ' You can expand the remaining forms for extra practice.'
+                : '');
+        renderGrammarOverview(test);
         checklistEl.hidden = true;
         testPanelEl.hidden = false;
         renderQuestionPage();
@@ -433,15 +707,12 @@
     function saveVisibleAnswers() {
         const saves = [];
         const test = currentTest;
-        questionsEl.querySelectorAll('.answer-input').forEach(function (input) {
-            const itemId = input.id.slice('answer-'.length);
-            const item = getTestItems(test).find(function (question) {
-                return question.id === itemId;
-            });
-            if (item) saves.push(saveQuestion(test, item, input.value));
+        answerEntries.forEach(function (entry) {
+            saves.push(saveQuestion(test, entry.item, valueFor(entry)));
         });
         return Promise.all(saves);
     }
+
 
     function showChecklist() {
         saveVisibleAnswers().then(function () {
@@ -476,7 +747,6 @@
         }
 
         document.getElementById('signed-in-as').textContent = 'Signed in as ' + (user.email || 'student');
-        document.getElementById('teacher-link').hidden = user.email !== 'lukas@hackczech.com';
         setMessage('Loading your saved progress…', false);
         firebase.database().ref(userRoot + '/' + user.uid + '/grammar_practice/tests').get()
             .then(function (snapshot) {
@@ -549,10 +819,9 @@
         const test = currentTest;
         const status = document.getElementById('submission-status');
         const submittedAnswers = {};
-        getTestItems(test).forEach(function (item) {
-            const input = document.getElementById('answer-' + item.id);
-            const value = input && input.value.trim();
-            if (value) submittedAnswers[item.id] = { value: value };
+        answerEntries.forEach(function (entry) {
+            const value = valueFor(entry).trim();
+            if (value) submittedAnswers[entry.item.id] = { value: value };
         });
         if (!Object.keys(submittedAnswers).length) {
             status.textContent = 'Please answer at least one question before sending.';
@@ -596,9 +865,9 @@
                     return;
                 }
                 const saved = grammar.tests && grammar.tests[test.id] && grammar.tests[test.id].answers || {};
-                const matches = getTestItems(test).every(function (item) {
-                    const expected = submittedAnswers[item.id];
-                    return String(saved[item.id] && saved[item.id].value || '').trim() ===
+                const matches = Array.from(answerEntries.keys()).every(function (itemId) {
+                    const expected = submittedAnswers[itemId];
+                    return String(saved[itemId] && saved[itemId].value || '').trim() ===
                         (expected ? expected.value : '');
                 });
                 if (!matches) {
@@ -641,7 +910,7 @@
                 return response.json();
             })
             .then(function (data) {
-                exerciseData = data;
+                exerciseData = window.buildPracticeExercises(data);
                 firebase.auth().onAuthStateChanged(initializeForUser);
             })
             .catch(function (error) {

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="./practice.css">
     <script src="./transaction.js" defer></script>
+    <script src="./data.js" defer></script>
     <script src="./app.js" defer></script>
 </head>
 <body>
@@ -37,18 +38,13 @@
                     <p class="eyebrow">Choose an exercise</p>
                     <h2>Progress checklist</h2>
                 </div>
-                <a id="teacher-link" href="/reports/index.html" hidden>Teacher dashboard</a>
             </div>
             <div id="exercise-groups"></div>
-            <p class="note">A test is marked complete once every question has an answer. You can reopen it and improve your answers at any time.</p>
+            <p class="note">A test is marked complete once every required question has an answer. You can reopen it and improve your answers at any time.</p>
         </section>
 
         <section id="test-panel" class="test-panel" hidden>
             <button id="back-to-list" class="text-button" type="button">← All exercises</button>
-            <div class="practice-share">
-                <label for="exercise-link">Link to this exercise</label>
-                <input id="exercise-link" type="text" readonly onclick="this.select()">
-            </div>
             <div class="test-heading">
                 <div>
                     <p id="test-category" class="eyebrow"></p>
@@ -57,6 +53,10 @@
                 </div>
                 <div class="test-score" id="test-score" aria-live="polite"></div>
             </div>
+            <details id="grammar-overview" class="grammar-overview" hidden>
+                <summary>Grammar overview</summary>
+                <div id="grammar-overview-images"></div>
+            </details>
             <div class="progress-track" aria-hidden="true"><div id="test-progress-bar"></div></div>
             <label class="question-filter-label" for="question-filter">Show</label>
             <select id="question-filter" class="question-filter">

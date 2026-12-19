@@ -14,6 +14,7 @@
 </script>
 <script src="/scripts-header.js"></script>
     <script src="../exercise/practicing_forms/transaction.js"></script>
+    <script src="../exercise/practicing_forms/data.js"></script>
 <script src="../exercise/quizes/topics.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     
@@ -50,6 +51,8 @@
         .practice-feedback-actions button { padding: 9px 14px; cursor: pointer; }
         .practice-feedback-status { color: #475569; }
         .practice-result-manual { color: #64748b; }
+        .test-btn { display: inline-block; padding: 8px 14px; border: none; border-radius: 8px; cursor: pointer; background: #2f52b5; color: #fff; font-weight: 700; text-decoration: none; }
+        .test-btn:hover { background: #1f3d96; }
     </style>
 </head>
 <body>
@@ -373,7 +376,7 @@
             if (!response.ok) throw new Error('Exercise data request failed: ' + response.status);
             return response.json();
         }).then(data => {
-            grammarPracticeData = data;
+            grammarPracticeData = window.buildPracticeExercises(data);
         }).catch(error => {
             console.error('Could not load practice exercise names:', error);
         });
@@ -640,7 +643,7 @@ if (u.mistakes) {
                 : fetch('/exercise/practicing_forms/data/exercises.json').then(response => {
                     if (!response.ok) throw new Error('Exercise data request failed: ' + response.status);
                     return response.json();
-                }),
+                }).then(window.buildPracticeExercises),
             dbRef.ref('users/' + uid + '/grammar_practice/tests').get(),
             dbRef.ref('users/' + uid + '/grammar_practice/teacher_comments').get(),
             dbRef.ref('users/' + uid + '/grammar_practice/teacher_feedback').get(),
@@ -819,21 +822,6 @@ if (u.mistakes) {
             legacyComments,
             publishedFeedback[testId]
         );
-        const linkLabel = document.createElement('label');
-        linkLabel.textContent = 'Link to this exercise';
-        linkLabel.htmlFor = 'grammar-practice-link';
-        const linkInput = document.createElement('input');
-        linkInput.id = 'grammar-practice-link';
-        linkInput.type = 'text';
-        linkInput.readOnly = true;
-        linkInput.className = 'filter-select';
-        linkInput.style.width = '100%';
-        linkInput.style.boxSizing = 'border-box';
-        const exerciseUrl = new URL('../exercise/practicing_forms/index.html', window.location.href);
-        exerciseUrl.searchParams.set('exercise', testId);
-        linkInput.value = exerciseUrl.href;
-        linkInput.addEventListener('click', () => linkInput.select());
-        container.append(linkLabel, linkInput);
         const answeredItems = items.filter(item => {
             const answer = answers[item.id];
             return answer && String(answer.value || '').trim();
@@ -849,7 +837,9 @@ if (u.mistakes) {
         const summary = document.createElement('p');
         summary.id = 'grammar-practice-summary';
         summary.textContent = (reviewRequest ? 'Submitted for review · ' : '') +
-            answeredItems.length + ' of ' + items.length + ' answered · ' +
+            (test.group === 'tenses'
+                ? answeredItems.length + ' answered'
+                : answeredItems.length + ' of ' + items.length + ' answered') + ' · ' +
             correctCount + ' correct · ' + incorrectCount + ' incorrect' +
             (test.manualReview ? ' · manual review required' : '');
         container.appendChild(summary);
