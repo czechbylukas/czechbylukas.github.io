@@ -1440,6 +1440,95 @@ test("healthy eating marks the object pronoun je but not the verb je", () => {
   assert.equal(occurrences[1].dataset.correct, undefined);
 });
 
+test("work lesson uses its target seventh-case forms consistently", () => {
+  const folder = path.join(__dirname, "..", "6_prace");
+  const html = fs.readFileSync(path.join(folder, "1_kde_pracuji.html"), "utf8");
+  const match = html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/);
+  const data = vm.runInNewContext(`(${match[1]})`);
+
+  assert.ok(data.model.split(/\s+/).length >= 90 && data.model.split(/\s+/).length <= 110);
+  assert.doesNotMatch(data.model, /;/);
+  assert.ok(data.vocab.every(([, , , form, example]) => example.includes(form)));
+  for (const index of [0, 1, 2, 16, 17]) {
+    assert.match(data.exA[index][0], /použij 7\. pád, ne 1\. pád/);
+  }
+
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const marker = source.slice(source.indexOf("  const markTargets ="), source.indexOf("  const addHideControl ="));
+  const words = [...data.model.matchAll(/[A-Za-zÀ-ž0-9]+(?:[’'-][A-Za-zÀ-ž0-9]+)*/g)]
+    .map(match => ({ textContent: match[0], dataset: {} }));
+  vm.runInNewContext(`${marker}\nmarkTargets(words, phrases);`, {
+    words, phrases: data.marked, norm: text => text.toLocaleLowerCase("cs-CZ")
+  });
+  assert.deepEqual(words.filter(word => word.dataset.correct).map(word => word.textContent), [
+    "lékařkou", "pacienty", "zkušenou", "zdravotní", "sestrou", "kolegy",
+    "nadřízeným", "řidičem", "cestujícími", "dispečerem", "kadeřnicí", "nůžkami",
+    "zákazníky", "kolegyní", "přáteli", "lidmi"
+  ]);
+});
+
+test("remaining work lessons use instrumental vocabulary, models and unambiguous exercises", () => {
+  const folder = path.join(__dirname, "..", "6_prace");
+  const files = fs.readdirSync(folder).filter(file => /^[2-9]_.*\.html$/.test(file));
+  const expected = {
+    2: ["Mým", "snem", "různými", "lidmi", "příjemným", "kolektivem", "výhodou", "pravidelnou", "pracovní", "dobou", "kolegy"],
+    3: ["pružnou", "pracovní", "dobou", "klienty", "počítačem", "objednávkami", "e-mailem", "znalostí", "ostatními", "Výhodou", "zákaznickým", "servisem"],
+    4: ["administrativní", "prací", "novým", "počítačovým", "programem", "odborným", "kurzem", "svou", "jazykovou", "úrovní", "osobními", "údaji", "odesláním"],
+    5: ["administrativní", "prací", "komunikací", "zákazníky", "počítačovým", "programem", "Mojí", "silnou", "stránkou", "ostatními", "kolegy"],
+    6: ["novým", "formulářem", "podpisem", "přímým", "nadřízeným", "pracovní", "náplní", "kolegyní", "formulářem", "pracovištěm"],
+    7: ["milým", "přivítáním", "přátelským", "týmem", "pracovním", "prostředím", "novým", "systémem", "pomocí", "dalšími", "kolegy", "dobrým", "pocitem"],
+    8: ["posledním", "projektem", "výsledkem", "dobrou", "spoluprací", "zákazníky", "Vaším", "dalším", "cílem", "vaším", "návrhem"],
+    9: ["vámi", "svým", "rozhodnutím", "celým", "týmem", "odchodem", "předáním", "důležitými", "dokumenty", "kolegy"]
+  };
+  const ambiguous = {
+    2: [8, 9, 10, 20], 3: [12, 13, 24, 25], 4: [14, 15, 16, 22],
+    5: [10, 11], 6: [22, 23], 7: [10, 24, 25], 8: [15, 17, 24, 25],
+    9: [16, 17, 19, 24, 25]
+  };
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const marker = source.slice(source.indexOf("  const markTargets ="), source.indexOf("  const addHideControl ="));
+  assert.equal(files.length, 8);
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const match = html.match(/window\.B1_LESSON_DATA\s*=\s*(\{[\s\S]*?\n\});/);
+    const data = vm.runInNewContext(`(${match[1]})`);
+    const count = data.model.split(/\s+/).length;
+    assert.ok(count >= 90 && count <= 110, `${file}: ${count} words`);
+    assert.doesNotMatch(data.model, /;/);
+    assert.ok(data.vocab.every(([, , , form, example]) => example.toLocaleLowerCase("cs-CZ").includes(form.toLocaleLowerCase("cs-CZ"))), file);
+    for (const index of ambiguous[file[0]]) {
+      assert.match(data.exA[index - 1][0], /použij 7\. pád, ne 1\. pád/, `${file} exercise ${index}`);
+    }
+    const words = [...data.model.matchAll(/[A-Za-zÀ-ž0-9]+(?:[’'-][A-Za-zÀ-ž0-9]+)*/g)]
+      .map(match => ({ textContent: match[0], dataset: {} }));
+    vm.runInNewContext(`${marker}\nmarkTargets(words, phrases);`, {
+      words, phrases: data.marked, norm: text => text.toLocaleLowerCase("cs-CZ")
+    });
+    assert.deepEqual(words.filter(word => word.dataset.correct).map(word => word.textContent), expected[file[0]], file);
+  }
+});
+
+test("work exercises form natural sentences and accept either manager gender", () => {
+  const folder = path.join(__dirname, "..", "6_prace");
+  const getLesson = file => {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    return vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA\s*=\s*(\{[\s\S]*?\n\});/)[1]})`);
+  };
+  const resume = getLesson("4_zivotopis.html");
+  const interview = getLesson("5_pracovni_pohovor.html");
+  const evaluation = getLesson("8_evaluacni_pohovor.html");
+  const sentence = ([prompt, answer]) => prompt.replace("___", answer).replace(/ \([^)]*\)/, "");
+  assert.equal(sentence(resume.exA[6]), "Mluvíme se zkušenou kandidátkou.");
+  assert.equal(sentence(resume.exA[11]), "Je spokojená s její jazykovou úrovní.");
+  assert.equal(sentence(interview.exA[1]), "Mluvím se zkušenou personalistkou.");
+  assert.equal(sentence(evaluation.exA[21]), "Mluvím se zkušenou vedoucí.");
+  assert.equal(sentence(evaluation.exA[2]), "Vedoucí mi pomáhá užitečnou zpětnou vazbou.");
+  assert.equal(sentence(evaluation.exA[13]), "Pracovní postup prochází postupným zlepšením.");
+  const [, answer, alternatives] = interview.exA[22];
+  assert.equal(answer, "budoucím vedoucím");
+  assert.ok(alternatives.includes("budoucí vedoucí"));
+});
+
 test("shopping model marks question words but not matching relative words", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "2_obchody_a_sluzby.html"), "utf8");
   const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);

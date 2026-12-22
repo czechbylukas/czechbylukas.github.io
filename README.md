@@ -155,6 +155,9 @@ grammar page is ready. Changing a summary or link makes the affected grammar
 review approvals pending again; lesson-specific grammar details remain in their
 lessons.
 
+Shared authoring guidance for B1 vocabulary, model texts and exercises is in
+[`lessons/B1/PRAVIDLA_PRO_TVORBU_LEKCI.md`](lessons/B1/PRAVIDLA_PRO_TVORBU_LEKCI.md).
+
 ## Exercise images
 
 In past-tense practice, second-person reflexive forms use `ses` and `sis`
