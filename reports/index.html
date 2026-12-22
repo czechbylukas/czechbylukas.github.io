@@ -50,6 +50,8 @@
         .practice-feedback-actions { display: flex; align-items: center; gap: 12px; margin: 12px 0 18px; flex-wrap: wrap; }
         .practice-feedback-actions button { padding: 9px 14px; cursor: pointer; }
         .practice-feedback-status { color: #475569; }
+        .practice-general-feedback { display: grid; gap: 8px; margin-top: 20px; }
+        .practice-general-feedback textarea { width: 100%; min-height: 100px; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; resize: vertical; }
         .practice-result-manual { color: #64748b; }
         .test-btn { display: inline-block; padding: 8px 14px; border: none; border-radius: 8px; cursor: pointer; background: #2f52b5; color: #fff; font-weight: 700; text-decoration: none; }
         .test-btn:hover { background: #1f3d96; }
@@ -734,7 +736,14 @@ if (u.mistakes) {
             const savedDraft = localStorage.getItem(grammarPracticeDraftKey(uid, testId));
             if (savedDraft) {
                 const parsed = JSON.parse(savedDraft);
-                if (parsed && parsed.comments && typeof parsed.comments === 'object') return parsed.comments;
+                if (parsed && parsed.comments && typeof parsed.comments === 'object') {
+                    if (parsed.version !== 2) {
+                        Object.keys(parsed.comments).forEach(itemId => {
+                            if (!parsed.comments[itemId]) delete parsed.comments[itemId];
+                        });
+                    }
+                    return parsed;
+                }
             }
         } catch (error) {
             console.error('Could not read the local teacher feedback draft:', error);
@@ -745,7 +754,7 @@ if (u.mistakes) {
             Object.keys(published.items).forEach(itemId => {
                 comments[itemId] = published.items[itemId].comment || '';
             });
-            return comments;
+            return { comments, generalFeedback: published.generalFeedback };
         }
 
         const oldTestComments = legacyComments[testId] || {};
@@ -754,7 +763,7 @@ if (u.mistakes) {
             const comment = oldTestComments[itemId];
             comments[itemId] = comment && typeof comment.text === 'string' ? comment.text : '';
         });
-        return comments;
+        return { comments };
     }
 
     function saveGrammarPracticeDraft(uid, testId) {
@@ -765,8 +774,11 @@ if (u.mistakes) {
         container.querySelectorAll('.practice-comment-input').forEach(input => {
             comments[input.dataset.itemId] = input.value;
         });
+        const generalFeedback = document.getElementById('grammar-practice-general-feedback');
         try {
-            localStorage.setItem(grammarPracticeDraftKey(uid, testId), JSON.stringify({ comments }));
+            localStorage.setItem(grammarPracticeDraftKey(uid, testId), JSON.stringify({
+                version: 2, comments, generalFeedback: generalFeedback ? generalFeedback.value : ''
+            }));
             draftStatus.textContent = 'Draft saved in this browser. The student cannot see it until you send it.';
         } catch (error) {
             console.error('Could not save the local teacher feedback draft:', error);
@@ -792,17 +804,25 @@ if (u.mistakes) {
     // Each rule fires only when `matches` recognises a known common mistake (or a valid alternative form).
     // `value` and `answer` are already normalized (trimmed, lowercased, single spaces).
     const PRACTICE_FEEDBACK_RULES = {
-        'both-forms': { appliesTo: 'correct', matches: (value, answer) => value !== answer, text: item => 'Both forms are correct. ' + item.answer.charAt(0).toLocaleUpperCase() + item.answer.slice(1) + ' is preferred!' },
+        'both-forms': {
+            appliesTo: 'correct',
+            matches: (value, answer, item) => value !== normalizePracticeAnswer(item.preferredAnswer || item.answer),
+            text: item => item.preferredAnswer
+                ? 'Both forms are correct. ' + item.preferredAnswer.charAt(0).toLocaleUpperCase() + item.preferredAnswer.slice(1) + ' is preferred!'
+                : 'Both forms are correct.'
+        },
         'movable-e': { appliesTo: 'incorrect', matches: (value, answer) => stripPracticeE(value) === stripPracticeE(answer) && countPracticeE(value) > countPracticeE(answer), text: 'Movable "e" will disappear for better pronunciation.' },
         'masculine-ista': { appliesTo: 'incorrect', matches: value => /ist[eě]$/.test(value), text: 'Fotbalista is a masculine noun and is declined like "předseda": fotbalistovi.' },
         'softened-h': { appliesTo: 'incorrect', matches: value => /ih[eě]$/.test(value), text: 'The combination "hě" does not exist in Czech, so the "h" must be softened to "z": knize.' },
         'e-after-l': { appliesTo: 'incorrect', matches: value => /lě$/.test(value), text: 'Ě is never written after "l", so the ending is "e": kapele (not kapelě).' },
+        'e-after-s': { appliesTo: 'incorrect', matches: (value, answer) => value === answer.replace(/se$/, 'sě'), text: item => 'After "s", write "e", not "ě": ' + item.base + ' → ' + item.answer + '.' },
         'softened-k': { appliesTo: 'incorrect', matches: (value, answer) => value === answer.replace(/c([eě])$/, 'k$1'), text: 'Feminine -ka softens: k → c (linka → lince).' },
         'softened-ch-h': { appliesTo: 'incorrect', matches: (value, answer) => value === answer.replace(/š(e)$/, 'ch$1').replace(/z(e)$/, 'h$1'), text: 'After -cha, "ch" softens to "š" and after -ha, "h" softens to "z": sprcha → sprše, podlaha → podlaze.' },
         'adjective-u-o': { appliesTo: 'incorrect', matches: value => value === 'kulturnu domu' || value === 'kulturnímu důmu', text: 'The adjective must be declined too: kulturnímu domu. Also, ů changes to o in these cases (dům → domu).' },
         'foreign-um': { appliesTo: 'incorrect', matches: value => value === 'muzeum', text: 'Foreign nouns ending in -um lose the -um in the dative: muzeum → muzeu.' },
         'dvur-u-o': { appliesTo: 'incorrect', matches: value => /dvůr[uě]$/.test(value), text: 'ů changes to o in this noun: dvůr → dvoře (not dvůře or dvůru).' },
-        'garaz-kost': { appliesTo: 'incorrect', matches: value => /garáž[eě]$/.test(value), text: 'Garáž is declined like "kost": garáži (not garáže).' },
+        'dum-u-o': { appliesTo: 'incorrect', matches: value => value === 'důmě', text: 'ů changes to o: dům → domě.' },
+        'garaz-kost': { appliesTo: 'incorrect', matches: value => /^garáž(?:[eě])?$/.test(value), text: 'Garáž is declined like "kost": garáži.' },
         'kolej-pisen': { appliesTo: 'incorrect', matches: value => /koleje$/.test(value), text: 'Kolej is declined like "píseň": koleji (not koleje).' },
         'plural-only': { appliesTo: 'incorrect', matches: value => /^dveř/.test(value), text: 'The noun "dveře" exists only in the plural; there is no singular form.' }
     };
@@ -812,8 +832,16 @@ if (u.mistakes) {
         if (!rule || typeof item.answer !== 'string' || !String(value || '').trim()) return '';
         const correct = isPracticeAnswerCorrect(item, value);
         if ((rule.appliesTo === 'correct') !== correct) return '';
-        if (!rule.matches(normalizePracticeAnswer(value), normalizePracticeAnswer(item.answer))) return '';
+        if (!rule.matches(normalizePracticeAnswer(value), normalizePracticeAnswer(item.answer), item)) return '';
         return typeof rule.text === 'function' ? rule.text(item) : rule.text;
+    }
+
+    function practiceDefaultFeedback(item, value, manualReview) {
+        if (!String(value || '').trim()) return '';
+        if (manualReview || typeof item.answer !== 'string') return 'Awaiting teacher review.';
+        const specific = practiceAutoFeedback(item, value);
+        if (specific) return specific;
+        return isPracticeAnswerCorrect(item, value) ? 'Correct.' : 'Check the correct form: ' + practiceCorrectAnswers(item).join(' / ') + '.';
     }
 
     function renderGrammarPracticeAnswers(testId, uid, savedTests, legacyComments, publishedFeedback, reviewRequests) {
@@ -826,12 +854,13 @@ if (u.mistakes) {
         const saved = savedTests[test.id] || {};
         const answers = reviewRequest ? reviewRequest.answers || {} : saved.answers || {};
         const items = getGrammarPracticeItems(test);
-        const comments = getGrammarPracticeDraft(
+        const draft = getGrammarPracticeDraft(
             uid,
             testId,
             legacyComments,
             publishedFeedback[testId]
         );
+        const comments = draft.comments;
         const answeredItems = items.filter(item => {
             const answer = answers[item.id];
             return answer && String(answer.value || '').trim();
@@ -853,6 +882,20 @@ if (u.mistakes) {
             correctCount + ' correct · ' + incorrectCount + ' incorrect' +
             (test.manualReview ? ' · manual review required' : '');
         container.appendChild(summary);
+        const manualCount = answeredItems.length - correctCount - incorrectCount;
+        const summaryText = answeredItems.length + ' of ' + items.length + ' answered · ' +
+            correctCount + ' correct · ' + incorrectCount + ' incorrect' +
+            (manualCount ? ' · ' + manualCount + ' awaiting manual review' : '') +
+            ' · ' + (items.length - answeredItems.length) + ' not answered';
+        const mistakes = answeredItems.filter(item =>
+            !test.manualReview && typeof item.answer === 'string' &&
+            !isPracticeAnswerCorrect(item, answers[item.id].value)
+        );
+        const examples = mistakes.slice(0, 3).map(item =>
+            (item.base || item.verb || item.question || 'Answer') + ' → ' + practiceCorrectAnswers(item).join(' / ')
+        );
+        const generatedGeneralFeedback = summaryText + '.' +
+            (examples.length ? ' Review: ' + examples.join('; ') + '.' : '');
 
         const actions = document.createElement('div');
         actions.className = 'practice-feedback-actions';
@@ -927,7 +970,7 @@ if (u.mistakes) {
             commentInput.setAttribute('aria-label', 'Teacher comment for question ' + (index + 1));
             commentInput.value = Object.prototype.hasOwnProperty.call(comments, item.id)
                 ? comments[item.id]
-                : practiceAutoFeedback(item, response && response.value);
+                : practiceDefaultFeedback(item, response && response.value, test.manualReview);
             commentInputs.set(item.id, commentInput);
             commentInput.addEventListener('input', () => {
                 draftStatus.textContent = 'Saving private draft…';
@@ -943,6 +986,29 @@ if (u.mistakes) {
         });
         table.appendChild(body);
         container.appendChild(table);
+
+        const bottomSummary = document.createElement('p');
+        bottomSummary.textContent = summaryText;
+        container.appendChild(bottomSummary);
+        const generalFeedbackSection = document.createElement('div');
+        generalFeedbackSection.className = 'practice-general-feedback';
+        const generalLabel = document.createElement('label');
+        generalLabel.htmlFor = 'grammar-practice-general-feedback';
+        generalLabel.textContent = 'General feedback';
+        const generalInput = document.createElement('textarea');
+        generalInput.id = 'grammar-practice-general-feedback';
+        generalInput.maxLength = 4000;
+        generalInput.value = typeof draft.generalFeedback === 'string' ? draft.generalFeedback : generatedGeneralFeedback;
+        generalInput.addEventListener('input', () => {
+            draftStatus.textContent = 'Saving private draft…';
+            if (grammarPracticeDraftTimer) clearTimeout(grammarPracticeDraftTimer);
+            grammarPracticeDraftTimer = setTimeout(() => {
+                grammarPracticeDraftTimer = null;
+                saveGrammarPracticeDraft(uid, testId);
+            }, 300);
+        });
+        generalFeedbackSection.append(generalLabel, generalInput);
+        container.appendChild(generalFeedbackSection);
         container.appendChild(actions);
 
         sendButton.addEventListener('click', () => {
@@ -975,12 +1041,14 @@ if (u.mistakes) {
             const feedback = {
                 items: feedbackItems,
                 score: { correct: scoreCorrect, total: scoreTotal },
+                generalFeedback: generalInput.value.trim(),
                 publishedAt: firebase.database.ServerValue.TIMESTAMP
             };
             sendButton.disabled = true;
             container.querySelectorAll('.practice-comment-input').forEach(input => {
                 input.disabled = true;
             });
+            generalInput.disabled = true;
             draftStatus.textContent = 'Sending feedback…';
             const publish = reviewRequest
                 ? window.runPracticeUserTransaction(dbRef.ref('users/' + uid), data => {
@@ -1010,6 +1078,7 @@ if (u.mistakes) {
                 container.querySelectorAll('.practice-comment-input').forEach(input => {
                     input.disabled = false;
                 });
+                generalInput.disabled = false;
             }).catch(error => {
                 console.error('Could not send teacher feedback:', error);
                 draftStatus.textContent = 'Could not send feedback. Your private draft remains saved; please try again.';
@@ -1017,6 +1086,7 @@ if (u.mistakes) {
                 container.querySelectorAll('.practice-comment-input').forEach(input => {
                     input.disabled = false;
                 });
+                generalInput.disabled = false;
             });
         });
     }
