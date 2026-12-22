@@ -139,7 +139,7 @@ window.READING_TEXTS = [
       "ňamňamňam": "yum yum",
       "ten": "that",
       "se": "(reflexive)",
-      "povedl": "turned out",
+      "povedl": "turned out (well)",
       "jakživi": "ever",
       "nejedli": "did not eat",
       "měly": "had",

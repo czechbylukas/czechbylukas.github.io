@@ -1061,6 +1061,52 @@ test("shopping lessons avoid duplicate model instructions and use coherent corre
   assert.doesNotMatch(models.join("\n"), /\b(?:Včera|Minulý týden)\b[^\n.]*(?:kupuji|vracím|objednávám|radí|balí)\b/);
 });
 
+test("remaining shopping lessons use gendered vocabulary and shared question and sentence exercises", () => {
+  const folder = path.join(__dirname, "..", "2_nakupovani");
+  const files = fs.readdirSync(folder).filter(file => /^[134567]_.*\.html$/.test(file));
+  assert.equal(files.length, 6);
+  const lessons = new Map(files.map(file => {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const match = html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/);
+    return [file[0], vm.runInNewContext(`(${match[1]})`)];
+  }));
+  for (const data of lessons.values()) {
+    assert.equal(data.vocab.length, 21);
+    assert.ok(data.vocab.every(item => /^(mužský rod|ženský rod|střední rod|sloveso|přídavné jméno|příslovce|spojka|předložková vazba)/.test(item[1])));
+    assert.equal(data.exA.length, 25);
+    assert.ok(data.exA.every(([prompt, answer]) => /^Otázka: ___ .+\?\nOdpověď: .+/.test(prompt) && answer && !/\([^)]*\)$/.test(prompt)));
+    assert.equal(data.sharedSentenceBuilding, true);
+    assert.ok(data.exB.every(task => task.changes.length === 5 && task.changes.every(change => !/shoduj|malým písmenem|před tečku/i.test(change))));
+  }
+  assert.equal(lessons.get("1").exA[21][0], "Otázka: ___ se promítá nový film?\nOdpověď: V kině.");
+  assert.ok(lessons.get("3").exA[5][2].includes("Čím"));
+  assert.ok(lessons.get("4").exA[2][2].includes("Na co"));
+  assert.equal(lessons.get("6").exA[7][0], "Otázka: ___ zákazník požádal?\nOdpověď: O výměnu.");
+  assert.equal(lessons.get("5").vocab.find(item => item[0] === "sluchátka")[1], "střední rod");
+});
+
+test("obchody a služby lesson uses gendered vocabulary, question words and a shared essay", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "2_obchody_a_sluzby.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+
+  assert.ok(data.model.split(/\s+/).length >= 90 && data.model.split(/\s+/).length <= 110);
+  assert.ok(data.vocab.every(item => /^(mužský rod|ženský rod|střední rod)/.test(item[1]) || /^sloveso/.test(item[1])));
+  assert.ok(data.vocab.every(item => item[0] && item[2] && item[3] && item[4]));
+  assert.ok(data.exA.every(item => item[0].includes("Otázka:") && item[0].includes("Odpověď:")));
+  assert.ok(data.exA.some(item => item[0].includes("___ šla Jana nakupovat?") && item[1] === "Kdy"));
+  assert.equal(data.sharedSentenceBuilding, true);
+  assert.equal(data.exB.length, 10);
+  for (const task of data.exB) {
+    assert.equal(task.changes.length, 5);
+    assert.ok(task.changes.every(change => !/shoduj|malým písmenem|shoduj se|malými písmeny/i.test(change)));
+  }
+  assert.equal(data.practice.test, undefined);
+  assert.equal(data.homework.wordCount, "150–180");
+  assert.equal(data.homework.sections.length, 4);
+  assert.ok(data.homework.sections.every(section => section.hint.length > 0 && section.phrases.length > 0));
+  assert.match(data.homework.prompt, /posledním nákupu/);
+});
+
 test("second family lesson sentence-building follows five ordered changes", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "1_rodina_a_osobni_zivot", "2_Osobni_zivot.html"), "utf8");
   const source = html.match(/const SCENARIOS_EX_B = (\[[\s\S]*?\n    \]);/);
@@ -1336,6 +1382,113 @@ test("essay phrases move beside their matching writing sections on narrow screen
   media.callback();
   assert.equal(sidebar.hidden, false);
   assert.deepEqual(sidebar.children, [0, 1, 2]);
+});
+
+test("essay homework button exits fullscreen before navigating and is optional for standalone essays", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const markup = source.slice(source.indexOf('    get("structuredEssayBuilder").outerHTML'), source.indexOf('    get("structuredEssayReview").outerHTML'));
+  const navigation = source.slice(source.indexOf('    const fullscreenBtn = get("essayFullscreenBtn")'), source.indexOf('    get("copyStructuredHomework").addEventListener'));
+  assert.match(markup, /\$\{continueToHomework \? `[^`]*id="essayHomework"/);
+  assert.match(source, /hasHomework && !essaySections && !data\.practice\.test/);
+  let fullscreen = false;
+  let slot;
+  const bodyClass = { toggle(name, value) { fullscreen = value; } };
+  const builder = {
+    classList: { contains() { return fullscreen; }, toggle(name, value) { fullscreen = value; } },
+    replaceWith(value) { slot = value; }
+  };
+  const buttons = {
+    essayFullscreenBtn: { addEventListener(event, callback) { this.click = callback; }, setAttribute() {}, querySelector: () => ({}) },
+    essayHomework: { addEventListener(event, callback) { this.click = callback; } }
+  };
+  const calls = [];
+  const context = {
+    get: id => buttons[id],
+    builderRoot: builder,
+    document: {
+      body: { appendChild() {}, classList: bodyClass },
+      createComment: () => ({ replaceWith(value) { assert.equal(value, builder); calls.push("restore"); } }),
+      addEventListener() {}
+    },
+    window: { switchTab(tab) { calls.push(tab); } }
+  };
+  vm.runInNewContext(navigation, context);
+  buttons.essayHomework.click();
+  assert.deepEqual(calls, ["tab-homework"]);
+  calls.length = 0;
+  buttons.essayFullscreenBtn.click();
+  assert.equal(fullscreen, true);
+  assert.ok(slot);
+  buttons.essayHomework.click();
+  assert.equal(fullscreen, false);
+  assert.deepEqual(calls, ["restore", "tab-homework"]);
+});
+
+test("healthy eating marks the object pronoun je but not the verb je", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "5_stravovani", "4_zdrave_a_nezdrave_jidlo.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const marker = source.slice(source.indexOf("  const markTargets ="), source.indexOf("  const addHideControl ="));
+  const words = [...data.model.matchAll(/[A-Za-zÀ-ž0-9]+(?:[’'-][A-Za-zÀ-ž0-9]+)*/g)]
+    .map(match => ({ textContent: match[0], dataset: {} }));
+  vm.runInNewContext(`${marker}\nmarkTargets(words, phrases);`, {
+    words, phrases: data.marked, norm: text => text.toLocaleLowerCase("cs-CZ")
+  });
+  const occurrences = words.filter(word => word.textContent === "je");
+  assert.equal(occurrences.length, 2);
+  assert.equal(occurrences[0].dataset.correct, "true");
+  assert.equal(occurrences[1].dataset.correct, undefined);
+});
+
+test("shopping model marks question words but not matching relative words", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "2_obchody_a_sluzby.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const marker = source.slice(source.indexOf("  const markTargets ="), source.indexOf("  const addHideControl ="));
+  const words = [...data.model.matchAll(/[A-Za-zÀ-ž0-9]+(?:[’'-][A-Za-zÀ-ž0-9]+)*/g)]
+    .map(match => ({ textContent: match[0], dataset: {} }));
+  vm.runInNewContext(`${marker}\nmarkTargets(words, phrases);`, {
+    words, phrases: data.marked, norm: text => text.toLocaleLowerCase("cs-CZ")
+  });
+  assert.deepEqual(words.filter(word => word.dataset.correct).map(word => word.textContent),
+    ["Kdy", "kam", "Co", "kolik", "Jaká", "odkud", "Kolik", "Které", "Kolik", "čím"]);
+  const relativeKde = words.findIndex((word, index) => word.textContent === "kde" && words[index + 1].textContent === "prodávali");
+  assert.ok(relativeKde >= 0 && !words[relativeKde].dataset.correct);
+  assert.deepEqual(Array.from(data.quiz, question => question.options[question.answer]), [
+    "Připravují narozeninovou večeři pro Janinu maminku.",
+    "Rajčata a okurky.",
+    "Maminka je má nejraději."
+  ]);
+});
+
+test("shopping models are about 100 words and mark their question expressions accurately", () => {
+  const folder = path.join(__dirname, "..", "2_nakupovani");
+  const files = fs.readdirSync(folder).filter(file => /^[1-7]_.*\.html$/.test(file));
+  const expected = {
+    1: ["Kam", "kde", "Kolik", "co", "Jak", "Kdy", "kým", "Kudy", "Proč"],
+    2: ["Kdy", "kam", "Co", "kolik", "Jaká", "odkud", "Kolik", "Které", "Kolik", "čím"],
+    3: ["Kde", "kolik", "Jakou", "kdo", "Proč", "čím", "Co", "Kam"],
+    4: ["Jaký", "kde", "Proč", "jak", "Co", "co", "Kolik", "komu"],
+    5: ["Kde", "proč", "Kdy", "jak", "Co", "co", "Jak", "komu"],
+    6: ["Kde", "kdy", "Co", "jaké", "Jak", "komu", "Kdy", "co"],
+    7: ["Kde", "proč", "kde", "Co", "jak", "Kam", "kolik", "Který", "komu"]
+  };
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const marker = source.slice(source.indexOf("  const markTargets ="), source.indexOf("  const addHideControl ="));
+  assert.equal(files.length, 7);
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+    const count = data.model.split(/\s+/).length;
+    assert.ok(count >= 90 && count <= 110, `${file}: ${count} words`);
+    assert.ok(data.marked.length >= 8, file);
+    const words = [...data.model.matchAll(/[A-Za-zÀ-ž0-9]+(?:[’'-][A-Za-zÀ-ž0-9]+)*/g)]
+      .map(match => ({ textContent: match[0], dataset: {} }));
+    vm.runInNewContext(`${marker}\nmarkTargets(words, phrases);`, {
+      words, phrases: data.marked, norm: text => text.toLocaleLowerCase("cs-CZ")
+    });
+    assert.deepEqual(words.filter(word => word.dataset.correct).map(word => word.textContent), expected[file[0]], file);
+  }
 });
 
 test("daily menu sorting has clear answer keys and a matching six-course editor", () => {

@@ -125,9 +125,11 @@ correction credits; `unlimited` does not use a credit.
 Exercise items can list additional accepted spellings in `alternativeAnswers`;
 these appear alongside the primary answer when feedback is sent. An item can also
 set `feedbackRule` to prefill the teacher comment from a rule in
-`PRACTICE_FEEDBACK_RULES` (`reports/index.html`). Rules with `appliesTo: "correct"`
-(such as `both-forms`) prefill for correct answers and are shown in a distinct
-green; rules with `appliesTo: "incorrect"` prefill for wrong answers only.
+`PRACTICE_FEEDBACK_RULES` (`reports/index.html`). Each rule has a `matches` check
+and only prefills when that known mistake pattern is spotted (other wrong answers
+get no prefill). Rules with `appliesTo: "correct"` (such as `both-forms`, which
+matches the non-preferred alternative) are shown in a distinct green; rules with
+`appliesTo: "incorrect"` prefill for matching wrong answers only.
 
 The teacher console lists pending submissions. Each request stores a snapshot
 of the submitted answers at `users/<uid>/grammar_practice/review_requests/<testId>`,

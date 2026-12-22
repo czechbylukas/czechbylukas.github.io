@@ -690,7 +690,7 @@ window.B1Quiz = (() => {
 
   // Essay builder: writing in parts with phrases, a live word meter, fullscreen, and a review tab with send controls.
   // It mounts into #structuredEssayBuilder (writing) and #structuredEssayReview (review) placeholders on any lesson page.
-  const mountEssay = (homework, root = document) => {
+  const mountEssay = (homework, root = document, { continueToHomework = false } = {}) => {
     const get = id => document.getElementById(id);
     const genderText = value => `<span data-gender-source="${esc(value)}">${esc(B1Gender.t(value))}</span>`;
     const essaySections = homework.sections;
@@ -730,6 +730,7 @@ window.B1Quiz = (() => {
               ${phraseGroups}
             </aside>
           </div>
+          ${continueToHomework ? `<button type="button" id="essayHomework" class="mt-5 rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
         </div>`;
     get("structuredEssayReview").outerHTML = `
         <div class="essay-review">
@@ -738,6 +739,29 @@ window.B1Quiz = (() => {
         </div>`;
 
     const builderRoot = get("essayBuilder");
+    if (homework.legacyDraftKey) {
+      try {
+        const draft = localStorage.getItem(homework.legacyDraftKey);
+        if (draft && draft.trim()) {
+          const details = document.createElement("details");
+          details.className = "rounded-xl border border-slate-700 p-4";
+          const summary = document.createElement("summary");
+          summary.className = "cursor-pointer font-bold text-sky-200";
+          summary.textContent = "Původní uložený domácí úkol";
+          const text = document.createElement("textarea");
+          text.className = "mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 p-3";
+          text.rows = 5;
+          text.readOnly = true;
+          text.value = draft;
+          text.setAttribute("aria-label", "Původní uložený domácí úkol");
+          details.append(summary, text);
+          builderRoot.before(details);
+        }
+      } catch (error) {
+        essayStatus.textContent = "Původní úkol se nepodařilo načíst. Zkus obnovit stránku.";
+        console.error("Původní domácí úkol se nepodařilo načíst.", error);
+      }
+    }
     const allParts = [...root.querySelectorAll("textarea.essay-part-input")];
     const partsAt = index => allParts.filter(part => Number(part.dataset.essayPart) === index);
     const sectionText = index => partsAt(index)[0].value;
@@ -858,6 +882,11 @@ window.B1Quiz = (() => {
       fullscreenBtn.querySelector("i").className = `fa-solid ${open ? "fa-compress" : "fa-expand"} mr-2`;
     };
     fullscreenBtn.addEventListener("click", () => setFullscreen(!isFullscreen()));
+    const essayHomework = get("essayHomework");
+    if (essayHomework) essayHomework.addEventListener("click", () => {
+      if (isFullscreen()) setFullscreen(false);
+      window.switchTab("tab-homework");
+    });
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && isFullscreen()) setFullscreen(false);
     });
@@ -1298,12 +1327,12 @@ window.B1Quiz = (() => {
         ${exerciseActions({ check: "checkStructuredExA", reveal: "revealStructuredExA", reset: "resetStructuredExA", feedback: "structuredExAFeedback" })}
       </section>` : ""}
       ${hasExB ? `<section id="tab-exB" class="tab-panel hidden space-y-5">
-        <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení B: Tvoř věty (${data.exB.length} úkolů)</h2><p class="mt-1 text-slate-300">${esc(data.exBInstructions || "U každého úkolu uprav výchozí větu podle zadání. Zkontroluj kritérium a modelovou odpověď odkryj až po vlastním pokusu.")}</p><p id="structuredExBProgress" class="mt-3 text-sky-300"></p></article>
+        <article class="glass-card rounded-2xl p-5"><h2 class="text-xl font-bold">Cvičení B: Tvoř věty (${data.exB.length} úkolů)</h2><p class="mt-1 text-slate-300">${esc(data.exBInstructions || (data.sharedSentenceBuilding ? "U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí." : "U každého úkolu uprav výchozí větu podle zadání. Zkontroluj kritérium a modelovou odpověď odkryj až po vlastním pokusu."))}</p><p id="structuredExBProgress" class="mt-3 text-sky-300"></p></article>
         <div id="structuredExBList" class="space-y-3"></div>
       </section>` : ""}
       ${hasPractice ? `<section id="tab-practice" class="tab-panel hidden space-y-5">
         <article ${reviewAttr("practice")} ${data.practice.test ? reviewContent(data.practice) : ""} class="glass-card space-y-4 rounded-2xl p-5">
-          ${essaySections ? `<div id="structuredEssayBuilder"></div>` : `<h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>${genderText(data.practice.title)}</h2>
+          ${essaySections ? `<h2 class="text-xl font-bold">${genderText(data.homework.title)}</h2><p class="leading-7 text-slate-300">${genderText(data.homework.prompt)}</p><div id="structuredEssayBuilder"></div>` : `<h2 class="text-xl font-bold"><i class="fa-solid fa-comments mr-2 text-sky-400"></i>${genderText(data.practice.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.practice.instructions)}</p>
           ${data.practice.test ? `<p id="structuredPassageTestWarning" class="rounded-lg border border-amber-500/40 bg-amber-950/30 p-3 text-amber-100" role="alert" tabindex="-1" hidden></p>` : ""}
           ${data.practice.image ? `<figure class="space-y-2"><img data-review-image src="${esc(data.practice.image.src)}" alt="${esc(data.practice.image.alt)}" class="h-auto max-w-full rounded-xl"><figcaption class="text-sm text-slate-400">${genderText(data.practice.image.caption)}</figcaption></figure>` : ""}
@@ -1343,7 +1372,7 @@ window.B1Quiz = (() => {
           ${!data.practice.test && !data.practice.menu && !data.practice.recipe ? `<label for="structuredPracticeText" class="block font-semibold text-slate-100">${esc(data.practice.editorLabel || "Poznámky k aktivitě")}</label>
           <textarea id="structuredPracticeText" rows="8" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.practice.placeholder || "Zapiš si nápady nebo svou přípravu…")}"></textarea>
           <div class="flex flex-wrap items-center gap-2"><button type="button" id="speakStructuredPractice" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Poslechnout text</button><button type="button" id="clearStructuredPractice" class="rounded-lg bg-slate-800 px-4 py-2">Vymazat</button><span id="structuredPracticeWords" class="text-slate-400" aria-live="polite">0 slov</span>                    <span id="structuredPracticeStatus" class="text-slate-400" aria-live="polite"></span></div>` : ""}`}
-                    ${hasHomework && !data.practice.test && !data.practice.menu && !data.practice.recipe ? `<button type="button" id="structuredPracticeHomework" class="mt-5 rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
+                    ${hasHomework && !essaySections && !data.practice.test && !data.practice.menu && !data.practice.recipe ? `<button type="button" id="structuredPracticeHomework" class="mt-5 rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
         </article>
       </section>` : ""}
       ${hasHomework ? `<section id="tab-homework" class="tab-panel hidden space-y-5">
@@ -1411,13 +1440,13 @@ window.B1Quiz = (() => {
             const alternatives = (exercise[2] || [])[gap] || [];
             return `${esc(part)}<input type="text" class="structured-exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}" data-alternatives="${esc(JSON.stringify(alternatives))}" data-gap-index="${gap}" aria-label="Odpověď ${index + 1}, mezera ${gap + 1}">`;
           }).join("");
-          return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${sentence}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
+          return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="whitespace-pre-line text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${sentence}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
         }
         const [before, after] = exercise[0].split("___");
         const answer = exercise[1];
         const width = Math.min(360, Math.max(100, [...answer].length * 11 + 24));
         const alternatives = exercise[2] ? ` data-alternatives="${esc(JSON.stringify(exercise[2]))}"` : "";
-        return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${esc(before)}<input type="text" class="structured-exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}"${alternatives} aria-label="Odpověď ${index + 1}">${esc(after)}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
+        return `<article ${reviewAttr(`exA-${index + 1}`)} data-exercise-index="${index}" class="glass-card rounded-xl p-4"><p class="whitespace-pre-line text-base leading-9"><b class="mr-2 text-sky-300">${index + 1}.</b>${esc(before)}<input type="text" class="structured-exA-input mx-1 inline-block max-w-full rounded-lg border border-slate-600 bg-slate-950 px-2 py-1 text-center text-sky-100" style="width:${width}px" data-answer="${esc(answer)}"${alternatives} aria-label="Odpověď ${index + 1}">${esc(after)}</p><p class="structured-exA-result mt-2 text-sm" aria-live="polite"></p></article>`;
       }).join("");
       if (hasExB && data.sharedSentenceBuilding) {
         if (!get("structuredExBList").querySelector("[data-sentence-index]")) {
@@ -1650,7 +1679,7 @@ window.B1Quiz = (() => {
     const practiceHomeworkButton = get("structuredPracticeHomework");
     if (practiceHomeworkButton) practiceHomeworkButton.addEventListener("click", () => window.switchTab("tab-homework"));
     if (essaySections) {
-      mountEssay(data.homework, app);
+      mountEssay(data.homework, app, { continueToHomework: true });
       return;
     }
     if (!hasHomework) return;
