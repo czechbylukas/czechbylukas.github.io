@@ -30,7 +30,7 @@
   }
 }
   </script>
-  <script>window.B1_LESSON = {"topic": "Cestování", "number": 4, "title": "Zážitek z cesty", "icon": "fa-suitcase-rolling", "notesKey": "cz_b1_l4_notes", "tabs": {"exC": "Role play"}};</script>
+  <script>window.B1_LESSON = {"topic": "Cestování", "number": 4, "title": "Zážitek z cesty", "icon": "fa-suitcase-rolling", "notesKey": "cz_b1_l4_notes", "tabs": {"exC": "Esej"}};</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-site.js"></script>
@@ -233,7 +233,7 @@
                     placeholder="e.g.&#10;+ Skvělé: 'z úschovny zavazadel'&#10;- Pozor na koncovku: 'z oddělení ztrát a nálezů'"></textarea>
 
           <button onclick="switchTab('tab-homework')" class="mt-2.5 w-full py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-arrow-right"></i> Domácí úkol &amp; Dopis
+            <i class="fa-solid fa-arrow-right"></i> Domácí úkol &amp; Esej
           </button>
         </div>
 
@@ -270,15 +270,23 @@
                     placeholder="e.g.&#10;+ Skvělé: 'z úschovny zavazadel'&#10;- Pozor na koncovku: 'z oddělení ztrát a nálezů'"></textarea>
 
           <button onclick="switchTab('tab-homework')" class="mt-2.5 w-full py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-arrow-right"></i> Domácí úkol &amp; Dopis
+            <i class="fa-solid fa-arrow-right"></i> Domácí úkol &amp; Esej
           </button>
         </div>
 
       </div>
     </section>
 
-    <!-- TAB 4: DYNAMIC ROLE PLAY SIMULATOR -->
+    <!-- TAB 4: ESSAY -->
     <section id="tab-exC" class="tab-content hidden space-y-8">
+      <div class="glass-card rounded-2xl border border-slate-800 p-5 space-y-4">
+        <h2 class="text-xl font-bold text-white"><i class="fa-solid fa-pen-nib mr-2 text-indigo-400"></i>Esej: Zážitek z cesty</h2>
+        <p class="text-sm text-slate-300">Napiš esej o skutečném nebo vymyšleném zážitku z cesty (80–120 slov). Popiš cestu, zajímavou nebo nepříjemnou situaci, její řešení a svůj dojem. Použij alespoň pět výrazů ve 2. pádě.</p>
+        <p class="text-sm text-slate-400">Tady esej napiš. Na kartě 5 ji zkontroluješ a odešleš k opravě.</p>
+        <div id="structuredEssayBuilder"></div>
+      </div>
+      <details class="glass-card rounded-2xl border border-slate-800 p-5 space-y-4">
+        <summary class="cursor-pointer font-bold text-sky-200">Další procvičování: rozhovor</summary>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         <div class="lg:col-span-2 space-y-8">
@@ -286,7 +294,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
                 <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
-                  <i class="fa-solid fa-comments text-indigo-400"></i> Dynamic Role Play Simulator
+                  <i class="fa-solid fa-comments text-indigo-400"></i> Procvičování rozhovoru
                 </h2>
                 <p class="text-base text-slate-300 mt-1">
                   Interaktivní trenažér konverzace na letišti a při řešení cestovních problémů.
@@ -369,6 +377,7 @@
         </div>
 
       </div>
+      </details>
     </section>
 
     <!-- TAB 5: HOMEWORK -->
@@ -380,11 +389,11 @@
         <p class="text-sm text-slate-300">Napiš esej o skutečném nebo vymyšleném zážitku z cesty (80–120 slov). Popiš cestu, zajímavou nebo nepříjemnou situaci, její řešení a svůj dojem. Použij alespoň pět výrazů ve 2. pádě.</p>
       </div>
       <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
-        <div id="structuredEssayBuilder"></div>
-        <details class="rounded-xl border border-slate-700 p-4">
-          <summary class="cursor-pointer font-bold text-sky-200">Zkontrolovat esej před odesláním</summary>
-          <div id="structuredEssayReview"></div>
-        </details>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-white">Tvá esej</h3>
+          <button type="button" onclick="switchTab('tab-exC')" class="rounded-lg bg-slate-800 px-4 py-2">Upravit esej</button>
+        </div>
+        <div id="structuredEssayReview"></div>
         <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
         <p class="text-sm text-slate-400">Tlačítko otevře e-mail učiteli se zadáním a tvojí esejí.</p>
         <div class="flex flex-wrap gap-3">
@@ -1055,7 +1064,7 @@
       renderQuizzes();
       B1Lesson.mountExA(EXA);
       renderExerciseB();
-      B1Lesson.mountEssay(ESSAY_HOMEWORK, document);
+      B1Lesson.mountEssay(ESSAY_HOMEWORK, document, { continueToHomework: true });
       B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "quiz1Container", items: QUIZ1_DATA }, { id: "quiz2Container", items: QUIZ2_DATA }], exercises: [{ id: "exAList", items: EXA }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, startRolePlaySession.toString(), renderStepByStepDialogue.toString()], resetVocabFilter: () => setVocabFilter("all") });
 
       const savedNotes = localStorage.getItem('cz_b1_l4_notes');

@@ -2050,8 +2050,11 @@ test("travel experience homework mounts the shared essay editor and submission c
   const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "4_Zazitek_z_cesty.html"), "utf8");
   const configSource = html.match(/const ESSAY_HOMEWORK = (\{[\s\S]*?\n    \});/);
   const homework = vm.runInNewContext(`(${configSource[1]})`);
+  const practice = html.slice(html.indexOf('<section id="tab-exC"'), html.indexOf("</section>", html.indexOf('<section id="tab-exC"')));
   const section = html.slice(html.indexOf('<section id="tab-homework"'), html.indexOf("</section>", html.indexOf('<section id="tab-homework"')));
-  for (const id of ["structuredEssayBuilder", "structuredEssayReview", "structuredHomeworkStatus", "mailStructuredHomework", "copyStructuredHomework"]) {
+  assert.ok(practice.includes('id="structuredEssayBuilder"'));
+  assert.ok(!section.includes('id="structuredEssayBuilder"'));
+  for (const id of ["structuredEssayReview", "structuredHomeworkStatus", "mailStructuredHomework", "copyStructuredHomework"]) {
     assert.ok(section.includes(`id="${id}"`), id);
   }
   const init = html.slice(html.indexOf("    window.onload = () => {"), html.indexOf("    };\n  </script>", html.indexOf("    window.onload = () => {")) + 6);
@@ -2061,7 +2064,7 @@ test("travel experience homework mounts the shared essay editor and submission c
     window: {}, document, ESSAY_HOMEWORK: homework,
     renderVocab() {}, renderStory1() {}, renderStory2() {}, renderQuizzes() {}, renderExerciseB() {}, updateHomeworkPack() {},
     B1Gender: { onChange() {} },
-    B1Lesson: { mountExA() {}, mountEssay: (config, root) => { mounted = { config, root }; } },
+    B1Lesson: { mountExA() {}, mountEssay: (config, root, options) => { mounted = { config, root, options }; } },
     B1LessonReview: { mountLegacyTravel() {} },
     B1Grammar: {}, localStorage: { getItem: () => null },
     VOCAB_DATA: [], EXA: [], SCENARIOS_EX_B: [], QUIZ1_DATA: [], QUIZ2_DATA: [],
@@ -2070,6 +2073,7 @@ test("travel experience homework mounts the shared essay editor and submission c
   vm.runInNewContext(`${init}\nwindow.onload();`, context);
   assert.equal(mounted.config, homework);
   assert.equal(mounted.root, document);
+  assert.equal(mounted.options.continueToHomework, true);
   assert.equal(homework.wordCount, "80–120");
   assert.equal(homework.sections.length, 4);
   assert.match(homework.prompt, /pět výrazů ve 2\. pádě/);
