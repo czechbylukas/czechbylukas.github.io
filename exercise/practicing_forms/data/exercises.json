@@ -6510,6 +6510,7 @@
           "pattern": "Žena",
           "singular": {
             "answer": "adrese",
+            "feedbackRule": "e-after-s",
             "adjectiveSet": "1"
           },
           "plural": {
@@ -6660,6 +6661,7 @@
           "pattern": "",
           "singular": {
             "answer": "domě",
+            "feedbackRule": "dum-u-o",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7888,6 +7890,7 @@
           "pattern": "",
           "singular": {
             "answer": "terase",
+            "feedbackRule": "e-after-s",
             "adjectiveSet": "1"
           },
           "plural": {

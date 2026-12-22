@@ -94,6 +94,23 @@ body {
     background: #fff0ef;
 }
 
+.general-feedback {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid var(--practice-border);
+    border-radius: 10px;
+    background: #f5f8ff;
+}
+
+.general-feedback h3 {
+    margin: 0 0 8px;
+}
+
+.general-feedback p {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
 .section-heading,
 .test-heading,
 .question-navigation {

@@ -1,6 +1,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
 const buildPracticeExercises = require('./data.js');
 const original = require('./data/exercises.json');
 
@@ -113,6 +116,55 @@ function item(data, testId, id) {
             return form.preferredAnswer === form.answer;
         }));
     }
+}
+
+{
+    const report = fs.readFileSync(path.join(__dirname, '../../reports/index.html'), 'utf8');
+    const start = report.indexOf('    function normalizePracticeAnswer(value) {');
+    const end = report.indexOf('    function renderGrammarPracticeAnswers(', start);
+    assert.ok(start !== -1 && end !== -1, 'Missing report feedback functions');
+    const feedback = vm.runInNewContext(report.slice(start, end) +
+        '\n({ isPracticeAnswerCorrect, practiceAutoFeedback })');
+    const data = buildPracticeExercises(original);
+
+    for (const id of ['case-6-3', 'case-6-17', 'case-6-74', 'case-6-78', 'case-6-84', 'case-6-85', 'case-6-88']) {
+        const exercise = item(data, 'case-6-singular', id);
+        for (const answer of [exercise.answer].concat(exercise.alternativeAnswers)) {
+            assert.equal(feedback.isPracticeAnswerCorrect(exercise, answer), true);
+            assert.doesNotMatch(feedback.practiceAutoFeedback(exercise, answer), /preferred/i);
+        }
+    }
+
+    const tenant = item(data, 'case-6-singular', 'case-6-44');
+    assert.equal(feedback.isPracticeAnswerCorrect(tenant, 'nájemníku'), true);
+    assert.equal(feedback.practiceAutoFeedback(tenant, ' NÁJEMNÍKU '),
+        'Both forms are correct. Nájemníkovi is preferred!');
+    assert.equal(feedback.practiceAutoFeedback(tenant, 'nájemníkovi'), '');
+    assert.equal(feedback.practiceAutoFeedback(tenant, 'nájemníka'), '');
+
+    const rental = item(data, 'case-6-singular', 'case-6-54');
+    assert.match(feedback.practiceAutoFeedback(rental, 'podnájemu'), /Movable "e"/);
+}
+
+{
+    const report = fs.readFileSync(path.join(__dirname, '../../reports/index.html'), 'utf8');
+    const start = report.indexOf('    function normalizePracticeAnswer(value) {');
+    const end = report.indexOf('    function renderGrammarPracticeAnswers(', start);
+    const feedback = vm.runInNewContext(report.slice(start, end) + '\n({ practiceDefaultFeedback })');
+    const data = buildPracticeExercises(original);
+    for (const [id, answer, expected] of [
+        ['case-6-2', 'adresě', /After "s"/],
+        ['case-6-11', 'důmě', /dům → domě/],
+        ['case-6-15', 'garáž', /kost/],
+        ['case-6-91', 'terasě', /After "s"/],
+        ['case-6-74', 'sklepu', /Both forms are correct/],
+        ['case-6-2', 'adrese', /^Correct\.$/],
+        ['case-6-2', 'wrong', /Check the correct form: adrese/],
+    ]) {
+        assert.match(feedback.practiceDefaultFeedback(item(data, 'case-6-singular', id), answer, false), expected);
+    }
+    assert.equal(feedback.practiceDefaultFeedback(item(data, 'case-6-singular', 'case-6-2'), '', false), '');
+    assert.equal(feedback.practiceDefaultFeedback({ answer: '-' }, 'Name', true), 'Awaiting teacher review.');
 }
 
 console.log('Practice data tests passed.');

@@ -555,6 +555,11 @@
         document.getElementById('test-score').textContent = score;
         document.getElementById('test-progress-bar').style.width =
             (counted.length ? answered / counted.length * 100 : 0) + '%';
+        const feedback = publishedFeedback[currentTest.id];
+        const generalFeedback = feedback && typeof feedback.generalFeedback === 'string'
+            ? feedback.generalFeedback : '';
+        document.getElementById('general-feedback-text').textContent = generalFeedback;
+        document.getElementById('general-feedback').hidden = !generalFeedback.trim();
     }
 
     function renderGrammarOverview(test) {
