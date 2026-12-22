@@ -61,7 +61,11 @@
                             adjective: adjective,
                             answer: value + ' ' + form.answer
                         };
-                        if (form.adjectiveAlternatives && form.adjectiveAlternatives.indexOf(adjective) !== -1) {
+                        if (form.preferredAnswer) {
+                            result.preferredAnswer = value + ' ' + form.preferredAnswer;
+                        }
+                        if (form.alternativeAnswers && (form.feedbackRule === 'both-forms' ||
+                                (form.adjectiveAlternatives && form.adjectiveAlternatives.indexOf(adjective) !== -1))) {
                             result.alternativeAnswers = form.alternativeAnswers.map(function (alternative) {
                                 return value + ' ' + alternative;
                             });

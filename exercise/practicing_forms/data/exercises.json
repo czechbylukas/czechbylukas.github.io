@@ -2321,6 +2321,7 @@
           "pattern": "Pán (živ.)",
           "singular": {
             "answer": "básníkovi",
+            "preferredAnswer": "básníkovi",
             "alternativeAnswers": [
               "básníku"
             ],
@@ -2503,6 +2504,7 @@
           "pattern": "Muž (životný)",
           "singular": {
             "answer": "čtenářovi",
+            "preferredAnswer": "čtenářovi",
             "alternativeAnswers": [
               "čtenáři"
             ],
@@ -6524,6 +6526,10 @@
           "pattern": "",
           "singular": {
             "answer": "balkonu",
+            "alternativeAnswers": [
+              "balkoně"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -6670,6 +6676,7 @@
           "pattern": "",
           "singular": {
             "answer": "dveřích",
+            "feedbackRule": "plural-only",
             "adjectiveSet": "3"
           },
           "plural": {
@@ -6686,6 +6693,7 @@
           "pattern": "",
           "singular": {
             "answer": "dvoře",
+            "feedbackRule": "dvur-u-o",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -6718,6 +6726,7 @@
           "pattern": "",
           "singular": {
             "answer": "garáži",
+            "feedbackRule": "garaz-kost",
             "adjectiveSet": "1"
           },
           "plural": {
@@ -6751,6 +6760,10 @@
           "pattern": "",
           "singular": {
             "answer": "internetu",
+            "alternativeAnswers": [
+              "internetě"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -6834,6 +6847,7 @@
           "pattern": "",
           "singular": {
             "answer": "koleji",
+            "feedbackRule": "kolej-pisen",
             "adjectiveSet": "1"
           },
           "plural": {
@@ -6996,6 +7010,11 @@
           "pattern": "",
           "singular": {
             "answer": "majitelovi",
+            "preferredAnswer": "majitelovi",
+            "alternativeAnswers": [
+              "majiteli"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7079,6 +7098,7 @@
           "pattern": "",
           "singular": {
             "answer": "nájmu",
+            "feedbackRule": "movable-e",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7127,6 +7147,11 @@
           "pattern": "",
           "singular": {
             "answer": "nájemníkovi",
+            "preferredAnswer": "nájemníkovi",
+            "alternativeAnswers": [
+              "nájemníku"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7273,6 +7298,7 @@
           "pattern": "",
           "singular": {
             "answer": "podnájmu",
+            "feedbackRule": "movable-e",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7471,6 +7497,7 @@
           "pattern": "",
           "singular": {
             "answer": "pronájmu",
+            "feedbackRule": "movable-e",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7569,6 +7596,10 @@
           "pattern": "",
           "singular": {
             "answer": "sklepě",
+            "alternativeAnswers": [
+              "sklepu"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7645,7 +7676,11 @@
           "id": "case-6-78",
           "pattern": "",
           "singular": {
-            "answer": "spolubydlícím / spolubydlící",
+            "answer": "spolubydlícím",
+            "alternativeAnswers": [
+              "spolubydlící"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7744,6 +7779,10 @@
           "pattern": "",
           "singular": {
             "answer": "stropě",
+            "alternativeAnswers": [
+              "stropu"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7760,6 +7799,10 @@
           "pattern": "",
           "singular": {
             "answer": "stole",
+            "alternativeAnswers": [
+              "stolu"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {
@@ -7809,6 +7852,10 @@
           "pattern": "",
           "singular": {
             "answer": "světlu",
+            "alternativeAnswers": [
+              "světle"
+            ],
+            "feedbackRule": "both-forms",
             "adjectiveSet": "2"
           },
           "plural": {

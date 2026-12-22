@@ -52,6 +52,42 @@ class ExerciseDataTests(unittest.TestCase):
         self.assertEqual(plural["answer"], "studenty")
         self.assertEqual(adjectives["mladý"], "mladými")
 
+    def test_locative_singular_alternatives_and_feedback(self):
+        alternatives = {
+            "nájemník": ("nájemníkovi", "nájemníku"),
+            "sklep": ("sklepě", "sklepu"),
+            "strop": ("stropě", "stropu"),
+            "stůl": ("stole", "stolu"),
+            "světlo": ("světlu", "světle"),
+            "spolubydlící": ("spolubydlícím", "spolubydlící"),
+        }
+        for word, (answer, alternative) in alternatives.items():
+            with self.subTest(word=word):
+                singular = WORDS[word]["cases"]["case-6"]["singular"]
+                self.assertEqual(singular["answer"], answer)
+                self.assertEqual(singular["alternativeAnswers"], [alternative])
+                self.assertEqual(singular["feedbackRule"], "both-forms")
+                if word == "nájemník":
+                    self.assertEqual(singular["preferredAnswer"], "nájemníkovi")
+                else:
+                    self.assertNotIn("preferredAnswer", singular)
+
+        for word in ("nájem", "podnájem", "pronájem"):
+            with self.subTest(word=word):
+                singular = WORDS[word]["cases"]["case-6"]["singular"]
+                self.assertEqual(singular["feedbackRule"], "movable-e")
+
+        for word, case_id, preferred in (
+            ("básník", "case-3", "básníkovi"),
+            ("čtenář", "case-3", "čtenářovi"),
+            ("majitel", "case-6", "majitelovi"),
+        ):
+            with self.subTest(word=word):
+                singular = WORDS[word]["cases"][case_id]["singular"]
+                self.assertEqual(singular["preferredAnswer"], preferred)
+
+        self.assertEqual(WORDS["terasa"]["cases"]["case-6"]["singular"]["answer"], "terase")
+
     def test_tense_answer_ids_are_unique(self):
         for test_id in ("past-tense", "present-tense", "future-tense"):
             ids = [item["id"] for verb, word in WORDS.items() if test_id in word.get("tenses", {})

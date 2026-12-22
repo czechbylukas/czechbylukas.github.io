@@ -786,23 +786,33 @@ if (u.mistakes) {
         return practiceCorrectAnswers(item).some(answer => normalizePracticeAnswer(value) === normalizePracticeAnswer(answer));
     }
 
+    const countPracticeE = value => (value.match(/[eě]/g) || []).length;
+    const stripPracticeE = value => value.replace(/[eě]/g, '');
+
+    // Each rule fires only when `matches` recognises a known common mistake (or a valid alternative form).
+    // `value` and `answer` are already normalized (trimmed, lowercased, single spaces).
     const PRACTICE_FEEDBACK_RULES = {
-        'both-forms': { appliesTo: 'correct', text: item => 'Both forms are correct. ' + item.answer.charAt(0).toLocaleUpperCase() + item.answer.slice(1) + ' is preferred!' },
-        'movable-e': { appliesTo: 'incorrect', text: 'Movable "e" will disappear for better pronunciation.' },
-        'masculine-ista': { appliesTo: 'incorrect', text: 'Fotbalista is a masculine noun and is declined like "předseda": fotbalistovi.' },
-        'softened-h': { appliesTo: 'incorrect', text: 'The combination "hě" does not exist in Czech, so the "h" must be softened to "z": knize.' },
-        'e-after-l': { appliesTo: 'incorrect', text: 'Ě is never written after "l", so the ending is "e": kapele (not kapelě).' },
-        'softened-k': { appliesTo: 'incorrect', text: 'Feminine nouns ending in -ka soften before this ending: k → c (linka → lince, atletika → atletice).' },
-        'softened-ch-h': { appliesTo: 'incorrect', text: 'After -cha, "ch" softens to "š" and after -ha, "h" softens to "z": sprcha → sprše, podlaha → podlaze.' },
-        'adjective-u-o': { appliesTo: 'incorrect', text: 'The adjective must be declined too: kulturnímu domu. Also, ů changes to o in these cases (dům → domu).' },
-        'foreign-um': { appliesTo: 'incorrect', text: 'Foreign nouns ending in -um lose the -um in the dative: muzeum → muzeu.' }
+        'both-forms': { appliesTo: 'correct', matches: (value, answer) => value !== answer, text: item => 'Both forms are correct. ' + item.answer.charAt(0).toLocaleUpperCase() + item.answer.slice(1) + ' is preferred!' },
+        'movable-e': { appliesTo: 'incorrect', matches: (value, answer) => stripPracticeE(value) === stripPracticeE(answer) && countPracticeE(value) > countPracticeE(answer), text: 'Movable "e" will disappear for better pronunciation.' },
+        'masculine-ista': { appliesTo: 'incorrect', matches: value => /ist[eě]$/.test(value), text: 'Fotbalista is a masculine noun and is declined like "předseda": fotbalistovi.' },
+        'softened-h': { appliesTo: 'incorrect', matches: value => /ih[eě]$/.test(value), text: 'The combination "hě" does not exist in Czech, so the "h" must be softened to "z": knize.' },
+        'e-after-l': { appliesTo: 'incorrect', matches: value => /lě$/.test(value), text: 'Ě is never written after "l", so the ending is "e": kapele (not kapelě).' },
+        'softened-k': { appliesTo: 'incorrect', matches: (value, answer) => value === answer.replace(/c([eě])$/, 'k$1'), text: 'Feminine -ka softens: k → c (linka → lince).' },
+        'softened-ch-h': { appliesTo: 'incorrect', matches: (value, answer) => value === answer.replace(/š(e)$/, 'ch$1').replace(/z(e)$/, 'h$1'), text: 'After -cha, "ch" softens to "š" and after -ha, "h" softens to "z": sprcha → sprše, podlaha → podlaze.' },
+        'adjective-u-o': { appliesTo: 'incorrect', matches: value => value === 'kulturnu domu' || value === 'kulturnímu důmu', text: 'The adjective must be declined too: kulturnímu domu. Also, ů changes to o in these cases (dům → domu).' },
+        'foreign-um': { appliesTo: 'incorrect', matches: value => value === 'muzeum', text: 'Foreign nouns ending in -um lose the -um in the dative: muzeum → muzeu.' },
+        'dvur-u-o': { appliesTo: 'incorrect', matches: value => /dvůr[uě]$/.test(value), text: 'ů changes to o in this noun: dvůr → dvoře (not dvůře or dvůru).' },
+        'garaz-kost': { appliesTo: 'incorrect', matches: value => /garáž[eě]$/.test(value), text: 'Garáž is declined like "kost": garáži (not garáže).' },
+        'kolej-pisen': { appliesTo: 'incorrect', matches: value => /koleje$/.test(value), text: 'Kolej is declined like "píseň": koleji (not koleje).' },
+        'plural-only': { appliesTo: 'incorrect', matches: value => /^dveř/.test(value), text: 'The noun "dveře" exists only in the plural; there is no singular form.' }
     };
 
     function practiceAutoFeedback(item, value) {
         const rule = PRACTICE_FEEDBACK_RULES[item.feedbackRule];
-        if (!rule || !String(value || '').trim()) return '';
+        if (!rule || typeof item.answer !== 'string' || !String(value || '').trim()) return '';
         const correct = isPracticeAnswerCorrect(item, value);
         if ((rule.appliesTo === 'correct') !== correct) return '';
+        if (!rule.matches(normalizePracticeAnswer(value), normalizePracticeAnswer(item.answer))) return '';
         return typeof rule.text === 'function' ? rule.text(item) : rule.text;
     }
 

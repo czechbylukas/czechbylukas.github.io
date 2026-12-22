@@ -12,6 +12,7 @@ Declined and conjugated answers are explicit Czech forms and must be edited sepa
   fields preserve the original person order.
 - Prepositions are generated from the case and the next word. Alternative noun answers,
   feedback rules and selected adjective alternatives are kept with the relevant case form.
+  Alternatives are equally acceptable unless `preferredAnswer` explicitly marks a preferred form.
 - Do not change existing case IDs, tense IDs or person IDs: saved answers and teacher
   feedback use those IDs. New words need unique IDs following the existing format.
 

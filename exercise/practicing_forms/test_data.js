@@ -60,4 +60,59 @@ function item(data, testId, id) {
     assert.throws(function () { buildPracticeExercises(source); }, /Missing adjective set/);
 }
 
+{
+    const data = buildPracticeExercises(original);
+    const locativeForms = [
+        ['nájemník', 'case-6-44', 'nájemníkovi', 'nájemníku'],
+        ['sklep', 'case-6-74', 'sklepě', 'sklepu'],
+        ['strop', 'case-6-84', 'stropě', 'stropu'],
+        ['stůl', 'case-6-85', 'stole', 'stolu'],
+        ['světlo', 'case-6-88', 'světlu', 'světle'],
+        ['spolubydlící', 'case-6-78', 'spolubydlícím', 'spolubydlící'],
+    ];
+    for (const [base, id, answer, alternative] of locativeForms) {
+        const exercise = item(data, 'case-6-singular', id);
+        assert.equal(exercise.base, base);
+        assert.equal(exercise.answer, answer);
+        assert.deepEqual(exercise.alternativeAnswers, [alternative]);
+        assert.equal(exercise.preferredAnswer, base === 'nájemník' ? answer : undefined);
+
+        const adjectiveExercise = item(data, 'case-6-adjective-singular', id);
+        assert.ok(adjectiveExercise.forms.every(function (form) {
+            return form.alternativeAnswers.includes(form.answer.replace(answer, alternative));
+        }));
+        assert.ok(adjectiveExercise.forms.every(function (form) {
+            return base === 'nájemník'
+                ? form.preferredAnswer === form.answer
+                : form.preferredAnswer === undefined;
+        }));
+    }
+
+    for (const [base, id] of [
+        ['nájem', 'case-6-41'],
+        ['podnájem', 'case-6-54'],
+        ['pronájem', 'case-6-67'],
+    ]) {
+        const exercise = item(data, 'case-6-singular', id);
+        assert.equal(exercise.base, base);
+        assert.equal(exercise.feedbackRule, 'movable-e');
+    }
+
+    assert.equal(item(data, 'case-6-singular', 'case-6-91').answer, 'terase');
+
+    for (const [testId, id, answer] of [
+        ['case-3-singular', 'case-3-7', 'básníkovi'],
+        ['case-3-singular', 'case-3-18', 'čtenářovi'],
+        ['case-6-singular', 'case-6-35', 'majitelovi'],
+    ]) {
+        const exercise = item(data, testId, id);
+        assert.equal(exercise.preferredAnswer, answer);
+        const adjectiveTestId = testId.replace('-singular', '-adjective-singular');
+        const adjectiveExercise = item(data, adjectiveTestId, id);
+        assert.ok(adjectiveExercise.forms.every(function (form) {
+            return form.preferredAnswer === form.answer;
+        }));
+    }
+}
+
 console.log('Practice data tests passed.');
