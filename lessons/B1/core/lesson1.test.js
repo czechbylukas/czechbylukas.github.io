@@ -449,6 +449,13 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
   const instruction = "Čti nahlas. Označ tvary ve 4. pádě. Potom odpověz na otázky ke čtení.";
   assert.ok(app.innerHTML.includes(instruction));
   assert.match(app.innerHTML, /instructions&quot;:&quot;Čti nahlas\. Označ tvary ve 4\. pádě/);
+
+  const workHtml = fs.readFileSync(path.join(__dirname, "..", "6_prace", "1_kde_pracuji.html"), "utf8");
+  context.lesson = vm.runInNewContext(`(${workHtml.match(/window\.B1_LESSON_DATA\s*=\s*(\{[\s\S]*?\n\});/)[1]})`);
+  assert.throws(() => vm.runInNewContext("mountStructured(lesson);", context), error => error === stopAfterMarkup);
+  assert.match(app.innerHTML, /Povolání<input type="text" data-menu-field="name"/);
+  assert.match(app.innerHTML, /Můj profil povolání/);
+  assert.doesNotMatch(app.innerHTML, /data-menu-field="[^"]+:price"/);
 });
 
 test("holiday lesson covers Czech public holidays and comparison homework", () => {
@@ -1508,6 +1515,112 @@ test("remaining work lessons use instrumental vocabulary, models and unambiguous
   }
 });
 
+test("dream job sentence-building uses shared layout and five ordered changes", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "6_prace", "2_prace_snu.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA\s*=\s*(\{[\s\S]*?\n\});/)[1]})`);
+  const steps = [
+    ["Pracuji s přátelským kolegou.", "Ve firmě pracuji s přátelským kolegou.", "Ve firmě pracuji denně s přátelským kolegou.", "Ve firmě pracuji denně s přátelským kolegou, protože spolupráce mě baví.", "Ve firmě pracuji denně s přátelským kolegou, protože spolupráce mě baví a práce mě těší."],
+    ["Anna je učitelka.", "Anna je novinářkou.", "Anna je zkušenou novinářkou.", "Anna je zkušenou novinářkou, protože ji baví psaní.", "Anna je zkušenou novinářkou, protože ji baví psaní a práce v redakci."],
+    ["Jana pracuje v kanceláři.", "Jana pracuje v malé kanceláři.", "Jana pracuje obvykle v malé kanceláři.", "Jana pracuje obvykle v malé kanceláři, protože tam má klid.", "Jana pracuje obvykle v malé kanceláři, protože tam má klid a může se soustředit."],
+    ["Pracujeme s lidmi.", "Pracujeme se zákazníky.", "Pracujeme se zahraničními zákazníky.", "Pracujeme v hotelu se zahraničními zákazníky.", "Pracujeme v hotelu se zahraničními zákazníky každý den."],
+    ["Ve firmě se zabývám komunikací.", "Ve firmě se zabývám písemnou komunikací.", "Ve firmě se pravidelně zabývám písemnou komunikací.", "Ve firmě se pravidelně zabývám písemnou komunikací s klienty.", "Ve firmě se pravidelně zabývám písemnou komunikací s klienty, protože mě to baví."],
+    ["Výhodou práce je klid.", "Výhodou práce z domova je klid.", "Výhodou práce z domova je velký klid.", "Výhodou práce z domova je někdy velký klid.", "Výhodou práce z domova je někdy velký klid, protože člověk pracuje v tichu."],
+    ["Jana je zdravotní sestra.", "Jana je zkušená zdravotní sestra.", "Jana je zkušená zdravotní sestra v nemocnici.", "Jana je opravdu zkušená zdravotní sestra v nemocnici.", "Jana je opravdu zkušená zdravotní sestra v nemocnici a pracuje s pacienty."],
+    ["Firma pracuje s přístroji.", "Firma pracuje s moderními přístroji.", "Firma pracuje každý den s moderními přístroji.", "Firma pracuje každý den v laboratoři s moderními přístroji.", "Firma pracuje každý den v laboratoři s moderními přístroji, protože je to důležité."],
+    ["Práce v prostředí mě baví.", "Práce v příjemném prostředí mě baví.", "Práce v příjemném pracovním prostředí mě baví.", "Práce v příjemném pracovním prostředí mě opravdu baví.", "Práce v příjemném pracovním prostředí mě opravdu baví, protože mám dobré kolegy."],
+    ["Nová pozice je příležitost.", "Nová pozice je zajímavá příležitost.", "Nová pozice je zajímavá příležitost k profesnímu rozvoji.", "Nová pozice je zajímavá příležitost k profesnímu rozvoji, protože se mohu učit nové věci.", "Nová pozice je opravdu zajímavá příležitost k profesnímu rozvoji, protože se mohu učit nové věci."]
+  ];
+  assert.equal(data.sharedSentenceBuilding, true);
+  assert.equal(data.exB.length, steps.length);
+  data.exB.forEach((task, index) => {
+    let before = task.start;
+    assert.equal(task.changes.length, 5);
+    task.changes.forEach((change, step) => {
+      const after = steps[index][step];
+      assert.doesNotMatch(change, /shoduj|malým písmenem|před tečku/i);
+      const insertion = change.match(/^(Před|Za) slovo „([^“]+)“ přidej/);
+      const replacement = change.match(/^(?:Slovo|Spojení) „([^“]+)“ nahraď/);
+      if (insertion) {
+        const anchor = before.indexOf(insertion[2]);
+        assert.notEqual(anchor, -1, change);
+        const position = anchor + (insertion[1] === "Za" ? insertion[2].length : 0);
+        assert.ok(after.startsWith(before.slice(0, position)) && after.endsWith(before.slice(position)), change);
+      } else if (replacement) {
+        assert.ok(before.includes(replacement[1]), change);
+        const [prefix, suffix] = before.split(replacement[1]);
+        assert.ok(after.startsWith(prefix) && after.endsWith(suffix), change);
+      } else if (change.startsWith("Na začátek věty")) {
+        assert.ok(after.endsWith(before[0].toLocaleLowerCase("cs-CZ") + before.slice(1)), change);
+      } else if (change.startsWith("Na konec věty")) {
+        assert.ok(after.startsWith(before.slice(0, -1)) && after.endsWith("."), change);
+      } else {
+        assert.fail(`Unexpected instruction: ${change}`);
+      }
+      before = after;
+    });
+    assert.equal(before, task.model);
+  });
+});
+
+test("remaining work lessons use shared sentence building with consistent corrected tasks", () => {
+  const folder = path.join(__dirname, "..", "6_prace");
+  const files = fs.readdirSync(folder).filter(file => /^[13456789]_.*\.html$/.test(file));
+  assert.equal(files.length, 8);
+  const lessons = new Map(files.map(file => {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA\s*=\s*(\{[\s\S]*?\n\});/)[1]})`);
+    return [Number(file[0]), data];
+  }));
+  for (const [number, data] of lessons) {
+    assert.equal(data.sharedSentenceBuilding, true, `lesson ${number}`);
+    assert.equal(data.exB.length, 10);
+    for (const task of data.exB) {
+      assert.equal(task.changes.length, 5);
+      assert.ok(task.changes.every(change => !/shoduj|malým písmenem|před tečku/i.test(change)));
+    }
+  }
+  const farewell = lessons.get(9).exB[2];
+  assert.match(farewell.changes[0], /„kolegou“ nahraď/);
+  assert.match(farewell.changes[1], /Před slovo „kolegy“/);
+  assert.equal(farewell.model, "Loučím se před odchodem v kanceláři s milými kolegy a děkuji jim za spolupráci.");
+  assert.match(lessons.get(5).exB[1].model, /se zahraničním zákazníkem/);
+  assert.match(lessons.get(6).exB[1].model, /se vstupním formulářem/);
+  assert.match(lessons.get(8).exB[2].model, /^Nyní se zabývám svým profesním rozvojem/);
+  for (const [number, index] of [[5, 3], [6, 5], [8, 0], [9, 1], [9, 7]]) {
+    const task = lessons.get(number).exB[index];
+    assert.match(task.start, /spokojen\{\{ý\|á\}\}/);
+    assert.match(task.model, /spokojen\{\{ý\|á\}\}/);
+  }
+  assert.match(lessons.get(4).exB[6].model, /^Jana je velmi spokojená/);
+});
+
+test("profession practice connects examples and sorting to a homework profile", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "6_prace", "1_kde_pracuji.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA\s*=\s*(\{[\s\S]*?\n\});/)[1]})`);
+  assert.equal(data.practice.examples.menus.length, 3);
+  assert.equal(data.practice.sort.categories.length, 6);
+  assert.equal(new Set(data.practice.sort.items.map(item => item[0])).size, data.practice.sort.items.length);
+  for (const [profession, categories] of data.practice.sort.items) {
+    for (const category of [].concat(categories)) {
+      assert.ok(data.practice.sort.categories.some(item => item.id === category), profession);
+    }
+  }
+  assert.equal(data.practice.menu.showPrices, false);
+  assert.equal(data.practice.menu.sections.length, 6);
+  assert.deepEqual(Array.from(data.practice.menu.sections, section => section.label), [
+    "Kde pracujete?", "Co v práci děláte?", "S kým pracujete?",
+    "S čím pracujete?", "Co musíte umět?", "Proč je vaše práce důležitá?"
+  ]);
+  for (const example of data.practice.examples.menus) {
+    assert.deepEqual(Array.from(example.items, item => item[0]),
+      ["Kde pracujete?", "Co děláte?", "S kým pracujete?", "S čím pracujete?"]);
+  }
+  assert.match(data.homework.prompt, /v 1\. osobě/);
+  assert.ok(data.homework.promptBubbles.includes("Spolupracuji s…"));
+  assert.equal(data.homework.promptBubblesMarkUsed, true);
+  assert.match(data.homework.prompt, /kartě 4/);
+});
+
 test("work exercises form natural sentences and accept either manager gender", () => {
   const folder = path.join(__dirname, "..", "6_prace");
   const getLesson = file => {
@@ -1639,6 +1752,27 @@ test("menu editor saves, restores and includes its contents in the homework subm
   listeners.input();
   assert.match(preview.innerHTML, /&lt;b&gt;polévka&lt;\/b&gt;/);
   assert.doesNotMatch(preview.innerHTML, /<b>polévka<\/b>/);
+
+  context.cfg.homeworkKey = "profile";
+  context.menu = {
+    sections: [{ id: "soup", label: "Kde pracuje?" }],
+    reportTitle: "PROFIL POVOLÁNÍ", previewTitle: "Můj profil povolání",
+    emptyPreview: "Nejdřív si připrav profil.", savedMessage: "Profil se ukládá."
+  };
+  fields.forEach(field => { field.value = ""; });
+  const profileReport = vm.runInNewContext("mountMenuBuilder(menu, app);", context);
+  assert.equal(preview.textContent, "Nejdřív si připrav profil.");
+  fields[0].value = "Lékařka";
+  fields[1].value = "V nemocnici";
+  listeners.input();
+  assert.equal(status.textContent, "Profil se ukládá.");
+  assert.match(profileReport(), /PROFIL POVOLÁNÍ – Lékařka\nKde pracuje\?: V nemocnici/);
+  context.getMenuReport = profileReport;
+  assert.match(vm.runInNewContext("homeworkSubmission();", context), /PROFIL POVOLÁNÍ – Lékařka[\s\S]*DOMÁCÍ ÚKOL/);
+  fields.forEach(field => { field.value = ""; });
+  vm.runInNewContext("mountMenuBuilder(menu, app);", context);
+  assert.equal(fields[0].value, "Lékařka");
+  assert.equal(fields[1].value, "V nemocnici");
 });
 
 function travelRoleplayHarness(saved = new Map(), storage = {}) {

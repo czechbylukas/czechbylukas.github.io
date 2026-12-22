@@ -150,7 +150,7 @@ function item(data, testId, id) {
     const report = fs.readFileSync(path.join(__dirname, '../../reports/index.html'), 'utf8');
     const start = report.indexOf('    function normalizePracticeAnswer(value) {');
     const end = report.indexOf('    function renderGrammarPracticeAnswers(', start);
-    const feedback = vm.runInNewContext(report.slice(start, end) + '\n({ practiceDefaultFeedback })');
+    const feedback = vm.runInNewContext(report.slice(start, end) + '\n({ practiceDefaultFeedback, practiceDraftComment })');
     const data = buildPracticeExercises(original);
     for (const [id, answer, expected] of [
         ['case-6-2', 'adresě', /After "s"/],
@@ -165,6 +165,39 @@ function item(data, testId, id) {
     }
     assert.equal(feedback.practiceDefaultFeedback(item(data, 'case-6-singular', 'case-6-2'), '', false), '');
     assert.equal(feedback.practiceDefaultFeedback({ answer: '-' }, 'Name', true), 'Awaiting teacher review.');
+
+    const address = item(data, 'case-6-singular', 'case-6-2');
+    const draft = {
+        comments: { [address.id]: 'Teacher comment' },
+        answerValues: { [address.id]: 'adresě' },
+        commentEdits: { [address.id]: true }
+    };
+    assert.equal(feedback.practiceDraftComment(draft, address, 'adrese', false).text, 'Teacher comment');
+    draft.comments[address.id] = feedback.practiceDefaultFeedback(address, 'adresě', false);
+    draft.commentEdits[address.id] = false;
+    assert.equal(feedback.practiceDraftComment(draft, address, 'adrese', false).text, 'Correct.');
+    delete draft.commentEdits[address.id];
+    assert.equal(feedback.practiceDraftComment(draft, address, 'adrese', false).text, 'Correct.');
+    draft.comments[address.id] = 'Older teacher comment';
+    assert.equal(feedback.practiceDraftComment(draft, address, 'adrese', false).text, 'Older teacher comment');
+}
+
+{
+    const report = fs.readFileSync(path.join(__dirname, '../../reports/index.html'), 'utf8');
+    const start = report.indexOf('    function grammarPracticeDraftKey(');
+    const end = report.indexOf('    function saveGrammarPracticeDraft(', start);
+    let stored = JSON.stringify({ comments: { blank: '', written: 'Keep this' } });
+    const getDraft = vm.runInNewContext(report.slice(start, end) + '\ngetGrammarPracticeDraft', {
+        localStorage: { getItem: () => stored },
+        console
+    });
+    let draft = getDraft('student', 'test', {}, null);
+    assert.equal(draft.comments.blank, undefined);
+    assert.equal(draft.comments.written, 'Keep this');
+    stored = JSON.stringify({ version: 3, comments: { blank: '' }, generalFeedback: 'Edited' });
+    draft = getDraft('student', 'test', {}, null);
+    assert.equal(draft.comments.blank, '');
+    assert.equal(draft.generalFeedback, 'Edited');
 }
 
 console.log('Practice data tests passed.');

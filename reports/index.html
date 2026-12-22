@@ -737,7 +737,7 @@ if (u.mistakes) {
             if (savedDraft) {
                 const parsed = JSON.parse(savedDraft);
                 if (parsed && parsed.comments && typeof parsed.comments === 'object') {
-                    if (parsed.version !== 2) {
+                    if (!parsed.version) {
                         Object.keys(parsed.comments).forEach(itemId => {
                             if (!parsed.comments[itemId]) delete parsed.comments[itemId];
                         });
@@ -751,17 +751,25 @@ if (u.mistakes) {
 
         if (published && published.items) {
             const comments = {};
+            const answerValues = {};
+            const commentEdits = {};
             Object.keys(published.items).forEach(itemId => {
-                comments[itemId] = published.items[itemId].comment || '';
+                const item = published.items[itemId];
+                if (item.comment || published.feedbackVersion) comments[itemId] = item.comment || '';
+                answerValues[itemId] = item.studentAnswer || '';
+                if (typeof item.commentEdited === 'boolean') commentEdits[itemId] = item.commentEdited;
             });
-            return { comments, generalFeedback: published.generalFeedback };
+            return {
+                comments, answerValues, commentEdits, generalFeedback: published.generalFeedback,
+                generalFeedbackEdited: published.generalFeedbackEdited
+            };
         }
 
         const oldTestComments = legacyComments[testId] || {};
         const comments = {};
         Object.keys(oldTestComments).forEach(itemId => {
             const comment = oldTestComments[itemId];
-            comments[itemId] = comment && typeof comment.text === 'string' ? comment.text : '';
+            if (comment && typeof comment.text === 'string' && comment.text) comments[itemId] = comment.text;
         });
         return { comments };
     }
@@ -771,13 +779,19 @@ if (u.mistakes) {
         const draftStatus = document.getElementById('grammar-practice-draft-status');
         if (!container || !draftStatus) return;
         const comments = {};
+        const answerValues = {};
+        const commentEdits = {};
         container.querySelectorAll('.practice-comment-input').forEach(input => {
             comments[input.dataset.itemId] = input.value;
+            answerValues[input.dataset.itemId] = input.dataset.answerValue;
+            commentEdits[input.dataset.itemId] = input.dataset.edited === 'true';
         });
         const generalFeedback = document.getElementById('grammar-practice-general-feedback');
         try {
             localStorage.setItem(grammarPracticeDraftKey(uid, testId), JSON.stringify({
-                version: 2, comments, generalFeedback: generalFeedback ? generalFeedback.value : ''
+                version: 4, comments, answerValues, commentEdits,
+                generalFeedback: generalFeedback ? generalFeedback.value : '',
+                generalFeedbackEdited: generalFeedback && generalFeedback.dataset.edited === 'true'
             }));
             draftStatus.textContent = 'Draft saved in this browser. The student cannot see it until you send it.';
         } catch (error) {
@@ -842,6 +856,21 @@ if (u.mistakes) {
         const specific = practiceAutoFeedback(item, value);
         if (specific) return specific;
         return isPracticeAnswerCorrect(item, value) ? 'Correct.' : 'Check the correct form: ' + practiceCorrectAnswers(item).join(' / ') + '.';
+    }
+
+    function practiceDraftComment(draft, item, value, manualReview) {
+        const hasComment = Object.prototype.hasOwnProperty.call(draft.comments, item.id);
+        const previousAnswer = draft.answerValues && draft.answerValues[item.id];
+        const edited = draft.commentEdits && typeof draft.commentEdits[item.id] === 'boolean'
+            ? draft.commentEdits[item.id]
+            : hasComment && (previousAnswer === undefined ||
+                draft.comments[item.id] !== practiceDefaultFeedback(item, previousAnswer, manualReview));
+        const sameAnswer = previousAnswer === undefined || previousAnswer === String(value || '').trim();
+        return {
+            text: hasComment && (edited || sameAnswer)
+                ? draft.comments[item.id] : practiceDefaultFeedback(item, value, manualReview),
+            edited: Boolean(edited)
+        };
     }
 
     function renderGrammarPracticeAnswers(testId, uid, savedTests, legacyComments, publishedFeedback, reviewRequests) {
@@ -967,12 +996,14 @@ if (u.mistakes) {
             commentInput.maxLength = 1000;
             commentInput.className = 'practice-comment-input';
             commentInput.dataset.itemId = item.id;
+            commentInput.dataset.answerValue = hasResponse ? String(response.value).trim() : '';
             commentInput.setAttribute('aria-label', 'Teacher comment for question ' + (index + 1));
-            commentInput.value = Object.prototype.hasOwnProperty.call(comments, item.id)
-                ? comments[item.id]
-                : practiceDefaultFeedback(item, response && response.value, test.manualReview);
+            const savedComment = practiceDraftComment(draft, item, response && response.value, test.manualReview);
+            commentInput.value = savedComment.text;
+            commentInput.dataset.edited = String(savedComment.edited);
             commentInputs.set(item.id, commentInput);
             commentInput.addEventListener('input', () => {
+                commentInput.dataset.edited = 'true';
                 draftStatus.textContent = 'Saving private draft…';
                 if (grammarPracticeDraftTimer) clearTimeout(grammarPracticeDraftTimer);
                 grammarPracticeDraftTimer = setTimeout(() => {
@@ -998,8 +1029,11 @@ if (u.mistakes) {
         const generalInput = document.createElement('textarea');
         generalInput.id = 'grammar-practice-general-feedback';
         generalInput.maxLength = 4000;
-        generalInput.value = typeof draft.generalFeedback === 'string' ? draft.generalFeedback : generatedGeneralFeedback;
+        const generalEdited = typeof draft.generalFeedback === 'string' && draft.generalFeedbackEdited !== false;
+        generalInput.value = generalEdited ? draft.generalFeedback : generatedGeneralFeedback;
+        generalInput.dataset.edited = String(generalEdited);
         generalInput.addEventListener('input', () => {
+            generalInput.dataset.edited = 'true';
             draftStatus.textContent = 'Saving private draft…';
             if (grammarPracticeDraftTimer) clearTimeout(grammarPracticeDraftTimer);
             grammarPracticeDraftTimer = setTimeout(() => {
@@ -1035,13 +1069,16 @@ if (u.mistakes) {
                     studentAnswer: String(response.value).trim(),
                     correctAnswer: practiceCorrectAnswers(item).join(' / '),
                     result: canAutoGrade ? (correct ? 'correct' : 'incorrect') : 'manual',
-                    comment: commentInput ? commentInput.value.trim() : comment
+                    comment: commentInput ? commentInput.value.trim() : comment,
+                    commentEdited: commentInput ? commentInput.dataset.edited === 'true' : false
                 };
             });
             const feedback = {
                 items: feedbackItems,
                 score: { correct: scoreCorrect, total: scoreTotal },
                 generalFeedback: generalInput.value.trim(),
+                generalFeedbackEdited: generalInput.dataset.edited === 'true',
+                feedbackVersion: 2,
                 publishedAt: firebase.database.ServerValue.TIMESTAMP
             };
             sendButton.disabled = true;

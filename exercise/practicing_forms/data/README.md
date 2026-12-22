@@ -16,6 +16,10 @@ Declined and conjugated answers are explicit Czech forms and must be edited sepa
 - Do not change existing case IDs, tense IDs or person IDs: saved answers and teacher
   feedback use those IDs. New words need unique IDs following the existing format.
 
+The teacher dashboard generates editable feedback for answered items and an editable
+overall summary. Drafts remain private until sent; previously published feedback is
+not changed automatically. Students see the sent overall feedback below the questions.
+
 The images shown in the case overviews are stored in the repository's `Overviews` directory.
 Run `python -m unittest discover -s exercise\practicing_forms -p test_exercises.py` and
 `node exercise\practicing_forms\test_data.js` from the repository root to test data changes.

@@ -1190,7 +1190,7 @@ window.B1Quiz = (() => {
       const current = values();
       if (!fields.some(field => field.value.trim())) return "";
       return [
-        `DENNÍ MENU${current.name ? ` – ${current.name}` : ""}`,
+        `${menu.reportTitle || "DENNÍ MENU"}${current.name ? ` – ${current.name}` : ""}`,
         ...menu.sections.map(section => {
           const dish = current[`${section.id}:dish`] || "—";
           const price = current[`${section.id}:price`];
@@ -1202,10 +1202,10 @@ window.B1Quiz = (() => {
       if (!preview) return;
       const current = values();
       if (!fields.some(field => field.value.trim())) {
-        preview.textContent = "Nejdřív si sestav menu na kartě 4.";
+        preview.textContent = menu.emptyPreview || "Nejdřív si sestav menu na kartě 4.";
         return;
       }
-      preview.innerHTML = `<p class="b1-menu-preview-name">${esc(current.name || "Denní menu")}</p>
+      preview.innerHTML = `<p class="b1-menu-preview-name">${esc(current.name || menu.previewTitle || "Denní menu")}</p>
         <div class="b1-menu-preview-courses">${menu.sections.map(section => {
           const dish = current[`${section.id}:dish`] || "—";
           const price = current[`${section.id}:price`];
@@ -1224,7 +1224,7 @@ window.B1Quiz = (() => {
       }
     } catch (error) {
       loadFailed = true;
-      status.textContent = "Uložené menu se nepodařilo načíst. Před zavřením stránky si ho zkopíruj.";
+      status.textContent = menu.loadError || "Uložené menu se nepodařilo načíst. Před zavřením stránky si ho zkopíruj.";
       status.className = "text-sm text-red-300";
       console.error("Uložené menu se nepodařilo načíst.", error);
     }
@@ -1233,10 +1233,10 @@ window.B1Quiz = (() => {
       if (loadFailed) return;
       try {
         localStorage.setItem(key, JSON.stringify(values()));
-        status.textContent = "Menu se automaticky ukládá jen v tomto prohlížeči.";
+        status.textContent = menu.savedMessage || "Menu se automaticky ukládá jen v tomto prohlížeči.";
         status.className = "text-sm text-slate-400";
       } catch (error) {
-        status.textContent = "Menu se nepodařilo uložit. Před zavřením stránky si ho zkopíruj.";
+        status.textContent = menu.saveError || "Menu se nepodařilo uložit. Před zavřením stránky si ho zkopíruj.";
         status.className = "text-sm text-red-300";
         console.error("Menu se nepodařilo uložit.", error);
       }
@@ -1359,13 +1359,13 @@ window.B1Quiz = (() => {
           ${data.practice.menu ? `<section id="structuredMenuBuilder" class="b1-menu-builder">
             <h3 class="b1-menu-heading">${esc(data.practice.menu.title)}</h3>
             <p class="b1-menu-intro">${esc(data.practice.menu.instructions)}</p>
-            <label class="b1-menu-name">Název restaurace<input type="text" data-menu-field="name" placeholder="Např. U dobrého oběda"></label>
+            <label class="b1-menu-name">${esc(data.practice.menu.nameLabel || "Název restaurace")}<input type="text" data-menu-field="name" placeholder="${esc(data.practice.menu.namePlaceholder || "Např. U dobrého oběda")}"></label>
             <div class="b1-menu-sections">${data.practice.menu.sections.map(section => `<div class="b1-menu-section">
               <h4>${esc(section.label)}</h4><div class="b1-menu-fields">
                 <label><span class="sr-only">${esc(section.label)}</span><input type="text" data-menu-field="${esc(`${section.id}:dish`)}" placeholder="${esc(section.placeholder || "Napiš název")}"></label>
-                <label>Cena<span class="sr-only"> – ${esc(section.label)}</span><input type="text" inputmode="decimal" data-menu-field="${esc(`${section.id}:price`)}" placeholder="např. 120 Kč"></label>
+                ${data.practice.menu.showPrices === false ? "" : `<label>Cena<span class="sr-only"> – ${esc(section.label)}</span><input type="text" inputmode="decimal" data-menu-field="${esc(`${section.id}:price`)}" placeholder="např. 120 Kč"></label>`}
               </div></div>`).join("")}</div>
-            <p id="structuredMenuStatus" class="text-sm text-slate-400" aria-live="polite">Menu se ukládá jen v tomto prohlížeči.</p>
+            <p id="structuredMenuStatus" class="text-sm text-slate-400" aria-live="polite">${esc(data.practice.menu.initialMessage || "Menu se ukládá jen v tomto prohlížeči.")}</p>
             ${hasHomework ? `<button type="button" id="structuredMenuHomework" class="b1-menu-next rounded-lg bg-sky-700 px-4 py-2 font-bold text-white hover:bg-sky-600">Pokračovat na domácí úkol →</button>` : ""}
           </section>` : ""}
           ${data.practice.phrases && !essaySections && !data.practice.test ? `<div class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.practice.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
@@ -1380,7 +1380,7 @@ window.B1Quiz = (() => {
           <h2 class="text-xl font-bold"><i class="fa-solid fa-house-chimney-user mr-2 text-sky-400"></i>Domácí úkol: ${genderText(data.homework.title)}</h2>
           <p class="leading-7 text-slate-300">${genderText(data.homework.prompt)}</p>
           ${renderHomeworkPrompts(data.homework)}
-          ${data.practice.menu ? `<div class="b1-menu-preview"><h3>Moje denní menu</h3><div id="structuredMenuPreview" aria-live="polite"></div></div>` : ""}
+          ${data.practice.menu ? `<div class="b1-menu-preview"><h3>${esc(data.practice.menu.previewTitle || "Moje denní menu")}</h3><div id="structuredMenuPreview" aria-live="polite"></div></div>` : ""}
           ${homeworkOutline.length && !perItem && !essaySections ? `<div><h3 class="font-bold text-sky-200">${esc(data.homework.outlineTitle || "Osnova")}</h3><ol class="mt-2 list-inside list-decimal space-y-1 text-slate-300">${homeworkOutline.map(item => `<li>${genderText(item)}</li>`).join("")}</ol></div>` : ""}
           ${!essaySections && !data.homework.promptBubbles && (data.homework.phrases || []).length ? `<div><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.homework.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           ${data.homework.links ? `<div class="flex flex-col gap-2">${data.homework.links.map(link => `<a class="text-sky-300 underline" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>` : ""}

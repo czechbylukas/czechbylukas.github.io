@@ -57,6 +57,7 @@ main section, main .glass-card { min-width: 0; max-width: 100%; }
 .b1-menu-section { border-top: 1px solid #79664a; padding-top: .75rem; }
 .b1-menu-section h4, .b1-menu-preview h3 { margin-bottom: .5rem; color: #fde3a2; font: bold 1.15rem Georgia, serif; }
 .b1-menu-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 8rem); align-items: end; gap: .75rem; }
+.b1-menu-fields > :only-child { grid-column: 1 / -1; }
 .b1-menu-next { margin-top: 1.25rem; }
 #structuredMenuPreview { max-width: 38rem; margin-inline: auto; }
 .b1-menu-preview-name { margin: .75rem 0; color: #fde3a2; font: bold 1.35rem Georgia, serif; text-align: center; overflow-wrap: anywhere; }
@@ -65,6 +66,9 @@ main section, main .glass-card { min-width: 0; max-width: 100%; }
 .b1-menu-preview-label { color: #e8c67d; font-size: .8rem; font-weight: 700; }
 .b1-menu-preview-item { display: flex; justify-content: space-between; gap: .75rem; }
 .b1-menu-preview-price { flex-shrink: 0; max-width: 40%; font-weight: 700; text-align: right; }
+#workLessonApp .b1-menu-example h4, #workLessonApp .b1-menu-heading, #workLessonApp .b1-menu-section h4, #workLessonApp .b1-menu-preview h3, #workLessonApp .b1-menu-preview-name { font-family: inherit; }
+#workLessonApp .b1-menu-name { gap: .5rem; color: #fde3a2; font-size: 1.15rem; font-weight: 700; }
+#workLessonApp .b1-menu-name input { font-size: .95rem; }
 .b1-quiz-correct { border: 1px solid #34d399 !important; border-radius: .5rem; background: #064e3b !important; color: #d1fae5 !important; }
 .b1-quiz-incorrect { border: 1px solid #fb7185 !important; border-radius: .5rem; background: #7f1d1d !important; color: #ffe4e6 !important; }
 .b1-quiz-result { display: inline-block; font-weight: 700; font-size: .875rem; margin-inline-start: .4rem; }
