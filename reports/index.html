@@ -853,6 +853,22 @@ if (u.mistakes) {
     function practiceDefaultFeedback(item, value, manualReview) {
         if (!String(value || '').trim()) return '';
         if (manualReview || typeof item.answer !== 'string') return 'Awaiting teacher review.';
+        if (item.id && item.id.startsWith('past-tense-') && !isPracticeAnswerCorrect(item, value)) {
+            const answer = normalizePracticeAnswer(item.answer);
+            const given = normalizePracticeAnswer(value);
+            for (const [contracted, reflexive] of [['ses', 'se'], ['sis', 'si']]) {
+                const parts = answer.split(' ');
+                const index = parts.indexOf(contracted);
+                if (index === -1) continue;
+                const missingJsi = parts.slice();
+                missingJsi.splice(index, 1, reflexive);
+                const uncontracted = parts.slice();
+                uncontracted.splice(index, 1, 'jsi', reflexive);
+                if (given === missingJsi.join(' ') || given === uncontracted.join(' ')) {
+                    return 'In the past tense, jsi + ' + reflexive + ' is shortened to ' + contracted + ': ' + item.answer + '.';
+                }
+            }
+        }
         const specific = practiceAutoFeedback(item, value);
         if (specific) return specific;
         return isPracticeAnswerCorrect(item, value) ? 'Correct.' : 'Check the correct form: ' + practiceCorrectAnswers(item).join(' / ') + '.';
@@ -861,13 +877,14 @@ if (u.mistakes) {
     function practiceDraftComment(draft, item, value, manualReview) {
         const hasComment = Object.prototype.hasOwnProperty.call(draft.comments, item.id);
         const previousAnswer = draft.answerValues && draft.answerValues[item.id];
+        const oldDefault = 'Check the correct form: ' + practiceCorrectAnswers(item).join(' / ') + '.';
         const edited = draft.commentEdits && typeof draft.commentEdits[item.id] === 'boolean'
             ? draft.commentEdits[item.id]
             : hasComment && (previousAnswer === undefined ||
-                draft.comments[item.id] !== practiceDefaultFeedback(item, previousAnswer, manualReview));
-        const sameAnswer = previousAnswer === undefined || previousAnswer === String(value || '').trim();
+                (draft.comments[item.id] !== oldDefault &&
+                 draft.comments[item.id] !== practiceDefaultFeedback(item, previousAnswer, manualReview)));
         return {
-            text: hasComment && (edited || sameAnswer)
+            text: hasComment && edited
                 ? draft.comments[item.id] : practiceDefaultFeedback(item, value, manualReview),
             edited: Boolean(edited)
         };

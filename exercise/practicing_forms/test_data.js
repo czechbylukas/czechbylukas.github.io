@@ -184,6 +184,40 @@ function item(data, testId, id) {
 
 {
     const report = fs.readFileSync(path.join(__dirname, '../../reports/index.html'), 'utf8');
+    const start = report.indexOf('    function normalizePracticeAnswer(value) {');
+    const end = report.indexOf('    function renderGrammarPracticeAnswers(', start);
+    const feedback = vm.runInNewContext(report.slice(start, end) +
+        '\n({ isPracticeAnswerCorrect, practiceDefaultFeedback, practiceDraftComment })');
+    const data = buildPracticeExercises(original);
+    for (const [id, missing, uncontracted] of [
+        ['past-tense-2-s', 'Jmenoval se', 'jmenoval jsi se'],
+        ['past-tense-2-j', 'Jmenovala se', 'jmenovala jsi se']
+    ]) {
+        const exercise = item(data, 'past-tense', id);
+        for (const value of [missing, uncontracted]) {
+            assert.equal(feedback.isPracticeAnswerCorrect(exercise, value), false);
+            assert.match(feedback.practiceDefaultFeedback(exercise, value, false), /jsi \+ se is shortened to ses/);
+        }
+        assert.equal(feedback.practiceDefaultFeedback(exercise, exercise.answer, false), 'Correct.');
+        assert.match(feedback.practiceDefaultFeedback(exercise, 'unrelated error', false), /^Check the correct form:/);
+        const draft = { comments: { [id]: 'Check the correct form: ' + exercise.answer + '.' },
+            answerValues: { [id]: missing }, commentEdits: { [id]: false } };
+        assert.match(feedback.practiceDraftComment(draft, exercise, missing, false).text, /jsi \+ se/);
+        delete draft.commentEdits[id];
+        assert.match(feedback.practiceDraftComment(draft, exercise, missing, false).text, /jsi \+ se/);
+        draft.comments[id] = 'Custom teacher feedback';
+        assert.equal(feedback.practiceDraftComment(draft, exercise, missing, false).text, 'Custom teacher feedback');
+    }
+    const sis = { id: 'past-tense-example', answer: 'koupil sis' };
+    for (const value of ['koupil si', 'koupil jsi si']) {
+        assert.match(feedback.practiceDefaultFeedback(sis, value, false), /jsi \+ si is shortened to sis/);
+    }
+    assert.equal(feedback.practiceDefaultFeedback({ id: 'present-tense-example', answer: 'koupil sis' },
+        'koupil si', false), 'Check the correct form: koupil sis.');
+}
+
+{
+    const report = fs.readFileSync(path.join(__dirname, '../../reports/index.html'), 'utf8');
     const start = report.indexOf('    function grammarPracticeDraftKey(');
     const end = report.indexOf('    function saveGrammarPracticeDraft(', start);
     let stored = JSON.stringify({ comments: { blank: '', written: 'Keep this' } });
