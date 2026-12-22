@@ -116,6 +116,25 @@
               <h4 class="text-xs font-bold text-sky-400 flex items-center gap-2 uppercase tracking-wider">
                 <i class="fa-solid fa-circle-question"></i> Kvíz k článku 1 (3 otázky)
               </h4>
+              <script id="quiz1Data" type="application/json">
+                [
+                  {
+                    "q": "1. U kterého dokladu byla před cestou zkontrolována platnost?",
+                    "opts": ["Pasu", "Jízdenky", "Hotelové rezervace", "Řidičského průkazu"],
+                    "ans": 0
+                  },
+                  {
+                    "q": "2. Kde se nacházela půjčovna kol?",
+                    "opts": ["Vedle hotelu", "Na letišti", "U vlakového nádraží", "U muzea"],
+                    "ans": 0
+                  },
+                  {
+                    "q": "3. Kdo pomohl s plánováním cesty?",
+                    "opts": ["Sestra", "Bratr Lukáše", "Kamarád Honza", "Pracovník letiště"],
+                    "ans": 1
+                  }
+                ]
+              </script>
               <div class="space-y-3" id="quiz1Container">
                 <!-- JS Rendered -->
               </div>
@@ -156,6 +175,25 @@
               <h4 class="text-xs font-bold text-amber-400 flex items-center gap-2 uppercase tracking-wider">
                 <i class="fa-solid fa-circle-question"></i> Kvíz k článku 2 (3 otázky)
               </h4>
+              <script id="quiz2Data" type="application/json">
+                [
+                  {
+                    "q": "1. Jaký problém nastal na letišti před odletem?",
+                    "opts": ["{{Zapomněl|Zapomněla}} číslo letenky", "{{Ztratil|Ztratila}} pas", "{{Přijel|Přijela}} pozdě autobus", "{{Nevěděl|Nevěděla}}, kde je hotel"],
+                    "ans": 0
+                  },
+                  {
+                    "q": "2. Kde nakonec kufr zůstal?",
+                    "opts": ["V autobuse", "Na ploše vedle letadla", "V hotelu v Praze", "Na nádraží"],
+                    "ans": 1
+                  },
+                  {
+                    "q": "3. Co bylo v plánu na další den?",
+                    "opts": ["Prohlídka památek", "Návštěva letiště", "Návštěva vlakového nádraží", "Návštěva obchodního centra"],
+                    "ans": 0
+                  }
+                ]
+              </script>
               <div class="space-y-3" id="quiz2Container">
                 <!-- JS Rendered -->
               </div>
@@ -326,47 +364,40 @@
                     placeholder="e.g.&#10;+ Skvělé: 'z úschovny zavazadel'&#10;- Pozor na koncovku: 'z oddělení ztrát a nálezů'"></textarea>
 
           <button onclick="switchTab('tab-homework')" class="mt-5 w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-base font-bold rounded-xl transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-arrow-right"></i> Domácí úkol &amp; Generátor dopisu
+            <i class="fa-solid fa-arrow-right"></i> Domácí úkol &amp; Esej
           </button>
         </div>
 
       </div>
     </section>
 
-    <!-- TAB 5: HOMEWORK & LETTER WRITER -->
+    <!-- TAB 5: HOMEWORK -->
     <section id="tab-homework" class="tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-2">
+      <div data-homework-task class="glass-card rounded-2xl p-5 border border-slate-800 space-y-3">
         <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-envelope-open-text text-emerald-400"></i> Domácí úkol &amp; Dopis kamarádovi
+          <i class="fa-solid fa-pen-nib text-emerald-400"></i> Domácí úkol: Zážitek z cesty
         </h2>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Tato sekce obsahuje souhrn 21 slovíček z lekce, Teacher Live Notes a prostor pro studenta k napsání dopisu kamarádovi o své poslední cestě.
-        </p>
+        <p class="text-sm text-slate-300">Napiš esej o skutečném nebo vymyšleném zážitku z cesty (80–120 slov). Popiš cestu, zajímavou nebo nepříjemnou situaci, její řešení a svůj dojem. Použij alespoň pět výrazů ve 2. pádě.</p>
       </div>
-
-      <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-pen-nib text-amber-400"></i> Úkol pro studenta: Dopis kamarádovi o cestě
-          </h3>
-          <span id="letterWordCount" class="text-xs font-mono bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg text-amber-400">0 slov</span>
-        </div>
-        <p class="text-xs text-slate-400">
-          Napište krátký dopis kamarádovi (cca 80–120 slov) o vaší poslední cestě nebo zážitku s kufrem/letem. Použijte alespoň 5 výrazů v 2. pádě z dnešní lekce!
-        </p>
-        <textarea id="studentLetterArea" oninput="updateLetterWordCount()" rows="6" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 font-sans focus:outline-none focus:border-amber-500" placeholder="Ahoj Martine,&#10;&#10;píšu ti z mé poslední cesty do..."></textarea>
-      </div>
-
       <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Kompletní balíček pro studenta (k zkopírování)</span>
-          <button onclick="copyHomeworkToClipboard()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
-            <i class="fa-solid fa-copy"></i> Zkopírovat balíček
-          </button>
+        <div id="structuredEssayBuilder"></div>
+        <details class="rounded-xl border border-slate-700 p-4">
+          <summary class="cursor-pointer font-bold text-sky-200">Zkontrolovat esej před odesláním</summary>
+          <div id="structuredEssayReview"></div>
+        </details>
+        <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
+        <p class="text-sm text-slate-400">Tlačítko otevře e-mail učiteli se zadáním a tvojí esejí.</p>
+        <div class="flex flex-wrap gap-3">
+          <button id="mailStructuredHomework" type="button" class="rounded-lg bg-sky-700 px-4 py-2 font-bold">Odeslat k opravě e-mailem</button>
+          <button id="copyStructuredHomework" type="button" class="rounded-lg bg-slate-800 px-4 py-2">Kopírovat text</button>
         </div>
-
-        <textarea id="homeworkTextarea" rows="16" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 font-mono focus:outline-none focus:border-emerald-500"></textarea>
       </div>
+      <details class="glass-card rounded-2xl border border-slate-800 p-5">
+        <summary class="cursor-pointer font-bold text-sky-200">Poznámky a slovní zásoba z hodiny</summary>
+        <textarea id="homeworkTextarea" rows="12" aria-label="Poznámky a slovní zásoba z hodiny" class="mt-3 w-full rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-300"></textarea>
+        <button type="button" onclick="copyHomeworkToClipboard()" class="mt-2 rounded-lg bg-slate-800 px-4 py-2">Kopírovat souhrn</button>
+        <p id="homeworkPackStatus" class="mt-2 text-sm text-slate-400" aria-live="polite"></p>
+      </details>
     </section>
 
   </main>
@@ -569,45 +600,44 @@
       }
     ];
 
-    /* ==========================================================================
-       QUIZ DATA FOR BOTH ARTICLES (3 QUESTIONS EACH)
-       ========================================================================== */
+    const QUIZ1_DATA = JSON.parse(document.getElementById("quiz1Data").textContent);
+    const QUIZ2_DATA = JSON.parse(document.getElementById("quiz2Data").textContent);
 
-    const QUIZ1_DATA = [
-      {
-        q: "1. Platnost čeho si {{cestovatel zkontroloval|cestovatelka zkontrolovala}} před cestou?",
-        opts: ["Pasu", "Jízdenky", "Hotelové rezervace", "Řidičského průkazu"],
-        ans: 0
-      },
-      {
-        q: "2. Kde si {{cestovatel půjčil|cestovatelka půjčila}} kolo?",
-        opts: ["V centru města", "V půjčovně vedle hotelu", "Na letišti", "U vlakového nádraží"],
-        ans: 1
-      },
-      {
-        q: "3. Kdo nejvíce pomohl při plánování {{cestovateli|cestovatelce}}?",
-        opts: ["Sestra", "Bratr Lukáše", "Kamarád Honza", "Pracovník letiště"],
-        ans: 1
-      }
-    ];
-
-    const QUIZ2_DATA = [
-      {
-        q: "1. Jaký problém nastal na letišti před odletem?",
-        opts: ["{{Zapomněl|Zapomněla}} číslo letenky", "{{Ztratil|Ztratila}} pas", "{{Přijel|Přijela}} pozdě autobus", "{{Nevěděl|Nevěděla}}, kde je hotel"],
-        ans: 0
-      },
-      {
-        q: "2. Kde nakonec kufr zůstal?",
-        opts: ["V autobuse", "Na ploše vedle letadla", "V hotelu v Praze", "Na nádraží"],
-        ans: 1
-      },
-      {
-        q: "3. Co si {{cestovatel chtěl|cestovatelka chtěla}} prohlédnout další den?",
-        opts: ["Památky", "Místní letiště", "Vlakové nádraží", "Obchodní centrum"],
-        ans: 0
-      }
-    ];
+    const ESSAY_HOMEWORK = {
+      title: "Zážitek z cesty",
+      prompt: "Napiš esej o skutečném nebo vymyšleném zážitku z cesty (80–120 slov). Popiš cestu, zajímavou nebo nepříjemnou situaci, její řešení a svůj dojem. Použij alespoň pět výrazů ve 2. pádě.",
+      wordCount: "80–120",
+      sections: [
+        {
+          title: "Úvod",
+          hint: ["Kdy a kam jsi cestoval/a? S kým?"],
+          placeholder: "Minulý rok jsem cestoval/a do…",
+          rows: 2,
+          phrases: ["Minulý rok jsem {{cestoval|cestovala}} do", "Před začátkem cesty"]
+        },
+        {
+          title: "Zážitek",
+          hint: ["Co se během cesty stalo a kde?", "Proč byla situace zajímavá nebo nepříjemná?"],
+          placeholder: "Během cesty se stalo…",
+          rows: 3,
+          phrases: ["Během cesty", "Po příjezdu do hotelu", "K mému překvapení"]
+        },
+        {
+          title: "Řešení",
+          hint: ["Jak se situace vyřešila?", "Kdo ti pomohl nebo co jsi udělal/a?"],
+          placeholder: "Nakonec jsem…",
+          rows: 3,
+          phrases: ["Po několika hodinách", "S pomocí pracovníka", "Nakonec"]
+        },
+        {
+          title: "Závěr",
+          hint: ["Jak cesta dopadla a jaký z ní máš dojem?", "Co sis ze zážitku odnesl/a?"],
+          placeholder: "Z této cesty si pamatuji…",
+          rows: 2,
+          phrases: ["I přes problémy", "Z této zkušenosti", "Příště bych"]
+        }
+      ]
+    };
 
     /* ==========================================================================
        APP STATE & GLOBAL LOGIC
@@ -641,9 +671,7 @@
         activeBtn.classList.remove('text-slate-400');
       }
 
-      if (tabId === 'tab-homework') {
-        updateHomeworkPack();
-      }
+      if (tabId === 'tab-homework') updateHomeworkPack();
     }
 
     function speakText(text) {
@@ -995,61 +1023,24 @@
       updateHomeworkPack();
     }
 
-    function updateLetterWordCount() {
-      const text = document.getElementById('studentLetterArea').value.trim();
-      const count = text ? text.split(/\s+/).length : 0;
-      document.getElementById('letterWordCount').innerText = `${count} slov`;
-    }
-
     function updateHomeworkPack() {
-      const savedNotes = localStorage.getItem('cz_b1_l4_notes');
-      const notes = (savedNotes && savedNotes.trim() !== '') ? savedNotes : "žádné konkrétní chyby nezaznamenány";
-      
-      const pack = `CZECH B1 MASTERY - LESSON 4 SUMMARY & HOMEWORK
-Téma: Moje poslední cesta & Ztracený kufr (2. pád Genitiv)
-
-==================================================
-1. POZNÁMKY A OPRAVY Z HODINY (TEACHER LIVE NOTES):
-${notes}
-
-==================================================
-2. SLOVNÍ ZÁSOBA CÍLOVÉ LEKCE (21 VÝRAZŮ):
-1. ztráty a nálezy -> z oddělení ztrát a nálezů
-2. zavazadlový lístek -> bez zavazadlového lístku
-3. platnost pasu -> kontrola platnosti pasu
-4. cestovní pojištění -> bez cestovního pojištění
-5. půjčovna kol -> z půjčovny kol
-6. cyklostezka -> podél nové cyklostezky
-7. stav pneumatik -> kontrola stavu pneumatik
-8. výrobky z plastu -> taška z plastu
-9. elektronická letenka -> vytištění elektronické letenky
-10. rezervace v hotelu -> zrušení rezervace v hotelu
-11. okolí města -> výlet do okolí města
-12. zážitek z dovolené -> nezapomenutelný zážitek z dovolené
-13. náhradní autobus -> odjezd náhradního autobusu
-14. informace o zpoždění -> bez přesné informace o zpoždění
-15. letadlo na ploše -> nástup do letadla na ploše
-16. prohlídka památek -> během prohlídky památek
-17. návrat zavazadla -> doba návratu zavazadla
-18. kartáček na zuby -> koupě kartáčku na zuby
-19. mapa města -> podle nové mapy města
-20. zkontrolovat pas -> předložení pasu
-21. půjčovné za kolo -> částka půjčovného za kolo
-
-==================================================
-3. DOMÁCÍ ÚKOL:
-- Dokončete dopis kamarádovi o vaší poslední cestě (80–120 slov) s využitím alespoň 5 výrazů v 2. pádě.
-- Pošlete zkontrolovaný dopis před příští hodinou!`;
-
-      const hwElem = document.getElementById('homeworkTextarea');
-      if (hwElem) hwElem.value = pack;
+      const notes = localStorage.getItem('cz_b1_l4_notes');
+      const vocabulary = VOCAB_DATA.map((item, index) => `${index + 1}. ${item.cz} → ${item.gen}`).join("\n");
+      document.getElementById('homeworkTextarea').value = `POZNÁMKY Z HODINY\n${notes && notes.trim() ? notes : "Žádné poznámky."}\n\nSLOVNÍ ZÁSOBA\n${vocabulary}`;
     }
 
-    function copyHomeworkToClipboard() {
-      const textarea = document.getElementById('homeworkTextarea');
-      textarea.select();
-      document.execCommand('copy');
-      alert('Homework summary copied to clipboard!');
+    async function copyHomeworkToClipboard() {
+      const field = document.getElementById('homeworkTextarea');
+      const status = document.getElementById('homeworkPackStatus');
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = "Souhrn je zkopírovaný do schránky.";
+      } catch (error) {
+        field.focus();
+        field.select();
+        status.textContent = "Kopírování se nezdařilo. Zkopíruj označený text ručně.";
+        console.error("Souhrn se nepodařilo zkopírovat.", error);
+      }
     }
 
     /* INIT */
@@ -1064,6 +1055,7 @@ ${notes}
       renderQuizzes();
       B1Lesson.mountExA(EXA);
       renderExerciseB();
+      B1Lesson.mountEssay(ESSAY_HOMEWORK, document);
       B1LessonReview.mountLegacyTravel({ vocab: VOCAB_DATA, models: reviewModels, quizzes: [{ id: "quiz1Container", items: QUIZ1_DATA }, { id: "quiz2Container", items: QUIZ2_DATA }], exercises: [{ id: "exAList", items: EXA }], upgrades: SCENARIOS_EX_B, grammarSelector: "#tab-vocab > .glass-card", grammarSource: reviewGrammar, practiceTab: "exC", practice: [reviewPractice, startRolePlaySession.toString(), renderStepByStepDialogue.toString()], resetVocabFilter: () => setVocabFilter("all") });
 
       const savedNotes = localStorage.getItem('cz_b1_l4_notes');

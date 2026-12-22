@@ -456,8 +456,6 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
   assert.match(app.innerHTML, /Povolání<input type="text" data-menu-field="name"/);
   assert.match(app.innerHTML, /Můj profil povolání/);
   assert.doesNotMatch(app.innerHTML, /data-menu-field="[^"]+:price"/);
-  assert.match(app.innerHTML, /id="mailStructuredHomework" hidden/);
-  assert.match(app.innerHTML, /id="structuredRoleplayRequirement"/);
 });
 
 test("holiday lesson covers Czech public holidays and comparison homework", () => {
@@ -1609,6 +1607,8 @@ test("profession practice connects examples and sorting to a homework profile", 
     }
   }
   assert.equal(data.practice.menu.showPrices, false);
+  assert.equal(data.practice.roleplay, undefined);
+  assert.doesNotMatch(html, /work-roleplay\.js/);
   assert.equal(data.practice.menu.sections.length, 6);
   assert.deepEqual(Array.from(data.practice.menu.sections, section => section.label), [
     "Kde pracujete?", "Co v práci děláte?", "S kým pracujete?",
@@ -1618,8 +1618,8 @@ test("profession practice connects examples and sorting to a homework profile", 
     assert.deepEqual(Array.from(example.items, item => item[0]),
       ["Kde pracujete?", "Co děláte?", "S kým pracujete?", "S čím pracujete?"]);
   }
-  assert.match(data.homework.prompt, /vlastní dialog/);
-  assert.ok(data.homework.promptBubbles.includes("S kým spolupracujete?"));
+  assert.match(data.homework.prompt, /v 1\. osobě/);
+  assert.ok(data.homework.promptBubbles.includes("Spolupracuji s…"));
   assert.equal(data.homework.promptBubblesMarkUsed, true);
   assert.match(data.homework.prompt, /kartě 4/);
 });
@@ -1778,198 +1778,6 @@ test("menu editor saves, restores and includes its contents in the homework subm
   assert.equal(fields[1].value, "V nemocnici");
 });
 
-function workRoleplayHarness(saved = new Map(), storage = {}) {
-  const folder = path.join(__dirname, "..", "6_prace");
-  const html = fs.readFileSync(path.join(folder, "1_kde_pracuji.html"), "utf8");
-  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA\s*=\s*(\{[\s\S]*?\n\});/)[1]})`);
-  const source = fs.readFileSync(path.join(folder, "work-roleplay.js"), "utf8");
-  const element = tag => ({
-    tag, children: [], listeners: {}, value: "", textContent: "", hidden: false,
-    append(...children) { this.children.push(...children); },
-    appendChild(child) { this.children.push(child); },
-    replaceChildren() { this.children = []; },
-    setAttribute() {},
-    addEventListener(name, fn) { this.listeners[name] = fn; },
-    focus() {}
-  });
-  const practice = element("section"), homework = element("section"), oldNext = element("button");
-  const send = element("button"), requirement = element("p");
-  const find = (root, predicate) => predicate(root) ? root : root.children.map(child => find(child, predicate)).find(Boolean);
-  const app = {
-    querySelector(selector) {
-      if (selector === "#tab-practice") return practice;
-      if (selector === "#tab-homework") return homework;
-      if (selector === "#structuredMenuHomework") return oldNext;
-      if (selector === "#mailStructuredHomework") return send;
-      if (selector === "#structuredRoleplayRequirement") return requirement;
-      return find(practice, node => `#${node.id}` === selector);
-    }
-  };
-  const context = {
-    document: { getElementById: () => app, createElement: element },
-    localStorage: {
-      getItem: key => { if (storage.failGet) throw Error("unavailable"); return saved.get(key) || null; },
-      setItem: (key, value) => { if (storage.failSet) throw Error("unavailable"); saved.set(key, value); }
-    },
-    window: { switchTab: tab => { context.tab = tab; } },
-    confirm: () => true,
-    console: { error() {} },
-    config: data.practice.roleplay
-  };
-  vm.runInNewContext(`${source}\nwindow.B1WorkRoleplay.mount(config, "workLessonApp");`, context);
-  const byText = text => find(practice, node => node.textContent === text);
-  const start = id => {
-    app.querySelector("#workRoleplayChoice").value = id;
-    byText("Začít rozhovor").listeners.click();
-  };
-  const reply = text => {
-    const input = app.querySelector("#workRoleplayReply");
-    input.value = text;
-    input.listeners.input();
-    byText("Odeslat odpověď").listeners.click();
-  };
-  const beforeSend = () => {
-    const event = { detail: { status: {}, checked: false }, prevented: false, preventDefault() { this.prevented = true; } };
-    homework.listeners["b1:homework-before-send"](event);
-    return event;
-  };
-  return { app, practice, homework, oldNext, send, requirement, context, byText, start, reply, beforeSend };
-}
-
-test("work roleplay requires four distinct completed dialogues and preserves earlier conversations", () => {
-  const saved = new Map();
-  let h = workRoleplayHarness(saved);
-  assert.equal(h.oldNext.hidden, true);
-  assert.equal(h.send.hidden, true);
-  assert.match(h.requirement.textContent, /Dokončeno 0 ze 4/);
-  assert.equal(h.beforeSend().prevented, true);
-  assert.equal(h.context.tab, "tab-practice");
-  const types = ["hospital", "school", "restaurant", "office"];
-  h.start(types[0]);
-  h.reply("");
-  assert.ok(h.byText("Nejdřív napiš odpověď."));
-  h.reply("Moje první odpověď.");
-  h.app.querySelector("#workRoleplayReply").value = "Rozepsaná odpověď";
-  h.app.querySelector("#workRoleplayReply").listeners.input();
-  h = workRoleplayHarness(saved);
-  assert.equal(h.app.querySelector("#workRoleplayReply").value, "Rozepsaná odpověď");
-  h.reply("Druhá odpověď.");
-  h.reply("Třetí odpověď.");
-  h.reply("Čtvrtá odpověď.");
-  assert.ok(h.byText("Moje první odpověď."));
-  assert.equal(h.send.hidden, true);
-  assert.match(h.requirement.textContent, /Dokončeno 1 ze 4/);
-  assert.equal(h.beforeSend().prevented, true);
-  assert.ok(!h.app.querySelector("#workRoleplayChoice").children.some(option => option.value === types[0]));
-  for (const type of types.slice(1)) {
-    h.start(type);
-    for (let index = 0; index < 4; index++) h.reply(`${type} ${index}`);
-  }
-  assert.ok(h.byText("Moje první odpověď."));
-  assert.equal(h.beforeSend().prevented, false);
-  assert.equal(h.beforeSend().detail.checked, true);
-  assert.equal(h.send.hidden, false);
-  assert.equal(h.requirement.hidden, true);
-  assert.equal(h.app.querySelector("#workRoleplayChoice"), undefined);
-  assert.ok(h.byText("Rozhovory jsou dokončené. Pokračuj na domácí úkol."));
-  const next = h.byText("Pokračovat na domácí úkol →");
-  assert.equal(next.hidden, false);
-  next.listeners.click();
-  assert.equal(h.context.tab, "tab-homework");
-  h = workRoleplayHarness(saved);
-  assert.equal(h.beforeSend().prevented, false);
-  assert.ok(h.byText("office 3"));
-  assert.equal(h.send.hidden, false);
-  assert.equal(h.app.querySelector("#workRoleplayChoice"), undefined);
-  h.byText("Začít rozhovory znovu").listeners.click();
-  assert.equal(h.send.hidden, true);
-  assert.equal(h.beforeSend().prevented, true);
-  assert.ok(h.app.querySelector("#workRoleplayChoice").children.some(option => option.value === "hospital"));
-  h = workRoleplayHarness(saved);
-  assert.equal(h.send.hidden, true);
-});
-
-test("work roleplay reports storage failures without overwriting unread progress", () => {
-  const saved = new Map([["b1:work:1:roleplays", "invalid"]]);
-  const h = workRoleplayHarness(saved);
-  assert.ok(h.byText("Uložené rozhovory se nepodařilo načíst. Nové odpovědi se neuloží; před zavřením stránky si je zkopíruj."));
-  h.start("hospital");
-  assert.equal(saved.get("b1:work:1:roleplays"), "invalid");
-  assert.ok(h.byText("Rozhovory se neukládají, protože se nepodařilo načíst uložená data. Před zavřením stránky si je zkopíruj."));
-  const unavailable = workRoleplayHarness(new Map(), { failSet: true });
-  unavailable.start("hospital");
-  assert.ok(unavailable.byText("Rozhovory se nepodařilo uložit. Před zavřením stránky si je zkopíruj."));
-});
-
-test("structured homework checks the roleplay prerequisite before allowing submission", () => {
-  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
-  const validator = source.slice(source.indexOf("    const canSubmitHomework ="), source.indexOf("    const homeworkSubmission ="));
-  const status = {};
-  const context = {
-    data: { practice: { roleplay: {} } }, homeworkStatus: status,
-    hasValidPassageTest: () => true, homeworkText: () => "Můj dialog.",
-    CustomEvent: class { constructor(type, options) { this.detail = options.detail; } },
-    get: () => ({ dispatchEvent: event => { context.event = event; return context.allowed; } }),
-    allowed: false
-  };
-  const validate = vm.runInNewContext(`${validator}\ncanSubmitHomework;`, context);
-  assert.equal(validate(), false);
-  context.allowed = true;
-  assert.equal(validate(), false);
-  assert.match(status.textContent, /nepodařilo ověřit/);
-  context.get = () => ({ dispatchEvent: event => { event.detail.checked = true; return true; } });
-  assert.equal(validate(), true);
-});
-
-test("work homework cannot consume credit or open email after only one dialogue", async () => {
-  const h = workRoleplayHarness();
-  const types = ["hospital", "school", "restaurant", "office"];
-  const complete = type => {
-    h.start(type);
-    for (let index = 0; index < 4; index++) h.reply(`Odpověď ${index}`);
-  };
-  complete(types[0]);
-  const core = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
-  const validator = core.slice(core.indexOf("    const canSubmitHomework ="), core.indexOf("    const homeworkSubmission ="));
-  const setup = core.slice(core.indexOf("  const setupHomeworkCorrection ="), core.indexOf("  let familyPassageTest ="));
-  const element = () => ({ classList: { add() {} }, setAttribute() {}, insertAdjacentElement() {} });
-  let click, transactions = 0, sent = 0;
-  const button = { ...element(), addEventListener(type, handler) { click = handler; } };
-  const user = { uid: "student" };
-  const auth = { currentUser: user, onAuthStateChanged(handler) { handler(user); } };
-  const ref = {
-    on(type, handler) { handler({ val: () => 2 }); return handler; },
-    async transaction(update) {
-      transactions++;
-      return { committed: true, snapshot: { val: () => update(2) } };
-    }
-  };
-  const firebase = { auth: () => auth, database: () => ({ ref: () => ref }) };
-  const context = {
-    button, data: { practice: { roleplay: {} } }, homeworkStatus: {},
-    hasValidPassageTest: () => true, homeworkText: () => "Můj vlastní dialog.",
-    get: () => ({ dispatchEvent(event) {
-      h.homework.listeners["b1:homework-before-send"](event);
-      return !event.defaultPrevented;
-    } }),
-    CustomEvent: class {
-      constructor(type, options) { this.detail = options.detail; this.defaultPrevented = false; }
-      preventDefault() { this.defaultPrevented = true; }
-    },
-    document: { createElement: element }, window: { firebase }, firebase,
-    HOMEWORK_EMAIL: "teacher@example.test", sendHomework: async () => { sent++; }, console
-  };
-  vm.runInNewContext(`${validator}\n${setup}\nsetupHomeworkCorrection(button, homeworkText, homeworkStatus, "", canSubmitHomework);`, context);
-  await click();
-  assert.equal(transactions, 0);
-  assert.equal(sent, 0);
-  assert.match(context.homeworkStatus.textContent, /4 různé rozhovory/);
-  for (const type of types.slice(1)) complete(type);
-  await click();
-  assert.equal(transactions, 1);
-  assert.equal(sent, 1);
-});
-
 function travelRoleplayHarness(saved = new Map(), storage = {}) {
   const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "3_Role_play_Cesta_do_zahranici.html"), "utf8");
   const source = html.slice(html.indexOf("    const ROLEPLAY_KEY ="), html.indexOf("    function syncTeacherNotes("));
@@ -1986,7 +1794,11 @@ function travelRoleplayHarness(saved = new Map(), storage = {}) {
     Object.defineProperty(node, "id", { set(value) { elements[value] = node; } });
     return node;
   }
-  for (const id of ["rpType", "rpDest", "roleplayStatus", "roleplayOutput", "studentSubmission", "homeworkSaveStatus", "startRolePlay", "tab-homework"]) {
+  for (const id of ["rpType", "rpDest", "roleplayStatus", "roleplayOutput", "roleplayProgress",
+    "roleplayChooser", "roleplayNext", "roleplayReset", "roleplaySendControls", "roleplayHomeworkRequirement",
+    "roleplayPreviousPractice", "roleplayPreviousPracticeText",
+    "roleplayPreviousHomework", "roleplayPreviousText", "roleplayRestoreHomework", "studentSubmission",
+    "homeworkSaveStatus", "startRolePlay", "tab-homework"]) {
     elements[id] = element();
   }
   const context = {
@@ -2024,29 +1836,43 @@ function travelRoleplayHarness(saved = new Map(), storage = {}) {
   return { context, elements, findButton, start, reply, beforeSend };
 }
 
-test("travel role play routes all five scenarios and transfers actual replies", () => {
+test("travel role play accepts four different situations without prefilling homework", () => {
   const types = ["ticket_purchase", "transfer_info", "airport_checkin", "airport_security", "lost_property"];
-  const transcripts = new Set();
   for (const type of types) {
     const h = travelRoleplayHarness();
     h.start(type);
-    assert.equal(h.beforeSend().prevented, true);
     h.reply("Moje první odpověď <test>.");
     h.reply("Moje druhá odpověď.");
     h.reply("Moje třetí odpověď.");
-    h.findButton("Přenést rozhovor do domácího úkolu").listeners.click();
-    const text = h.elements.studentSubmission.value;
-    assert.match(text, /Cestující: Moje první odpověď <test>\./);
-    assert.match(text, /Cestující: Moje třetí odpověď\./);
-    assert.match(text, /Pracovník:/);
-    assert.equal(h.beforeSend().prevented, false);
-    assert.equal(h.context.tab, "tab-homework");
-    transcripts.add(text.split("\n")[0]);
+    assert.equal(h.elements.studentSubmission.value, "");
+    assert.equal(h.beforeSend().prevented, true);
+    assert.equal(h.elements.roleplaySendControls.hidden, true);
+    assert.ok(!h.elements.rpType.children.some(option => option.value === type));
+    assert.equal(h.elements.roleplayOutput.children.length, 1);
+    assert.equal(h.findButton("Přenést rozhovor do domácího úkolu"), undefined);
   }
-  assert.equal(transcripts.size, 5);
+  const h = travelRoleplayHarness();
+  for (const [index, type] of types.slice(0, 4).entries()) {
+    h.start(type);
+    for (let turn = 0; turn < 3; turn++) h.reply(`${type} ${turn}`);
+    assert.equal(h.elements.roleplayOutput.children.length, index + 1);
+    assert.equal(h.elements.studentSubmission.value, "");
+    assert.equal(h.beforeSend().prevented, index < 3);
+    assert.equal(h.elements.roleplaySendControls.hidden, index < 3);
+    if (index === 0) {
+      h.start(type);
+      assert.match(h.elements.roleplayStatus.textContent, /novou situaci/);
+      assert.match(h.elements.roleplayProgress.textContent, /1 ze 4/);
+    }
+  }
+  assert.equal(h.elements.roleplayChooser.hidden, true);
+  assert.equal(h.elements.roleplayNext.hidden, false);
+  h.elements.roleplayNext.listeners.click();
+  assert.equal(h.context.tab, "tab-homework");
+  assert.equal(h.elements.studentSubmission.value, "");
 });
 
-test("travel role play restores drafts, avoids overwrites and requires the current dialogue", () => {
+test("travel role play restores conversation and independent homework drafts", () => {
   const saved = new Map();
   let h = travelRoleplayHarness(saved);
   h.start("lost_property");
@@ -2061,24 +1887,70 @@ test("travel role play restores drafts, avoids overwrites and requires the curre
   h.reply("Viděla jsem ho u vchodu.");
   h.elements.studentSubmission.value = "Můj původní text.";
   h.elements.studentSubmission.listeners.input();
-  h.context.confirmed = false;
-  h.findButton("Přenést rozhovor do domácího úkolu").listeners.click();
   assert.equal(h.elements.studentSubmission.value, "Můj původní text.");
-  h.context.confirmed = true;
-  h.findButton("Přenést rozhovor do domácího úkolu").listeners.click();
-  const transferred = h.elements.studentSubmission.value;
-  assert.match(transferred, /^Můj původní text\.\n\nSituace: Ztracené zavazadlo/);
-  h.findButton("Přenést rozhovor do domácího úkolu").listeners.click();
-  assert.equal(h.elements.studentSubmission.value, transferred);
   h = travelRoleplayHarness(saved);
-  assert.equal(h.elements.studentSubmission.value, transferred);
-  assert.equal(h.beforeSend().prevented, false);
-  h.elements.studentSubmission.value = "Jen poznámka, bez rozhovoru.";
+  assert.equal(h.elements.studentSubmission.value, "Můj původní text.");
+  assert.match(h.elements.roleplayProgress.textContent, /1 ze 4/);
   assert.equal(h.beforeSend().prevented, true);
-  h.elements.studentSubmission.value = transferred;
+  h.elements.roleplayReset.listeners.click();
+  assert.equal(h.elements.studentSubmission.value, "Můj původní text.");
+  assert.match(h.elements.roleplayProgress.textContent, /0 ze 4/);
+  assert.equal(h.beforeSend().prevented, true);
+  h = travelRoleplayHarness(saved);
+  assert.equal(h.elements.studentSubmission.value, "Můj původní text.");
+  assert.match(h.elements.roleplayProgress.textContent, /0 ze 4/);
+});
+
+test("travel role play archives previous practice without counting or prefilling it", () => {
+  const old = {
+    type: "lost_property", destination: "Vídeň",
+    answers: ["První odpověď", "Druhá odpověď", "Třetí odpověď"], draft: "", transferred: "old"
+  };
+  const saved = new Map([
+    ["b1:travel:3:conversation", JSON.stringify(old)],
+    ["b1:travel:3:conversation-homework", "Dříve přenesený rozhovor."]
+  ]);
+  const h = travelRoleplayHarness(saved);
+  assert.match(h.elements.roleplayProgress.textContent, /0 ze 4/);
+  assert.equal(h.elements.roleplayOutput.children.length, 0);
+  assert.equal(h.elements.roleplayPreviousPractice.hidden, false);
+  assert.match(h.elements.roleplayPreviousPracticeText.textContent, /První odpověď/);
+  assert.equal(saved.get("b1:travel:3:conversation"), JSON.stringify(old));
+  assert.equal(h.elements.studentSubmission.value, "");
+  assert.equal(h.elements.roleplayPreviousHomework.hidden, false);
+  assert.equal(h.elements.roleplayPreviousText.textContent, "Dříve přenesený rozhovor.");
+  assert.equal(h.beforeSend().prevented, true);
+  h.elements.studentSubmission.value = "Nový vlastní text";
+  h.context.confirmed = false;
+  h.elements.roleplayRestoreHomework.listeners.click();
+  assert.equal(h.elements.studentSubmission.value, "Nový vlastní text");
+  h.context.confirmed = true;
+  h.elements.roleplayRestoreHomework.listeners.click();
+  assert.equal(h.elements.studentSubmission.value, "Dříve přenesený rozhovor.");
+});
+
+test("travel role play starts fresh with previously saved multi-dialogue progress", () => {
+  const previous = {
+    completed: [{
+      type: "ticket_purchase", destination: "Londýn",
+      answers: ["Dobrý den, chtěl(a) bych jet do Londýna.", "Prosím zpáteční jízdenku a místenku blízko okna.", "Mohu zaplatit kartou?"],
+      draft: ""
+    }],
+    active: { type: "lost_property", destination: "Vídeň", answers: [], draft: "Rozepsaná odpověď" }
+  };
+  const saved = new Map([["b1:travel:3:conversation", JSON.stringify(previous)]]);
+  let h = travelRoleplayHarness(saved);
+  assert.match(h.elements.roleplayProgress.textContent, /0 ze 4/);
+  assert.equal(h.elements.roleplayOutput.children.length, 0);
+  assert.equal(h.beforeSend().prevented, true);
+  assert.match(h.elements.roleplayPreviousPracticeText.textContent, /Rozepsaná odpověď/);
   h.start("ticket_purchase");
-  assert.equal(h.beforeSend().prevented, true);
-  assert.equal(h.elements.studentSubmission.value, transferred);
+  assert.equal(h.elements.roleplayReply.value, "");
+  h.reply("Moje nová odpověď.");
+  h = travelRoleplayHarness(saved);
+  assert.equal(h.elements.roleplayReply.value, "");
+  assert.match(h.elements.roleplayProgress.textContent, /0 ze 4/);
+  assert.equal(saved.get("b1:travel:3:conversation"), JSON.stringify(previous));
 });
 
 test("travel role play reports storage failures without overwriting unread drafts", () => {
@@ -2086,10 +1958,135 @@ test("travel role play reports storage failures without overwriting unread draft
   assert.match(h.elements.roleplayStatus.textContent, /nepodařilo načíst/);
   assert.match(h.elements.homeworkSaveStatus.textContent, /nepodařilo načíst/);
   h.start("airport_checkin");
-  assert.match(h.elements.roleplayStatus.textContent, /neukládá/);
+  assert.match(h.elements.roleplayStatus.textContent, /neukládají/);
   const unavailable = travelRoleplayHarness(new Map(), { failSet: true });
   unavailable.start("airport_checkin");
   assert.match(unavailable.elements.roleplayStatus.textContent, /nepodařilo uložit/);
   unavailable.elements.studentSubmission.listeners.input();
   assert.match(unavailable.elements.homeworkSaveStatus.textContent, /nepodařilo uložit/);
+});
+
+test("travel homework does not use a credit or open email until four dialogues are complete", async () => {
+  const h = travelRoleplayHarness();
+  const types = ["ticket_purchase", "transfer_info", "airport_checkin", "airport_security"];
+  const complete = type => {
+    h.start(type);
+    for (let turn = 0; turn < 3; turn++) h.reply(`Odpověď ${turn}`);
+  };
+  complete(types[0]);
+  h.elements.studentSubmission.value = "Můj vlastní rozhovor.";
+  const core = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const setup = core.slice(core.indexOf("  const setupHomeworkCorrection ="), core.indexOf("  let familyPassageTest ="));
+  const element = () => ({ classList: { add() {} }, setAttribute() {}, insertAdjacentElement() {} });
+  let click, transactions = 0, sent = 0;
+  const button = { ...element(), addEventListener(type, handler) { click = handler; } };
+  const user = { uid: "student" };
+  const auth = { currentUser: user, onAuthStateChanged(handler) { handler(user); } };
+  const ref = {
+    on(type, handler) { handler({ val: () => 2 }); return handler; },
+    async transaction(update) {
+      transactions++;
+      return { committed: true, snapshot: { val: () => update(2) } };
+    }
+  };
+  const firebase = { auth: () => auth, database: () => ({ ref: () => ref }) };
+  const status = {};
+  const context = {
+    button, status, document: { createElement: element }, window: { firebase }, firebase,
+    HOMEWORK_EMAIL: "teacher@example.test", sendHomework: async () => { sent++; },
+    getText: () => h.elements.studentSubmission.value,
+    canSend: () => {
+      const event = { detail: { status }, prevented: false, preventDefault() { this.prevented = true; } };
+      h.elements["tab-homework"].listeners["b1:homework-before-send"](event);
+      return !event.prevented;
+    },
+    console
+  };
+  vm.runInNewContext(`${setup}\nsetupHomeworkCorrection(button, getText, status, "", canSend);`, context);
+  await click();
+  assert.equal(transactions, 0);
+  assert.equal(sent, 0);
+  assert.match(status.textContent, /čtyři různé rozhovory/);
+  for (const type of types.slice(1)) complete(type);
+  await click();
+  assert.equal(transactions, 1);
+  assert.equal(sent, 1);
+});
+
+test("travel experience reading questions are editable beside the articles and keep their answer keys when shuffled", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "4_Zazitek_z_cesty.html"), "utf8");
+  const quiz = id => JSON.parse(html.match(new RegExp(`<script id="${id}" type="application/json">([\\s\\S]*?)</script>`))[1]);
+  const questions = [quiz("quiz1Data"), quiz("quiz2Data")];
+  assert.ok(html.indexOf('id="quiz1Data"') < html.indexOf('id="story2Container"'));
+  assert.ok(html.indexOf('id="quiz2Data"') > html.indexOf('id="story2Container"'));
+  assert.match(questions[0][1].q, /Kde se nacházela půjčovna kol/);
+  const answers = questions.map(items => items.map(item => item.opts[item.ans]));
+  assert.deepEqual(answers, [
+    ["Pasu", "Vedle hotelu", "Bratr Lukáše"],
+    ["{{Zapomněl|Zapomněla}} číslo letenky", "Na ploše vedle letadla", "Prohlídka památek"]
+  ]);
+  assert.match(html, /kolo v půjčovně <strong[^>]*>kol<\/strong> vedle <strong[^>]*>hotelu<\/strong>/);
+
+  const source = html.slice(html.indexOf("    function renderQuizzes()"), html.indexOf("    function checkQuiz1Answer("));
+  for (const male of [true, false]) {
+    const containers = { quiz1Container: {}, quiz2Container: {} };
+    const context = {
+      QUIZ1_DATA: questions[0], QUIZ2_DATA: questions[1],
+      document: { getElementById: id => containers[id] },
+      B1Gender: { t: text => text.replace(/\{\{([^|]+)\|([^}]+)\}\}/g, (_, m, f) => male ? m : f) },
+      Math: Object.assign(Object.create(Math), { random: () => 0 })
+    };
+    const rendered = vm.runInNewContext(`let renderedQuiz1Data = [], renderedQuiz2Data = [];\n${source}\nrenderQuizzes(); [renderedQuiz1Data, renderedQuiz2Data];`, context);
+    for (let i = 0; i < 2; i++) {
+      for (let j = 0; j < questions[i].length; j++) {
+        assert.ok(containers[`quiz${i + 1}Container`].innerHTML.includes(questions[i][j].q));
+        assert.equal(rendered[i][j].opts[rendered[i][j].ans], context.B1Gender.t(answers[i][j]));
+      }
+    }
+  }
+});
+
+test("travel experience homework mounts the shared essay editor and submission controls", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "4_Zazitek_z_cesty.html"), "utf8");
+  const configSource = html.match(/const ESSAY_HOMEWORK = (\{[\s\S]*?\n    \});/);
+  const homework = vm.runInNewContext(`(${configSource[1]})`);
+  const section = html.slice(html.indexOf('<section id="tab-homework"'), html.indexOf("</section>", html.indexOf('<section id="tab-homework"')));
+  for (const id of ["structuredEssayBuilder", "structuredEssayReview", "structuredHomeworkStatus", "mailStructuredHomework", "copyStructuredHomework"]) {
+    assert.ok(section.includes(`id="${id}"`), id);
+  }
+  const init = html.slice(html.indexOf("    window.onload = () => {"), html.indexOf("    };\n  </script>", html.indexOf("    window.onload = () => {")) + 6);
+  let mounted;
+  const document = { querySelectorAll: () => [] };
+  const context = {
+    window: {}, document, ESSAY_HOMEWORK: homework,
+    renderVocab() {}, renderStory1() {}, renderStory2() {}, renderQuizzes() {}, renderExerciseB() {}, updateHomeworkPack() {},
+    B1Gender: { onChange() {} },
+    B1Lesson: { mountExA() {}, mountEssay: (config, root) => { mounted = { config, root }; } },
+    B1LessonReview: { mountLegacyTravel() {} },
+    B1Grammar: {}, localStorage: { getItem: () => null },
+    VOCAB_DATA: [], EXA: [], SCENARIOS_EX_B: [], QUIZ1_DATA: [], QUIZ2_DATA: [],
+    reviewModels: [], reviewGrammar: "", reviewPractice: "", startRolePlaySession() {}, renderStepByStepDialogue() {}
+  };
+  vm.runInNewContext(`${init}\nwindow.onload();`, context);
+  assert.equal(mounted.config, homework);
+  assert.equal(mounted.root, document);
+  assert.equal(homework.wordCount, "80–120");
+  assert.equal(homework.sections.length, 4);
+  assert.match(homework.prompt, /pět výrazů ve 2\. pádě/);
+});
+
+test("travel experience retains the lesson notes and vocabulary summary alongside the essay", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "4_cestovani", "4_Zazitek_z_cesty.html"), "utf8");
+  const source = html.slice(html.indexOf("    function syncTeacherNotes("), html.indexOf("    async function copyHomeworkToClipboard("));
+  const saved = new Map(), field = {}, first = { value: "Opravit předložku." }, second = {};
+  const context = {
+    VOCAB_DATA: [{ cz: "půjčovna kol", gen: "z půjčovny kol" }],
+    localStorage: { getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value) },
+    document: { querySelectorAll: () => [first, second], getElementById: () => field },
+    first
+  };
+  vm.runInNewContext(`${source}\nsyncTeacherNotes(first);`, context);
+  assert.equal(second.value, first.value);
+  assert.match(field.value, /Opravit předložku/);
+  assert.match(field.value, /půjčovna kol → z půjčovny kol/);
 });

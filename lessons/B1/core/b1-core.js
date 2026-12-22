@@ -1390,8 +1390,7 @@ window.B1Quiz = (() => {
             <div class="flex items-start gap-3"><label for="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="w-7 shrink-0 pt-3 text-right font-semibold text-sky-300"><span class="sr-only">Věta </span>${index + 1}.</label><textarea id="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="structured-homework-sentence min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 p-3 leading-6" rows="2" placeholder="${esc(data.homework.placeholder || "Napiš jednu větu…")}"></textarea></div>`).join("")}</div>`
           : `<textarea id="structuredHomeworkText" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.homework.placeholder || "Napiš svůj text…")}"></textarea>`}`}
           <p id="structuredHomeworkStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
-          ${data.practice.roleplay ? `<p id="structuredRoleplayRequirement" class="text-sm text-amber-300" aria-live="polite">Pro odeslání domácího úkolu nejdřív dokonči čtyři rozhovory na kartě 4.</p>` : ""}
-          <div class="flex flex-wrap items-center gap-2"><button type="button" id="mailStructuredHomework"${data.practice.roleplay ? " hidden" : ""} class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat k opravě e-mailem</button><button type="button" id="copyStructuredHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
+          <div class="flex flex-wrap items-center gap-2"><button type="button" id="mailStructuredHomework" class="rounded-lg bg-sky-700 px-4 py-2 font-bold"><i class="fa-solid fa-paper-plane mr-2"></i>Odeslat k opravě e-mailem</button><button type="button" id="copyStructuredHomework" class="rounded-lg bg-slate-800 px-4 py-2"><i class="fa-regular fa-copy mr-2"></i>Kopírovat text</button></div>
           <p class="text-xs text-slate-500">Tlačítko otevře tvůj e-mailový program s připravenou zprávou.</p>
           ${data.practice.test ? `<details class="rounded-xl border border-sky-900/60 bg-sky-950/20 p-4"><summary class="cursor-pointer font-bold text-sky-200">Výsledek testu</summary><div id="homeworkPassageTestSummary" class="mt-2 whitespace-pre-line text-sm text-slate-300" aria-live="polite">Nejdřív dokonči a zkontroluj test na kartě s testem.</div></details>` : ""}
         </article>
@@ -1777,16 +1776,6 @@ window.B1Quiz = (() => {
         requirePassageTest(homeworkStatus, "tab-practice");
         return false;
       }
-      if (data.practice.roleplay) {
-        const detail = { status: homeworkStatus, checked: false };
-        const allowed = get("tab-homework").dispatchEvent(new CustomEvent("b1:homework-before-send", { cancelable: true, detail }));
-        if (!allowed) return false;
-        if (!detail.checked) {
-          homeworkStatus.textContent = "Rozhovory se nepodařilo ověřit. Obnov stránku.";
-          homeworkStatus.className = "text-sm text-red-300";
-          return false;
-        }
-      }
       if (!homeworkText().trim()) {
         homeworkStatus.textContent = "Nejdřív napiš domácí úkol.";
         homeworkStatus.className = "text-sm text-red-300";
@@ -1800,7 +1789,7 @@ window.B1Quiz = (() => {
       return [result, menu, result || menu ? `DOMÁCÍ ÚKOL\n${homeworkText()}` : homeworkText()].filter(Boolean).join("\n\n");
     };
     setupHomeworkCorrection(get("mailStructuredHomework"), homeworkSubmission, homeworkStatus,
-      homeworkTaskText(data.homework), data.practice.test || data.practice.roleplay ? canSubmitHomework : null);
+      homeworkTaskText(data.homework), data.practice.test ? canSubmitHomework : null);
     updateHomeworkCount();
   };
 

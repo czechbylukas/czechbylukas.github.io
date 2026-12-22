@@ -209,18 +209,22 @@
       <div class="glass-card rounded-2xl border border-slate-800 p-5 sm:p-6 space-y-5">
         <div>
           <h2 class="text-2xl font-bold text-white"><i class="fa-solid fa-comments mr-2 text-indigo-400"></i>Rozhovor na cestách</h2>
-          <p class="mt-2 text-slate-300">Vyber situaci a destinaci. Napiš vlastní odpovědi a dokončený rozhovor přenes na kartu 5.</p>
+          <p class="mt-2 text-slate-300">Postupně si vyber čtyři různé situace a ke každé destinaci. Dokonči čtyři rozhovory, potom napiš vlastní dialog na kartě 5.</p>
           <p class="mt-2 text-sm text-slate-400">Odpovědi pracovníka jsou předem připravené. Simulace nerozumí tvému textu ani ho nekontroluje; učitel ho může opravit v domácím úkolu.</p>
         </div>
+        <p id="roleplayProgress" class="font-semibold text-sky-200" aria-live="polite"></p>
+        <p id="roleplayStatus" class="text-sm text-slate-300" aria-live="polite">Rozhovory se ukládají jen v tomto prohlížeči.</p>
+      </div>
+      <div id="roleplayOutput" class="space-y-4"></div>
+      <details id="roleplayPreviousPractice" hidden class="glass-card rounded-2xl border border-slate-800 p-5">
+        <summary class="cursor-pointer text-sky-300">Dřívější uložené odpovědi (nezapočítávají se)</summary>
+        <pre id="roleplayPreviousPracticeText" class="mt-2 whitespace-pre-wrap text-sm text-slate-300"></pre>
+      </details>
+      <div id="roleplayChooser" class="glass-card space-y-4 rounded-2xl border border-slate-800 p-5">
         <div class="grid gap-4 sm:grid-cols-2">
           <label for="rpType" class="font-bold text-slate-300">Situace
             <select id="rpType" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 p-3 font-normal text-slate-100">
               <option value="">Vyber situaci…</option>
-              <option value="ticket_purchase">Nádraží: koupě jízdenky</option>
-              <option value="transfer_info">Nádraží: nástupiště a přestup</option>
-              <option value="airport_checkin">Letiště: odbavení</option>
-              <option value="airport_security">Letiště: bezpečnostní kontrola</option>
-              <option value="lost_property">Ztracené zavazadlo</option>
             </select>
           </label>
           <label for="rpDest" class="font-bold text-slate-300">Destinace
@@ -235,21 +239,27 @@
           </label>
         </div>
         <button id="startRolePlay" type="button" class="rounded-xl bg-indigo-700 px-5 py-3 font-bold hover:bg-indigo-600">Začít rozhovor</button>
-        <p id="roleplayStatus" class="text-sm text-slate-300" aria-live="polite">Rozhovor se ukládá jen v tomto prohlížeči.</p>
       </div>
-      <div id="roleplayOutput" class="space-y-4"></div>
+      <button id="roleplayNext" type="button" hidden class="rounded-xl bg-emerald-700 px-5 py-3 font-bold hover:bg-emerald-600">Pokračovat na domácí úkol →</button>
+      <button id="roleplayReset" type="button" hidden class="rounded-xl bg-slate-800 px-5 py-3">Začít rozhovory znovu</button>
     </section>
 
     <section id="tab-homework" class="tab-content hidden space-y-6">
       <div class="glass-card rounded-2xl border border-slate-800 p-5 space-y-4">
         <div data-homework-task>
           <h2 class="text-xl font-bold text-white">Domácí úkol: Rozhovor na cestách</h2>
-          <p class="mt-2 text-slate-300">Na kartě 4 dokonči rozhovor a přenes ho sem. Přečti si své odpovědi, případně je oprav nebo doplň, a odešli rozhovor učiteli k opravě.</p>
+          <p class="mt-2 text-slate-300">Po dokončení čtyř rozhovorů na kartě 4 napiš vlastní dialog na cestách. Napiš otázky i odpovědi dvou osob, například cestujícího a pracovníka, v 8–10 replikách. Použij tvary ve 2. pádě.</p>
         </div>
         <label for="studentSubmission" class="block font-bold">Tvůj rozhovor</label>
-        <textarea id="studentSubmission" rows="14" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm leading-7 text-slate-100" placeholder="Dokonči rozhovor na kartě 4 a přenes ho sem."></textarea>
+        <textarea id="studentSubmission" rows="14" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm leading-7 text-slate-100" placeholder="Napiš svůj vlastní dialog…"></textarea>
         <p id="homeworkSaveStatus" class="text-sm text-slate-400" aria-live="polite">Text se ukládá jen v tomto prohlížeči.</p>
-        <div data-homework-send-controls></div>
+        <details id="roleplayPreviousHomework" hidden class="rounded-xl border border-slate-700 p-3">
+          <summary class="cursor-pointer text-sky-300">Předchozí uložený text</summary>
+          <pre id="roleplayPreviousText" class="mt-2 whitespace-pre-wrap text-sm text-slate-300"></pre>
+          <button id="roleplayRestoreHomework" type="button" class="mt-2 rounded-lg bg-slate-800 px-3 py-2">Použít předchozí text</button>
+        </details>
+        <p id="roleplayHomeworkRequirement" class="text-sm text-amber-300" aria-live="polite">Pro odeslání domácího úkolu nejdřív dokonči čtyři rozhovory na kartě 4.</p>
+        <div id="roleplaySendControls" data-homework-send-controls hidden></div>
         <p class="text-xs text-slate-400">Tlačítko otevře tvůj e-mailový program s připraveným rozhovorem.</p>
       </div>
     </section>
@@ -547,8 +557,11 @@
     function renderExerciseB() {
       B1Lesson.mountSentenceBuilding(SCENARIOS_EX_B, "exBGrid");
     }
-    const ROLEPLAY_KEY = "b1:travel:3:conversation";
-    const ROLEPLAY_HOMEWORK_KEY = "b1:travel:3:conversation-homework";
+    const ROLEPLAY_KEY = "b1:travel:3:conversations-v2";
+    const ROLEPLAY_PREVIOUS_KEY = "b1:travel:3:conversation";
+    const ROLEPLAY_HOMEWORK_KEY = "b1:travel:3:own-dialogue";
+    const ROLEPLAY_PREVIOUS_HOMEWORK_KEY = "b1:travel:3:conversation-homework";
+    const ROLEPLAY_REQUIRED = 4;
     const ROLEPLAY_DESTINATIONS = {
       "Vídeň": "do Vídně", "Berlín": "do Berlína", "Londýn": "do Londýna",
       "Paříž": "do Paříže", "Německo": "do Německa", "Slovensko": "na Slovensko",
@@ -601,34 +614,33 @@
         closing: "Zapíšeme tyto informace do hlášení o ztrátě. Na shledanou."
       }
     };
-    let roleplay = null;
+    let roleplay = { completed: [], active: null };
     let roleplayLoadFailed = false;
     let roleplayHomeworkLoadFailed = false;
 
-    function roleplayText(text) {
-      return text.replaceAll("{destination}", ROLEPLAY_DESTINATIONS[roleplay.destination]);
-    }
-
-    function roleplaySignature() {
-      return JSON.stringify([roleplay.type, roleplay.destination, roleplay.answers]);
+    function roleplayText(text, destination) {
+      return text.replaceAll("{destination}", ROLEPLAY_DESTINATIONS[destination]);
     }
 
     function saveRoleplay() {
       if (roleplayLoadFailed) {
-        document.getElementById("roleplayStatus").textContent = "Rozhovor se neukládá. Před zavřením stránky ho přenes a zkopíruj.";
+        document.getElementById("roleplayStatus").textContent = "Rozhovory se neukládají. Před zavřením stránky si odpovědi zkopíruj.";
         return;
       }
       try {
         localStorage.setItem(ROLEPLAY_KEY, JSON.stringify(roleplay));
       } catch (error) {
-        document.getElementById("roleplayStatus").textContent = "Rozhovor se nepodařilo uložit. Před zavřením stránky ho přenes a zkopíruj.";
-        console.error("Rozhovor se nepodařilo uložit.", error);
+        document.getElementById("roleplayStatus").textContent = "Rozhovory se nepodařilo uložit. Před zavřením stránky si odpovědi zkopíruj.";
+        console.error("Rozhovory se nepodařilo uložit.", error);
       }
     }
 
     function saveRoleplayHomework() {
-      if (roleplayHomeworkLoadFailed) return;
       const status = document.getElementById("homeworkSaveStatus");
+      if (roleplayHomeworkLoadFailed) {
+        status.textContent = "Text se neukládá, protože se nepodařilo načíst uložený úkol. Před zavřením stránky si ho zkopíruj.";
+        return;
+      }
       try {
         localStorage.setItem(ROLEPLAY_HOMEWORK_KEY, document.getElementById("studentSubmission").value);
         status.textContent = "Text se automaticky ukládá jen v tomto prohlížeči.";
@@ -638,38 +650,50 @@
       }
     }
 
-    function roleplayTranscript() {
-      const scenario = ROLEPLAY_SCENARIOS[roleplay.type];
-      const lines = [`Situace: ${scenario.title}`, `Destinace: ${roleplay.destination}`, ""];
-      scenario.turns.forEach((turn, index) => {
-        lines.push(`Pracovník: ${roleplayText(turn.clerk)}`, `Cestující: ${roleplay.answers[index]}`, "");
-      });
-      lines.push(`Pracovník: ${roleplayText(scenario.closing)}`);
-      return lines.join("\n");
-    }
-
     function startRolePlaySession() {
       const type = document.getElementById("rpType").value;
       const destination = document.getElementById("rpDest").value;
       const status = document.getElementById("roleplayStatus");
-      if (!ROLEPLAY_SCENARIOS[type] || !ROLEPLAY_DESTINATIONS[destination]) {
-        status.textContent = "Nejdřív vyber situaci a destinaci.";
+      if (roleplay.active || roleplay.completed.length >= ROLEPLAY_REQUIRED) return;
+      if (!Object.hasOwn(ROLEPLAY_SCENARIOS, type) || !Object.hasOwn(ROLEPLAY_DESTINATIONS, destination) ||
+          roleplay.completed.some(item => item.type === type)) {
+        status.textContent = "Vyber novou situaci a destinaci.";
         return;
       }
-      if (roleplay && (roleplay.answers.length || roleplay.draft.trim()) &&
-          !confirm("Začít nový rozhovor? Rozepsaný rozhovor na kartě 4 se nahradí. Text na kartě 5 zůstane zachovaný.")) return;
-      roleplay = { type, destination, answers: [], draft: "", transferred: "" };
-      status.textContent = "Rozhovor se ukládá jen v tomto prohlížeči.";
+      roleplay.active = { type, destination, answers: [], draft: "" };
+      status.textContent = "Rozhovory se ukládají jen v tomto prohlížeči.";
       saveRoleplay();
       renderRoleplay();
+      document.getElementById("roleplayReply").focus();
     }
 
     function renderRoleplay() {
       const output = document.getElementById("roleplayOutput");
       output.replaceChildren();
-      if (!roleplay) return;
-      const scenario = ROLEPLAY_SCENARIOS[roleplay.type];
-      const message = (speaker, text, student) => {
+      const count = roleplay.completed.length;
+      document.getElementById("roleplayProgress").textContent = `Dokončeno ${count} ze ${ROLEPLAY_REQUIRED} rozhovorů.`;
+      document.getElementById("roleplayChooser").hidden = Boolean(roleplay.active) || count >= ROLEPLAY_REQUIRED;
+      document.getElementById("roleplayNext").hidden = count < ROLEPLAY_REQUIRED;
+      document.getElementById("roleplayReset").hidden = !count && !roleplay.active;
+      document.getElementById("roleplaySendControls").hidden = count < ROLEPLAY_REQUIRED;
+      const requirement = document.getElementById("roleplayHomeworkRequirement");
+      requirement.hidden = count >= ROLEPLAY_REQUIRED;
+      requirement.textContent = `Pro odeslání domácího úkolu dokonči čtyři rozhovory na kartě 4. Dokončeno ${count} ze ${ROLEPLAY_REQUIRED}.`;
+      const select = document.getElementById("rpType");
+      select.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Vyber situaci…";
+      select.appendChild(placeholder);
+      Object.entries(ROLEPLAY_SCENARIOS).forEach(([type, scenario]) => {
+        if (roleplay.completed.some(item => item.type === type)) return;
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = scenario.title;
+        select.appendChild(option);
+      });
+
+      const message = (container, speaker, text, student) => {
         const card = document.createElement("div");
         card.className = `rounded-xl border p-4 ${student ? "border-sky-800 bg-sky-950/30" : "border-indigo-800 bg-indigo-950/30"}`;
         const label = document.createElement("strong");
@@ -679,30 +703,37 @@
         content.className = "mt-1 whitespace-pre-wrap text-slate-100";
         content.textContent = text;
         card.append(label, content);
-        output.appendChild(card);
+        container.appendChild(card);
       };
-      scenario.turns.forEach((turn, index) => {
-        if (index > roleplay.answers.length) return;
-        message("Pracovník", roleplayText(turn.clerk), false);
-        if (index < roleplay.answers.length) message("Ty", roleplay.answers[index], true);
-      });
-      if (roleplay.answers.length === scenario.turns.length) {
-        message("Pracovník", roleplayText(scenario.closing), false);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "rounded-xl bg-emerald-700 px-5 py-3 font-bold hover:bg-emerald-600";
-        button.textContent = "Přenést rozhovor do domácího úkolu";
-        button.addEventListener("click", transferRoleplay);
-        output.appendChild(button);
-        return;
-      }
-      const turn = scenario.turns[roleplay.answers.length];
+      const conversation = (item, completed) => {
+        const scenario = ROLEPLAY_SCENARIOS[item.type];
+        const container = document.createElement("section");
+        container.className = "space-y-4 rounded-xl border border-slate-700 p-4";
+        const heading = document.createElement("h3");
+        heading.className = "font-bold text-sky-200";
+        heading.textContent = `${scenario.title} – ${item.destination}`;
+        container.appendChild(heading);
+        scenario.turns.forEach((turn, index) => {
+          if (index > item.answers.length) return;
+          message(container, "Pracovník", roleplayText(turn.clerk, item.destination), false);
+          if (index < item.answers.length) message(container, "Ty", item.answers[index], true);
+        });
+        if (completed) message(container, "Pracovník", roleplayText(scenario.closing, item.destination), false);
+        output.appendChild(container);
+        return container;
+      };
+      roleplay.completed.forEach(item => conversation(item, true));
+      if (!roleplay.active) return;
+      const active = roleplay.active;
+      const scenario = ROLEPLAY_SCENARIOS[active.type];
+      const container = conversation(active, false);
+      const turn = scenario.turns[active.answers.length];
       const card = document.createElement("div");
       card.className = "glass-card space-y-3 rounded-2xl border border-slate-800 p-5";
       const label = document.createElement("label");
       label.htmlFor = "roleplayReply";
       label.className = "block font-bold text-white";
-      label.textContent = `${roleplay.answers.length + 1}/${scenario.turns.length}: ${turn.task}`;
+      label.textContent = `${active.answers.length + 1}/${scenario.turns.length}: ${turn.task}`;
       const hint = document.createElement("details");
       hint.className = "text-sm text-slate-300";
       const summary = document.createElement("summary");
@@ -710,16 +741,16 @@
       summary.textContent = "Nápověda";
       const example = document.createElement("p");
       example.className = "mt-2";
-      example.textContent = roleplayText(turn.hint);
+      example.textContent = roleplayText(turn.hint, active.destination);
       hint.append(summary, example);
       const input = document.createElement("textarea");
       input.id = "roleplayReply";
       input.rows = 3;
       input.className = "w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-slate-100";
       input.placeholder = "Napiš vlastní odpověď…";
-      input.value = roleplay.draft;
+      input.value = active.draft;
       input.addEventListener("input", () => {
-        roleplay.draft = input.value;
+        active.draft = input.value;
         saveRoleplay();
       });
       const button = document.createElement("button");
@@ -733,52 +764,81 @@
           input.focus();
           return;
         }
-        roleplay.answers.push(answer);
-        roleplay.draft = "";
-        document.getElementById("roleplayStatus").textContent = "Rozhovor se ukládá jen v tomto prohlížeči.";
+        active.answers.push(answer);
+        active.draft = "";
+        if (active.answers.length === scenario.turns.length) {
+          roleplay.completed.push(active);
+          roleplay.active = null;
+        }
+        document.getElementById("roleplayStatus").textContent = "Rozhovory se ukládají jen v tomto prohlížeči.";
         saveRoleplay();
         renderRoleplay();
         const next = document.getElementById("roleplayReply");
         if (next) next.focus();
       });
       card.append(label, hint, input, button);
-      output.appendChild(card);
-    }
-
-    function transferRoleplay() {
-      if (!roleplay || roleplay.answers.length !== ROLEPLAY_SCENARIOS[roleplay.type].turns.length) return;
-      const field = document.getElementById("studentSubmission");
-      const signature = roleplaySignature();
-      if (roleplay.transferred !== signature || !field.value.includes("Pracovník:") || !field.value.includes("Cestující:")) {
-        if (field.value.trim() && !confirm("Na kartě 5 už máš text. Přidat dokončený rozhovor na jeho konec?")) return;
-        field.value = [field.value.trim(), roleplayTranscript()].filter(Boolean).join("\n\n");
-        saveRoleplayHomework();
-        roleplay.transferred = signature;
-        saveRoleplay();
-      }
-      window.switchTab("tab-homework");
-      field.focus();
+      container.appendChild(card);
     }
 
     function initRoleplay() {
       const status = document.getElementById("roleplayStatus");
       const field = document.getElementById("studentSubmission");
+      const valid = (item, completed) => {
+        if (!item || !Object.hasOwn(ROLEPLAY_SCENARIOS, item.type) || !Object.hasOwn(ROLEPLAY_DESTINATIONS, item.destination) ||
+            !Array.isArray(item.answers) || typeof item.draft !== "string" ||
+            !item.answers.every(answer => typeof answer === "string" && answer.trim())) return false;
+        const length = ROLEPLAY_SCENARIOS[item.type].turns.length;
+        return completed ? item.answers.length === length : item.answers.length < length;
+      };
       try {
         const stored = localStorage.getItem(ROLEPLAY_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
-          const scenario = ROLEPLAY_SCENARIOS[parsed.type];
-          if (!scenario || !ROLEPLAY_DESTINATIONS[parsed.destination] || !Array.isArray(parsed.answers) ||
-              parsed.answers.length > scenario.turns.length || !parsed.answers.every(answer => typeof answer === "string" && answer.trim()) ||
-              typeof parsed.draft !== "string" || typeof parsed.transferred !== "string") throw new Error("Neplatný uložený rozhovor.");
-          roleplay = parsed;
-          document.getElementById("rpType").value = roleplay.type;
-          document.getElementById("rpDest").value = roleplay.destination;
+          if (parsed && Array.isArray(parsed.completed)) {
+            if (parsed.completed.length > ROLEPLAY_REQUIRED ||
+                parsed.completed.some(item => !valid(item, true)) ||
+                new Set(parsed.completed.map(item => item.type)).size !== parsed.completed.length ||
+                (parsed.active !== null && (!valid(parsed.active, false) ||
+                  parsed.completed.some(item => item.type === parsed.active.type) ||
+                  parsed.completed.length >= ROLEPLAY_REQUIRED))) throw new Error("Neplatné uložené rozhovory.");
+            roleplay = parsed;
+          } else throw new Error("Neplatné uložené rozhovory.");
         }
       } catch (error) {
         roleplayLoadFailed = true;
-        status.textContent = "Uložený rozhovor se nepodařilo načíst. Nový rozhovor se v tomto prohlížeči neuloží.";
-        console.error("Uložený rozhovor se nepodařilo načíst.", error);
+        status.textContent = "Uložené rozhovory se nepodařilo načíst. Nové odpovědi se neuloží.";
+        console.error("Uložené rozhovory se nepodařilo načíst.", error);
+      }
+      try {
+        const previous = localStorage.getItem(ROLEPLAY_PREVIOUS_KEY);
+        if (previous) {
+          let text;
+          try {
+            const parsed = JSON.parse(previous);
+            const items = Array.isArray(parsed.completed)
+              ? [...parsed.completed, ...(parsed.active ? [parsed.active] : [])]
+              : [parsed];
+            if (!items.every(item => valid(item, true) || valid(item, false))) {
+              throw new Error("Neplatné dřívější rozhovory.");
+            }
+            text = items.map(item => [
+              `${ROLEPLAY_SCENARIOS[item.type].title} – ${item.destination}`,
+              ...item.answers.map((answer, index) => `${index + 1}. ${answer}`),
+              ...(item.draft.trim() ? [`Rozepsaná odpověď: ${item.draft}`] : [])
+            ].join("\n")).join("\n\n");
+          } catch (error) {
+            text = previous;
+            status.textContent += " Dřívější odpovědi se nepodařilo správně načíst.";
+            console.error("Dřívější rozhovory se nepodařilo správně načíst.", error);
+          }
+          if (text) {
+            document.getElementById("roleplayPreviousPracticeText").textContent = text;
+            document.getElementById("roleplayPreviousPractice").hidden = false;
+          }
+        }
+      } catch (error) {
+        status.textContent += " Dřívější odpovědi se nepodařilo načíst.";
+        console.error("Dřívější rozhovory se nepodařilo načíst.", error);
       }
       try {
         field.value = localStorage.getItem(ROLEPLAY_HOMEWORK_KEY) || "";
@@ -787,13 +847,36 @@
         document.getElementById("homeworkSaveStatus").textContent = "Úkol se nepodařilo načíst. Nový text se neuloží; před zavřením stránky si ho zkopíruj.";
         console.error("Uložený domácí úkol se nepodařilo načíst.", error);
       }
+      try {
+        const previous = localStorage.getItem(ROLEPLAY_PREVIOUS_HOMEWORK_KEY);
+        if (previous) {
+          document.getElementById("roleplayPreviousText").textContent = previous;
+          document.getElementById("roleplayPreviousHomework").hidden = false;
+        }
+      } catch (error) {
+        document.getElementById("homeworkSaveStatus").textContent += " Předchozí text se nepodařilo načíst.";
+        console.error("Předchozí domácí úkol se nepodařilo načíst.", error);
+      }
       document.getElementById("startRolePlay").addEventListener("click", startRolePlaySession);
       field.addEventListener("input", saveRoleplayHomework);
+      document.getElementById("roleplayRestoreHomework").addEventListener("click", () => {
+        if (field.value.trim() && !confirm("Nahradit současný text předchozím uloženým textem?")) return;
+        field.value = document.getElementById("roleplayPreviousText").textContent;
+        saveRoleplayHomework();
+      });
+      document.getElementById("roleplayNext").addEventListener("click", () => {
+        if (roleplay.completed.length >= ROLEPLAY_REQUIRED) window.switchTab("tab-homework");
+      });
+      document.getElementById("roleplayReset").addEventListener("click", () => {
+        if (!confirm("Začít rozhovory znovu? Dosavadní odpovědi se smažou. Domácí úkol zůstane zachovaný.")) return;
+        roleplay = { completed: [], active: null };
+        saveRoleplay();
+        renderRoleplay();
+      });
       document.getElementById("tab-homework").addEventListener("b1:homework-before-send", event => {
-        if (!roleplay || roleplay.answers.length !== ROLEPLAY_SCENARIOS[roleplay.type].turns.length ||
-            roleplay.transferred !== roleplaySignature() || !field.value.includes("Pracovník:") || !field.value.includes("Cestující:")) {
+        if (roleplay.completed.length < ROLEPLAY_REQUIRED) {
           event.preventDefault();
-          const warning = "Nejdřív dokonči rozhovor na kartě 4 a přenes ho do domácího úkolu.";
+          const warning = "Nejdřív dokonči čtyři různé rozhovory na kartě 4.";
           event.detail.status.textContent = warning;
           status.textContent = warning;
           window.switchTab("tab-exC");
