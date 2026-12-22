@@ -35,7 +35,7 @@
   <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-site.js"></script>
   <script src="../core/b1-grammar.js"></script>
-  <script src="../core/b1-core.js"></script>
+  <script src="../core/b1-core.js?v=work-roleplay-2"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
@@ -499,7 +499,7 @@ window.B1_LESSON_DATA = {
   ],
   "practice": {
     "title": "Představ svou práci",
-    "instructions": "Prohlédni si příklady, roztřiď povolání podle uvedených pracovišť a potom odpověz na otázky o své skutečné nebo smyšlené práci. Odpovědi použiješ v domácím úkolu.",
+    "instructions": "Prohlédni si příklady, roztřiď povolání a připrav si profil práce. Potom dokonči čtyři různé rozhovory. Profil a rozhovory ti pomohou napsat vlastní dialog v domácím úkolu.",
     "examples": {
       "title": "1. Inspiruj se příklady",
       "instructions": "Přečti si odpovědi tří lidí na otázky o jejich práci. Lidé v jednom povolání mohou pracovat i na jiných místech.",
@@ -581,7 +581,7 @@ window.B1_LESSON_DATA = {
     },
     "menu": {
       "title": "3. Můj profil povolání",
-      "instructions": "Odpověz na otázky o své práci. Můžeš si také vybrat smyšlené povolání a odpovědět jako člověk, který ho vykonává. Napiš krátké poznámky, které ti pomohou s domácím úkolem.",
+      "instructions": "Odpověz na otázky o své práci. Můžeš si také vybrat smyšlené povolání a odpovědět jako člověk, který ho vykonává. Poznámky ti pomohou s vlastním dialogem.",
       "nameLabel": "Povolání",
       "namePlaceholder": "Např. lékařka",
       "previewTitle": "Můj profil povolání",
@@ -600,28 +600,100 @@ window.B1_LESSON_DATA = {
         { "id": "skills", "label": "Co musíte umět?", "placeholder": "např. dobře komunikovat" },
         { "id": "opinion", "label": "Proč je vaše práce důležitá?", "placeholder": "např. pomáhám lidem" }
       ]
+    },
+    "roleplay": {
+      "required": 4,
+      "scenarios": [
+        {
+          "id": "hospital",
+          "title": "Lékařka v nemocnici",
+          "turns": [
+            { "question": "Dobrý den, kde pracujete a co děláte?", "task": "Pozdrav a představ svou práci lékařky.", "hint": "Pracuji v nemocnici a vyšetřuji pacienty." },
+            { "question": "S kým v nemocnici spolupracujete?", "task": "Řekni, s kým pracuješ.", "hint": "Spolupracuji se zdravotní sestrou a s dalšími lékaři." },
+            { "question": "S čím při vyšetření pracujete?", "task": "Uveď alespoň jednu pomůcku v 7. pádě.", "hint": "Pracuji s teploměrem a se zdravotnickými přístroji." },
+            { "question": "Proč je vaše práce důležitá?", "task": "Vysvětli, proč je tvoje práce důležitá.", "hint": "Pomáhám lidem, když jsou nemocní." }
+          ],
+          "closing": "Děkuji za rozhovor. Na shledanou."
+        },
+        {
+          "id": "school",
+          "title": "Učitel ve škole",
+          "turns": [
+            { "question": "Dobrý den, kde pracujete a koho učíte?", "task": "Pozdrav a představ svou práci učitele.", "hint": "Pracuji ve škole a učím děti." },
+            { "question": "S kým ve škole spolupracujete?", "task": "Popiš své spolupracovníky v 7. pádě.", "hint": "Spolupracuji s kolegy a s asistentkou." },
+            { "question": "S čím pracujete při hodinách?", "task": "Uveď pomůcky, které používáš.", "hint": "Pracuji s učebnicemi a s počítačem." },
+            { "question": "Co vás na vaší práci baví?", "task": "Řekni, co tě na práci těší.", "hint": "Baví mě pracovat s dětmi a pomáhat jim." }
+          ],
+          "closing": "Děkuji, bylo zajímavé poznat vaši práci."
+        },
+        {
+          "id": "restaurant",
+          "title": "Servírka v restauraci",
+          "turns": [
+            { "question": "Dobrý den, kde pracujete a co máte na starosti?", "task": "Představ svou práci servírky.", "hint": "Pracuji v restauraci a obsluhuji hosty." },
+            { "question": "S kým během směny spolupracujete?", "task": "Řekni, s kým pracuješ.", "hint": "Spolupracuji s kuchařem a s číšníkem." },
+            { "question": "S čím při práci zacházíte?", "task": "Uveď dvě věci v 7. pádě.", "hint": "Pracuji s pokladnou a s jídelním lístkem." },
+            { "question": "Co musí dobrá servírka umět?", "task": "Popiš jednu důležitou dovednost.", "hint": "Musím dobře komunikovat s hosty." }
+          ],
+          "closing": "Děkuji za vaše odpovědi. Na shledanou."
+        },
+        {
+          "id": "office",
+          "title": "Informatik ve firmě",
+          "turns": [
+            { "question": "Dobrý den, kde pracujete a co děláte?", "task": "Představ svou práci informatika.", "hint": "Pracuji ve firmě a pomáhám s počítači." },
+            { "question": "S kým řešíte technické problémy?", "task": "Řekni, s kým spolupracuješ.", "hint": "Spolupracuji s kolegy a s vedoucím." },
+            { "question": "S čím obvykle pracujete?", "task": "Uveď pracovní nástroje v 7. pádě.", "hint": "Pracuji s počítačem a s různými programy." },
+            { "question": "Proč je vaše práce pro firmu důležitá?", "task": "Vysvětli, jak tvoje práce pomáhá ostatním.", "hint": "Pomáhám kolegům řešit technické problémy." }
+          ],
+          "closing": "Děkuji za rozhovor a přeji hezký den."
+        },
+        {
+          "id": "salon",
+          "title": "Kadeřnice v salonu",
+          "turns": [
+            { "question": "Dobrý den, kde pracujete a co děláte?", "task": "Představ svou práci kadeřnice.", "hint": "Pracuji v salonu a stříhám vlasy." },
+            { "question": "S kým se během dne setkáváte?", "task": "Řekni, s kým pracuješ.", "hint": "Pracuji se zákazníky a s kolegyní." },
+            { "question": "S čím při své práci pracujete?", "task": "Uveď dvě kadeřnické pomůcky v 7. pádě.", "hint": "Pracuji s nůžkami a s hřebenem." },
+            { "question": "Co vás na této práci těší?", "task": "Řekni, co tě na práci baví.", "hint": "Těší mě, když jsou zákazníci spokojení." }
+          ],
+          "closing": "Děkuji za rozhovor. Na shledanou."
+        },
+        {
+          "id": "construction",
+          "title": "Zedník na stavbě",
+          "turns": [
+            { "question": "Dobrý den, kde pracujete a co stavíte?", "task": "Představ svou práci zedníka.", "hint": "Pracuji na stavbě a stavím zdi." },
+            { "question": "S kým na stavbě spolupracujete?", "task": "Popiš své spolupracovníky.", "hint": "Spolupracuji s dělníky a se stavbyvedoucím." },
+            { "question": "S jakým nářadím pracujete?", "task": "Uveď nářadí v 7. pádě.", "hint": "Pracuji s lopatou a s vodováhou." },
+            { "question": "Co je při vaší práci důležité?", "task": "Řekni, na co musíš dávat pozor.", "hint": "Musím pracovat bezpečně a přesně." }
+          ],
+          "closing": "Děkuji za odpovědi a přeji bezpečnou práci."
+        }
+      ]
     }
   },
   "homework": {
     "title": "Představ svou práci",
-    "prompt": "Představ svou skutečnou nebo smyšlenou práci podle odpovědí na kartě 4. Napiš v 1. osobě 8–10 vět: popiš pracoviště, úkoly, spolupracovníky, pomůcky a potřebné dovednosti. Vysvětli, proč je tvoje práce důležitá. Použij alespoň pět různých tvarů v 7. pádě. Text si potom přečti nahlas.",
+    "prompt": "Po dokončení čtyř rozhovorů na kartě 4 napiš vlastní dialog o skutečné nebo smyšlené práci. Napiš otázky i odpovědi dvou osob, 8–10 replik. Zeptej se, kde člověk pracuje, co dělá a s kým a s čím pracuje. Použij alespoň pět různých tvarů v 7. pádě. Dialog si potom přečti nahlas.",
     "promptBubbles": [
+      "Kde pracujete?",
+      "Co v práci děláte?",
+      "S kým spolupracujete?",
+      "S čím při práci pracujete?",
       "Pracuji jako…",
-      "Pracuji v…",
-      "Mou hlavní úlohou je…",
-      "Každý den…",
       "Spolupracuji s…",
       "Zabývám se…",
-      "Musím umět…",
       "Moje práce je důležitá, protože…"
     ],
     "promptBubblesMarkUsed": true,
-    "wordCount": "8–10 vět",
-    "submission": "Tvůj profil i text se připraví společně do e-mailu."
+    "wordCount": "8–10 replik",
+    "submission": "Tvůj profil i vlastní dialog se připraví společně do e-mailu."
   }
 };
   </script>
-  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp");</script>
+  <script src="work-roleplay.js?v=2"></script>
+  <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "workLessonApp"); B1WorkRoleplay.mount(window.B1_LESSON_DATA.practice.roleplay, "workLessonApp");</script>
   <script>B1LessonReview.mount("workLessonApp");</script>
 </body>
 </html>

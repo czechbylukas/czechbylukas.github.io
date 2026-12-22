@@ -456,6 +456,8 @@ test("shared vocabulary renders gender-aware forms and sentence building has no 
   assert.match(app.innerHTML, /Povolání<input type="text" data-menu-field="name"/);
   assert.match(app.innerHTML, /Můj profil povolání/);
   assert.doesNotMatch(app.innerHTML, /data-menu-field="[^"]+:price"/);
+  assert.match(app.innerHTML, /id="mailStructuredHomework" hidden/);
+  assert.match(app.innerHTML, /id="structuredRoleplayRequirement"/);
 });
 
 test("holiday lesson covers Czech public holidays and comparison homework", () => {
@@ -709,6 +711,7 @@ test("empty homework submission is red and the warning clears when the student t
   const homework = { value: "" };
   const context = {
     homeworkStatus, homework,
+    data: { practice: {} },
     hasValidPassageTest: () => true,
     homeworkText: () => homework.value,
     updateHomeworkCount() {},
@@ -1615,8 +1618,8 @@ test("profession practice connects examples and sorting to a homework profile", 
     assert.deepEqual(Array.from(example.items, item => item[0]),
       ["Kde pracujete?", "Co děláte?", "S kým pracujete?", "S čím pracujete?"]);
   }
-  assert.match(data.homework.prompt, /v 1\. osobě/);
-  assert.ok(data.homework.promptBubbles.includes("Spolupracuji s…"));
+  assert.match(data.homework.prompt, /vlastní dialog/);
+  assert.ok(data.homework.promptBubbles.includes("S kým spolupracujete?"));
   assert.equal(data.homework.promptBubblesMarkUsed, true);
   assert.match(data.homework.prompt, /kartě 4/);
 });
@@ -1773,6 +1776,198 @@ test("menu editor saves, restores and includes its contents in the homework subm
   vm.runInNewContext("mountMenuBuilder(menu, app);", context);
   assert.equal(fields[0].value, "Lékařka");
   assert.equal(fields[1].value, "V nemocnici");
+});
+
+function workRoleplayHarness(saved = new Map(), storage = {}) {
+  const folder = path.join(__dirname, "..", "6_prace");
+  const html = fs.readFileSync(path.join(folder, "1_kde_pracuji.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA\s*=\s*(\{[\s\S]*?\n\});/)[1]})`);
+  const source = fs.readFileSync(path.join(folder, "work-roleplay.js"), "utf8");
+  const element = tag => ({
+    tag, children: [], listeners: {}, value: "", textContent: "", hidden: false,
+    append(...children) { this.children.push(...children); },
+    appendChild(child) { this.children.push(child); },
+    replaceChildren() { this.children = []; },
+    setAttribute() {},
+    addEventListener(name, fn) { this.listeners[name] = fn; },
+    focus() {}
+  });
+  const practice = element("section"), homework = element("section"), oldNext = element("button");
+  const send = element("button"), requirement = element("p");
+  const find = (root, predicate) => predicate(root) ? root : root.children.map(child => find(child, predicate)).find(Boolean);
+  const app = {
+    querySelector(selector) {
+      if (selector === "#tab-practice") return practice;
+      if (selector === "#tab-homework") return homework;
+      if (selector === "#structuredMenuHomework") return oldNext;
+      if (selector === "#mailStructuredHomework") return send;
+      if (selector === "#structuredRoleplayRequirement") return requirement;
+      return find(practice, node => `#${node.id}` === selector);
+    }
+  };
+  const context = {
+    document: { getElementById: () => app, createElement: element },
+    localStorage: {
+      getItem: key => { if (storage.failGet) throw Error("unavailable"); return saved.get(key) || null; },
+      setItem: (key, value) => { if (storage.failSet) throw Error("unavailable"); saved.set(key, value); }
+    },
+    window: { switchTab: tab => { context.tab = tab; } },
+    confirm: () => true,
+    console: { error() {} },
+    config: data.practice.roleplay
+  };
+  vm.runInNewContext(`${source}\nwindow.B1WorkRoleplay.mount(config, "workLessonApp");`, context);
+  const byText = text => find(practice, node => node.textContent === text);
+  const start = id => {
+    app.querySelector("#workRoleplayChoice").value = id;
+    byText("Začít rozhovor").listeners.click();
+  };
+  const reply = text => {
+    const input = app.querySelector("#workRoleplayReply");
+    input.value = text;
+    input.listeners.input();
+    byText("Odeslat odpověď").listeners.click();
+  };
+  const beforeSend = () => {
+    const event = { detail: { status: {}, checked: false }, prevented: false, preventDefault() { this.prevented = true; } };
+    homework.listeners["b1:homework-before-send"](event);
+    return event;
+  };
+  return { app, practice, homework, oldNext, send, requirement, context, byText, start, reply, beforeSend };
+}
+
+test("work roleplay requires four distinct completed dialogues and preserves earlier conversations", () => {
+  const saved = new Map();
+  let h = workRoleplayHarness(saved);
+  assert.equal(h.oldNext.hidden, true);
+  assert.equal(h.send.hidden, true);
+  assert.match(h.requirement.textContent, /Dokončeno 0 ze 4/);
+  assert.equal(h.beforeSend().prevented, true);
+  assert.equal(h.context.tab, "tab-practice");
+  const types = ["hospital", "school", "restaurant", "office"];
+  h.start(types[0]);
+  h.reply("");
+  assert.ok(h.byText("Nejdřív napiš odpověď."));
+  h.reply("Moje první odpověď.");
+  h.app.querySelector("#workRoleplayReply").value = "Rozepsaná odpověď";
+  h.app.querySelector("#workRoleplayReply").listeners.input();
+  h = workRoleplayHarness(saved);
+  assert.equal(h.app.querySelector("#workRoleplayReply").value, "Rozepsaná odpověď");
+  h.reply("Druhá odpověď.");
+  h.reply("Třetí odpověď.");
+  h.reply("Čtvrtá odpověď.");
+  assert.ok(h.byText("Moje první odpověď."));
+  assert.equal(h.send.hidden, true);
+  assert.match(h.requirement.textContent, /Dokončeno 1 ze 4/);
+  assert.equal(h.beforeSend().prevented, true);
+  assert.ok(!h.app.querySelector("#workRoleplayChoice").children.some(option => option.value === types[0]));
+  for (const type of types.slice(1)) {
+    h.start(type);
+    for (let index = 0; index < 4; index++) h.reply(`${type} ${index}`);
+  }
+  assert.ok(h.byText("Moje první odpověď."));
+  assert.equal(h.beforeSend().prevented, false);
+  assert.equal(h.beforeSend().detail.checked, true);
+  assert.equal(h.send.hidden, false);
+  assert.equal(h.requirement.hidden, true);
+  assert.equal(h.app.querySelector("#workRoleplayChoice"), undefined);
+  assert.ok(h.byText("Rozhovory jsou dokončené. Pokračuj na domácí úkol."));
+  const next = h.byText("Pokračovat na domácí úkol →");
+  assert.equal(next.hidden, false);
+  next.listeners.click();
+  assert.equal(h.context.tab, "tab-homework");
+  h = workRoleplayHarness(saved);
+  assert.equal(h.beforeSend().prevented, false);
+  assert.ok(h.byText("office 3"));
+  assert.equal(h.send.hidden, false);
+  assert.equal(h.app.querySelector("#workRoleplayChoice"), undefined);
+  h.byText("Začít rozhovory znovu").listeners.click();
+  assert.equal(h.send.hidden, true);
+  assert.equal(h.beforeSend().prevented, true);
+  assert.ok(h.app.querySelector("#workRoleplayChoice").children.some(option => option.value === "hospital"));
+  h = workRoleplayHarness(saved);
+  assert.equal(h.send.hidden, true);
+});
+
+test("work roleplay reports storage failures without overwriting unread progress", () => {
+  const saved = new Map([["b1:work:1:roleplays", "invalid"]]);
+  const h = workRoleplayHarness(saved);
+  assert.ok(h.byText("Uložené rozhovory se nepodařilo načíst. Nové odpovědi se neuloží; před zavřením stránky si je zkopíruj."));
+  h.start("hospital");
+  assert.equal(saved.get("b1:work:1:roleplays"), "invalid");
+  assert.ok(h.byText("Rozhovory se neukládají, protože se nepodařilo načíst uložená data. Před zavřením stránky si je zkopíruj."));
+  const unavailable = workRoleplayHarness(new Map(), { failSet: true });
+  unavailable.start("hospital");
+  assert.ok(unavailable.byText("Rozhovory se nepodařilo uložit. Před zavřením stránky si je zkopíruj."));
+});
+
+test("structured homework checks the roleplay prerequisite before allowing submission", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const validator = source.slice(source.indexOf("    const canSubmitHomework ="), source.indexOf("    const homeworkSubmission ="));
+  const status = {};
+  const context = {
+    data: { practice: { roleplay: {} } }, homeworkStatus: status,
+    hasValidPassageTest: () => true, homeworkText: () => "Můj dialog.",
+    CustomEvent: class { constructor(type, options) { this.detail = options.detail; } },
+    get: () => ({ dispatchEvent: event => { context.event = event; return context.allowed; } }),
+    allowed: false
+  };
+  const validate = vm.runInNewContext(`${validator}\ncanSubmitHomework;`, context);
+  assert.equal(validate(), false);
+  context.allowed = true;
+  assert.equal(validate(), false);
+  assert.match(status.textContent, /nepodařilo ověřit/);
+  context.get = () => ({ dispatchEvent: event => { event.detail.checked = true; return true; } });
+  assert.equal(validate(), true);
+});
+
+test("work homework cannot consume credit or open email after only one dialogue", async () => {
+  const h = workRoleplayHarness();
+  const types = ["hospital", "school", "restaurant", "office"];
+  const complete = type => {
+    h.start(type);
+    for (let index = 0; index < 4; index++) h.reply(`Odpověď ${index}`);
+  };
+  complete(types[0]);
+  const core = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const validator = core.slice(core.indexOf("    const canSubmitHomework ="), core.indexOf("    const homeworkSubmission ="));
+  const setup = core.slice(core.indexOf("  const setupHomeworkCorrection ="), core.indexOf("  let familyPassageTest ="));
+  const element = () => ({ classList: { add() {} }, setAttribute() {}, insertAdjacentElement() {} });
+  let click, transactions = 0, sent = 0;
+  const button = { ...element(), addEventListener(type, handler) { click = handler; } };
+  const user = { uid: "student" };
+  const auth = { currentUser: user, onAuthStateChanged(handler) { handler(user); } };
+  const ref = {
+    on(type, handler) { handler({ val: () => 2 }); return handler; },
+    async transaction(update) {
+      transactions++;
+      return { committed: true, snapshot: { val: () => update(2) } };
+    }
+  };
+  const firebase = { auth: () => auth, database: () => ({ ref: () => ref }) };
+  const context = {
+    button, data: { practice: { roleplay: {} } }, homeworkStatus: {},
+    hasValidPassageTest: () => true, homeworkText: () => "Můj vlastní dialog.",
+    get: () => ({ dispatchEvent(event) {
+      h.homework.listeners["b1:homework-before-send"](event);
+      return !event.defaultPrevented;
+    } }),
+    CustomEvent: class {
+      constructor(type, options) { this.detail = options.detail; this.defaultPrevented = false; }
+      preventDefault() { this.defaultPrevented = true; }
+    },
+    document: { createElement: element }, window: { firebase }, firebase,
+    HOMEWORK_EMAIL: "teacher@example.test", sendHomework: async () => { sent++; }, console
+  };
+  vm.runInNewContext(`${validator}\n${setup}\nsetupHomeworkCorrection(button, homeworkText, homeworkStatus, "", canSubmitHomework);`, context);
+  await click();
+  assert.equal(transactions, 0);
+  assert.equal(sent, 0);
+  assert.match(context.homeworkStatus.textContent, /4 různé rozhovory/);
+  for (const type of types.slice(1)) complete(type);
+  await click();
+  assert.equal(transactions, 1);
+  assert.equal(sent, 1);
 });
 
 function travelRoleplayHarness(saved = new Map(), storage = {}) {
