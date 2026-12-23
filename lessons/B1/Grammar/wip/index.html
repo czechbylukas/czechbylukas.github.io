@@ -23,6 +23,19 @@
     <style>
         .wip-ending { color: #c0392b; font-weight: bold; }
         .wip-particle { color: #15803d; font-weight: bold; }
+        .case-table th:nth-child(2), .case-table td:nth-child(2) { background: #e8f1fb; }
+        .case-table th:nth-child(3), .case-table td:nth-child(3) { background: #e9f7ef; }
+        .wide-case th:nth-child(4), .wide-case td:nth-child(4) { background: #e8f1fb; }
+        .wide-case th:nth-child(5), .wide-case td:nth-child(5) { background: #e9f7ef; }
+        .wide-case tr.group-head th { background: #f3f4f6; }
+        .wide-case tr.sub-head th:nth-child(1), .wide-case tr.sub-head th:nth-child(3) { background: #e8f1fb; }
+        .wide-case tr.sub-head th:nth-child(2), .wide-case tr.sub-head th:nth-child(4) { background: #e9f7ef; }
+            .wide-case { font-size: 0.8rem; }
+            .wide-case th, .wide-case td { padding: 0.3rem 0.35rem; }
+        }
+        .possessive-block { margin: 1rem 0; }
+        .possessive-block summary { cursor: pointer; }
+        .possessive-block h3 { display: inline; }
     </style>
 </head>
 <body data-topic="wip">
@@ -136,6 +149,139 @@
                 <p>Účel vyjadřujeme spojkou aby s l-příčestím. V 1. osobě jednotného čísla se používá abych: Napíšu si to, abych na to nezapomněl.</p>
             </section>
 
+            <section class="topic-overview" data-overview="akuzativ-opakovani" hidden>
+                <h2>Úvod</h2>
+                <p>4. pád (akuzativ) odpovídá na otázky <strong>koho? co?</strong> a vyjadřuje <strong>přímý předmět</strong> děje. Používá se také po některých předložkách. Tato stránka shrnuje vzory v singuláru i plurálu.</p>
+
+                <h2>1. Kdy používáme 4. pád</h2>
+                <ul>
+                    <li>přímý předmět (sloveso + objekt): Vidím kamarádk<span class="wip-ending">u</span>. Kupuji knih<span class="wip-ending">u</span>.</li>
+                    <li>po předložkách pro, přes, skrz (vždy): pro babičk<span class="wip-ending">u</span>, přes řek<span class="wip-ending">u</span>, skrz les</li>
+                    <li>po předložkách na, mezi, nad, pod, před, za jen při pohybu (kam?): Jdu na pošt<span class="wip-ending">u</span> (kde? Jsem na poště.)</li>
+                    <li>čas: čekal jsem cel<span class="wip-ending">ou</span> hodin<span class="wip-ending">u</span>, přijedu za hodin<span class="wip-ending">u</span></li>
+                </ul>
+
+                <h2>2. Koho? nebo co?</h2>
+                <p>Životná jména (lidé, zvířata) odpovídají na otázku koho? (vidím pána, ženu, Marii). Neživotná jména odpovídají na otázku co? (vidím hrad, knihu).</p>
+                <h2>3. Singulár – podstatná jména</h2>
+                <div class="table-wrapper">
+                                    <table class="case-table">
+                        <tr><th>Rod</th><th>1. pád</th><th>4. pád</th></tr>
+                        <tr><td>střední</td><td>město</td><td>město</td></tr>
+                        <tr><td>střední</td><td>moře</td><td>moře</td></tr>
+                        <tr><td>střední</td><td>kuře</td><td>kuře</td></tr>
+                        <tr><td>střední</td><td>stavení</td><td>stavení</td></tr>
+                        <tr><td>ženský</td><td>žena</td><td>žen<span class="wip-ending">u</span></td></tr>
+                        <tr><td>ženský</td><td>růže</td><td>růž<span class="wip-ending">i</span></td></tr>
+                        <tr><td>ženský</td><td>píseň</td><td>píseň</td></tr>
+                        <tr><td>ženský</td><td>kost</td><td>kost</td></tr>
+                        <tr><td>mužský životný</td><td>pán</td><td>pán<span class="wip-ending">a</span></td></tr>
+                        <tr><td>mužský životný</td><td>muž</td><td>muž<span class="wip-ending">e</span></td></tr>
+                        <tr><td>mužský neživotný</td><td>hrad</td><td>hrad</td></tr>
+                        <tr><td>mužský neživotný</td><td>stroj</td><td>stroj</td></tr>
+                        <tr><td>mužský životný</td><td>předseda</td><td>předsed<span class="wip-ending">u</span></td></tr>
+                        <tr><td>mužský životný</td><td>soudce</td><td>soudce</td></tr>
+                    </table>
+                </div>
+
+                <h2>4. Singulár – přídavná jména</h2>
+                <p>Přídavné jméno se shoduje s podstatným jménem v rodě a pádu.</p>
+                <div class="table-wrapper">
+                                    <table class="case-table wide-case">
+                                        <tr class="group-head"><th rowspan="2">Rod</th><th colspan="2">mladý</th><th colspan="2">jarní</th></tr>
+                                        <tr class="sub-head"><th>1. pád</th><th>4. pád</th><th>1. pád</th><th>4. pád</th></tr>
+                                        <tr><td>mužský životný</td><td>mladý pán</td><td>mlad<span class="wip-ending">ého</span> pán<span class="wip-ending">a</span></td><td>jarní pán</td><td>jarn<span class="wip-ending">ího</span> pán<span class="wip-ending">a</span></td></tr>
+                                        <tr><td>mužský neživotný</td><td>mladý hrad</td><td>mladý hrad</td><td>jarní hrad</td><td>jarní hrad</td></tr>
+                                        <tr><td>ženský</td><td>mladá žena</td><td>mlad<span class="wip-ending">ou</span> žen<span class="wip-ending">u</span></td><td>jarní žena</td><td>jarní žen<span class="wip-ending">u</span></td></tr>
+                                        <tr><td>střední</td><td>mladé město</td><td>mladé město</td><td>jarní město</td><td>jarní město</td></tr>
+                    </table>
+                </div>
+
+                <details class="possessive-block">
+                    <summary><h3>Otcův a matčin – singulár</h3></summary>
+                    <div class="table-wrapper">
+                        <table class="case-table wide-case">
+                            <tr class="group-head"><th rowspan="2">Rod</th><th colspan="2">otcův</th><th colspan="2">matčin</th></tr>
+                                                        <tr class="sub-head"><th>1. pád</th><th>4. pád</th><th>1. pád</th><th>4. pád</th></tr>
+                            <tr><td>mužský životný</td><td>otcův pán</td><td>otcov<span class="wip-ending">a</span> pán<span class="wip-ending">a</span></td><td>matčin pán</td><td>matčin<span class="wip-ending">a</span> pán<span class="wip-ending">a</span></td></tr>
+                            <tr><td>mužský neživotný</td><td>otcův hrad</td><td>otcův hrad</td><td>matčin hrad</td><td>matčin hrad</td></tr>
+                            <tr><td>ženský</td><td>otcova žena</td><td>otcov<span class="wip-ending">u</span> žen<span class="wip-ending">u</span></td><td>matčina žena</td><td>matčin<span class="wip-ending">u</span> žen<span class="wip-ending">u</span></td></tr>
+                            <tr><td>střední</td><td>otcovo město</td><td>otcovo město</td><td>matčino město</td><td>matčino město</td></tr>
+                        </table>
+                    </div>
+                </details>
+
+                <h2>5. Zájmena</h2>
+                <p>Po předložkách používáme tyto tvary zájmen: na mě, na tebe, na něho, na ni, na ně.</p>
+                <div class="table-wrapper">
+                                    <table class="case-table">
+                        <tr><th>Osoba</th><th>1. pád</th><th>4. pád</th><th>po předložce</th></tr>
+                        <tr><td>já</td><td>já</td><td>mě</td><td>na mě</td></tr>
+                        <tr><td>ty</td><td>ty</td><td>tě</td><td>na tebe</td></tr>
+                        <tr><td>on</td><td>on</td><td>ho / jej</td><td>na něho / něj</td></tr>
+                        <tr><td>ona</td><td>ona</td><td>ji</td><td>na <span class="wip-ending">ni</span></td></tr>
+                                                <tr><td>ono</td><td>ono</td><td>je</td><td>na <span class="wip-ending">něj</span></td></tr>
+                        <tr><td>my</td><td>my</td><td>nás</td><td>na nás</td></tr>
+                        <tr><td>vy</td><td>vy</td><td>vás</td><td>na vás</td></tr>
+                        <tr><td>oni / ony</td><td>oni / ony</td><td>je</td><td>na <span class="wip-ending">ně</span></td></tr>
+                    </table>
+                </div>
+
+                <h2>6. Plurál – podstatná jména</h2>
+                <div class="table-wrapper">
+                                    <table class="case-table">
+                        <tr><th>Rod</th><th>1. pád</th><th>4. pád</th></tr>
+                        <tr><td>střední</td><td>města</td><td>města</td></tr>
+                        <tr><td>střední</td><td>moře</td><td>moře</td></tr>
+                        <tr><td>střední</td><td>kuřata</td><td>kuřata</td></tr>
+                        <tr><td>střední</td><td>stavení</td><td>stavení</td></tr>
+                        <tr><td>ženský</td><td>ženy</td><td>ženy</td></tr>
+                        <tr><td>ženský</td><td>růže</td><td>růže</td></tr>
+                        <tr><td>ženský</td><td>písně</td><td>písně</td></tr>
+                        <tr><td>ženský</td><td>kosti</td><td>kosti</td></tr>
+                        <tr><td>mužský životný</td><td>páni</td><td>pán<span class="wip-ending">y</span></td></tr>
+                        <tr><td>mužský životný</td><td>muži</td><td>muž<span class="wip-ending">e</span></td></tr>
+                        <tr><td>mužský neživotný</td><td>hrady</td><td>hrady</td></tr>
+                        <tr><td>mužský neživotný</td><td>stroje</td><td>stroje</td></tr>
+                        <tr><td>mužský životný</td><td>předsedové</td><td>předsed<span class="wip-ending">y</span></td></tr>
+                        <tr><td>mužský životný</td><td>soudci</td><td>soud<span class="wip-ending">ce</span></td></tr>
+                    </table>
+                </div>
+                <h2>7. Plurál – přídavná jména</h2>
+                <div class="table-wrapper">
+                <table class="case-table wide-case">
+                                        <tr class="group-head"><th rowspan="2">Rod</th><th colspan="2">mladý</th><th colspan="2">jarní</th></tr>
+                                        <tr class="sub-head"><th>1. pád</th><th>4. pád</th><th>1. pád</th><th>4. pád</th></tr>
+                                        <tr><td>mužský životný</td><td>mladí studenti</td><td>mlad<span class="wip-ending">é</span> student<span class="wip-ending">y</span></td><td>jarní studenti</td><td>jarní student<span class="wip-ending">y</span></td></tr>
+                                        <tr><td>mužský neživotný</td><td>mladé hrady</td><td>mladé hrady</td><td>jarní hrady</td><td>jarní hrady</td></tr>
+                                        <tr><td>ženský</td><td>mladé ženy</td><td>mladé ženy</td><td>jarní ženy</td><td>jarní ženy</td></tr>
+                                        <tr><td>střední</td><td>mladá města</td><td>mladá města</td><td>jarní města</td><td>jarní města</td></tr>
+                    </table>
+                </div>
+                <p>U všech rodů kromě mužského životného je 4. pád plurálu stejný jako 1. pád.</p>
+
+                <details class="possessive-block">
+                    <summary><h3>Otcův a matčin – plurál</h3></summary>
+                    <div class="table-wrapper">
+                        <table class="case-table wide-case">
+                            <tr class="group-head"><th rowspan="2">Rod</th><th colspan="2">otcův</th><th colspan="2">matčin</th></tr>
+                                                        <tr class="sub-head"><th>1. pád</th><th>4. pád</th><th>1. pád</th><th>4. pád</th></tr>
+                            <tr><td>mužský životný</td><td>otcov<span class="wip-ending">i</span> studenti</td><td>otcov<span class="wip-ending">y</span> student<span class="wip-ending">y</span></td><td>matčin<span class="wip-ending">i</span> studenti</td><td>matčin<span class="wip-ending">y</span> student<span class="wip-ending">y</span></td></tr>
+                            <tr><td>mužský neživotný</td><td>otcov<span class="wip-ending">y</span> hrady</td><td>otcov<span class="wip-ending">y</span> hrady</td><td>matčin<span class="wip-ending">y</span> hrady</td><td>matčin<span class="wip-ending">y</span> hrady</td></tr>
+                            <tr><td>ženský</td><td>otcov<span class="wip-ending">y</span> ženy</td><td>otcov<span class="wip-ending">y</span> ženy</td><td>matčin<span class="wip-ending">y</span> ženy</td><td>matčin<span class="wip-ending">y</span> ženy</td></tr>
+                            <tr><td>střední</td><td>otcov<span class="wip-ending">a</span> města</td><td>otcov<span class="wip-ending">a</span> města</td><td>matčin<span class="wip-ending">a</span> města</td><td>matčin<span class="wip-ending">a</span> města</td></tr>
+                        </table>
+                    </div>
+                </details>
+
+                <h2>8. Předložky a shrnutí</h2>
+                <ul>
+                    <li>vždy 4. pád: pro, přes, skrz</li>
+                    <li>4. pád jen při pohybu (kam?): na, mezi, nad, pod, před, za</li>
+                </ul>
+                <div class="grammar-rule">Kde? → 6. pád: na stole. Kam? → 4. pád: na stůl.</div>
+            </section>
+
             <p><a class="back-to-list" href="../index.html">← Zpět na seznam témat</a></p>
         </section>
     </main>
@@ -154,6 +300,60 @@
 
     initTooltips({
         ...commonGrammarTranslations,
+        "(vynecháváme)": "(we omit it)",
+        "Minulý čas vyjadřuje děj v minulosti. Příčestí se shoduje s podmětem v rodě a čísle: psal, psala, psalo; psali, psaly. V 1. a 2. osobě přidáváme pomocné sloveso být: já jsem psal, ty jsi psala, my jsme psali, vy jste psaly. Ve 3. osobě pomocné sloveso není: on psal, ony psaly. Pomocné sloveso musí být na druhém místě ve větě: Včera jsem navštívil babičku. U zvratných sloves stojí se nebo si po pomocném slovesu: Včera jsme se sešli. Ve 2. osobě jednotného čísla se jsi se a jsi si zkracují na ses a sis: Kdy ses vrátil? Co sis koupila? Zápor tvoříme předponou ne-: nepsal, nepsala.": "The past tense expresses an action in the past. The l-participle agrees with the subject in gender and number: psal, psala, psalo; psali, psaly. In the 1st and 2nd person we add the auxiliary být: já jsem psal, ty jsi psala, my jsme psali, vy jste psaly. In the 3rd person there is no auxiliary: on psal, ony psaly. The auxiliary must be in second position in the sentence: Yesterday I visited grandma. With reflexive verbs se or si comes after the auxiliary: Yesterday we met. In the 2nd person singular jsi se and jsi si are shortened to ses and sis: When did you come back? What did you buy for yourself? We form the negative with the prefix ne-: nepsal, nepsala.",
+        "Stručně ke gramatice: minulý čas": "Brief grammar notes: past tense",
+        "Téma v přípravě": "Topic in preparation",
+        "← Zpět na seznam témat": "← Back to the topic list",
+        "Včera jsem psal dopis.": "Yesterday I (m.) wrote a letter.",
+        "Včera jsi psal dopis.": "Yesterday you (m.) wrote a letter.",
+        "Včera jsme psali dopis.": "Yesterday we wrote a letter.",
+        "Včera jste psali dopis.": "Yesterday you (pl.) wrote a letter.",
+        "Včera psala dopis.": "Yesterday she wrote a letter.",
+        "Včera psali dopis.": "Yesterday they wrote a letter.",
+        "byl": "was (m.)",
+        "být": "to be",
+        "chtít": "to want",
+        "chtěl": "wanted (m.)",
+        "dal": "gave (m.)",
+        "dát": "to give",
+        "jedl": "ate (m.)",
+        "jsem": "I am / have",
+        "jsi": "you are",
+        "jsme": "we are",
+        "jste": "you are (pl.)",
+        "jíst": "to eat",
+        "jít": "to go",
+        "moci": "to be able to",
+        "mohl": "could (m.)",
+        "mít": "to have",
+        "měl": "had (m.)",
+        "psal": "wrote (m.)",
+        "psala": "wrote (f.)",
+        "psalo": "wrote (n.)",
+        "psali (osoby), psaly (věci)": "wrote (people), wrote (things)",
+        "psal by": "would write (m.)",
+        "psal bych": "I would write (m.)",
+        "psal bys": "you would write (m.)",
+        "psala by": "she would write",
+        "psala bych": "I would write (f.)",
+        "psala bys": "you would write (f.)",
+        "psali by": "they would write (m.)",
+        "psali bychom": "we would write",
+        "psali byste": "you (pl.) would write",
+        "psaly by": "they would write (f.)",
+        "psaly bychom": "we (f.) would write",
+        "psaly byste": "you (pl., f.) would write",
+        "on / ona / ono": "he / she / it",
+        "oni / ony / ona": "they (m. / f. / n.)",
+        "vzal": "took (m.)",
+        "vzít": "to take",
+        "četl": "read (m.)",
+        "číst": "to read",
+        "řekl": "said (m.)",
+        "říct": "to say",
+        "šel": "went (m.)",
+        "psaly": "wrote (pl., f./n.)",
         "Minulý čas vyjadřuje děj, který proběhl před okamžikem promluvy. Tvoří se z l-příčestí a z přítomného tvaru pomocného slovesa být (jsem, jsi, jsme, jste). Ve 3. osobě pomocné sloveso vynecháváme.": "The past tense expresses an action that happened before the moment of speaking. It is formed from the l-participle and the present form of the auxiliary verb být (jsem, jsi, jsme, jste). In the 3rd person the auxiliary is omitted.",
         "1. Tvoření l-příčestí": "1. Forming the l-participle",
         "L-příčestí vzniká z kmene infinitivu a přidáním -l. Rod a číslo se vyjadřují koncovkou.": "The l-participle is formed from the infinitive stem by adding -l. Gender and number are shown by the ending.",
@@ -194,6 +394,136 @@
         "Podmínková věta začíná spojkou kdyby (kdybych, kdybys, kdybychom, kdybyste). Ve vedlejší větě je l-příčestí, v hlavní větě kondicionál: Kdyby pršelo, zůstali bychom doma.": "A conditional clause starts with kdyby (kdybych, kdybys, kdybychom, kdybyste). The subordinate clause has the l-participle, the main clause has the conditional: If it rained, we would stay at home.",
         "5. Účelové věty: aby bych": "5. Purpose clauses: aby bych",
         "Účel vyjadřujeme spojkou aby s l-příčestím. V 1. osobě jednotného čísla se používá abych: Napíšu si to, abych na to nezapomněl.": "Purpose is expressed with aby plus the l-participle. In the 1st person singular abych is used: I will write it down so that I do not forget it.",
+        "4. pád (akuzativ) odpovídá na otázky koho? co? a vyjadřuje přímý předmět děje. Používá se také po některých předložkách. Tato stránka shrnuje vzory v singuláru i plurálu.": "The 4th case (accusative) answers the questions koho? co? (whom? what?) and expresses the direct object of an action. It is also used after some prepositions. This page summarises the patterns in the singular and the plural.",
+        "1. Kdy používáme 4. pád": "1. When we use the 4th case",
+        "přímý předmět (sloveso + objekt): Vidím kamarádku. Kupuji knihu.": "direct object (verb + object): I see a friend (f.). I am buying a book.",
+        "po předložkách pro, přes, skrz (vždy): pro babičku, přes řeku, skrz les": "after the prepositions pro, přes, skrz (always): for grandma, across the river, through the forest",
+        "po předložkách na, mezi, nad, pod, před, za jen při pohybu (kam?): Jdu na poštu (kde? Jsem na poště.)": "after na, mezi, nad, pod, před, za only for movement (where to?): I am going to the post office (where? I am at the post office.)",
+        "čas: čekal jsem celou hodinu, přijedu za hodinu": "time: I waited a whole hour, I will come in an hour",
+        "2. Koho? nebo co?": "2. Koho? or co?",
+        "Životná jména (lidé, zvířata) odpovídají na otázku koho? (vidím pána, ženu, Marii). Neživotná jména odpovídají na otázku co? (vidím hrad, knihu).": "Animate nouns (people, animals) answer the question koho? (whom?) (I see the gentleman, the woman, Marie). Inanimate nouns answer the question co? (what?) (I see the castle, the book).",
+        "3. Singulár – podstatná jména": "3. Singular – nouns",
+        "4. Singulár – přídavná jména": "4. Singular – adjectives",
+        "Přídavné jméno se shoduje s podstatným jménem v rodě a pádu.": "An adjective agrees with its noun in gender and case.",
+        "5. Zájmena": "5. Pronouns",
+        "Po předložkách používáme tyto tvary zájmen: na mě, na tebe, na něho, na ni, na ně.": "After prepositions we use these pronoun forms: na mě, na tebe, na něho, na ni, na ně.",
+        "6. Plurál – podstatná jména": "6. Plural – nouns",
+        "7. Plurál – přídavná jména": "7. Plural – adjectives",
+        "U všech rodů kromě mužského životného je 4. pád plurálu stejný jako 1. pád.": "For all genders except masculine animate, the 4th case plural is the same as the 1st case.",
+        "8. Předložky a shrnutí": "8. Prepositions and summary",
+        "vždy 4. pád: pro, přes, skrz": "always the 4th case: pro, přes, skrz",
+        "4. pád jen při pohybu (kam?): na, mezi, nad, pod, před, za": "the 4th case only for movement (where to?): na, mezi, nad, pod, před, za",
+        "Kde? → 6. pád: na stole. Kam? → 4. pád: na stůl.": "Where? → 6th case: na stole. Where to? → 4th case: na stůl.",
+        "1. pád": "1st case (nominative)",
+        "4. pád": "4th case (accusative)",
+        "po předložce": "after a preposition",
+        "město": "town",
+        "moře": "sea (sing. and plural)",
+        "kuře": "chicken",
+        "stavení": "building (sing. and plural)",
+        "žena": "woman",
+        "ženu": "woman (4th case)",
+        "růže": "rose / roses",
+        "růži": "rose (4th case)",
+        "píseň": "song",
+        "kost": "bone",
+        "pán": "gentleman",
+        "pána": "gentleman (4th case)",
+        "muž": "man",
+        "muže": "man (4th case)",
+        "hrad": "castle",
+        "stroj": "machine",
+        "předseda": "chairman",
+        "předsedu": "chairman (4th case)",
+        "soudce": "judge",
+        "mužský životný": "masculine animate",
+        "mužský neživotný": "masculine inanimate",
+        "města": "towns",
+        "kuřata": "chickens",
+        "ženy": "women",
+        "písně": "songs",
+        "kosti": "bones",
+        "páni": "gentlemen",
+        "pány": "gentlemen (4th case)",
+        "muži": "men",
+        "hrady": "castles",
+        "stroje": "machines",
+        "předsedové": "chairmen",
+        "předsedy": "chairmen (4th case)",
+        "soudci": "judges",
+        "jarní pán": "spring gentleman",
+        "jarního pána": "spring gentleman (4th case)",
+        "jarní hrad": "spring castle",
+        "jarní žena": "spring woman",
+        "jarní město": "spring town",
+        "mladý pán": "young gentleman",
+        "mladého pána": "young gentleman (4th case)",
+        "mladý hrad": "young castle",
+        "mladá žena": "young woman",
+        "mladou ženu": "young woman (4th case)",
+        "mladé město": "young town",
+        "mladý": "young",
+        "jarní": "spring",
+        "otcův": "father's",
+        "matčin": "mother's",
+        "jarní ženu": "spring woman (4th case)",
+        "otcův pán": "father's gentleman",
+        "otcova pána": "father's gentleman (4th case)",
+        "otcův hrad": "father's castle",
+        "otcova žena": "father's woman",
+        "otcovu ženu": "father's woman (4th case)",
+        "otcovo město": "father's town",
+        "matčin pán": "mother's gentleman",
+        "matčina pána": "mother's gentleman (4th case)",
+        "matčin hrad": "mother's castle",
+        "matčina žena": "mother's woman",
+        "matčinu ženu": "mother's woman (4th case)",
+        "matčino město": "mother's town",
+        "jarní studenti": "spring students",
+        "jarní studenty": "spring students (4th case)",
+        "jarní hrady": "spring castles",
+        "jarní ženy": "spring women",
+        "jarní města": "spring towns",
+        "Otcův a matčin – singulár": "Otcův and Matčin (father's and mother's) – singular",
+        "Otcův a matčin – plurál": "Otcův and Matčin (father's and mother's) – plural",
+        "mladí studenti": "young students",
+        "mladé studenty": "young students (4th case)",
+        "mladé hrady": "young castles",
+        "mladé ženy": "young women",
+        "mladá města": "young towns",
+        "otcovi studenti": "father's students",
+        "otcovy studenty": "father's students (4th case)",
+        "otcovy hrady": "father's castles",
+        "otcovy ženy": "father's women",
+        "otcova města": "father's towns",
+        "matčini studenti": "mother's students",
+        "matčiny studenty": "mother's students (4th case)",
+        "matčiny hrady": "mother's castles",
+        "matčiny ženy": "mother's women",
+        "matčina města": "mother's towns",
+        "já": "I",
+        "mě": "me (4th case)",
+        "na mě": "me (after a preposition)",
+        "ty": "you (sing.)",
+        "tě": "you (4th case)",
+        "na tebe": "you (after a preposition)",
+        "on": "he",
+        "ho / jej": "him (4th case)",
+        "na něho / něj": "him (after a preposition)",
+        "ona": "she",
+        "ji": "her (4th case)",
+        "na ni": "her (after a preposition)",
+        "ono": "it",
+        "je": "it, them (4th case)",
+        "na něj": "it (after a preposition)",
+        "my": "we",
+        "nás": "us (4th case)",
+        "na nás": "us (after a preposition)",
+        "vy": "you (pl.)",
+        "vás": "you (pl., 4th case)",
+        "na vás": "you (pl., after a preposition)",
+        "oni / ony": "they",
+        "na ně": "them (after a preposition)",
     });
 
     const id = new URLSearchParams(location.search).get("id");

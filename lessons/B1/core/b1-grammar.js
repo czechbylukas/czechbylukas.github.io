@@ -54,9 +54,7 @@ window.B1Grammar = (() => {
     accusative: {
       title: "Stručně ke gramatice: 4. pád (akuzativ)",
       summary: "Čtvrtým pádem vyjadřujeme přímý předmět: koho, co? U mužských životných podstatných jmen se často mění zakončení (krocan → krocana), u ženských jmen na -a obvykle -a → -u (polévka → polévku) a u středních jmen zůstává tvar stejný (maso → maso). Ve 4. pádě se mění také přídavná jména a zájmena: dobrou polévku, vidím ji, znám tě. Číslovky se řídí rodem a číslem podstatného jména (jednu porci, dva knedlíky, dvě jablka). Po číslovkách pět a více a po výrazech množství bývá počítané jméno v 2. pádě: pět knedlíků, kilo rajčat.",
-      url: null
-    },
-    pronounsNumerals: {
+      url: "../Grammar/wip/index.html?id=akuzativ-opakovani"
       title: "Stručně ke gramatice: skloňování zájmen a číslovek",
       summary: "Zájmena a číslovky měníme podle jejich role ve větě a podle podstatného jména: vidím ji, mluvím s nimi, jdu k našim sousedům, dvěma kamarádkám. Tvary zájmen se často liší podle pádu (já – mě/mně – mnou; ten – toho – tomu). Číslovky jeden, dva a tři se skloňují; po pěti a více bývá počítané jméno obvykle ve 2. pádě (pět občanů). Vždy sleduj předložku, otázku a shodu v celém spojení.",
       url: null

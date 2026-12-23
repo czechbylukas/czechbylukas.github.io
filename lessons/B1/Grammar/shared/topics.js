@@ -36,7 +36,7 @@ export const topics = [
     },
     { id: "minuly-cas", n: 5, title: "Minulý čas", status: "wip", overview: true },
     { id: "kondicional", n: 6, title: "Kondicionál", status: "wip", overview: true },
-    { id: "akuzativ-opakovani", n: 7, title: "Akuzativ (opakování)", status: "wip" },
+    { id: "akuzativ-opakovani", n: 7, title: "Akuzativ (opakování)", status: "wip", overview: true },
     { id: "imperativ", n: 8, title: "Imperativ", status: "wip" },
     { id: "prima-a-nepriama-rec", n: 9, title: "Přímá a nepřímá řeč", status: "wip" },
     { id: "genitiv-opakovani", n: 10, title: "Genitiv (opakování)", status: "wip" },
