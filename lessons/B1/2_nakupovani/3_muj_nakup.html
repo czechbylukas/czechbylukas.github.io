@@ -29,7 +29,7 @@
   }
 }
   </script>
-  <script>window.B1_LESSON = { topic: "Nakupování", number: 3, title: "Můj poslední nákup", icon: "fa-bag-shopping", notesKey: "b1:shopping:3:notes", homeworkKey: "b1:shopping:3:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 3, title: "Můj poslední nákup", icon: "fa-bag-shopping", notesKey: "b1:shopping:3:notes", homeworkKey: "b1:shopping:3:homework", grammarTopic: "questions", review: true, tabs: { practice: "Pomocník pro esej" } };</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {};</script>
   <script src="../core/b1-site.js"></script>
@@ -452,19 +452,87 @@ window.B1_LESSON_DATA = {
     "editorLabel": "Moje odpovědi a poznámky"
   },
   "homework": {
-    "title": "Můj poslední nákup",
-    "prompt": "Popiš skutečný nebo vymyšlený poslední nákup v rozsahu 150–180 slov.",
-    "outline": [
-      "Kdy, kde a proč jsi nakupoval{{|a}} a co jsi hledal{{|a}}?",
-      "Jak obchod vypadal a jak nákup probíhal?",
-      "Na co ses ptal{{|a}} prodavače, co ti poradil a co jsi koupil{{|a}}?",
-      "Jak ses cítil{{|a}}, byl{{|a}} jsi {{spokojený|spokojená}} a koupil{{|a}} by sis věc znovu?"
-    ],
-    "phrases": [
-      "Nedávno jsem potřeboval{{|a}} koupit…",
-      "Zeptal{{|a}} jsem se, kde najdu…",
-      "Nakonec jsem si vybral{{|a}}…",
-      "S nákupem jsem byl{{|a}} {{spokojený|spokojená}}, protože…"
+    "title": "Esej: Můj nákup",
+    "prompt": "Napiš esej v rozsahu přibližně 150–180 slov na téma Můj poslední nákup. Popiš, kdy a proč jsi naposledy {{nakupoval|nakupovala}} jídlo, oblečení nebo něco jiného, co jsi {{hledal|hledala}}, kde nákup probíhal, jak jsi {{komunikoval|komunikovala}} s prodavačem a jestli jsi byl{{|a}} s nákupem {{spokojený|spokojená}}.",
+    "sections": [
+      {
+        "title": "Úvod",
+        "hint": [
+          "Kdy jsi {{šel|šla}} naposledy nakupovat, co jsi {{potřeboval|potřebovala}} a proč?",
+          "Byl nákup plánovaný, nebo spontánní?"
+        ],
+        "placeholder": "Nedávný nákup: …",
+        "rows": 3,
+        "phrases": [
+          "Nedávno jsem {{potřeboval|potřebovala}} koupit…",
+          "Rozhodl{{|a}} jsem se jít do obchodu, protože…",
+          "Vždy nakupuji v obchodě…, protože tam mají…",
+          "Můj poslední nákup byl zajímavý, nečekaný nebo zábavný."
+        ]
+      },
+      {
+        "title": "Obchod a zboží",
+        "hint": [
+          "Co jsi {{hledal|hledala}} a kde jsi {{nakupoval|nakupovala}}?",
+          "Jak obchod vypadal a kolik tam bylo lidí?"
+        ],
+        "placeholder": "Obchod a hledané zboží: …",
+        "rows": 4,
+        "phrases": [
+          "Navštívil{{|a}} jsem obchod v centru / blízko domu / v nákupním centru.",
+          "Obchod byl čistý, dobře zásobený a přehledný.",
+          "Bylo tam hodně / málo lidí a musel{{|a}} jsem chvíli čekat.",
+          "Hledám… / Potřebuji…",
+          "Kde najdu oddělení s…?",
+          "Máte dnes čerstvé pečivo?",
+          "Dovezli vám dnes novou zeleninu?",
+          "Potřebuji nové boty, ty staré se rozbily."
+        ]
+      },
+      {
+        "title": "Průběh nákupu a komunikace",
+        "hint": [
+          "Na co ses {{zeptal|zeptala}} prodavače a co ti {{doporučil|doporučila}}?",
+          "Co sis {{prohlédl|prohlédla}}, {{vyzkoušel|vyzkoušela}} nebo {{koupil|koupila}}?",
+          "Jaká byla obsluha a jak jsi zaplatil/a?"
+        ],
+        "placeholder": "Moje otázka prodavači: …",
+        "rows": 5,
+        "phrases": [
+          "{{Chtěl|Chtěla}} bych si koupit…",
+          "Máte tento produkt v jiné velikosti nebo barvě?",
+          "Je to ve slevě?",
+          "To je škoda, ten výrobek se mi líbil.",
+          "{{Chtěl|Chtěla}} bych 20 deka šunky a kilo rajčat.",
+          "Můžu se podívat dozadu?",
+          "Tohle dnes nemáme, ale zítra přijde nové zboží.",
+          "Mám velikost 45, máte něco v této velikosti?",
+          "Líbí se mi tyto, jsou skladem?",
+          "Mám to cestou, zastavím se v druhé prodejně.",
+          "Obsluha byla ochotná / neochotná, milá a profesionální.",
+          "Zboží jsem si mohl{{|a}} vyzkoušet, prohlédnout nebo porovnat.",
+          "Zaplatil{{|a}} jsem hotově / kartou / přes mobil."
+        ]
+      },
+      {
+        "title": "Závěr a hodnocení",
+        "hint": [
+          "Jak ses po nákupu {{cítil|cítila}}? Byl{{|a}} jsi {{spokojený|spokojená}}?",
+          "{{Koupil|Koupila}} by sis zboží znovu nebo {{doporučil|doporučila}} obchod ostatním?"
+        ],
+        "placeholder": "Celkové hodnocení nákupu: …",
+        "rows": 3,
+        "phrases": [
+          "Nakonec jsem si vybral{{|a}}…, protože…",
+          "Zboží bylo ve slevě / za dobrou cenu / drahé, ale kvalitní.",
+          "Po nákupu jsem byl{{|a}} {{spokojený|spokojená}} / {{zklamaný|zklamaná}}, protože…",
+          "Celkově to byl příjemný, pohodlný a rychlý nákup.",
+          "Určitě se do tohoto obchodu vrátím.",
+          "S nákupem jsem byl{{|a}} {{spokojený|spokojená}}.",
+          "Příště bych si chtěl{{|a}} koupit ještě…",
+          "Tento obchod / zážitek doporučuji každému, kdo…"
+        ]
+      }
     ],
     "wordCount": "150–180",
     "submission": "Až text dokončíš, odešli ho učiteli e-mailem."

@@ -805,12 +805,15 @@ window.B1Quiz = (() => {
       essayStatus.textContent = "Uložený text se nepodařilo načíst. Nový text si zkopíruj před zavřením stránky.";
       console.error("Uložený text se nepodařilo načíst.", error);
     }
+    const essayWordCount = () => essaySections.reduce((sum, _, index) => sum + countWords(sectionText(index)), 0);
     const essayText = () => {
-      if (!essaySections.some((_, index) => sectionText(index).trim())) return "";
-      return essaySections.map((section, index) => `${index + 1}. ${B1Gender.t(section.title)}\n${sectionText(index).trim() || "(bez odpovědi)"}`).join("\n\n");
+      const words = essayWordCount();
+      if (!words) return "";
+      const content = essaySections.map((section, index) => `${index + 1}. ${B1Gender.t(section.title)}\n${sectionText(index).trim() || "(bez odpovědi)"}`).join("\n\n");
+      return `Počet slov: ${words}${target ? ` / ${target} slov` : " slov"}\n\n${content}`;
     };
     const updateEssayCount = () => {
-      const words = essaySections.reduce((sum, _, index) => sum + countWords(sectionText(index)), 0);
+      const words = essayWordCount();
       const min = targetRange ? Number(targetRange[1]) : 0;
       const max = targetRange ? Number(targetRange[2] || targetRange[1]) : 0;
       const state = !targetRange ? "" : words < min ? "is-short" : words <= max ? "is-in-range" : "is-long";
@@ -2058,13 +2061,45 @@ window.B1Quiz = (() => {
     if (cfg.review) B1LessonReview.mountFamily(DATA, window.B1_LESSON_REVIEW);
   };
 
+  const disableLessonAutocorrection = () => {
+    const selector = 'textarea, input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="tel"], input[type="password"], [contenteditable]:not([contenteditable="false"])';
+    const disable = field => {
+      field.setAttribute("autocorrect", "off");
+      field.setAttribute("autocapitalize", "off");
+      field.setAttribute("spellcheck", "false");
+    };
+    const apply = node => {
+      if (node.nodeType !== 1) return;
+      if (node.matches(selector)) disable(node);
+      node.querySelectorAll(selector).forEach(disable);
+    };
+    document.querySelectorAll(selector).forEach(disable);
+    const observer = new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(apply)));
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
+    disableLessonAutocorrection();
     if (!document.getElementById("b1Header")) mount();
     setupNotes();
     setupTabs();
     setupHomeworkSend();
     setupFooter();
     setupAd();
+    if (topicMatch && !new URLSearchParams(window.location.search).has("reviewScan")) {
+      const feedbackScript = document.createElement("script");
+      feedbackScript.src = `${coreBase}b1-feedback.js`;
+      feedbackScript.onload = () => window.B1Feedback.mountLesson();
+      feedbackScript.onerror = () => {
+        const status = document.createElement("p");
+        status.className = "b1-feedback";
+        status.setAttribute("role", "status");
+        status.textContent = "Hodnocení se nepodařilo načíst. Obnov stránku a zkus to znovu.";
+        document.getElementById("b1Footer").before(status);
+        console.error("B1 feedback script could not be loaded.");
+      };
+      document.head.appendChild(feedbackScript);
+    }
     document.addEventListener("change", event => {
       const input = event.target;
       if (!input.matches('input[type="radio"]') || !input.closest("#familyQuiz, #readingQuizContainer")) return;

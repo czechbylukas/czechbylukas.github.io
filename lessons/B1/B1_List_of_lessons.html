@@ -143,6 +143,7 @@
         </div>
 
         <div class="flex items-center space-x-3 text-xs font-medium">
+          <a id="b1-teacher-ratings-link" href="ratings.html" class="b1-teacher-ratings-link" hidden>Hodnocení studentů</a>
           <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             Úroveň B1
@@ -170,6 +171,7 @@
         <p class="text-sm text-slate-300 max-w-2xl leading-relaxed">
           Nejdříve vyberte tematický okruh. Uvnitř každého okruhu najdete jeho lekce a procvičování.
         </p>
+        <p id="b1-progress-status" class="text-sm text-emerald-300" role="status">Načítání pokroku…</p>
       </div>
     </div>
 
@@ -201,7 +203,7 @@
           <span class="text-xs font-mono font-bold text-indigo-300">OKRUH 1</span>
           <h3 class="mt-2 text-lg font-bold text-white">Rodina a osobní život</h3>
           <p class="mt-1 text-sm text-slate-400">Rodinné vztahy, životní příběhy a minulý čas</p>
-          <span class="mt-4 inline-block text-sm font-semibold text-indigo-300">9 lekcí <i class="fa-solid fa-arrow-right ml-1"></i></span>
+          <span class="mt-4 inline-block text-sm font-semibold text-indigo-300">10 lekcí <i class="fa-solid fa-arrow-right ml-1"></i></span>
         </button>
         <button type="button" class="glass-card glass-card-hover rounded-2xl p-5 text-left" data-open-topic="2">
           <div class="mb-4 flex h-36 items-center justify-center rounded-xl bg-rose-950/60 text-5xl text-rose-300"><i class="fa-solid fa-bag-shopping"></i></div>
@@ -350,7 +352,7 @@
       </div>
     </div>
     <span class="text-xs font-mono font-bold text-indigo-400 bg-indigo-950/60 border border-indigo-800/80 px-3 py-1 rounded-full">
-      9 Lekcí
+      10 Lekcí
     </span>
   </div>
 
@@ -906,6 +908,11 @@
     const requestedTopic = new URLSearchParams(window.location.search).get("topic");
     if (requestedTopic) showTopic(requestedTopic);
   })();
+</script>
+<script src="core/b1-feedback.js"></script>
+<script>
+  if (window.B1Feedback) B1Feedback.mountOverview();
+  else document.getElementById("b1-progress-status").textContent = "Pokrok se nepodařilo načíst. Obnov stránku a zkus to znovu.";
 </script>
 </body>
 </html>

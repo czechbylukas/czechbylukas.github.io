@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Hodnocení studentů B1 | HáCZech</title>
+  <link rel="stylesheet" href="core/b1-site.css">
+  <script src="core/b1-site.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="/scripts-header.js"></script>
+  <style>
+    body { margin: 0; background: #020617; color: #f1f5f9; font-family: sans-serif; }
+    #b1-ratings-header { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: 1rem 1rem 1rem 17rem; border-bottom: 1px solid #334155; }
+    #b1-ratings-header a { color: #7dd3fc; }
+    #b1-ratings-header h1 { margin: 0; font-size: 1.4rem; }
+    @media (max-width: 640px) {
+      #b1-ratings-header { padding: 5rem 1rem 1rem; }
+      #b1-ratings-header #dynamic-main-logo-link, #b1-ratings-header #dynamic-social-links { top: 2.5rem !important; }
+    }
+    main { max-width: 78rem; margin: auto; padding: 0 1rem; }
+  </style>
+</head>
+<body>
+  <header id="b1-ratings-header">
+    <a href="B1_List_of_lessons.html">← Zpět na přehled lekcí B1</a>
+    <h1>Hodnocení studentů B1</h1>
+    <div id="auth-status-container"></div>
+  </header>
+  <main>
+    <p id="b1-dashboard-status" role="status" aria-live="polite">Načítání…</p>
+    <section id="b1-feedback-dashboard" class="b1-feedback" aria-labelledby="b1-dashboard-title" hidden>
+      <h2 id="b1-dashboard-title">Hodnocení a zpětná vazba</h2>
+      <p>Vyřazená hodnocení zůstávají uložená a studentovi se lekce nadále zobrazuje jako dokončená. Lze je znovu započítat.</p>
+      <p>„Smazat“ hodnocení trvale odstraní a zruší studentovo označení dokončené lekce.</p>
+      <label for="b1-dashboard-group">Zobrazit podle:</label>
+      <select id="b1-dashboard-group">
+        <option value="lesson">Lekce</option>
+        <option value="student">Studenta</option>
+      </select>
+      <div id="b1-dashboard-results"></div>
+    </section>
+  </main>
+  <script src="core/b1-feedback.js"></script>
+  <script>
+    if (window.B1Feedback) B1Feedback.mountDashboard();
+    else document.getElementById("b1-dashboard-status").textContent = "Hodnocení se nepodařilo načíst. Obnov stránku.";
+  </script>
+</body>
+</html>

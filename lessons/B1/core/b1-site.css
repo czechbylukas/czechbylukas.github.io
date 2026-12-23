@@ -9,3 +9,56 @@
 body.b1-lesson .b1-site-footer-inner { padding-bottom: 7rem; }
 @media (min-width: 1024px) { body.b1-lesson .b1-site-footer-inner { padding-bottom: 1.5rem; } }
 @media (max-width: 640px) { .b1-site-logo { width: 72px; } .b1-site-logo img { flex-basis: 72px; width: 72px; height: 72px; } .b1-site-footer nav { gap: .75rem 1rem; } }
+.b1-feedback { max-width: 78rem; margin: 2rem auto; padding: 1.5rem; border: 1px solid #475569; border-radius: 1rem; background: #1e293b; color: #f1f5f9; }
+.b1-feedback[hidden] { display: none; }
+.b1-feedback h2 { font-size: 1.25rem; font-weight: 700; }
+.b1-feedback p { margin: .5rem 0; }
+.b1-feedback a { color: #7dd3fc; text-decoration: underline; }
+.b1-feedback-note { color: #cbd5e1; font-size: .875rem; }
+.b1-feedback form { display: grid; gap: .75rem; margin-top: 1rem; }
+.b1-feedback fieldset { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.b1-feedback legend { margin-bottom: .5rem; font-weight: 600; }
+.b1-feedback input { accent-color: #34d399; }
+.b1-feedback textarea, .b1-feedback select { padding: .6rem; border: 1px solid #64748b; border-radius: .5rem; background: #0f172a; color: #f8fafc; }
+.b1-feedback button { justify-self: start; padding: .6rem 1rem; border-radius: .5rem; background: #047857; color: white; font-weight: 700; }
+.b1-feedback button:disabled { opacity: .5; }
+.b1-feedback-status { min-height: 1.5em; color: #a7f3d0; }
+.glass-card.b1-lesson-completed, .glass-card.b1-lesson-completed:hover, .glass-card.b1-topic-completed, .glass-card.b1-topic-completed:hover { background: #164e3c; border-color: #34d399; }
+.b1-topic-progress { display: block; margin-top: .75rem; color: #a7f3d0; font-size: .875rem; font-weight: 700; }
+.b1-completed-label { color: #a7f3d0; font-size: .875rem; font-weight: 700; }
+.b1-ratings-table-scroll { margin-top: 1rem; overflow-x: auto; }
+.b1-ratings-table { width: 100%; border-collapse: collapse; font-size: .875rem; text-align: left; }
+.b1-ratings-table th, .b1-ratings-table td { padding: .75rem; border-bottom: 1px solid #475569; vertical-align: top; }
+.b1-ratings-table td { min-width: 8rem; overflow-wrap: anywhere; }
+.b1-ratings-table td:nth-child(4) { min-width: 12rem; white-space: pre-wrap; }
+.b1-ratings-group th { background: #0f172a; color: #7dd3fc; }
+.b1-rating-actions button { display: block; margin-bottom: .5rem; width: 100%; font-size: .75rem; }
+.b1-feedback .b1-rating-delete { background: #b91c1c; }
+.b1-teacher-ratings-link { padding: .5rem .75rem; border: 1px solid #fb923c; border-radius: .5rem; background: #f97316; color: #020617; font-weight: 700; }
+.b1-teacher-ratings-link:hover { background: #fb923c; }
+.b1-teacher-ratings-link:focus-visible { outline: 2px solid #fed7aa; outline-offset: 3px; }
+.b1-teacher-ratings-link[hidden] { display: none; }
+.b1-rating-widget { position: relative; flex: 0 0 auto; margin: 0; padding: .5rem; }
+.b1-rating-widget h2 { font-size: .8rem; }
+.b1-rating-widget form { margin-top: .25rem; gap: .25rem; }
+.b1-rating-widget .b1-feedback-status { max-width: 16rem; font-size: .75rem; }
+.b1-rating-stars legend, .b1-rating-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.b1-rating-widget .b1-rating-stars { gap: .1rem; }
+.teacher-live-notes-dock .b1-rating-stars label { flex: 0 0 auto; display: block; font-weight: normal; font-size: 1.4rem; }
+.b1-rating-stars label { position: relative; cursor: pointer; color: #94a3b8; font-size: 1.7rem; line-height: 1.2; }
+.b1-rating-stars input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.b1-rating-stars label.is-filled { color: #fbbf24; }
+.b1-rating-stars label:focus-within { outline: 2px solid #7dd3fc; outline-offset: 2px; border-radius: .25rem; }
+.b1-rating-panel { position: absolute; bottom: 100%; right: 0; z-index: 20; width: min(24rem, calc(100vw - 2rem)); padding: 1rem; border: 1px solid #64748b; border-radius: .75rem; background: #1e293b; box-shadow: 0 12px 24px #0008; display: grid; gap: .5rem; max-height: 65vh; overflow-y: auto; }
+.b1-rating-panel[hidden] { display: none; }
+.b1-rating-panel textarea { width: 100%; box-sizing: border-box; }
+.teacher-live-notes-dock .b1-rating-panel label { flex: initial; font-weight: normal; }
+.teacher-live-notes-dock .b1-rating-panel textarea { flex: initial; height: 7rem; resize: vertical; }
+.b1-rating-widget .b1-rating-close { background: #334155; }
+@media (min-width: 1024px) { .b1-rating-panel { top: 0; bottom: auto; right: calc(100% + .75rem); max-height: calc(100vh - 10rem); } }
+@media (max-width: 1023px) {
+  .teacher-live-notes-dock .b1-rating-widget { position: absolute; bottom: 100%; left: 0; right: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .25rem .75rem; border-radius: .75rem .75rem 0 0; }
+  .b1-rating-widget .b1-feedback-status { grid-column: 1 / -1; max-width: none; margin: 0; }
+  body.b1-has-rating main, body.b1-has-rating .b1-site-footer-inner { padding-bottom: 12rem; }
+  body.b1-has-rating .exercise-actions { bottom: 11rem; }
+}

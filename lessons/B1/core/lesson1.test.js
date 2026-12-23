@@ -1093,7 +1093,7 @@ test("remaining shopping lessons use gendered vocabulary and shared question and
   assert.equal(lessons.get("5").vocab.find(item => item[0] === "sluchátka")[1], "střední rod");
 });
 
-test("obchody a služby lesson uses gendered vocabulary, question words and a shared essay", () => {
+test("obchody a služby lesson includes the shopping dialogue test and dialogue homework", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "2_obchody_a_sluzby.html"), "utf8");
   const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
 
@@ -1108,11 +1108,46 @@ test("obchody a služby lesson uses gendered vocabulary, question words and a sh
     assert.equal(task.changes.length, 5);
     assert.ok(task.changes.every(change => !/shoduj|malým písmenem|shoduj se|malými písmeny/i.test(change)));
   }
-  assert.equal(data.practice.test, undefined);
+  assert.equal(data.practice.test, true);
+  assert.equal(data.practice.testVersion, 3);
+  assert.equal(data.practice.passages.length, 12);
+  assert.equal(data.practice.passages[0].title, "Grilování: dialog");
+  for (const passage of data.practice.passages) {
+    const gapCount = (passage.text.match(/___/g) || []).length;
+    assert.equal(gapCount, passage.answers.length, passage.title);
+    assert.equal(gapCount, passage.wordBank.length, passage.title);
+  }
+  assert.equal(data.homework.title, "Krátký dialog při nakupování");
+  assert.ok(data.homework.promptBubbles.length > 0);
+  assert.match(data.homework.submission, /test a dialog.*společně/i);
+  assert.equal(data.homework.sections, undefined);
+});
+
+test("můj poslední nákup uses a four-part essay builder in practice and homework tabs", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "3_muj_nakup.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const config = vm.runInNewContext(`(${html.match(/window\.B1_LESSON = (\{[\s\S]*?\});/)[1]})`);
+  const core = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+
+  assert.equal(config.tabs.practice, "Pomocník pro esej");
+  assert.equal(data.homework.title, "Esej: Můj nákup");
   assert.equal(data.homework.wordCount, "150–180");
+  assert.match(data.homework.prompt, /jídlo, oblečení/);
+  assert.match(data.homework.prompt, /\{\{komunikoval\|komunikovala\}\} s prodavačem/);
   assert.equal(data.homework.sections.length, 4);
-  assert.ok(data.homework.sections.every(section => section.hint.length > 0 && section.phrases.length > 0));
-  assert.match(data.homework.prompt, /posledním nákupu/);
+  assert.deepEqual(Array.from(data.homework.sections, section => section.title), [
+    "Úvod", "Obchod a zboží", "Průběh nákupu a komunikace", "Závěr a hodnocení"
+  ]);
+  assert.ok(data.homework.sections.every(section => section.hint.length && section.phrases.length));
+  const phrases = data.homework.sections.flatMap(section => section.phrases).join("\n");
+  for (const phrase of ["Máte dnes čerstvé pečivo?", "Dovezli vám dnes novou zeleninu?",
+    "Mám velikost 45, máte něco v této velikosti?", "Líbí se mi tyto, jsou skladem?",
+    "Je to ve slevě?", "Kde najdu oddělení s…?"]) {
+    assert.ok(phrases.includes(phrase), phrase);
+  }
+  assert.match(core, /if \(essaySections\) \{\s*mountEssay\(data\.homework, app, \{ continueToHomework: true \}\);/);
+  assert.match(core, /\$\{essaySections \? `<h2 class="text-xl font-bold">\$\{genderText\(data\.homework\.title\)\}<\/h2>/);
+  assert.match(core, /\$\{essaySections \? `<div id="structuredEssayReview"><\/div>`/);
 });
 
 test("second family lesson sentence-building follows five ordered changes", () => {
@@ -1390,6 +1425,54 @@ test("essay phrases move beside their matching writing sections on narrow screen
   media.callback();
   assert.equal(sidebar.hidden, false);
   assert.deepEqual(sidebar.children, [0, 1, 2]);
+});
+
+test("essay email and copied text include the live word count", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const essayTextSource = source.slice(source.indexOf("    const essayWordCount ="), source.indexOf("    const updateEssayCount ="));
+  const values = ["Tři slova tady", "a dvě další"];
+  const context = {
+    essaySections: [{ title: "Úvod" }, { title: "Závěr" }],
+    sectionText: index => values[index],
+    countWords: text => text.trim() ? text.trim().split(/\s+/).length : 0,
+    target: "150–180",
+    B1Gender: { t: text => text }
+  };
+  const submission = vm.runInNewContext(`(() => { ${essayTextSource}; return essayText(); })()`, context);
+  assert.match(submission, /^Počet slov: 6 \/ 150–180 slov\n\n/);
+  assert.match(submission, /1\. Úvod\nTři slova tady/);
+  values.fill("");
+  assert.equal(vm.runInNewContext(`(() => { ${essayTextSource}; return essayText(); })()`, context), "");
+});
+
+test("all B1 text fields disable autocorrection, including dynamically rendered fields", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const start = source.indexOf("  const disableLessonAutocorrection =");
+  const setup = source.slice(start, source.indexOf('  document.addEventListener("DOMContentLoaded"', start));
+  const makeField = () => ({
+    nodeType: 1, isTextField: true, attributes: {},
+    matches() { return this.isTextField; },
+    querySelectorAll() { return []; },
+    setAttribute(name, value) { this.attributes[name] = value; }
+  });
+  const initial = makeField();
+  let observe, observerCallback;
+  const context = {
+    document: { documentElement: {}, querySelectorAll: () => [initial] },
+    MutationObserver: class {
+      constructor(callback) { observerCallback = callback; }
+      observe(target, options) { observe = { target, options }; }
+    }
+  };
+  vm.runInNewContext(`${setup}\ndisableLessonAutocorrection();`, context);
+  const expected = { autocorrect: "off", autocapitalize: "off", spellcheck: "false" };
+  assert.deepEqual(initial.attributes, expected);
+  assert.equal(observe.options.childList, true);
+  assert.equal(observe.options.subtree, true);
+  const dynamic = makeField();
+  const wrapper = { nodeType: 1, matches() { return false; }, querySelectorAll: () => [dynamic] };
+  observerCallback([{ addedNodes: [wrapper] }]);
+  assert.deepEqual(dynamic.attributes, expected);
 });
 
 test("essay homework button exits fullscreen before navigating and is optional for standalone essays", () => {

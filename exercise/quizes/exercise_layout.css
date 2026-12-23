@@ -60,6 +60,65 @@ html {
     text-align: center;
 }
 
+.quiz-typing-controls {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+}
+
+.quiz-czech-keyboard {
+    padding: .5rem;
+    border: 1px solid #475569;
+    border-radius: .75rem;
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+.quiz-czech-keyboard p {
+    margin-bottom: .5rem;
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.quiz-czech-keys {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .25rem;
+}
+
+.quiz-czech-keyboard button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #64748b;
+    border-radius: .375rem;
+    background: #0f172a;
+    color: #fcd34d;
+    font-size: 1rem;
+}
+
+.quiz-czech-keyboard > button { margin-top: .5rem; }
+.quiz-czech-keyboard button:hover { background: #334155; }
+.quiz-czech-keyboard button:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.quiz-czech-keyboard button[aria-pressed="true"] { background: #475569; }
+
+@media (min-width: 1500px) {
+    .quiz-typing-controls { grid-template-columns: minmax(0, 1fr); }
+    .quiz-czech-keyboard {
+        position: fixed;
+        left: .5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 9.5rem;
+    }
+}
+
+@media (max-width: 639px) {
+    .quiz-typing-controls { grid-template-columns: minmax(0, 1fr); }
+    .quiz-czech-keys { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+}
+
 .quiz-retry-dialog::backdrop {
     background: rgb(2 6 23 / 85%);
 }

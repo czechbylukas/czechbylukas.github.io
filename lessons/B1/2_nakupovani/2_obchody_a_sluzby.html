@@ -410,62 +410,94 @@ window.B1_LESSON_DATA = {
   ],
   "sharedSentenceBuilding": true,
   "exBInstructions": "U každého úkolu postupně proveď všech pět změn a napiš celou výslednou větu. Potom ji porovnej s modelovou odpovědí.",
-  "practice": {},
-  "homework": {
-    "title": "Esej: Můj nákup",
-    "prompt": "Napiš esej o posledním nákupu jídla, oblečení nebo jiného zboží. Popiš situaci, co jsi hledal{{|a}}, jak nákup probíhal a jaké byly tvoje zkušenosti.",
-    "sections": [
+  "practice": {
+    "title": "Test: Nákupy",
+    "instructions": "Doplň texty pomocí slov z nabídek. Každou možnost použij jednou; některá slova se v nabídce opakují nebo je můžeš prohodit. Podstatná a přídavná jména jsou v 1. pádě, slovesa v infinitivu. Uprav jejich tvar podle věty. Kliknutím můžeš označit použitá slova. Potom zkontroluj test.",
+    "test": true,
+    "testVersion": 3,
+    "editorLabel": "Moje odpovědi a poznámky",
+    "passages": [
       {
-        "title": "Úvod",
-        "hint": ["Kdy a proč jsi šel/šla nakupovat.", "Co jsi potřeboval/a koupit."],
-        "phrases": [
-          "Nedávno jsem potřeboval/a koupit…",
-          "Rozhodl/a jsem se jít do obchodu, protože…",
-          "Vždy nakupuji v obchodě…, protože tam mají…",
-          "Můj poslední nákup byl zajímavý / nečekaný / zábavný…"
-        ]
+        "title": "Grilování: dialog",
+        "text": "A: Ahoj, naplánoval{{|a}} jsi už tu grilovačku?\nB: Ano, bude u mě na zahradě a přijde asi osm lidí. Potřebujeme ale ještě pár věcí. Můžeš skočit do ___ a koupit pití?\nA: Jasně! Nápoje najdu v každém ___. Mám koupit i vodu a pivo?\nB: Ano, a nezapomeň na Coca-Colu! A taky skoč do ___ a kup dvě kila hovězího a kilo vepřového.\nA: A housky?\nB: Ty koupíš v ___. Vezmi jich třeba dvacet. Pro zeleninu zajdi na ___ u Holešovic, vedle mého bytu.\nA: Jasně, vezmu pár okurek a rajčat. Potřebujeme ještě něco?\nB: Potřebujeme i nový ___, protože ten starý je rozbitý. Možná ho najdeš v ___ nebo v ___.\nA: A co třeba dárek pro Hanku? Má narozeniny.\nB: Dobrý nápad, skoč do ___, tam mají vždy pěkné květiny.",
+        "wordBank": ["supermarket", "obchod", "řeznictví", "pekařství", "tržnice", "gril", "domácí potřeby", "obchod s elektronikou", "květinářství"],
+        "answers": [["obchodu"], ["supermarketu"], ["řeznictví"], ["pekařství"], ["tržnici"], ["gril"], ["domácích potřebách", "obchodě s elektronikou"], ["obchodě s elektronikou", "domácích potřebách"], ["květinářství"]]
       },
       {
-        "title": "Popis obchodu a situace",
-        "hint": ["Kde obchod byl.", "Jak obchod vypadal a kdo tam pracoval."],
-        "phrases": [
-          "Navštívil/a jsem obchod v centru / blízko domu / v nákupním centru.",
-          "Obchod byl čistý / dobře zásobený / přehledný.",
-          "Bylo tam hodně / málo lidí a musel/a jsem chvíli čekat.",
-          "Obsluha byla ochotná / neochotná / milá / profesionální."
-        ]
+        "title": "Jídlo",
+        "text": "Včera jsem byl{{|a}} v ___, protože jsem chtěl{{|a}} koupit něco k jídlu. Nejdřív jsem {{šel|šla}} do oddělení s ___ a vybral{{|a}} jsem si ___. Byly ___ a k nim jsem vzal{{|a}} ještě ___. Potom jsem {{šel|šla}} k zelenině a koupil{{|a}} jsem ___ a ___. U masa jsem si mohl{{|a}} vybrat ___ nebo ___. V chladničce jsem {{našel|našla}} ___ a ___. Nakonec jsem vzal{{|a}} ___ k pití a {{šel|šla}} k pokladně. Zaplatil{{|a}} jsem ___ korun.",
+        "wordBank": ["supermarket", "pečivo", "houska", "čerstvý", "chléb", "okurka", "rajče", "kuřecí maso", "hovězí maso", "sýr", "mléko", "džus", "300"],
+        "answers": [["supermarketu"], ["pečivem"], ["housky"], ["čerstvé"], ["chléb", "chleba"], ["okurky", "rajčata"], ["rajčata", "okurky"], ["kuřecí maso", "hovězí maso"], ["hovězí maso", "kuřecí maso"], ["sýr", "mléko"], ["mléko", "sýr"], ["džus"], ["300", "tři sta"]]
       },
       {
-        "title": "Komunikace a průběh nákupu",
-        "hint": ["Jaké otázky jsi položil/a.", "Jak prodavač pomohl.", "Co jsi vybral/a a jak jsi zaplatil/a."],
-        "phrases": [
-          "Zeptal/a jsem se, kde najdu…",
-          "Prodavač mi doporučil…",
-          "Požádal/a jsem o pomoc s výběrem…",
-          "Ukázal/a jsem, co bych chtěl/a a on/ona mi poradil/a…",
-          "Dostal/a jsem na výběr z několika možností.",
-          "Zboží jsem si mohl/a vyzkoušet / prohlédnout / porovnat.",
-          "Nakonec jsem si vybral/a…, protože…",
-          "Zboží bylo ve slevě / za dobrou cenu / drahé, ale kvalitní.",
-          "Zaplatil/a jsem hotově / kartou / přes mobil."
-        ]
+        "title": "Oblečení, boty a plavky",
+        "text": "Potřeboval{{|a}} jsem nové oblečení na ___, a tak jsem navštívil{{|a}} obchod s ___. Zajímaly mě hlavně ___, protože ty staré už byly ___. Prodavač mi doporučil ___ a ukázal mi několik velikostí. Vybral{{|a}} jsem si ___, protože mi dobře padly a byly ___. Pak jsem {{šel|šla}} ještě do obuvi, protože jsem potřeboval{{|a}} nové ___. Měli černé i hnědé a mně se víc líbily ___. Na plavání jsem si koupil{{|a}} nové ___, protože jedeme na ___. S nákupem jsem byl{{|a}} velmi ___.",
+        "wordBank": ["výlet", "oblečení", "kalhoty", "malý", "jiný střih", "džíny", "pohodlný", "boty", "hnědý", "plavky", "dovolená", "{{spokojený|spokojená}}"],
+        "answers": [["výlet"], ["oblečením"], ["kalhoty", "džíny"], ["malé"], ["jiný střih"], ["džíny", "kalhoty"], ["pohodlné"], ["boty"], ["hnědé"], ["plavky"], ["dovolenou"], ["{{spokojený|spokojená}}"]]
       },
       {
-        "title": "Závěr",
-        "hint": ["Jak ses cítil/a.", "Zda jsi byl/a spokojený/á.", "Zda se vrátíš nebo co koupíš příště."],
-        "phrases": [
-          "Celkově to byl příjemný / pohodlný / rychlý nákup.",
-          "Určitě se do tohoto obchodu vrátím.",
-          "S nákupem jsem byl/a spokojený/á.",
-          "Po nákupu jsem byl/a spokojený/á / zklamaný/á.",
-          "Příště bych si chtěl/a koupit ještě…",
-          "Tento obchod / zážitek doporučuji každému, kdo…"
-        ]
+        "title": "Elektronika",
+        "text": "Potřeboval{{|a}} jsem nový ___, protože starý byl ___. V obchodě s elektronikou mi prodavač ukázal ___ značky ___. Ten byl ale moc ___. Pak mi ukázal jiný ___, který měl všechny důležité ___. Tento ___ byl levnější, a proto jsem si ho koupil{{|a}}. Doma jsem ho hned ___ a byl{{|a}} jsem velmi ___.",
+        "wordBank": ["telefon", "rozbitý", "model", "Samsung", "drahý", "chytrý telefon", "funkce", "telefon", "vyzkoušet", "{{spokojený|spokojená}}"],
+        "answers": [["telefon", "chytrý telefon", "model"], ["rozbitý"], ["model", "telefon", "chytrý telefon"], ["Samsung"], ["drahý"], ["chytrý telefon", "telefon", "model"], ["funkce"], ["telefon", "chytrý telefon", "model"], ["{{vyzkoušel|vyzkoušela}}"], ["{{spokojený|spokojená}}"]]
+      },
+      {
+        "title": "Květiny",
+        "text": "Minulý týden jsem {{šel|šla}} do květinářství, protože jsem chtěl{{|a}} koupit kytici pro ___. Byl ___ a chtěl{{|a}} jsem něco ___. Vybral{{|a}} jsem kytici z ___, ___ a ___. Paní floristka mi ji krásně ___ a přidala i blahopřání. Zaplatil{{|a}} jsem ___ korun a kytice potěšila ___.",
+        "wordBank": ["maminka", "Den matek", "barevný", "růže", "tulipán", "lilie", "zabalit", "500", "maminka"],
+        "answers": [["maminku"], ["Den matek"], ["barevného"], ["růží", "tulipánů", "lilií"], ["tulipánů", "růží", "lilií"], ["lilií", "růží", "tulipánů"], ["zabalila"], ["500", "pět set"], ["maminku"]]
+      },
+      {
+        "title": "Kniha",
+        "text": "Rád{{|a}} čtu knihy, a tak jsem navštívil{{|a}} knihkupectví v ___. Hledal{{|a}} jsem něco od autora ___ nebo nějaký ___. {{Našel|Našla}} jsem knihu s názvem ___, která mě hned zaujala. Prodavačka mi řekla, že tento ___ román stojí za přečtení. Kniha stála ___ korun a těším se, až si ji přečtu.",
+        "wordBank": ["Praha", "Karel Čapek", "detektivní román", "Válka s mloky", "český", "250"],
+        "answers": [["Praze"], ["Karla Čapka"], ["detektivní román"], ["Válka s mloky"], ["český"], ["250", "dvě stě padesát"]]
+      },
+      {
+        "title": "Léky",
+        "text": "Cítil{{|a}} jsem se ___, a tak jsem {{šel|šla}} do lékárny. Potřeboval{{|a}} jsem něco na ___ a zeptal{{|a}} se lékárníka. Doporučil mi ___ a řekl, jak často ho mám užívat. Koupil{{|a}} jsem i ___ na imunitu a ___ pro jistotu. Byl{{|a}} jsem rád{{|a}}, že jsem se mohl{{|a}} poradit, protože po několika dnech mi bylo ___.",
+        "wordBank": ["špatně", "bolest hlavy", "lék", "vitamín", "teploměr", "lépe"],
+        "answers": [["špatně"], ["bolest hlavy"], ["lék"], ["vitamíny", "vitaminy"], ["teploměr"], ["lépe"]]
+      },
+      {
+        "title": "Papírnictví",
+        "text": "V papírnictví jsem byl{{|a}} naposledy před začátkem ___. Potřeboval{{|a}} jsem koupit ___ a ___ na psaní a také ___ na poznámky. Měli také slevu na ___, takže jsem vzal{{|a}} rovnou dvě balení. Obsluha byla ___ a poradila mi s výběrem správného ___. Celý nákup mě stál ___ korun.",
+        "wordBank": ["školní rok", "sešit", "tužka", "pero", "pastelky", "ochotný", "sešit", "200"],
+        "answers": [["školního roku"], ["tužku", "pero"], ["pero", "tužku"], ["sešit"], ["pastelky"], ["ochotná"], ["sešitu"], ["200", "dvě stě"]]
+      },
+      {
+        "title": "Drogerie",
+        "text": "Doma mi došel ___, a tak jsem musel{{|a}} jít do drogerie. Koupil{{|a}} jsem ho, k tomu ___, ___ a také nový ___. U regálu jsem chvilku hledal{{|a}}, ale pak mi pomohla paní ___. V drogerii často nakupuji, protože mají velký výběr a dobré ___. Zaplatil{{|a}} jsem kartou a dostal{{|a}} i ___ jako dárek.",
+        "wordBank": ["šampon", "mýdlo", "zubní pasta", "deodorant", "prodavačka", "cena", "vzorek"],
+        "answers": [["šampon", "deodorant"], ["mýdlo", "zubní pastu"], ["zubní pastu", "mýdlo"], ["deodorant", "šampon"], ["prodavačka"], ["ceny"], ["vzorek"]]
+      },
+      {
+        "title": "Kadeřnictví",
+        "text": "Potřeboval{{|a}} jsem změnu a {{šel|šla}} jsem do kadeřnictví. Řekl{{|a}} jsem kadeřnici, že chci ___. Ptala se mě, jak dlouhé chci ___ vlasy a jestli chci i ___. Celý střih trval ___ minut a výsledek byl ___. Služba stála ___ korun, ale byl{{|a}} jsem ___.",
+        "wordBank": ["krátký účes", "mít", "barvení", "30", "skvělý", "800", "{{spokojený|spokojená}}"],
+        "answers": [["krátký účes"], ["mít"], ["barvení"], ["30", "třicet"], ["skvělý"], ["800", "osm set"], ["{{spokojený|spokojená}}"]]
+      },
+      {
+        "title": "Sportovní potřeby",
+        "text": "Začal{{|a}} jsem pravidelně ___, takže jsem si musel{{|a}} pořídit nové vybavení. Navštívil{{|a}} jsem obchod se sportovními potřebami a hledal{{|a}} jsem ___. Vybral{{|a}} jsem si značku ___, protože její boty jsou kvalitní a pohodlné. Také jsem si koupil{{|a}} ___ a ___. Prodavač mi poradil s péčí o obuv a pomohl mi i s ___. Odnesl{{|a}} jsem si vše v tašce a těším se, až si to vyzkouším.",
+        "wordBank": ["běhat", "běžecké boty", "Nike", "ponožky", "sportovní tričko", "výběr velikosti"],
+        "answers": [["běhat"], ["běžecké boty"], ["Nike"], ["ponožky", "sportovní tričko"], ["sportovní tričko", "ponožky"], ["výběrem velikosti"]]
+      },
+      {
+        "title": "Nábytek",
+        "text": "Stěhovali jsme se do nového bytu a potřebovali jsme nový ___. Navštívili jsme obchod s ___, kde měli velký výběr ___. Líbila se mi jedna ___, ale byla moc ___, tak jsme vybrali jinou. Objednali jsme ji domů a dorazila za ___ dní. Doma jsme ji složili a je ___. Byl to dobrý nákup, protože je pohodlná a hodí se k ostatnímu nábytku.",
+        "wordBank": ["nábytek", "nábytek", "pohovka", "pohovka", "drahý", "14", "moderní"],
+        "answers": [["nábytek"], ["nábytkem"], ["pohovek"], ["pohovka"], ["drahá"], ["14", "čtrnáct"], ["moderní"]]
       }
-    ],
-    "wordCount": "150–180",
-    "legacyDraftKey": "b1:shopping:2:homework",
-    "submission": "Esej se odešle společně s výsledkem testu, pokud byl test dokončen."
+    ]
+  },
+  "homework": {
+    "title": "Krátký dialog při nakupování",
+    "prompt": "Napiš krátký dialog zákazníka a prodavače v obchodě nebo službě, kterou sis vybral{{|a}}.",
+    "promptBubbles": ["Co hledáš?", "Kde to najdu?", "Kolik to stojí?", "Kolik to stálo?", "Jakou velikost potřebuješ?"],
+    "promptBubblesMarkUsed": true,
+    "wordCount": "",
+    "submission": "Výsledek testu a dialog se odešlou společně v jednom e-mailu."
   }
 };
   </script>

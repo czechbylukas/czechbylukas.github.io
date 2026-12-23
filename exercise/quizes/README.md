@@ -7,6 +7,15 @@ use four stages: multiple choice, true/false, error correction and typing. The
 score counts correct and answered questions since the latest Start; it resets on
 Start. Load `quiz_ui.js`
 after the quiz data and before the page script.
+Level buttons include A1–C2 labels. The shared word-selection instructions
+explain that checked words (already known or newly chosen to learn) enter the
+quiz. The "Do kvízu" checkbox uses a larger control and a minimum 44px label
+target; clicking the label selects the word, while the word or image opens
+details. Selection persistence and teacher approval remain separate.
+Typing exercises include a Czech-character keypad with all accented letters
+and an uppercase toggle. It inserts at the answer's cursor or replaces selected
+text without submitting. The keypad sits on the left on wide screens and stacks
+above the input on mobile; it is removed with the typing controls between stages.
 Keep quiz-specific sentences, question generation and difficulty progression in
 the quiz files. Shared vocabulary is in `vocabulary/`:
 

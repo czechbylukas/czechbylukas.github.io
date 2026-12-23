@@ -1,14 +1,22 @@
 window.QuizUI = (() => {
     const levelNames = {
-        1: { icon: '🌱', name: 'Začátečník' },
-        2: { icon: '🌿', name: 'Mírně pokročilý' },
-        3: { icon: '🌳', name: 'Středně pokročilý' },
-        4: { icon: '🦅', name: 'Vyšší střední' },
-        5: { icon: '👑', name: 'Pokročilý' },
-        6: { icon: '🐉', name: 'Mistr' }
+        1: { icon: '🌱', name: 'Začátečník', cefr: 'A1' },
+        2: { icon: '🌿', name: 'Mírně pokročilý', cefr: 'A2' },
+        3: { icon: '🌳', name: 'Středně pokročilý', cefr: 'B1' },
+        4: { icon: '🦅', name: 'Vyšší střední', cefr: 'B2' },
+        5: { icon: '👑', name: 'Pokročilý', cefr: 'C1' },
+        6: { icon: '🐉', name: 'Mistr', cefr: 'C2' }
     };
 
     function renderLevelCards(levels, emptyMessage, onSelect) {
+        const wordGrid = document.getElementById('demoCardsGrid');
+        if (wordGrid && !document.getElementById('quizSelectionInstructions')) {
+            const instructions = document.createElement('p');
+            instructions.id = 'quizSelectionInstructions';
+            instructions.className = 'bg-slate-900 border border-slate-600 rounded-xl p-3 mb-3 text-sm text-slate-200';
+            instructions.textContent = 'Vyberte slova do kvízu: zaškrtněte slova, která už znáte i která se chcete naučit. Nezaškrtnutá slova se do kvízu nezařadí. Kliknutím na obrázek nebo slovo otevřete jeho vysvětlení. Potom stiskněte Start.';
+            wordGrid.before(instructions);
+        }
         const grid = document.getElementById('levelCards');
         grid.replaceChildren();
         if (!levels.length) {
@@ -23,7 +31,7 @@ window.QuizUI = (() => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 p-3 rounded-xl flex flex-col items-center justify-center space-y-1 transition active:scale-95';
-            button.innerHTML = `<span class="text-2xl">${info.icon}</span><span class="font-bold text-amber-400 text-xs">${info.name}</span>`;
+            button.innerHTML = `<span class="text-2xl">${info.icon}</span><span class="font-bold text-amber-400 text-sm">${info.cefr} – ${info.name}</span>`;
             button.onclick = () => onSelect(level);
             grid.appendChild(button);
         });
@@ -64,8 +72,8 @@ window.QuizUI = (() => {
         checkbox.type = 'checkbox';
         checkbox.checked = isKnown;
         checkbox.disabled = !window.isPracticeSelectionsReady();
-        checkbox.setAttribute('aria-label', type === 'verb' ? `Znám sloveso ${word}` : `Znám slovo ${word}`);
-        checkbox.className = 'h-5 w-5 shrink-0 accent-amber-500 cursor-pointer';
+        checkbox.setAttribute('aria-label', `Zařadit do kvízu: ${word}`);
+        checkbox.className = 'h-7 w-7 shrink-0 accent-amber-500 cursor-pointer';
         checkbox.onclick = event => event.stopPropagation();
         checkbox.onchange = () => {
             window.setPracticeWordKnown(type, id, checkbox.checked);
@@ -75,9 +83,9 @@ window.QuizUI = (() => {
             onChange();
         };
         const knownLabel = document.createElement('label');
-        knownLabel.className = 'inline-flex items-center gap-1 shrink-0 text-[10px] text-slate-400';
+        knownLabel.className = 'inline-flex flex-col items-center justify-center gap-1 shrink-0 min-h-[44px] min-w-[44px] p-2 rounded-lg hover:bg-slate-600 cursor-pointer text-xs text-slate-300';
         knownLabel.onclick = event => event.stopPropagation();
-        knownLabel.append(checkbox, document.createTextNode('Znám'));
+        knownLabel.append(checkbox, document.createTextNode('Do kvízu'));
 
         const details = document.createElement('div');
         details.className = 'flex items-center space-x-3 overflow-hidden';
@@ -196,7 +204,7 @@ window.QuizUI = (() => {
 
     function createTypingControls(placeholder, submitText, useForm) {
         const wrapper = document.createElement(useForm ? 'form' : 'div');
-        wrapper.className = 'flex space-x-2 w-full';
+        wrapper.className = 'quiz-typing-controls';
         const input = document.createElement('input');
         input.type = 'text';
         input.id = 'typeInput';
@@ -206,8 +214,52 @@ window.QuizUI = (() => {
         button.type = useForm ? 'submit' : 'button';
         button.className = 'bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold px-5 rounded-xl text-base transition active:scale-95 shrink-0';
         button.textContent = submitText;
-        wrapper.append(input, button);
+        const controls = document.createElement('div');
+        controls.className = 'flex space-x-2 w-full min-w-0';
+        controls.append(input, button);
+        wrapper.append(createCzechKeyboard(input), controls);
         return { wrapper, input, button };
+    }
+
+    function createCzechKeyboard(input) {
+        const keyboard = document.createElement('aside');
+        keyboard.className = 'quiz-czech-keyboard';
+        keyboard.setAttribute('aria-label', 'České znaky');
+        const heading = document.createElement('p');
+        heading.textContent = 'České znaky';
+        const keys = document.createElement('div');
+        keys.className = 'quiz-czech-keys';
+        const letters = [...'áčďéěíňóřšťúůýž'].map(letter => {
+            const key = document.createElement('button');
+            key.type = 'button';
+            key.textContent = letter;
+            key.setAttribute('aria-label', `Vložit ${letter}`);
+            key.onmousedown = event => event.preventDefault();
+            key.onclick = () => {
+                if (input.disabled || input.readOnly || !input.isConnected) return;
+                input.setRangeText(key.textContent, input.selectionStart, input.selectionEnd, 'end');
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                input.focus({ preventScroll: true });
+            };
+            keys.appendChild(key);
+            return key;
+        });
+        const uppercase = document.createElement('button');
+        uppercase.type = 'button';
+        uppercase.textContent = 'ABC';
+        uppercase.setAttribute('aria-label', 'Velká písmena');
+        uppercase.setAttribute('aria-pressed', 'false');
+        uppercase.onmousedown = event => event.preventDefault();
+        uppercase.onclick = () => {
+            const enabled = uppercase.getAttribute('aria-pressed') !== 'true';
+            uppercase.setAttribute('aria-pressed', String(enabled));
+            letters.forEach(key => {
+                key.textContent = enabled ? key.textContent.toLocaleUpperCase('cs') : key.textContent.toLocaleLowerCase('cs');
+                key.setAttribute('aria-label', `Vložit ${key.textContent}`);
+            });
+        };
+        keyboard.append(heading, keys, uppercase);
+        return keyboard;
     }
 
     function normalizeAnswer(text) {

@@ -47,6 +47,47 @@ lesson list. The overview opens a topic directly with `?topic=<number>`.
 Reading-comprehension questions mark the selected wrong answer and reveal the
 correct answer; the text labels make the result clear without relying on color.
 
+### B1 lesson feedback
+
+Students who sign in can rate each B1 topic lesson using 1–5 stars above Teacher
+Live Notes, outside the header. On small screens the stars sit above the notes
+bottom bar; on desktop they sit at the top of the notes sidebar.
+Choosing a star opens a feedback panel; a comment with at least 10
+non-whitespace Unicode characters is required. Saving a rating marks that lesson
+green in their overview. A topic turns green only when all its listed lessons
+have valid saved ratings; its card shows the completed/total count. Removing a
+rating clears topic completion again. It does not
+verify that exercises were completed or prevent access to other lessons.
+Students can edit their ratings; saved stars are loaded from a live account
+subscription and remain visible when reopening the lesson. The B1 overview has
+a teacher-only header button linking to `lessons/B1/ratings.html`, where ratings
+are shown in a compact table grouped by lesson or student, with natural numeric
+lesson order, visible comments and average ratings excluding discarded entries.
+Topic and lesson numbers are included in lesson labels.
+Ratings, comments, account name and email are
+stored at `users/<uid>/b1_lesson_feedback/<encoded-lesson-path>`, using the same
+Firebase connection and student-record mechanism as grammar form exercises.
+
+There is no separate database connection or disabled-by-default setup switch.
+The existing Firebase rules must allow students to read/write their own feedback
+and the teacher to read student records (the dashboard reads `users`, like the
+existing reports console). Permission failures are displayed, not treated as
+successful saves. Verify access with student, teacher and signed-out accounts;
+the deployed rules are managed outside this repository. Hiding the dashboard in
+the page alone does not protect feedback. These are client-submitted ratings,
+not independently verified completion.
+
+Teachers can exclude and restore ratings without deleting feedback or changing
+the student's green completion marker. Exclusions are stored separately at
+`users/<uid>/b1_feedback_exclusions/<encoded-lesson-path>` and are omitted from
+teacher counts. Student edits do not reset an exclusion. The deployed database
+rules must allow only the teacher to write these flags; students should not
+have write access to them. Parent write grants cannot be revoked by child rules.
+The teacher's confirmed "Smazat" action permanently removes both the rating and
+its exclusion flag in one database update. It also clears the student's lesson
+completion (and topic completion if applicable). Teacher rules must allow
+deletion of these records.
+
 Each lesson has one small ad below its content. It is requested only after
 cookie consent and login, and requests non-personalized ads. It uses the
 site's existing AdSense slot; account-level Auto ads settings are separate.
