@@ -59,15 +59,15 @@
         }
         a.textContent = t.title;
         li.append(a);
-        if (t.status === "wip") {
+        if (t.status === "wip" && !t.overview) {
             const badge = document.createElement("span");
             badge.className = "wip-badge";
             badge.textContent = "Připravuje se";
             li.append(" ", badge);
         }
         list.append(li);
-        if (t.status === "review") {
-            scanReview(t.href).then(result => {
+        if (t.status === "review" || t.overview) {
+            scanReview(a.href).then(result => {
                 if (result.state !== "pending") return;
                 const badge = document.createElement("span");
                 badge.className = "review-status";

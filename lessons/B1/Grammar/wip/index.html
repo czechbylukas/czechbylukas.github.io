@@ -10,8 +10,20 @@
 
     <meta name="robots" content="noindex, follow">
 
+    <!-- Firebase SDKs and header script: needed so the teacher is recognised on this page -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="/scripts-header.js"></script>
+
+    <script>window.REVIEW_APPROVALS = {};</script>
+
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="../shared/grammar.css">
+    <style>
+        .wip-ending { color: #c0392b; font-weight: bold; }
+        .wip-particle { color: #15803d; font-weight: bold; }
+    </style>
 </head>
 <body data-topic="wip">
 
@@ -23,14 +35,107 @@
     <aside id="sidebar-placeholder"></aside>
 
     <main class="page-content">
+        <p data-review-status class="review-status"></p>
         <section style="max-width: 800px; margin: 20px auto; padding: 0 15px;">
             <div class="wip-notice">
                 <strong>Work in progress.</strong> Tato lekce se připravuje a bude brzy doplněna.
             </div>
             <section id="past-tense-summary" hidden>
                 <h2>Stručně ke gramatice: minulý čas</h2>
-                <p id="past-tense-summary-text">Minulý čas vyjadřuje děj v minulosti. Příčestí se shoduje s podmětem v rodě a čísle: psal, psala, psalo; psali, psaly. V 1. a 2. osobě přidáváme pomocné sloveso být: já jsem psal, ty jsi psala, my jsme psali, vy jste psaly. Ve 3. osobě pomocné sloveso není: on psal, ony psaly. Pomocné sloveso musí být na druhém místě ve větě: Včera jsem navštívil babičku. U zvratných sloves stojí se nebo si po pomocném slovesu: Včera jsme se sešli. Ve 2. osobě jednotného čísla se jsi se a jsi si zkracují na ses a sis: Kdy ses vrátil? Co sis koupila? Zápor tvoříme předponou ne-: nepsal, nepsala.</p>
+                <p id="past-tense-summary-text">Minulý čas vyjadřuje děj v minulosti. <strong>Příčestí se shoduje s podmětem v rodě a čísle</strong>: psal, psala, psalo; psali, psaly. V 1. a 2. osobě přidáváme pomocné sloveso být: já jsem psal, ty jsi psala, my jsme psali, vy jste psaly. <strong>Ve 3. osobě pomocné sloveso není</strong>: on psal, ony psaly. <strong>Pomocné sloveso musí být na druhém místě ve větě</strong>: Včera jsem navštívil babičku. U zvratných sloves stojí se nebo si po pomocném slovesu: Včera jsme se sešli. Ve 2. osobě jednotného čísla se jsi se a jsi si zkracují na ses a sis: Kdy ses vrátil? Co sis koupila? <strong>Zápor tvoříme předponou ne-</strong>: nepsal, nepsala.</p>
             </section>
+            <section class="topic-overview" data-overview="minuly-cas" hidden>
+                <h2>Úvod</h2>
+                <p>Minulý čas vyjadřuje děj, který proběhl před okamžikem promluvy. Tvoří se z <strong>l-příčestí</strong> a z přítomného tvaru pomocného slovesa <strong>být</strong> (jsem, jsi, jsme, jste). Ve 3. osobě pomocné sloveso <strong>vynecháváme</strong>.</p>
+
+                <h2>1. Tvoření l-příčestí</h2>
+                <p>L-příčestí vzniká z kmene infinitivu a přidáním -l. Rod a číslo se vyjadřují koncovkou.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <tr><th>Rod</th><th>Singulár</th><th>Plurál</th></tr>
+                        <tr><td>mužský</td><td>psa<span class="wip-ending">l</span></td><td>psa<span class="wip-ending">li</span> (osoby), psa<span class="wip-ending">ly</span> (věci)</td></tr>
+                        <tr><td>ženský</td><td>psa<span class="wip-ending">la</span></td><td>psa<span class="wip-ending">ly</span></td></tr>
+                        <tr><td>střední</td><td>psa<span class="wip-ending">lo</span></td><td>psa<span class="wip-ending">la</span></td></tr>
+                    </table>
+                </div>
+
+                <h2>2. Tvary pomocného slovesa být</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <tr><th>Osoba</th><th>Pomocné sloveso</th><th>Příklad</th></tr>
+                        <tr><td>já</td><td><span class="wip-particle">jsem</span></td><td>Včera <span class="wip-particle">jsem</span> psa<span class="wip-ending">l</span> dopis.</td></tr>
+                        <tr><td>ty</td><td><span class="wip-particle">jsi</span></td><td>Včera <span class="wip-particle">jsi</span> psa<span class="wip-ending">l</span> dopis.</td></tr>
+                        <tr><td>on / ona / ono</td><td>(vynecháváme)</td><td>Včera psa<span class="wip-ending">la</span> dopis.</td></tr>
+                        <tr><td>my</td><td><span class="wip-particle">jsme</span></td><td>Včera <span class="wip-particle">jsme</span> psa<span class="wip-ending">li</span> dopis.</td></tr>
+                                                <tr><td>vy</td><td><span class="wip-particle">jste</span></td><td>Včera <span class="wip-particle">jste</span> psa<span class="wip-ending">li</span> dopis.</td></tr>
+                        <tr><td>oni / ony / ona</td><td>(vynecháváme)</td><td>Včera psa<span class="wip-ending">li</span> dopis.</td></tr>
+                    </table>
+                </div>
+                <p>Krátké tvary jsem, jsi, jsme, jste stojí ve větě na druhém místě: Včera jsem navštívil babičku. Pokud je na prvním místě jiné slovo, pomocné sloveso zůstává na druhém místě: Babičku jsem včera navštívil.</p>
+
+                <h2>3. Nepravidelná l-příčestí</h2>
+                <p>Některá slovesa mají nepravidelný kmen, který si musíme zapamatovat.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <tr><th>Infinitiv</th><th>L-příčestí (mužský rod, singulár)</th></tr>
+                        <tr><td>být</td><td>by<span class="wip-ending">l</span></td></tr>
+                        <tr><td>jít</td><td>še<span class="wip-ending">l</span></td></tr>
+                        <tr><td>mít</td><td>mě<span class="wip-ending">l</span></td></tr>
+                        <tr><td>moci</td><td>moh<span class="wip-ending">l</span></td></tr>
+                        <tr><td>jíst</td><td>jed<span class="wip-ending">l</span></td></tr>
+                        <tr><td>vzít</td><td>vza<span class="wip-ending">l</span></td></tr>
+                        <tr><td>říct</td><td>řek<span class="wip-ending">l</span></td></tr>
+                        <tr><td>dát</td><td>da<span class="wip-ending">l</span></td></tr>
+                        <tr><td>chtít</td><td>chtě<span class="wip-ending">l</span></td></tr>
+                        <tr><td>číst</td><td>čet<span class="wip-ending">l</span></td></tr>
+                    </table>
+                </div>
+
+                <h2>4. Zvratná slovesa</h2>
+                <p>U zvratných sloves stojí zvratné se nebo si hned za pomocným slovesem: Včera jsme se setkali. Ve 2. osobě jednotného čísla se jsi se a jsi si zkracují na ses a sis: Kdy ses vrátil? Co sis koupila?</p>
+                <div class="grammar-rule"><strong>Ve 2. osobě jednotného čísla (ty)</strong> se krátké tvary zkracují: <strong>jsi se → ses</strong>, <strong>jsi si → sis</strong>. <br>Kdy <strong>ses</strong> vrátil? (Kdy jsi se vrátil?) <br>Co <strong>sis</strong> koupila? (Co jsi si koupila?)</div>
+
+                <h2>5. Zápor</h2>
+                <p>Zápor tvoříme předponou ne-, která se píše dohromady se slovesem: nepsal, nepsala, nepsali. Pomocné sloveso zůstává: Nebyl jsem doma.</p>
+            </section>
+
+            <section class="topic-overview" data-overview="kondicional" hidden>
+                <h2>Úvod</h2>
+                <p>Kondicionál vyjadřuje děj, který by se uskutečnil za určité podmínky, nebo zdvořilé přání či nejistou informaci. Tvoří se z <strong>l-příčestí</strong> a částice <strong>bych, bys, by, bychom, byste, by</strong>.</p>
+
+                <h2>1. Tvoření kondicionálu</h2>
+                <p>Kondicionál = l-příčestí + kondicionální částice. Částice se ve větě <strong>vždy</strong> píše na <strong>druhé místo</strong>: Chtěl bych kávu.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <tr><th>Osoba</th><th>Kondicionál (mužský rod)</th><th>Kondicionál (ženský rod)</th></tr>
+                        <tr><td>já</td><td>psa<span class="wip-ending">l</span> <span class="wip-particle">bych</span></td><td>psa<span class="wip-ending">la</span> <span class="wip-particle">bych</span></td></tr>
+                        <tr><td>ty</td><td>psa<span class="wip-ending">l</span> <span class="wip-particle">bys</span></td><td>psa<span class="wip-ending">la</span> <span class="wip-particle">bys</span></td></tr>
+                        <tr><td>on / ona / ono</td><td>psa<span class="wip-ending">l</span> <span class="wip-particle">by</span></td><td>psa<span class="wip-ending">la</span> <span class="wip-particle">by</span></td></tr>
+                        <tr><td>my</td><td>psa<span class="wip-ending">li</span> <span class="wip-particle">bychom</span></td><td>psa<span class="wip-ending">ly</span> <span class="wip-particle">bychom</span></td></tr>
+                        <tr><td>vy</td><td>psa<span class="wip-ending">li</span> <span class="wip-particle">byste</span></td><td>psa<span class="wip-ending">ly</span> <span class="wip-particle">byste</span></td></tr>
+                        <tr><td>oni / ony / ona</td><td>psa<span class="wip-ending">li</span> <span class="wip-particle">by</span></td><td>psa<span class="wip-ending">ly</span> <span class="wip-particle">by</span></td></tr>
+                    </table>
+                </div>
+
+                <h2>2. Zvratná slovesa a zápor</h2>
+                <p>Zvratné se nebo si stojí hned za částicí, která je na druhém místě ve větě. Zápor tvoříme předponou ne-: nepsal bych, nebyl bych.</p>
+                <div class="grammar-rule">Správně: <strong>Bál bych se.</strong> Koupil by si kávu.</div>
+
+                <h2>3. Použití kondicionálu</h2>
+                <ul>
+                    <li>zdvořilá prosba nebo přání: Chtěl bych si objednat kávu.</li>
+                    <li>přání, které se nemusí splnit: Chtěla bych cestovat do Japonska.</li>
+                    <li>nejistá nebo nepotvrzená informace: Podle zpráv by se cena měla zvýšit.</li>
+                    <li>děj v hlavní větě podmínkové věty: Kdybych měl čas, přišel bych.</li>
+                </ul>
+
+                <h2>4. Podmínkové věty: kdyby</h2>
+                <p>Podmínková věta začíná spojkou kdyby (kdybych, kdybys, kdybychom, kdybyste). Ve vedlejší větě je l-příčestí, v hlavní větě kondicionál: Kdyby pršelo, zůstali bychom doma.</p>
+
+                <h2>5. Účelové věty: aby bych</h2>
+                <p>Účel vyjadřujeme spojkou aby s l-příčestím. V 1. osobě jednotného čísla se používá abych: Napíšu si to, abych na to nezapomněl.</p>
+            </section>
+
             <p><a class="back-to-list" href="../index.html">← Zpět na seznam témat</a></p>
         </section>
     </main>
@@ -42,8 +147,54 @@
 <script type="module">
     import { topics } from "../shared/topics.js";
     import { loadLayout } from "../shared/grammar.js";
+    import { initTooltips, commonGrammarTranslations } from "../shared/tooltips.js";
+    import { initHeadingReview } from "../shared/review.js";
 
     loadLayout();
+
+    initTooltips({
+        ...commonGrammarTranslations,
+        "Minulý čas vyjadřuje děj, který proběhl před okamžikem promluvy. Tvoří se z l-příčestí a z přítomného tvaru pomocného slovesa být (jsem, jsi, jsme, jste). Ve 3. osobě pomocné sloveso vynecháváme.": "The past tense expresses an action that happened before the moment of speaking. It is formed from the l-participle and the present form of the auxiliary verb být (jsem, jsi, jsme, jste). In the 3rd person the auxiliary is omitted.",
+        "1. Tvoření l-příčestí": "1. Forming the l-participle",
+        "L-příčestí vzniká z kmene infinitivu a přidáním -l. Rod a číslo se vyjadřují koncovkou.": "The l-participle is formed from the infinitive stem by adding -l. Gender and number are shown by the ending.",
+        "Rod": "Gender",
+        "Singulár": "Singular",
+        "Plurál": "Plural",
+        "mužský": "masculine",
+        "ženský": "feminine",
+        "střední": "neuter",
+        "2. Tvary pomocného slovesa být": "2. Forms of the auxiliary verb být",
+        "Osoba": "Person",
+        "Pomocné sloveso": "Auxiliary verb",
+        "Příklad": "Example",
+        "Krátké tvary jsem, jsi, jsme, jste stojí ve větě na druhém místě: Včera jsem navštívil babičku. Pokud je na prvním místě jiné slovo, pomocné sloveso zůstává na druhém místě: Babičku jsem včera navštívil.": "The short forms jsem, jsi, jsme, jste stand in second position in the sentence: Yesterday I visited grandma. If another word is first, the auxiliary stays in second position: I visited grandma yesterday.",
+        "3. Nepravidelná l-příčestí": "3. Irregular l-participles",
+        "Některá slovesa mají nepravidelný kmen, který si musíme zapamatovat.": "Some verbs have an irregular stem that has to be learned.",
+        "Infinitiv": "Infinitive",
+        "L-příčestí (mužský rod, singulár)": "L-participle (masculine, singular)",
+        "4. Zvratná slovesa": "4. Reflexive verbs",
+        "U zvratných sloves stojí zvratné se nebo si hned za pomocným slovesem: Včera jsme se setkali. Ve 2. osobě jednotného čísla se jsi se a jsi si zkracují na ses a sis: Kdy ses vrátil? Co sis koupila?": "With reflexive verbs the reflexive se or si comes right after the auxiliary: Yesterday we met. In the 2nd person singular jsi se and jsi si are shortened to ses and sis: When did you return? What did you buy for yourself?",
+        "Ve 2. osobě jednotného čísla (ty) se krátké tvary zkracují: jsi se → ses, jsi si → sis. Kdy ses vrátil? (Kdy jsi se vrátil?) Co sis koupila? (Co jsi si koupila?)": "In the 2nd person singular (ty) the short forms are contracted: jsi se → ses, jsi si → sis. When did you come back? (Kdy jsi se vrátil?) What did you buy for yourself? (Co jsi si koupila?)",
+        "5. Zápor": "5. Negation",
+        "Zápor tvoříme předponou ne-, která se píše dohromady se slovesem: nepsal, nepsala, nepsali. Pomocné sloveso zůstává: Nebyl jsem doma.": "We form the negative with the prefix ne-, written together with the verb: nepsal, nepsala, nepsali. The auxiliary stays: I was not at home.",
+        "Kondicionál vyjadřuje děj, který by se uskutečnil za určité podmínky, nebo zdvořilé přání či nejistou informaci. Tvoří se z l-příčestí a částice bych, bys, by, bychom, byste, by.": "The conditional expresses an action that would happen under a certain condition, or a polite wish or an uncertain piece of information. It is formed from the l-participle and the particle bych, bys, by, bychom, byste, by.",
+        "1. Tvoření kondicionálu": "1. Forming the conditional",
+        "Kondicionál = l-příčestí + kondicionální částice. Částice se ve větě vždy píše na druhé místo: Chtěl bych kávu.": "Conditional = l-participle + conditional particle. The particle always goes in second position in the sentence: I would like a coffee.",
+        "Kondicionál (mužský rod)": "Conditional (masculine)",
+        "Kondicionál (ženský rod)": "Conditional (feminine)",
+        "2. Zvratná slovesa a zápor": "2. Reflexive verbs and negation",
+        "Zvratné se nebo si stojí hned za částicí, která je na druhém místě ve větě. Zápor tvoříme předponou ne-: nepsal bych, nebyl bych.": "The reflexive se or si comes right after the particle, which is in second position in the sentence. We form the negative with the prefix ne-: I would not write, I would not be.",
+        "Správně: Bál bych se. Koupil by si kávu.": "Correct: I would be afraid. He would buy himself a coffee.",
+        "3. Použití kondicionálu": "3. Uses of the conditional",
+        "zdvořilá prosba nebo přání: Chtěl bych si objednat kávu.": "a polite request or wish: I would like to order a coffee.",
+        "přání, které se nemusí splnit: Chtěla bych cestovat do Japonska.": "a wish that may not come true: I would like to travel to Japan.",
+        "nejistá nebo nepotvrzená informace: Podle zpráv by se cena měla zvýšit.": "uncertain or unconfirmed information: According to reports the price should rise.",
+        "děj v hlavní větě podmínkové věty: Kdybych měl čas, přišel bych.": "the action in the main clause of a conditional sentence: If I had time, I would come.",
+        "4. Podmínkové věty: kdyby": "4. Conditional sentences: kdyby",
+        "Podmínková věta začíná spojkou kdyby (kdybych, kdybys, kdybychom, kdybyste). Ve vedlejší větě je l-příčestí, v hlavní větě kondicionál: Kdyby pršelo, zůstali bychom doma.": "A conditional clause starts with kdyby (kdybych, kdybys, kdybychom, kdybyste). The subordinate clause has the l-participle, the main clause has the conditional: If it rained, we would stay at home.",
+        "5. Účelové věty: aby bych": "5. Purpose clauses: aby bych",
+        "Účel vyjadřujeme spojkou aby s l-příčestím. V 1. osobě jednotného čísla se používá abych: Napíšu si to, abych na to nezapomněl.": "Purpose is expressed with aby plus the l-participle. In the 1st person singular abych is used: I will write it down so that I do not forget it.",
+    });
 
     const id = new URLSearchParams(location.search).get("id");
     const topic = topics.find(t => t.id === id);
@@ -53,6 +204,14 @@
     }
     if (id === "minuly-cas") {
         document.getElementById("past-tense-summary").hidden = false;
+    }
+    document.querySelectorAll("[data-overview]").forEach(section => {
+        section.hidden = section.dataset.overview !== id;
+    });
+    const shownOverview = document.querySelector("[data-overview]:not([hidden])");
+    if (shownOverview) {
+        document.querySelector(".wip-notice").hidden = true;
+        initHeadingReview(shownOverview);
     }
 </script>
 
