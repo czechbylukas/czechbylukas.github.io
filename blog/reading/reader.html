@@ -28,6 +28,10 @@
     .reader { max-width: none; margin: 0 auto; }
     .reader a.back { color: var(--reading-accent); text-decoration: none; }
     .reader h2 { font-size: 1.6rem; margin: 12px 0 4px; }
+    .reader-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 16px; }
+    .reader-howto { margin: 8px 0 0; color: #334155; font-size: 1rem; }
+    .reader-demo { flex: 0 0 600px; max-width: 50%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; }
+    @media (max-width: 600px) { .reader-top { flex-direction: column-reverse; } .reader-demo { flex-basis: auto; width: 100%; max-width: 100%; } }
     .reader .badge { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 3px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 0.8rem; font-weight: 600; }
     .reader .meta { color: #64748b; font-size: 0.95rem; margin-bottom: 20px; }
     #reader-text { font-family: var(--reading-font); font-size: var(--reading-size); line-height: var(--reading-line); background: #fff; padding: 28px 32px; border-radius: 12px; border: 1px solid #e2e8f0; }
@@ -71,8 +75,14 @@
     <main class="page-content">
   <div class="reader">
     <a class="back" href="/blog/index.html">&larr; Zpět na blog</a>
-    <h2 id="reader-title"></h2>
-    <span class="badge">For review</span>
+    <div class="reader-top">
+      <div class="reader-intro">
+        <h2 id="reader-title"></h2>
+        <span class="badge">For review</span>
+        <p class="reader-howto">Click on a word to see its English translation above it. The word stays highlighted.</p>
+      </div>
+      <img class="reader-demo" src="images/click-demo.gif?v=3" alt="Animace: kliknutí na slovo" width="600">
+    </div>
     <div class="meta" id="reader-meta"></div>
 
     <div id="reader-text" aria-live="off"></div>
