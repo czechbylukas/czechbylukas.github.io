@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs" class="h-full">
 <head>
+    <script src="../quiz_rules.js?v=20261227-1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Czech Vocabulary Practice</title>
@@ -26,7 +27,7 @@
         const marker = document.querySelector('[data-review-status]');
         try {
             await window.loadTopicData(topic);
-            await window.loadTopicScript('quiz.js?v=20261214-5');
+            await window.loadTopicScript('quiz.js?v=20261227-1');
             if (!window.topicQuizReady) throw new Error(`Quiz interface could not be initialized: ${topic}`);
             const { initDatabaseReview, refreshReview, isReviewTeacher, approveReviewItems } = await import("/lessons/B1/Grammar/shared/review.js?v=20261214-2");
             document.title = `Czech Vocabulary Practice: ${window.TOPIC_CONTENT.title}`;

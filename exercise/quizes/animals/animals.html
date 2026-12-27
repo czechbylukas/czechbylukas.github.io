@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs" class="h-full">
 <head>
+    <script src="../quiz_rules.js?v=20261227-1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Czech Animals & Declension Practice</title>
@@ -198,7 +199,7 @@
     <script src="../vocabulary/approvals.js?v=20261214-4"></script>
     <script src="../vocabulary/page_approvals.js?v=20261214-4"></script>
     <script src="../vocabulary/review.js?v=20261214-4"></script>
-    <script src="combinations.js?v=20261214"></script>
+    <script src="combinations.js?v=20261227-1"></script>
     <script src="../image_zoom.js"></script>
     <script src="../quiz_ui.js?v=20261223-1"></script>
     <script src="../sentence_review.js?v=20261213"></script>
@@ -395,9 +396,7 @@ renderLevelCards();
                 const correctTarget = correctTargets[0];
                 const optionAnimals = Object.entries(window.ANIMAL_DATABASE.levels)
                     .filter(([level]) => Number(level) <= selectedLevel)
-                    .flatMap(([, data]) => (data.animals || []).filter(animal =>
-                        window.isPracticeWordKnown('animal', animal.id, animal.approved)
-                    ));
+                    .flatMap(([, data]) => data.animals || []);
                 let distractorForms = [...new Set(optionAnimals
                     .filter(animal => animal.nominative !== baseQ.animal.nominative)
                     .flatMap(animal => window.getAnimalForms(animal, numberKey, targetCaseKey))
@@ -413,7 +412,9 @@ renderLevelCards();
                         .sort(() => 0.5 - Math.random())
                         .slice(0, 3);
                 }
-                const options = [...distractorForms, correctTarget].sort(() => 0.5 - Math.random());
+                const options = QuizRules.options(correctTargets, distractorForms,
+                    Object.values(window.ANIMAL_DATABASE.levels).flatMap(data => data.animals || [])
+                        .flatMap(animal => window.getAnimalForms(animal, numberKey, targetCaseKey)));
 
                 currentQuestion = {
                     ...baseQ,

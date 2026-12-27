@@ -250,12 +250,9 @@ function startPractice() {
 function pickWord() {
     const selected = knownWordsThroughLevel(selectedLevel);
     if (!selected.length) throw new Error(`No selected words for ${topicId}.`);
-    const candidates = selected.length > 1 ? selected.filter(word => word.id !== currentQuestion?.word.id) : selected;
     const currentIds = new Set(window.TOPIC_DATABASE.levels[selectedLevel].words.map(word => word.id));
-    const current = candidates.filter(word => currentIds.has(word.id));
-    const earlier = candidates.filter(word => !currentIds.has(word.id));
-    const pool = current.length && earlier.length ? (Math.random() < 0.5 ? current : earlier) : candidates;
-    return pool[Math.floor(Math.random() * pool.length)];
+    return QuizRules.pick(selected.filter(word => currentIds.has(word.id)),
+        selected.filter(word => !currentIds.has(word.id)), currentQuestion?.word.id);
 }
 
 function loadNextQuestion() {
@@ -268,8 +265,9 @@ function loadNextQuestion() {
         ? [word.czech, ...wordsThroughLevel(selectedLevel).flatMap(item => item.answers)]
         : wordsThroughLevel(selectedLevel).map(item => item.czech);
     const distractors = [...new Set(candidates)].filter(item => !accepted.has(QuizUI.normalizeAnswer(item)));
-    if (!distractors.length) throw new Error(`Not enough answer choices for ${topicId} / ${word.id}.`);
-    const options = shuffle([answers[0], ...shuffle(distractors).slice(0, 3)]);
+    const allWords = Object.values(window.TOPIC_DATABASE.levels).flatMap(level => level.words);
+    const options = QuizRules.options(answers, distractors, appGameMode === 'grammar'
+        ? allWords.flatMap(item => item.answers) : allWords.map(item => item.czech));
     const incorrect = options.find(option => !accepted.has(QuizUI.normalizeAnswer(option)));
 
     QuizUI.resetFeedback(feedback, nextButton);

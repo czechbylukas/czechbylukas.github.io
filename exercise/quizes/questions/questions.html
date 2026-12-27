@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs" class="h-full">
 <head>
+    <script src="../quiz_rules.js?v=20261227-1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Czech Question Words Practice</title>
@@ -311,26 +312,20 @@
                 throw new Error(`No selected question words are available for level ${selectedLevel}.`);
             }
             const previousId = currentQuestion && currentQuestion.id;
-            const candidates = questions.length > 1 ? questions.filter(question => question.id !== previousId) : questions;
             const currentLevelIds = new Set(window.QUESTION_DATABASE.levels[selectedLevel].questions.map(question => question.id));
-            const currentLevel = candidates.filter(question => currentLevelIds.has(question.id));
-            const earlierLevels = candidates.filter(question => !currentLevelIds.has(question.id));
-            const pool = currentLevel.length && earlierLevels.length
-                ? (Math.random() < 0.5 ? currentLevel : earlierLevels)
-                : candidates;
-            return pool[Math.floor(Math.random() * pool.length)];
+            return QuizRules.pick(
+                questions.filter(question => currentLevelIds.has(question.id)),
+                questions.filter(question => !currentLevelIds.has(question.id)), previousId);
         }
 
         function makeOptions(question) {
             const selectedQuestions = window.getQuestionWordsThroughLevel(selectedLevel);
             const meanings = question.english.split('/').map(meaning => QuizUI.normalizeAnswer(meaning));
-            const distractors = selectedQuestions
-                .filter(candidate => candidate.id !== question.id &&
-                    !candidate.english.split('/').some(meaning => meanings.includes(QuizUI.normalizeAnswer(meaning))))
-                .sort(() => Math.random() - 0.5)
-                .map(candidate => candidate.czech);
-            return [...new Set(distractors)].slice(0, 3).concat(question.czech)
-                .sort(() => Math.random() - 0.5);
+            const eligible = candidate => candidate.id !== question.id &&
+                !candidate.english.split('/').some(meaning => meanings.includes(QuizUI.normalizeAnswer(meaning)));
+            const allQuestions = Object.values(window.QUESTION_DATABASE.levels).flatMap(level => level.questions);
+            return QuizRules.options([question.czech], selectedQuestions.filter(eligible).map(candidate => candidate.czech),
+                allQuestions.filter(eligible).map(candidate => candidate.czech));
         }
 
         function fillQuestionSentence(question, answer) {

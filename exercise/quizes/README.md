@@ -1,5 +1,17 @@
 # Quiz templates
 
+`quiz_rules.js` supplies global question-generation settings and helpers:
+four distinct options (one accepted answer and three distractors) and a 40%
+probability of selecting earlier-level vocabulary from A2 onward when both
+current and earlier selected words are available. If either pool is empty, use
+the available selected words. This is a per-question probability, not a fixed
+quota in a short quiz. Repeat avoidance applies within the chosen pool so it
+does not change the level proportions.
+Distractors prefer the current and earlier vocabulary and use the full topic
+dataset to fill missing choices; unchecked words can be distractors but never
+become target questions. All accepted answer variants are excluded from
+distractors. Missing distinct choices cause an explicit error.
+
 The quiz pages share `exercise_layout.css` and `quiz_ui.js`.
 Use `QuizUI` for level buttons, selectable word cards, mode buttons, answer
 choices, error correction, typing controls, the score and feedback. The quizzes
@@ -124,8 +136,8 @@ add a sentence with one `[___]` placeholder for each new question word.
 In both question-word modes, stage 3 corrects a sentence and its contextual
 reply, shown as a clearly labeled question and answer. Stage 2 compares a
 large Czech phrase with its English meaning and includes the uncaptained target
-illustration as a visual clue. Distractors come only from the selected and
-earlier levels. The `který` and `jaký` prompts explain their usual
+illustration as a visual clue. Distractors prefer selected vocabulary and
+fall back to the full question-word dataset. The `který` and `jaký` prompts explain their usual
 difference—selecting one from a set versus asking about type or qualities—and
 show contrasting sentence examples. The in-game meaning cues omit the Czech
 answer and appear in every stage; stage 3 emphasizes the Czech dialogue and

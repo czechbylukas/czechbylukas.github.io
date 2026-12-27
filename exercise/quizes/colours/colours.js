@@ -148,12 +148,9 @@ function startPractice() {
 function pickColour() {
     const selected = knownColoursThroughLevel(selectedLevel);
     if (!selected.length) throw new Error('No selected colours are available.');
-    const candidates = selected.length > 1 ? selected.filter(colour => colour.id !== currentQuestion?.colour.id) : selected;
     const currentIds = new Set(window.COLOUR_DATABASE.levels[selectedLevel].colours.map(colour => colour.id));
-    const current = candidates.filter(colour => currentIds.has(colour.id));
-    const earlier = candidates.filter(colour => !currentIds.has(colour.id));
-    const pool = current.length && earlier.length ? (Math.random() < 0.5 ? current : earlier) : candidates;
-    return pool[Math.floor(Math.random() * pool.length)];
+    return QuizRules.pick(selected.filter(colour => currentIds.has(colour.id)),
+        selected.filter(colour => !currentIds.has(colour.id)), currentQuestion?.colour.id);
 }
 
 function loadNextQuestion() {
@@ -167,7 +164,9 @@ function loadNextQuestion() {
     const distractors = appGameMode === 'grammar'
         ? colourSuffixes.map(ending => colourForm(colour, ending))
         : coloursThroughLevel(selectedLevel).map(item => item.czech);
-    const options = shuffle([answer, ...shuffle([...new Set(distractors)].filter(item => item !== answer)).slice(0, 3)]);
+    const options = QuizRules.options([answer], distractors, appGameMode === 'grammar'
+        ? coloursThroughLevel(6).flatMap(item => colourSuffixes.map(ending => colourForm(item, ending)))
+        : coloursThroughLevel(6).map(item => item.czech));
     const incorrect = options.find(option => option !== answer);
     if (!incorrect) throw new Error('Not enough colour answers to create this exercise.');
 

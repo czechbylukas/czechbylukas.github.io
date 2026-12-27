@@ -29,7 +29,7 @@ function setup() {
     const context = { document, QuizUI, addEventListener() {} };
     context.window = context;
     vm.createContext(context);
-    for (const name of ['../vocabulary/adjectives.js', 'combinations.js', 'colours.js']) {
+    for (const name of ['../quiz_rules.js', '../vocabulary/adjectives.js', 'combinations.js', 'colours.js']) {
         vm.runInContext(fs.readFileSync(path.join(__dirname, name), 'utf8'), context, { filename: name });
     }
     return { context, scores };

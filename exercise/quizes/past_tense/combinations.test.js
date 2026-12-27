@@ -11,6 +11,7 @@ test('feminine and mixed plural subjects produce correct past-tense questions', 
     };
     context.window = context;
     vm.createContext(context);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../quiz_rules.js'), 'utf8'), context);
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../vocabulary/verbs.js'), 'utf8'), context);
     vm.runInContext(fs.readFileSync(path.join(__dirname, 'combinations.js'), 'utf8'), context);
 

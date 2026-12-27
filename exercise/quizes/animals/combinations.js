@@ -298,28 +298,7 @@ window.generateAnimalQuestion = function(userLevel) {
     .filter(levelNumber => Number(levelNumber) < selectedLevel)
     .flatMap(levelNumber => window.getKnownAnimalsForLevel(Number(levelNumber)));
 
-  let selectedPool;
-
-  // 50% current level, 50% lower levels
-  if (currentLevelAnimals.length > 0 && lowerLevelAnimals.length > 0) {
-    selectedPool = Math.random() < 0.5
-      ? currentLevelAnimals
-      : lowerLevelAnimals;
-  } else if (currentLevelAnimals.length > 0) {
-    // Only current level has available words
-    selectedPool = currentLevelAnimals;
-  } else if (lowerLevelAnimals.length > 0) {
-    // Current level is empty: use animals from lower levels
-    selectedPool = lowerLevelAnimals;
-
-  } else {
-    console.error("No known animals are available for this level.");
-    return null;
-  }
-
-  // Select a random animal from the chosen level
-  const selectedAnimal =
-    selectedPool[Math.floor(Math.random() * selectedPool.length)];
+  const selectedAnimal = QuizRules.pick(currentLevelAnimals, lowerLevelAnimals);
 
   const templates = window.ANIMAL_DATABASE.verbTemplates;
   const selectedTemplate = templates[Math.floor(Math.random() * templates.length)];
@@ -344,8 +323,9 @@ window.generateAnimalQuestion = function(userLevel) {
     .filter(form => !correctTargets.includes(form))
     .forEach(form => optionSet.add(form));
 
-  let finalOptions = Array.from(optionSet).slice(0, 4);
-  finalOptions.sort(() => Math.random() - 0.5);
+  const finalOptions = QuizRules.options(correctTargets, Array.from(optionSet),
+    Object.values(levels).flatMap(level => level.animals)
+      .flatMap(animal => window.getAnimalForms(animal, numberKey, targetCaseKey)));
 
   return {
     animal: selectedAnimal,

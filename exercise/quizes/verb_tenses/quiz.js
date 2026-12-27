@@ -131,11 +131,8 @@ function startPractice() {
 function pickVerb() {
     const selected = knownVerbsThroughLevel(selectedLevel);
     if (!selected.length) throw new Error('No selected verbs are available.');
-    const candidates = selected.length > 1 ? selected.filter(verb => verb.id !== currentQuestion?.verb.id) : selected;
-    const current = candidates.filter(verb => verb.level === selectedLevel);
-    const earlier = candidates.filter(verb => verb.level < selectedLevel);
-    const pool = current.length && earlier.length ? (Math.random() < 0.5 ? current : earlier) : candidates;
-    return pool[Math.floor(Math.random() * pool.length)];
+    return QuizRules.pick(selected.filter(verb => verb.level === selectedLevel),
+        selected.filter(verb => verb.level < selectedLevel), currentQuestion?.verb.id);
 }
 
 function loadNextQuestion() {
@@ -149,8 +146,9 @@ function loadNextQuestion() {
         : verbsThroughLevel(selectedLevel).map(item => item.infinitive);
     const accepted = new Set(answers.map(QuizUI.normalizeAnswer));
     const distractors = [...new Set(alternatives)].filter(item => !accepted.has(QuizUI.normalizeAnswer(item)));
-    if (!distractors.length) throw new Error('Not enough verb forms to create this exercise.');
-    const options = shuffle([answers[0], ...shuffle(distractors).slice(0, 3)]);
+    const allVerbs = verbsThroughLevel(6);
+    const options = QuizRules.options(answers, distractors, appGameMode === 'grammar'
+        ? allVerbs.flatMap(item => item.forms.flat()) : allVerbs.map(item => item.infinitive));
     const incorrect = options.find(option => !accepted.has(QuizUI.normalizeAnswer(option)));
 
     QuizUI.resetFeedback(feedback, nextButton);

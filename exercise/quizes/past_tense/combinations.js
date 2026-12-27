@@ -91,23 +91,13 @@ window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstP
     throw new Error(`No known verbs are available for level ${targetDifficulty}.`);
   }
 
-  let eligibleVerbs;
-
-  if (currentLevelVerbs.length > 0 && lowerLevelVerbs.length > 0) {
-    eligibleVerbs = Math.random() < 0.5 ? currentLevelVerbs : lowerLevelVerbs;
-  } else if (currentLevelVerbs.length > 0) {
-    eligibleVerbs = currentLevelVerbs;
-  } else if (lowerLevelVerbs.length > 0) {
-    eligibleVerbs = lowerLevelVerbs;
-  } else {
-    eligibleVerbs = knownVerbs;
-  }
+  const eligibleVerbs = db.verbs.filter(verb => verb.level <= Number(targetDifficulty));
 
   const eligibleSubjects = restrictToFirstPerson
     ? db.subjects.filter(s => s.label.includes("Já"))
     : db.subjects;
 
-  const verbObj = eligibleVerbs[Math.floor(Math.random() * eligibleVerbs.length)];
+  const verbObj = QuizRules.pick(currentLevelVerbs, lowerLevelVerbs);
   const subjectObj = eligibleSubjects[Math.floor(Math.random() * eligibleSubjects.length)];
   const timeMarkerObj = db.timeMarkers[Math.floor(Math.random() * db.timeMarkers.length)];
 
@@ -191,6 +181,17 @@ window.generateCombinationQuestion = function(targetDifficulty, restrictToFirstP
     finalOptions = Array.from(verbOptionsSet).slice(0, 4);
     finalOptions.sort(() => Math.random() - 0.5);
   }
+
+  finalOptions = QuizRules.options([targetCorrectAnswer], finalOptions,
+    isAuxiliaryQuestion ? auxiliaryOptions : db.verbs.map(optionVerb => {
+      const form = optionVerb.forms[subjectObj.number][subjectObj.gender];
+      const prefix = isVocabularyQuestion
+        ? vocabularyIncludesAuxiliary
+          ? window.pastTenseClitics(subjectObj.aux, optionVerb.reflexive)
+          : optionVerb.reflexive
+        : '';
+      return [prefix, form].filter(Boolean).join(' ');
+    }));
 
   const wrongAuxList = auxiliaryOptions.filter(a => a !== clitics);
   const wrongAux = wrongAuxList[Math.floor(Math.random() * wrongAuxList.length)];
