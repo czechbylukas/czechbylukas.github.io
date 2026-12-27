@@ -1079,6 +1079,19 @@ test("shopping lessons avoid duplicate model instructions and use coherent corre
   assert.doesNotMatch(models.join("\n"), /\b(?:Včera|Minulý týden)\b[^\n.]*(?:kupuji|vracím|objednávám|radí|balí)\b/);
 });
 
+test("shopping vocabulary examples pair a question with an answer", () => {
+  const folder = path.join(__dirname, "..", "2_nakupovani");
+  const files = fs.readdirSync(folder).filter(file => /\.html$/.test(file));
+  assert.equal(files.length, 7);
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(folder, file), "utf8");
+    const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+    for (const [word, , , , example] of data.vocab) {
+      assert.match(example, /^[^?]+\?\s+\S.+[.!]$/, `${file}: ${word}`);
+    }
+  }
+});
+
 test("remaining shopping lessons use gendered vocabulary and shared question and sentence exercises", () => {
   const folder = path.join(__dirname, "..", "2_nakupovani");
   const files = fs.readdirSync(folder).filter(file => /^[134567]_.*\.html$/.test(file));
