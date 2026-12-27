@@ -17,6 +17,16 @@ vm.runInNewContext(adapterSource, {
   B1LessonReview: { mount() {} }
 });
 
+test("shared grammar script loads and renders its separate topics", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-grammar.js"), "utf8");
+  const context = { window: {}, document: { currentScript: { src: "https://example.com/lessons/B1/core/b1-grammar.js" } }, URL };
+  vm.runInNewContext(source, context);
+
+  assert.match(context.window.B1Grammar.markup("questions"), /tvoření otázek/);
+  assert.match(context.window.B1Grammar.markup("accusative"), /4\. pád \(akuzativ\)/);
+  assert.match(context.window.B1Grammar.markup("pronounsNumerals"), /skloňování zájmen a číslovek/);
+});
+
 test("vocabulary supplies gender badges and past-tense agreement examples", () => {
   const nouns = data.vocab.filter(item => item.category === "noun");
   assert.equal(nouns.length, 20);
