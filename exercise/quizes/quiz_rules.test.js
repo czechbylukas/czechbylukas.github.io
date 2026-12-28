@@ -45,3 +45,18 @@ test('distractors exclude every accepted variant and prefer the supplied vocabul
     assert.equal(options.length, 4);
     assert.ok(!options.includes('píši') && !options.includes('spím'));
 });
+
+test('earlier vocabulary is eligible even when every checkbox is unchecked', () => {
+    const { QuizRules } = rules();
+    for (let target = 2; target <= 6; target++) {
+        for (let earlier = 1; earlier < target; earlier++) {
+            assert.equal(QuizRules.eligible(earlier, target, () => {
+                throw new Error('Earlier vocabulary must not consult selections.');
+            }), true);
+        }
+        assert.equal(QuizRules.eligible(target, target, () => false), false);
+        assert.equal(QuizRules.eligible(target, target, () => true), true);
+        assert.equal(QuizRules.eligible(target + 1, target, () => true), false);
+    }
+    assert.equal(QuizRules.eligible(1, 1, () => false), false);
+});

@@ -14,7 +14,7 @@ window.QuizUI = (() => {
             const instructions = document.createElement('p');
             instructions.id = 'quizSelectionInstructions';
             instructions.className = 'bg-slate-900 border border-slate-600 rounded-xl p-3 mb-3 text-sm text-slate-200';
-            instructions.textContent = 'Vyberte slova do kvízu: zaškrtněte slova, která už znáte i která se chcete naučit. Nezaškrtnutá slova se do kvízu nezařadí. Kliknutím na obrázek nebo slovo otevřete jeho vysvětlení. Potom stiskněte Start.';
+            instructions.textContent = 'Vyberte slova do kvízu: zaškrtněte slova, která už znáte i která se chcete naučit. Nezaškrtnutá slova z aktuální úrovně se do kvízu nezařadí. Od A2 se automaticky opakují také slova ze všech předchozích úrovní, bez ohledu na jejich zaškrtnutí (40 % otázek, pokud máte vybraná slova aktuální úrovně). Kliknutím na obrázek nebo slovo otevřete jeho vysvětlení. Potom stiskněte Start.';
             wordGrid.before(instructions);
         }
         const grid = document.getElementById('levelCards');

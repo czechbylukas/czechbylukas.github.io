@@ -226,6 +226,6 @@ window.getKnownVerbsThroughLevel = function(level) {
     verb.level <= Number(level) &&
     Array.isArray(verb.compatibleCategories) &&
     verb.compatibleCategories.some(category => db.categories[category]?.length) &&
-    window.isPracticeWordKnown("verb", verb.infinitive, true)
+    QuizRules.eligible(verb.level, level, () => window.isPracticeWordKnown("verb", verb.infinitive, true))
   );
 };

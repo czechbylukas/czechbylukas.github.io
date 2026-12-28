@@ -111,4 +111,6 @@ window.getQuestionWordsForLevel = level => {
 window.getQuestionWordsThroughLevel = level =>
     Object.keys(window.QUESTION_DATABASE.levels)
         .filter(levelNumber => Number(levelNumber) <= Number(level))
-        .flatMap(levelNumber => window.getQuestionWordsForLevel(Number(levelNumber)));
+        .flatMap(levelNumber => window.QUESTION_DATABASE.levels[levelNumber].questions.filter(question =>
+            QuizRules.eligible(levelNumber, level, () =>
+                window.isPracticeWordKnown('question', question.id, question.approved))));

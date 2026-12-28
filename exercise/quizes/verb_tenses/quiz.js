@@ -33,7 +33,8 @@ function verbsThroughLevel(level) {
 }
 
 function knownVerbsThroughLevel(level) {
-    return verbsThroughLevel(level).filter(verb => window.isPracticeWordKnown(selectionType, verb.id, false));
+    return verbsThroughLevel(level).filter(verb => QuizRules.eligible(verb.level, level,
+        () => window.isPracticeWordKnown(selectionType, verb.id, false)));
 }
 
 function selectStartingLevel(level, isMistakeRecall = false) {

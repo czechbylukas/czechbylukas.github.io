@@ -3,13 +3,15 @@
 `quiz_rules.js` supplies global question-generation settings and helpers:
 four distinct options (one accepted answer and three distractors) and a 40%
 probability of selecting earlier-level vocabulary from A2 onward when both
-current and earlier selected words are available. If either pool is empty, use
-the available selected words. This is a per-question probability, not a fixed
+current selected words and earlier vocabulary are available. All earlier words
+are eligible regardless of checkbox selections; only current-level targets
+require selection. If no current words are selected, practise earlier vocabulary
+only. This is a per-question probability, not a fixed
 quota in a short quiz. Repeat avoidance applies within the chosen pool so it
 does not change the level proportions.
 Distractors prefer the current and earlier vocabulary and use the full topic
-dataset to fill missing choices; unchecked words can be distractors but never
-become target questions. All accepted answer variants are excluded from
+dataset to fill missing choices; unchecked current-level words can be distractors
+but never become current-level targets. All accepted answer variants are excluded from
 distractors. Missing distinct choices cause an explicit error.
 
 The quiz pages share `exercise_layout.css` and `quiz_ui.js`.

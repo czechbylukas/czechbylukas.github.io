@@ -254,7 +254,8 @@ window.getKnownAnimalsForLevel = function(lvl) {
 window.getKnownAnimalsThroughLevel = function(lvl) {
   return Object.keys(window.ANIMAL_DATABASE.levels)
     .filter(level => Number(level) <= Number(lvl))
-    .flatMap(level => window.getKnownAnimalsForLevel(Number(level)));
+    .flatMap(level => window.getAnimalsForLevel(Number(level)).filter(animal =>
+      QuizRules.eligible(level, lvl, () => window.isPracticeWordKnown("animal", animal.id, animal.approved))));
 };
 
 const animalAlternativeForms = window.CZECH_NOUN_DATA.alternatives;
@@ -296,7 +297,7 @@ window.generateAnimalQuestion = function(userLevel) {
 
   const lowerLevelAnimals = Object.keys(levels)
     .filter(levelNumber => Number(levelNumber) < selectedLevel)
-    .flatMap(levelNumber => window.getKnownAnimalsForLevel(Number(levelNumber)));
+    .flatMap(levelNumber => window.getAnimalsForLevel(Number(levelNumber)));
 
   const selectedAnimal = QuizRules.pick(currentLevelAnimals, lowerLevelAnimals);
 

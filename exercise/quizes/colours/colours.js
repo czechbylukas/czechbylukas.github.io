@@ -50,7 +50,9 @@ function coloursThroughLevel(level) {
 }
 
 function knownColoursThroughLevel(level) {
-    return coloursThroughLevel(level).filter(colour => window.isPracticeWordKnown('colour', colour.id, false));
+    return Object.entries(window.COLOUR_DATABASE.levels).flatMap(([number, data]) =>
+        data.colours.filter(colour => QuizRules.eligible(number, level,
+            () => window.isPracticeWordKnown('colour', colour.id, false))));
 }
 
 function selectStartingLevel(level, isMistakeRecall = false) {

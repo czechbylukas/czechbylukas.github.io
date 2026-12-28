@@ -33,7 +33,9 @@ function wordsThroughLevel(level) {
 }
 
 function knownWordsThroughLevel(level) {
-    return wordsThroughLevel(level).filter(word => window.isPracticeWordKnown(selectionType, word.id, false));
+    return Object.entries(window.TOPIC_DATABASE.levels).flatMap(([number, data]) =>
+        data.words.filter(word => QuizRules.eligible(number, level,
+            () => window.isPracticeWordKnown(selectionType, word.id, false))));
 }
 
 function selectStartingLevel(level, isMistakeRecall = false) {

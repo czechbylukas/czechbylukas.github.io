@@ -2,6 +2,11 @@ window.QuizRules = (() => {
     const settings = Object.freeze({ optionCount: 4, previousLevelProbability: 0.4 });
     const normalize = value => value.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('cs');
 
+    function eligible(wordLevel, targetLevel, isSelected) {
+        return Number(wordLevel) < Number(targetLevel) ||
+            (Number(wordLevel) === Number(targetLevel) && isSelected());
+    }
+
     function shuffle(items) {
         const result = [...items];
         for (let i = result.length - 1; i > 0; i--) {
@@ -40,5 +45,5 @@ window.QuizRules = (() => {
         throw new Error('Not enough distinct distractors to create four quiz options.');
     }
 
-    return { settings, pick, options };
+    return { settings, eligible, pick, options };
 })();
