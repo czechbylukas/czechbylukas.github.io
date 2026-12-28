@@ -1,5 +1,25 @@
 {
-  "review": {},
+  "review": {
+  "levels.B2.exercises[0].items[0]": "20hs41sv4kh",
+  "levels.B2.exercises[0].items[1]": "m47g4a5ssh",
+  "levels.B2.exercises[0].items[2]": "2cengjbkl3o",
+  "levels.B2.exercises[0].items[3]": "1gn20rrovx9",
+  "levels.B2.exercises[0].items[4]": "imcjcmmaj9",
+  "levels.B2.exercises[0].items[5]": "2c7qsg3hwh8",
+  "levels.B2.exercises[0].items[6]": "votr2i8465",
+  "levels.B2.exercises[0].items[7]": "10psq75osm7",
+  "levels.B2.exercises[1].items[0]": "1bkyuxvtodi",
+  "levels.B2.exercises[1].items[1]": "1w9ah4vzret",
+  "levels.B2.exercises[1].items[2]": "1f29fy2l8c7",
+  "levels.C1.exercises[0].items[0]": "ivk18jx2pe",
+  "levels.C1.exercises[0].items[1]": "r3bcfx8ekw",
+  "levels.C1.exercises[0].items[2]": "dnurcjas1b",
+  "levels.C1.exercises[0].items[3]": "y7t4avofin",
+  "levels.C1.exercises[0].items[4]": "29yiu2sq8kf",
+  "levels.C1.exercises[0].items[5]": "6ijpudspyb",
+  "levels.C1.exercises[0].items[6]": "1e5uqap4aw6",
+  "levels.C1.exercises[0].items[7]": "1d3hkh46xux"
+},
   "title": "Vinu necítí, peníze nevrátili. Co měli pekaři zamlčet v kauze Babišových toastů za 100 milionů?",
   "description": "Práce s textem – úrovně B1, B2, C1",
   "audioUrl": "https://www.irozhlas.cz/sites/default/files/audios/d4dffb0a9c1e4d133f3bc9afd4f79d70.mp3",
@@ -542,7 +562,7 @@
             },
             {
               "section_title": "",
-              "prompt": "obžaloba",
+              "prompt": "žaloba",
               "type": "single",
               "is_multiselect": false,
               "options": []
@@ -597,7 +617,7 @@
           "matchingOptions": [],
           "matchingSection": "",
           "sharedOptions": [
-            "Situace, kdy se osobní zájmy dostávají do konfliktu s profesními nebo veřejnými povinnostmi.",
+            "Situace, kdy se osobní užitek dostává do konfliktu s profesními nebo veřejnými povinnostmi.",
             "Neuvést záměrně nějakou důležitou informaci.",
             "Oficiální obvinění před soudem.",
             "Vynucovat si splnění určité povinnosti, například vrácení peněz.",
@@ -1089,8 +1109,8 @@
           "sharedOptions": [
             "Záměrně vytvořený nebo použitý k dosažení určitého cíle.",
             "Převzít dohled nad průběhem určité činnosti.",
-            "Být uhrazen nebo finančně proplacen.",
-            "Velmi závažný z hlediska právního posouzení.",
+            "Být uhrazen nebo finančně kompenzován.",
+            "Velmi kritický z hlediska právního posouzení.",
             "Zhodnotit kriticky vlastní jednání a jeho důsledky.",
             "Být vyjmut z většího celku.",
             "Otevřeně, srozumitelně a bez skrývání podstatných informací.",
