@@ -127,9 +127,6 @@ test('question stages show readable translations and sentence corrections in bot
                 `ANGLICKY: ${question.english}`,
                 context.questionUsageHint(question)
             ].filter(Boolean).join('\n'));
-            const availableWords = Object.entries(context.QUESTION_DATABASE.levels)
-                .filter(([level]) => Number(level) <= Number(levelNumber))
-                .flatMap(([, data]) => data.questions.map(word => word.czech));
             assert.equal(context.makeOptions(question).length, 4);
             if (mode === 'grammar') {
                 assert.equal(element('sentencePanel').classList.hidden, false);

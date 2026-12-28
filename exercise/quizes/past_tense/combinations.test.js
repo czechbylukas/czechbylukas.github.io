@@ -46,3 +46,22 @@ test('sentence review entries cover only each verb’s compatible phrases', () =
     assert.ok(resting.some(entry => entry.category === 'relaxPlaces' && entry.target === 'v parku'));
     assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
 });
+
+test('past vocabulary questions have four choices with only one verb selected', () => {
+    const context = {
+        exerciseImageUrl: value => value,
+        isPracticeWordKnown: (_, word) => word === 'PSÁT'
+    };
+    context.window = context;
+    vm.createContext(context);
+    for (const file of ['../quiz_rules.js', '../vocabulary/verbs.js', 'combinations.js']) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context);
+    }
+    for (let i = 0; i < 30; i++) {
+        const question = context.generateCombinationQuestion(1, false, 'vocab');
+        assert.equal(question.verbInfinitive, 'PSÁT');
+        assert.equal(question.options.length, 4);
+        assert.equal(new Set(question.options).size, 4);
+        assert.ok(question.options.includes(question.correctPastForm));
+    }
+});
