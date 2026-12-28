@@ -30,7 +30,7 @@
   }
 }
   </script>
-  <script>window.B1_LESSON = { topic: "Práce", number: 2, title: "Práce snů", icon: "fa-star", notesKey: "b1:work:2:notes", homeworkKey: "b1:work:2:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Práce", number: 2, title: "Práce snů", icon: "fa-star", notesKey: "b1:work:2:notes", homeworkKey: "b1:work:2:homework", grammarTopic: "instrumental", review: true, tabs: { practice: "Pomocník pro esej" } };</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {
   "vocab-pracovní prostředí": "27qrki46ahq",
@@ -46,6 +46,7 @@
   "exA-3": "1qftc0uo5b9",
   "exB-1": "iuyae7ntyi"
 };</script>
+  <script src="shared.js"></script>
   <script src="../core/b1-site.js"></script>
   <script src="../core/b1-grammar.js"></script>
   <script src="../core/b1-core.js"></script>
@@ -243,7 +244,6 @@ window.B1_LESSON_DATA = {
     ]
   ],
   "modelTitle": "Modelový dialog: Co je důležité v práci?",
-  "modelInstructions": "Student čte nahlas. Přečti dialog, označ slova v 7. pádě a odpověz na otázky. Předložky také označuj.",
   "model": "Anna a Petr se baví o své vysněné práci. Anna říká: „Mým snem je pracovat jako novinářka. Baví mě psát a mluvit s různými lidmi.“ Petr by raději pracoval v kanceláři jako účetní. Důležitý je pro něj dobrý kolektiv. Anna souhlasí: „S příjemným kolektivem je práce lepší.“\n\nPetr se ptá na plat. Anna odpovídá, že dobrý plat je důležitý, ale výhodou její vysněné práce je možnost cestovat. Petr chce mít čas na rodinu a je spokojený s pravidelnou pracovní dobou. Rád by také pracoval s kolegy, kteří si navzájem pomáhají. Oba se shodují, že práce by je měla bavit.",
   "marked": [
     "Mým snem",
@@ -504,23 +504,33 @@ window.B1_LESSON_DATA = {
   ],
   "practice": {
     "title": "Diskuze: Práce snů",
-    "instructions": "Nejprve si 3–5 minut připrav poznámky. Potom odpověz nahlas učiteli nebo si odpovědi napiš. Vysvětli své preference a důvody; použij několik spojení v 7. pádě.",
+    "instructions": "Nejdřív si 3–5 minut zamysli, jaká je tvoje vysněná práce. Napiš si krátké poznámky: kde bys {{pracoval|pracovala}}, s kým, co bys {{dělal|dělala}}, kolik bys {{chtěl|chtěla}} vydělávat a proč tě ta práce baví. Potom se 10–15 minut podělte se spolužákem a nakonec sdílej své odpovědi ve skupině. Použij několik spojení v 7. pádě.",
     "sections": [
       {
-        "title": "Otázky",
+        "title": "Otázky ke sdílení",
         "items": [
           "Jaká je tvoje vysněná práce a proč tě zajímá?",
           "Kde a s kým bys {{chtěl|chtěla}} pracovat? Co bys {{dělal|dělala}}?",
+          "Kolik bys {{chtěl|chtěla}} vydělávat? Je pro tebe důležitější peníze, nebo aby tě práce bavila?",
           "Jaké schopnosti nebo vzdělání potřebuješ?",
-          "Kolik bys {{chtěl|chtěla}} vydělávat? Co je pro tebe důležitější než peníze?",
-          "Jaké jsou výhody a nevýhody této práce?",
-          "Co je pro tebe v práci nejdůležitější?"
+          "Jaké jsou výhody a nevýhody této práce?"
         ]
       },
       {
-        "title": "Krátké shrnutí",
+        "title": "Příklad modelového dialogu",
         "items": [
-          "Napiš 6–8 vět o své práci snů. Popiš, co bys {{dělal|dělala}}, kde bys {{pracoval|pracovala}} a proč tě tato práce zajímá."
+          "A: Mým snem je být novinářkou. Ráda píšu a zajímám se o aktuální dění.",
+          "B: To zní zajímavě! Ale novináři mají často hodně stresu, ne?",
+          "A: Ano, to je pravda, ale mě baví poznávat nové lidi a cestovat.",
+          "B: Já bych raději pracoval v kanceláři, třeba jako účetní. Mám rád pořádek a čísla.",
+          "A: A co je pro tebe důležitější – peníze, nebo aby tě práce bavila?",
+          "B: Myslím, že obojí. Ale bez dobrého kolektivu by mě to nebavilo."
+        ]
+      },
+      {
+        "title": "Závěrečný úkol: krátké shrnutí",
+        "items": [
+          "Napiš 6–8 vět o své práci snů. Popiš, co bys {{dělal|dělala}}, kde bys {{pracoval|pracovala}}, co je pro tebe v práci nejdůležitější a proč tě tato práce zajímá."
         ]
       }
     ],
@@ -528,28 +538,58 @@ window.B1_LESSON_DATA = {
       "Mým snem je…",
       "{{Chtěl|Chtěla}} bych pracovat s…",
       "Výhodou je…, ale nevýhodou je…",
-      "Pro mě je nejdůležitější…"
-    ],
-    "editorLabel": "Poznámky a krátké shrnutí"
+      "Pro mě je nejdůležitější…",
+      "Mě baví…, protože…",
+      "Myslím, že obojí, ale bez dobrého kolektivu by mě to nebavilo."
+    ]
   },
   "homework": {
-    "title": "Moje vysněná práce",
-    "prompt": "Napiš esej o své vysněné práci (150–180 slov). Vysvětli, proč tě zajímá, jaké schopnosti nebo vzdělání jsou potřeba, jak vypadá běžný pracovní den a zda bys {{chtěl|chtěla}} pracovat v Česku, nebo v zahraničí.",
-    "outline": [
-      "Představ svou vysněnou práci a vysvětli, proč tě obor zajímá.",
-      "Popiš potřebné vzdělání a dovednosti, typický den a místo práce.",
-      "Uveď výhody, nevýhody a nejtěžší stránku této práce.",
-      "Vysvětli, proč by tě bavila, zda ji chceš v budoucnu dělat a zda bys ji {{doporučil|doporučila}} ostatním."
+    "title": "Esej: Moje vysněná práce",
+    "prompt": "Napiš esej v rozsahu přibližně 150–180 slov. Popiš, jaké je tvoje vysněné zaměstnání, proč bys ho {{chtěl|chtěla}} dělat, jaké schopnosti nebo vzdělání jsou potřeba a jak vypadá běžný pracovní den. Nakonec napiš, kde bys {{chtěl|chtěla}} pracovat – v Česku, nebo v zahraničí – a proč. Zaměř se také na 7. pád.",
+    "sections": [
+      {
+        "title": "Úvod",
+        "hint": [
+          "Jaká je tvoje vysněná práce.",
+          "Proč tě tento obor zajímá."
+        ],
+        "phrases": [
+          "Moje vysněná práce je…",
+          "Tento obor mě zajímá, protože…",
+          "Vždycky jsem {{chtěl|chtěla}} pracovat jako…"
+        ]
+      },
+      {
+        "title": "Hlavní část",
+        "hint": [
+          "Co člověk musí umět nebo studovat, aby tuto práci mohl dělat.",
+          "Jak vypadá typický pracovní den.",
+          "Kde bys {{chtěl|chtěla}} pracovat (firma, škola, nemocnice, kancelář, venku…).",
+          "Výhody a nevýhody této práce a co je na ní nejtěžší."
+        ],
+        "phrases": [
+          "Abych mohl/a tuto práci dělat, musím studovat…",
+          "Tento člověk obvykle pracuje v kanceláři nebo v nemocnici.",
+          "Musím často komunikovat s lidmi a řešit problémy.",
+          "Výhodou této práce je…, nevýhodou je…"
+        ]
+      },
+      {
+        "title": "Závěr",
+        "hint": [
+          "Proč by tě tato práce bavila.",
+          "Jestli ji v budoucnu opravdu budeš dělat.",
+          "Doporučil/a bys tuto práci kamarádům?"
+        ],
+        "phrases": [
+          "Věřím, že tato práce by mě bavila.",
+          "V budoucnu bych {{chtěl|chtěla}} pracovat jako…",
+          "Tato profese je pro mě ideální, protože kombinuje…",
+          "Určitě bych tuto práci doporučil/a lidem, kteří mají rádi…"
+        ]
+      }
     ],
-    "phrases": [
-      "Moje vysněná práce je…",
-      "Tento obor mě zajímá, protože…",
-      "Je potřeba znát cizí jazyky a pracovat s počítačem.",
-      "Výhodou této práce je…, nevýhodou je…",
-      "V budoucnu bych {{chtěl|chtěla}} pracovat jako…"
-    ],
-    "wordCount": "150–180",
-    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+    "wordCount": "150–180"
   }
 };
   </script>

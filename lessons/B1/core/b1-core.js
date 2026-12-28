@@ -1267,7 +1267,8 @@ window.B1Quiz = (() => {
     data = { ...data, quiz: data.quiz || [], exA: data.exA || [], exB: data.exB || [], practice: data.practice || {}, homework: data.homework || {} };
     const readingTarget = cfg.topic === "Stravování" ? "tvary ve 4. pádě"
       : data.markLabel || "cílové tvary";
-    const modelInstructions = data.modelInstructions ||
+    const topicInstructions = (globalThis.B1_TOPIC_MODEL_INSTRUCTIONS || {})[cfg.topic] || {};
+    const modelInstructions = data.modelInstructions || topicInstructions[cfg.number] ||
       `Čti nahlas. Označ ${readingTarget}. Potom odpověz na otázky ke čtení.`;
     const normalize = value => String(value).trim().toLocaleLowerCase("cs-CZ")
       .replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
