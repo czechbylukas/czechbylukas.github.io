@@ -29,10 +29,10 @@
   }
 }
   </script>
-  <script>window.B1_LESSON = { topic: "Nakupování", number: 4, title: "Dotazník: Hodnocení produktu", icon: "fa-clipboard-question", notesKey: "b1:shopping:4:notes", homeworkKey: "b1:shopping:4:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 4, title: "Dotazník: Hodnocení produktu", icon: "fa-clipboard-question", notesKey: "b1:shopping:4:notes", homeworkKey: "b1:shopping:4:questionnaire", grammarTopic: "questions", review: true, tabs: { practice: "Můj dotazník" } };</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {
-  "vocab-dotazník": "hz0livaeqv",
+  "vocab-dotazník": "hz0livaeqv",ebo vymyšleném produktu. Mluv o minulosti i současnosti a používej slovní zásobu z tématu obchody a služby.
   "vocab-produkt": "27zc7bvt18h",
   "vocab-údaj": "x3diw83oad",
   "model": "kt20feece6",
@@ -418,82 +418,91 @@ window.B1_LESSON_DATA = {
   ],
   "sharedSentenceBuilding": true,
   "practice": {
-    "title": "Dotazník: hodnocení produktu",
-    "instructions": "Vyber skutečný nebo vymyšlený výrobek. Zapiš odpovědi a pak si zkus představit rozhovor: ke každé odpovědi polož vhodnou otázku. Můžeš také odpovědi probrat s učitelem. Jméno a datum mohou být fiktivní.",
-    "sections": [
-      {
-        "title": "Od odpovědi k otázce",
-        "items": [
-          "Ke každé odpovědi napiš vhodnou celou otázku. Může existovat více správných otázek.",
-          "Malý batoh.",
-          "V obchodě se sportovním vybavením.",
-          "Každý týden.",
-          "Další kapsu.",
-          "Kamarádce, protože ráda cestuje."
-        ]
-      },
-      {
-        "title": "Informace o produktu",
-        "items": [
-          "Jaký produkt jsi koupil{{|a}}?",
-          "Kde jsi ho koupil{{|a}}?",
-          "Kolik stál a byla sleva?",
-          "Proč sis ho koupil{{|a}}?"
-        ]
-      },
-      {
-        "title": "Popis produktu",
-        "items": [
-          "Jak vypadá: barva, velikost, materiál a značka?",
-          "Jak a jak často ho používáš? Jak funguje?",
-          "Jsi {{spokojený|spokojená}}? Proč?"
-        ]
-      },
-      {
-        "title": "Celkové hodnocení",
-        "items": [
-          "Co se ti líbí nejvíc?",
-          "Co bys změnil{{|a}} nebo zlepšil{{|a}}?",
-          "Doporučil{{|a}} bys produkt? Komu a proč?"
-        ]
-      }
-    ],
-    "phrases": [
-      "Kde jsi to koupil{{|a}}?",
-      "Jak často to používáš?",
-      "Co bys zlepšil{{|a}}?",
-      "Komu bys produkt doporučil{{|a}}?"
-    ],
-    "editorLabel": "Odpovědi do dotazníku"
+    "title": "Dotazník – Můj nákup",
+    "instructions": "Odpověz na otázky o skutečném nebo vymyšleném produktu. Potom se zeptej svého partnera. Mluv o minulosti i současnosti a používej slovní zásobu z tématu obchody a služby.",
+    "menu": {
+      "title": "Můj dotazník – hodnocení produktu",
+      "instructions": "Vyplň dotazník celými větami. Jméno a datum jsou nepovinné. Na kartě 5 si odpovědi zkontroluješ a odešleš.",
+      "nameLabel": "Jméno (nepovinné)",
+      "namePlaceholder": "Jméno",
+      "showPrices": false,
+      "questionnaire": true,
+      "requireAnswer": true,
+      "reportTitle": "DOTAZNÍK – HODNOCENÍ PRODUKTU",
+      "previewTitle": "Můj dotazník",
+      "emptyPreview": "Nejdřív vyplň dotazník na kartě 4.",
+      "initialMessage": "Dotazník se ukládá jen v tomto prohlížeči.",
+      "savedMessage": "Dotazník se automaticky ukládá jen v tomto prohlížeči.",
+      "loadError": "Uložený dotazník se nepodařilo načíst. Před zavřením stránky si odpovědi zkopíruj.",
+      "saveError": "Dotazník se nepodařilo uložit. Před zavřením stránky si odpovědi zkopíruj.",
+      "legacyAnswersKey": "b1:shopping:4:homework:sentences",
+      "sections": [
+        { "id": "date", "label": "Datum (nepovinné)", "type": "date" },
+        { "id": "product", "group": "Informace o produktu", "label": "Jaký produkt jsi koupil/a?", "placeholder": "Např. tričko, knihu nebo mobilní telefon", "multiline": true, "legacyIndex": 0 },
+        { "id": "place", "group": "Informace o produktu", "label": "Kde jsi produkt koupil/a?", "placeholder": "Např. v obchodě nebo na internetu", "multiline": true, "legacyIndex": 1 },
+        { "id": "price", "group": "Informace o produktu", "label": "Kolik stál? Byla nějaká sleva?", "multiline": true, "legacyIndex": 2 },
+        { "id": "reason", "group": "Informace o produktu", "label": "Proč sis ho koupil/a?", "multiline": true, "legacyIndex": 3 },
+        { "id": "appearance", "group": "Popis produktu", "label": "Jak vypadá?", "placeholder": "Barva, velikost, materiál, značka…", "multiline": true, "legacyIndex": 4 },
+        { "id": "use", "group": "Popis produktu", "label": "Jak produkt používáš?", "placeholder": "Kdy, jak často a jak funguje?", "multiline": true, "legacyIndex": 5 },
+        { "id": "satisfaction", "group": "Popis produktu", "label": "Jsi spokojený/á? Proč ano nebo ne?", "multiline": true, "legacyIndex": 6 },
+        { "id": "likes", "group": "Celkové hodnocení", "label": "Co se ti líbí nejvíc?", "multiline": true, "legacyIndex": 7 },
+        { "id": "improve", "group": "Celkové hodnocení", "label": "Co bys změnil/a nebo zlepšil/a?", "multiline": true, "legacyIndex": 8 },
+        { "id": "recommend", "group": "Celkové hodnocení", "label": "Doporučil/a bys tento produkt? Komu a proč?", "multiline": true, "legacyIndex": 9 }
+      ]
+    }
   },
   "homework": {
-    "title": "Dotazník o produktu",
-    "prompt": "Vyplň dotazník o skutečném nebo vymyšleném produktu. Odpověz na všech deset otázek celými větami.",
-    "answerPerItem": true,
-    "outline": [
-      "Jaký produkt jsi koupil{{|a}}?",
-      "Kde jsi ho koupil{{|a}}?",
-      "Kolik stál a byla sleva?",
-      "Proč sis ho koupil{{|a}}?",
-      "Jak vypadá: barva, velikost, materiál a značka?",
-      "Jak a jak často ho používáš? Jak funguje?",
-      "Jsi {{spokojený|spokojená}} a proč?",
-      "Co se ti líbí nejvíc?",
-      "Co bys změnil{{|a}} nebo zlepšil{{|a}}?",
-      "Doporučil{{|a}} bys produkt, komu a proč?"
-    ],
-    "phrases": [
-      "Koupil{{|a}} jsem si…",
-      "Používám ho na…",
-      "Líbí se mi…",
-      "Doporučil{{|a}} bych ho, protože…"
-    ],
-    "wordCount": "10 odpovědí",
-    "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
+    "title": "Můj dotazník",
+    "prompt": "Zkontroluj si odpovědi z karty 4. Pokud je chceš změnit, vrať se k dotazníku. Potom ho odešli učiteli e-mailem.",
+    "menuOnly": true,
+    "submission": "Dotazník a všechny vyplněné odpovědi se připraví do e-mailu."
   }
 };
   </script>
   <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "shoppingLessonApp");</script>
+  <script>
+    (() => {
+      const preview = document.getElementById("structuredMenuPreview");
+      const status = document.getElementById("structuredHomeworkStatus");
+      const questions = [
+        "Jaký produkt jsi koupil/a?", "Kde jsi ho koupil/a?", "Kolik stál a byla sleva?",
+        "Proč sis ho koupil/a?", "Jak vypadá: barva, velikost, materiál a značka?",
+        "Jak a jak často ho používáš? Jak funguje?", "Jsi spokojený/á a proč?",
+        "Co se ti líbí nejvíc?", "Co bys změnil/a nebo zlepšil/a?",
+        "Doporučil/a bys produkt, komu a proč?"
+      ];
+      try {
+        const saved = localStorage.getItem("b1:shopping:4:homework:sentences");
+        const draft = localStorage.getItem("b1:shopping:4:homework");
+        let previous = draft || "";
+        if (saved !== null) {
+          const answers = JSON.parse(saved);
+          if (!Array.isArray(answers) || answers.length !== questions.length || !answers.every(answer => typeof answer === "string")) {
+            throw new Error("Neplatný formát uložených odpovědí.");
+          }
+          const questionnaire = answers.map((answer, index) => answer.trim() ? `${questions[index]}\n${answer.trim()}` : "").filter(Boolean).join("\n\n");
+          previous = [questionnaire, draft].filter(Boolean).join("\n\n");
+        }
+        if (!previous.trim()) return;
+        const details = document.createElement("details");
+        details.className = "rounded-xl border border-slate-700 p-4";
+        const summary = document.createElement("summary");
+        summary.className = "cursor-pointer font-bold text-sky-200";
+        summary.textContent = "Původní uložený domácí úkol";
+        const text = document.createElement("textarea");
+        text.className = "mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 p-3";
+        text.rows = 8;
+        text.readOnly = true;
+        text.value = previous;
+        text.setAttribute("aria-label", "Původní uložený domácí úkol");
+        details.append(summary, text);
+        preview.before(details);
+      } catch (error) {
+        status.textContent = "Původní úkol se nepodařilo načíst. Zkus obnovit stránku.";
+        console.error("Původní domácí úkol se nepodařilo načíst.", error);
+      }
+    })();
+  </script>
   <script>B1LessonReview.mount("shoppingLessonApp");</script>
 </body>
 </html>

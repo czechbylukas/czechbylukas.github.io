@@ -719,7 +719,7 @@ test("empty homework submission is red and the warning clears when the student t
   const homework = { value: "" };
   const context = {
     homeworkStatus, homework,
-    data: { practice: {} },
+    data: { practice: {}, homework: {} },
     hasValidPassageTest: () => true,
     homeworkText: () => homework.value,
     updateHomeworkCount() {},
@@ -1077,6 +1077,201 @@ test("shopping lessons avoid duplicate model instructions and use coherent corre
   assert.ok(models.includes("Na jaře si obvykle raději kupuji koženou kabelku na každý den."));
   assert.ok(models.includes("Jana z Liberce často kupuje online levné knihy, které jsou hezké a dodají se rychle."));
   assert.doesNotMatch(models.join("\n"), /\b(?:Včera|Minulý týden)\b[^\n.]*(?:kupuji|vracím|objednávám|radí|balí)\b/);
+});
+
+test("shopping questionnaire has ten grouped questions and a homework preview", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "4_dotaznik.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const menu = data.practice.menu;
+  const questions = menu.sections.filter(section => section.multiline);
+  assert.equal(questions.length, 10);
+  assert.deepEqual(Array.from(new Set(questions.map(section => section.group))), ["Informace o produktu", "Popis produktu", "Celkové hodnocení"]);
+  assert.equal(menu.sections[0].type, "date");
+  assert.match(menu.nameLabel, /Jméno/);
+  assert.equal(data.homework.menuOnly, true);
+  assert.equal(data.practice.sampleTexts, undefined);
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const mountStructured ="), source.indexOf("  const mountSentenceBuilding ="));
+  const app = { dataset: {}, innerHTML: "" };
+  const stop = new Error("Markup captured");
+  const context = {
+    document: { getElementById: () => app }, cfg: {},
+    esc: String, B1Gender: { t: String },
+    B1Grammar: { markup: () => "", loadSummaries: () => { throw stop; } },
+    renderHomeworkPrompts: () => "", renderPracticePassages: () => "", exerciseActions: () => "",
+    data
+  };
+  assert.throws(() => vm.runInNewContext(`${renderer}\nmountStructured(data);`, context), error => error === stop);
+  for (const question of questions) assert.ok(app.innerHTML.includes(question.label));
+  assert.equal((app.innerHTML.match(/<textarea rows="2" data-menu-field=/g) || []).length, 10);
+  assert.match(app.innerHTML, /id="structuredMenuPreview"/);
+  assert.match(app.innerHTML, /id="structuredMenuHomework"/);
+});
+
+test("shopping questionnaire restores previous answers and carries them into the report", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "4_dotaznik.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const menu = data.practice.menu;
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const controller = source.slice(source.indexOf("  const mountMenuBuilder ="), source.indexOf("  const mountStructured ="));
+  const fields = ["name", ...menu.sections.map(section => `${section.id}:dish`)].map(name => ({ dataset: { menuField: name }, value: "" }));
+  const answers = ["Koupil jsem batoh.", ...Array(9).fill("")];
+  const saved = new Map([[menu.legacyAnswersKey, JSON.stringify(answers)]]);
+  const status = {}, preview = {}, listeners = {}, nextListeners = {};
+  const root = { querySelectorAll: () => fields, addEventListener: (event, fn) => { listeners[event] = fn; } };
+  const next = { addEventListener: (event, fn) => { nextListeners[event] = fn; } };
+  const app = { querySelector: selector => ({ "#structuredMenuBuilder": root, "#structuredMenuStatus": status, "#structuredMenuPreview": preview, "#structuredMenuHomework": next })[selector] };
+  const context = {
+    menu, app, cfg: { homeworkKey: "questionnaire" }, NOTES_KEY: "notes", esc: String,
+    localStorage: { getItem: key => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value) },
+    window: { switchTab: tab => { context.tab = tab; } }
+  };
+  const report = vm.runInNewContext(`${controller}\nmountMenuBuilder(menu, app);`, context);
+  assert.equal(fields.find(field => field.dataset.menuField === "product:dish").value, answers[0]);
+  assert.match(report(), /Jaký produkt jsi koupil\/a\?\nKoupil jsem batoh\./);
+  assert.match(preview.innerHTML, /Koupil jsem batoh\./);
+  fields.find(field => field.dataset.menuField === "place:dish").value = "Na internetu.";
+  listeners.input();
+  nextListeners.click();
+  assert.equal(context.tab, "tab-homework");
+  assert.match(report(), /Kde jsi produkt koupil\/a\?\nNa internetu\./);
+  assert.equal(saved.get(menu.legacyAnswersKey), JSON.stringify(answers));
+  fields.forEach(field => { field.value = ""; });
+  const restored = vm.runInNewContext("mountMenuBuilder(menu, app);", context);
+  assert.match(restored(), /Na internetu\./);
+  fields.forEach(field => { field.value = ""; });
+  fields[0].value = "Jméno";
+  assert.equal(restored(), "");
+  const validator = source.slice(source.indexOf("    const canSubmitHomework ="), source.indexOf("    const homeworkSubmission ="));
+  context.data = data;
+  context.getMenuReport = restored;
+  context.homeworkStatus = {};
+  context.hasValidPassageTest = () => true;
+  const canSubmit = vm.runInNewContext(`${validator}\ncanSubmitHomework;`, context);
+  assert.equal(canSubmit(), false);
+  assert.match(context.homeworkStatus.textContent, /Nejdřív odpověz/);
+  const submitStart = source.indexOf("    const homeworkSubmission =");
+  const submit = source.slice(submitStart, source.indexOf("    setupHomeworkCorrection(get(\"mailStructuredHomework\")", submitStart));
+  context.getPassageTestReport = () => "";
+  fields.find(field => field.dataset.menuField === "product:dish").value = "Koupil jsem batoh.";
+  assert.equal(canSubmit(), true);
+  const submission = vm.runInNewContext(`${submit}\nhomeworkSubmission();`, context);
+  assert.match(submission, /Jaký produkt jsi koupil\/a\?\nKoupil jsem batoh\./);
+  assert.doesNotMatch(submission, /DOMÁCÍ ÚKOL\n/);
+});
+
+test("product review activity renders two samples and a single review homework field", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "5_recenze_produktu.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const renderer = source.slice(source.indexOf("  const mountStructured ="), source.indexOf("  const mountSentenceBuilding ="));
+  const app = { dataset: {}, innerHTML: "" };
+  const stop = new Error("Markup captured");
+  const context = {
+    document: { getElementById: () => app }, cfg: {},
+    esc: String, B1Gender: { t: String },
+    B1Grammar: { markup: () => "", loadSummaries: () => { throw stop; } },
+    renderHomeworkPrompts: () => "", renderPracticePassages: () => "", exerciseActions: () => "",
+    data
+  };
+  assert.throws(() => vm.runInNewContext(`${renderer}\nmountStructured(data);`, context), error => error === stop);
+  assert.equal(data.practice.sampleTexts.length, 2);
+  for (const sample of data.practice.sampleTexts) {
+    assert.ok(app.innerHTML.includes(sample.title));
+    assert.ok(app.innerHTML.includes(sample.category));
+    assert.ok(app.innerHTML.includes(sample.icon));
+    const wordCount = sample.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 80 && wordCount <= 100, `${sample.title}: ${wordCount} slov`);
+    for (const paragraph of sample.paragraphs) assert.ok(app.innerHTML.includes(paragraph));
+  }
+  assert.match(app.innerHTML, /★★★★★<\/span> <span>5 z 5 hvězdiček/);
+  assert.match(app.innerHTML, /★★★☆☆<\/span> <span>3 z 5 hvězdiček/);
+  assert.match(app.innerHTML, /id="structuredPracticeHomework"/);
+  assert.match(app.innerHTML, /id="structuredHomeworkText"/);
+  assert.doesNotMatch(app.innerHTML, /structured-homework-sentence/);
+  assert.equal(data.homework.wordCount, "80–100");
+  assert.equal(data.homework.includeWordCount, true);
+});
+
+test("product review preparation transfers without overwriting existing homework", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "5_recenze_produktu.html"), "utf8");
+  const data = vm.runInNewContext(`(${html.match(/window\.B1_LESSON_DATA = (\{[\s\S]*?\n\});/)[1]})`);
+  assert.equal(data.practice.transferToHomework, true);
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const handler = source.slice(source.indexOf("    const practiceHomeworkButton ="), source.indexOf("    if (essaySections) {", source.indexOf("    const practiceHomeworkButton =")));
+  const practice = { value: "Moje poznámky." };
+  const homework = { value: "", events: 0, dispatchEvent(event) { assert.equal(event.type, "input"); this.events++; } };
+  const button = { addEventListener(type, listener) { this.click = listener; } };
+  let accepted = false, tab;
+  const context = {
+    data, get: id => ({ structuredPracticeHomework: button, structuredPracticeText: practice, structuredHomeworkText: homework })[id],
+    Event: function (type) { this.type = type; },
+    window: { confirm: () => accepted, switchTab: value => { tab = value; } }
+  };
+  vm.runInNewContext(handler, context);
+  button.click();
+  assert.equal(homework.value, "Moje poznámky.");
+  assert.equal(homework.events, 1);
+  assert.equal(tab, "tab-homework");
+  button.click();
+  assert.equal(homework.events, 1);
+  homework.value = "Můj původní text.";
+  tab = undefined;
+  button.click();
+  assert.equal(homework.value, "Můj původní text.");
+  assert.equal(tab, undefined);
+  accepted = true;
+  button.click();
+  assert.equal(homework.value, "Můj původní text.\n\nMoje poznámky.");
+  assert.equal(homework.events, 2);
+  button.click();
+  assert.equal(homework.events, 2);
+  practice.value = " ";
+  button.click();
+  assert.equal(homework.events, 2);
+  assert.equal(tab, "tab-homework");
+});
+
+test("review word count is included in copied and submitted text", () => {
+  const source = fs.readFileSync(path.join(__dirname, "b1-core.js"), "utf8");
+  const helper = source.slice(source.indexOf("    const homeworkWithWordCount ="), source.indexOf("    const copyHomework ="));
+  const context = { data: { homework: { includeWordCount: true, wordCount: "80–100" } }, homeworkText: () => "První věta.\nDruhá věta." };
+  assert.equal(vm.runInNewContext(`${helper}\nhomeworkWithWordCount();`, context), "Počet slov: 4 / 80–100 slov\n\nPrvní věta.\nDruhá věta.");
+  context.homeworkText = () => "  ";
+  assert.equal(vm.runInNewContext(`${helper}\nhomeworkWithWordCount();`, context), "  ");
+  assert.match(source, /copyText\(data\.homework\.menuOnly \? getMenuReport\(\) : homeworkWithWordCount\(\)\)/);
+  assert.match(source, /const text = homeworkWithWordCount\(\);/);
+});
+
+test("questionnaire retains access to previously saved answers", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "4_dotaznik.html"), "utf8");
+  const script = html.match(/<script>\s*(\(\(\) => \{[\s\S]*?Původní domácí úkol se nepodařilo načíst\.[\s\S]*?\}\)\(\);)\s*<\/script>/)[1];
+  const saved = JSON.stringify(["Starý batoh.", ...Array(9).fill("")]);
+  const storage = new Map([["b1:shopping:4:homework:sentences", saved]]);
+  const preview = { before: element => { preview.details = element; } };
+  const status = {};
+  const document = {
+    getElementById: id => id === "structuredMenuPreview" ? preview : status,
+    createElement: tag => ({ tag, append(...children) { this.children = children; }, setAttribute() {} })
+  };
+  vm.runInNewContext(script, { document, localStorage: { getItem: key => storage.get(key) ?? null }, console });
+  assert.equal(preview.details.children[1].value, "Jaký produkt jsi koupil/a?\nStarý batoh.");
+  assert.equal(storage.get("b1:shopping:4:homework:sentences"), saved);
+});
+
+test("product review retains access to a draft saved in lesson four", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "2_nakupovani", "5_recenze_produktu.html"), "utf8");
+  const script = html.match(/<script>\s*(\(\(\) => \{[\s\S]*?Původní recenzi se nepodařilo načíst\.[\s\S]*?\}\)\(\);)\s*<\/script>/)[1];
+  const field = { value: "Současná recenze.", before: element => { field.details = element; } };
+  const document = {
+    getElementById: id => id === "structuredHomeworkText" ? field : {},
+    createElement: tag => ({ tag, append(...children) { this.children = children; }, setAttribute() {} })
+  };
+  vm.runInNewContext(script, {
+    document, localStorage: { getItem: key => key === "b1:shopping:4:review" ? "Dřívější recenze." : null }, console
+  });
+  assert.equal(field.value, "Současná recenze.");
+  assert.equal(field.details.children[1].value, "Dřívější recenze.");
 });
 
 test("shopping vocabulary examples pair a question with an answer", () => {
@@ -1835,7 +2030,8 @@ test("menu editor saves, restores and includes its contents in the homework subm
     localStorage: { getItem: key => saved.get(key) || null, setItem: (key, value) => saved.set(key, value) },
     esc: value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"),
     window: { switchTab: tab => { context.tab = tab; } },
-    getPassageTestReport: () => "", homeworkText: () => "Dnes nabízíme česnečku."
+    data: { homework: {} },
+    getPassageTestReport: () => "", homeworkWithWordCount: () => "Dnes nabízíme česnečku."
   };
   const report = vm.runInNewContext(`${controller}\nmountMenuBuilder(menu, app);`, context);
   assert.match(preview.textContent, /Nejdřív si sestav menu/);

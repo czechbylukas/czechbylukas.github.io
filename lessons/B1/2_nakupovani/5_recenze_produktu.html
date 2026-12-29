@@ -29,7 +29,7 @@
   }
 }
   </script>
-  <script>window.B1_LESSON = { topic: "Nakupování", number: 5, title: "Hodnocení produktu", icon: "fa-star", notesKey: "b1:shopping:5:notes", homeworkKey: "b1:shopping:5:homework", grammarTopic: "questions", review: true, tabs: { practice: "Procvičování" } };</script>
+  <script>window.B1_LESSON = { topic: "Nakupování", number: 5, title: "Hodnocení produktu", icon: "fa-star", notesKey: "b1:shopping:5:notes", homeworkKey: "b1:shopping:5:homework", grammarTopic: "questions", review: true, tabs: { practice: "Ukázky a příprava" } };</script>
   <!-- Review: replace the complete script immediately below with the exported approval script. -->
   <script>window.B1_LESSON_REVIEW = {
   "vocab-recenze": "9omj9rw91w",
@@ -416,65 +416,104 @@ window.B1_LESSON_DATA = {
   ],
   "sharedSentenceBuilding": true,
   "practice": {
-    "title": "Připrav si recenzi",
-    "instructions": "Vyber produkt a zkus jej popsat nebo o něm mluvit s učitelem. Ke každé odpovědi vytvoř otázku, kterou by se mohl zeptat jiný zákazník.",
-    "sections": [
+    "title": "Připrav si hodnocení produktu",
+    "instructions": "Přečti si dvě ukázková hodnocení. Všimni si, co si autoři koupili, jak výrobky popsali, co se jim líbilo a komu by je doporučili. Potom si připrav poznámky a přenes je na kartu 5, kde napíšeš vlastní recenzi. Poznámky se na této kartě po zavření stránky neuloží.",
+    "transferToHomework": true,
+    "sampleTexts": [
       {
-        "title": "Od odpovědi k otázce",
-        "items": [
-          "Ke každé odpovědi napiš vhodnou celou otázku. Může existovat více správných otázek.",
-          "Bezdrátová sluchátka.",
-          "Osm hodin.",
-          "Čistý zvuk.",
-          "Vyšší cena.",
-          "Lidem, kteří rádi sportují."
+        "title": "Bezdrátová sluchátka",
+        "category": "Elektronika · ukázková recenze",
+        "icon": "fa-headphones",
+        "rating": 5,
+        "paragraphs": [
+          "Nedávno jsem si koupil bezdrátová sluchátka v obchodě s elektronikou. Potřeboval jsem je na cestování a sport.",
+          "Sluchátka jsou černá, lehká a mají moderní design. Baterie vydrží osm hodin a nabíjí se přes USB-C. Zvuk je čistý a sluchátka dobře drží v uších.",
+          "Jsem s nimi spokojený, protože dobře fungují. Nejvíc se mi líbí kvalita zvuku a jednoduché ovládání. Mohu je propojit s mobilem i notebookem.",
+          "Vadí mi jen vyšší cena, ale za kvalitu to stojí. Doporučuji je lidem, kteří často cestují nebo sportují a chtějí poslouchat hudbu bez kabelů."
         ]
       },
       {
-        "title": "Popis a použití",
-        "items": [
-          "Co sis koupil{{|a}}, kde a proč?",
-          "Jak produkt vypadá a jaké má vlastnosti? K čemu se hodí?"
-        ]
-      },
-      {
-        "title": "Hodnocení",
-        "items": [
-          "Co oceňuješ a co ti vadí? Funguje podle očekávání?",
-          "Jak hodnotíš poměr ceny a kvality?",
-          "Komu a proč bys výrobek doporučil{{|a}}?"
+        "title": "Turistický batoh",
+        "category": "Sport a cestování · ukázková recenze",
+        "icon": "fa-bag-shopping",
+        "rating": 3,
+        "paragraphs": [
+          "Minulý měsíc jsem si přes internet objednala turistický batoh. Hledala jsem lehký batoh na jednodenní výlety a tento model mě zaujal dobrou cenou.",
+          "Batoh je tmavě modrý a je vyrobený z pevného materiálu. Má pohodlné popruhy, několik kapes a dost místa na láhev s vodou i svačinu.",
+          "Po několika výletech jsem s ním jen částečně spokojená. Dobře sedí na zádech a snadno se čistí. Vadí mi ale, že boční kapsa je příliš malá na větší láhev.",
+          "Celkově je to praktický výrobek za přijatelnou cenu. Doporučila bych ho na kratší výlety. Pro delší túry bych si vybrala jiný batoh."
         ]
       }
     ],
-    "phrases": [
-      "Oceňuji, že…",
-      "Vadí mi, že…",
-      "Poměr ceny a kvality je…",
-      "Doporučuji ho lidem, kteří…"
+    "sections": [
+      {
+        "title": "2. Připrav si vlastní recenzi",
+        "items": [
+          "Co sis koupil{{|a}}, kde a proč?",
+          "Jak produkt vypadá a k čemu ho používáš?",
+          "Co se ti líbí a co ti naopak vadí?",
+          "Doporučil{{|a}} bys ho? Komu a proč? Pokud jsi produkt reklamoval{{|a}}, můžeš popsat i reklamaci."
+        ]
+      }
     ],
-    "editorLabel": "Moje odpovědi a poznámky"
+    "editorLabel": "Moje poznámky k recenzi",
+    "placeholder": "Zapiš si nápady pro vlastní recenzi…"
   },
   "homework": {
-    "title": "Recenze produktu",
-    "prompt": "Napiš recenzi pro internetový obchod (80–100 slov, asi 15–20 minut). Můžeš použít skutečný nebo vymyšlený produkt.",
+    "title": "Hodnocení produktu",
+    "prompt": "Napiš recenzi skutečného nebo vymyšleného produktu pro webovou stránku nebo internetový obchod. Napiš 80–100 slov ve 3–4 odstavcích. Doporučený čas: 15–20 minut.",
     "outline": [
-      "Co a kde jsi koupil{{|a}} a proč?",
-      "Popiš vzhled, vlastnosti a použití.",
-      "Uveď výhody a nevýhody; případnou reklamaci můžeš zmínit dobrovolně.",
-      "Shrň hodnocení a napiš, komu bys produkt doporučil{{|a}}."
+      "Úvod: Co sis koupil{{|a}}, kde a proč?",
+      "Popis: Jak produkt vypadá, jaké má vlastnosti a k čemu se hodí?",
+      "Hodnocení: S čím jsi {{spokojený|spokojená}} a co ti vadí? Volitelně popiš reklamaci.",
+      "Závěr: Doporučil{{|a}} bys produkt? Komu a proč?"
     ],
     "phrases": [
-      "Produkt jsem si vybral{{|a}}, protože…",
-      "Oceňuji hlavně…",
-      "Vadí mi, že…",
-      "Celkově produkt doporučuji…"
+      "Koupil{{|a}} jsem si… / Produkt jsem objednal{{|a}} na internetu.",
+      "Potřeboval{{|a}} jsem nový výrobek, protože…",
+      "Produkt je vyrobený z… / Hodí se na…",
+      "Oceňuji, že… / Nejvíce se mi líbí…",
+      "Vadí mi, že… / Produkt nefungoval správně.",
+      "Zboží jsem musel{{|a}} reklamovat. / Dostal{{|a}} jsem nový kus nebo peníze zpět.",
+      "Poměr ceny a kvality je dobrý. / Cena je přijatelná.",
+      "Celkově jsem s nákupem {{spokojený|spokojená}}.",
+      "Doporučil{{|a}} bych ho…, protože…"
     ],
     "wordCount": "80–100",
+    "includeWordCount": true,
+    "editorLabel": "Moje recenze",
+    "placeholder": "Napiš svou recenzi do 3–4 odstavců…",
     "submission": "Až text dokončíš, odešli ho učiteli e-mailem."
   }
 };
   </script>
   <script>B1Lesson.mountStructured(window.B1_LESSON_DATA, "shoppingLessonApp");</script>
+  <script>
+    (() => {
+      const field = document.getElementById("structuredHomeworkText");
+      const status = document.getElementById("structuredHomeworkStatus");
+      try {
+        const draft = localStorage.getItem("b1:shopping:4:review");
+        if (!draft || !draft.trim()) return;
+        const details = document.createElement("details");
+        details.className = "rounded-xl border border-slate-700 p-4";
+        const summary = document.createElement("summary");
+        summary.className = "cursor-pointer font-bold text-sky-200";
+        summary.textContent = "Recenze uložená dříve v lekci 4";
+        const text = document.createElement("textarea");
+        text.className = "mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 p-3";
+        text.rows = 8;
+        text.readOnly = true;
+        text.value = draft;
+        text.setAttribute("aria-label", "Recenze uložená dříve v lekci 4");
+        details.append(summary, text);
+        field.before(details);
+      } catch (error) {
+        status.textContent = "Původní recenzi se nepodařilo načíst. Zkus obnovit stránku.";
+        console.error("Původní recenzi se nepodařilo načíst.", error);
+      }
+    })();
+  </script>
   <script>B1LessonReview.mount("shoppingLessonApp");</script>
 </body>
 </html>

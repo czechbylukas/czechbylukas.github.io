@@ -1192,14 +1192,15 @@ window.B1Quiz = (() => {
     const report = () => {
       const current = values();
       if (!fields.some(field => field.value.trim())) return "";
+      if (menu.requireAnswer && !menu.sections.some(section => section.multiline && current[`${section.id}:dish`])) return "";
       return [
         `${menu.reportTitle || "DENNÍ MENU"}${current.name ? ` – ${current.name}` : ""}`,
         ...menu.sections.map(section => {
           const dish = current[`${section.id}:dish`] || "—";
           const price = current[`${section.id}:price`];
-          return `${section.label}: ${dish}${price ? ` – ${price}` : ""}`;
+          return menu.questionnaire ? `${section.label}\n${dish}` : `${section.label}: ${dish}${price ? ` – ${price}` : ""}`;
         })
-      ].join("\n");
+      ].join(menu.questionnaire ? "\n\n" : "\n");
     };
     const updatePreview = () => {
       if (!preview) return;
@@ -1224,6 +1225,19 @@ window.B1Quiz = (() => {
           throw new Error("Neplatný formát uloženého menu.");
         }
         fields.forEach(field => { field.value = parsed[field.dataset.menuField] || ""; });
+      } else if (menu.legacyAnswersKey) {
+        const savedAnswers = localStorage.getItem(menu.legacyAnswersKey);
+        if (savedAnswers !== null) {
+          const answers = JSON.parse(savedAnswers);
+          const legacySections = menu.sections.filter(section => Number.isInteger(section.legacyIndex));
+          if (!Array.isArray(answers) || answers.length !== legacySections.length || !answers.every(answer => typeof answer === "string")) {
+            throw new Error("Neplatný formát uložených odpovědí.");
+          }
+          legacySections.forEach(section => {
+            const field = fields.find(item => item.dataset.menuField === `${section.id}:dish`);
+            field.value = answers[section.legacyIndex];
+          });
+        }
       }
     } catch (error) {
       loadFailed = true;
@@ -1349,6 +1363,18 @@ window.B1Quiz = (() => {
               <dl>${example.items.map(([course, dish, price]) => `<div><dt>${esc(course)}</dt><dd><span>${esc(dish)}</span><span>${esc(price)}</span></dd></div>`).join("")}</dl>
             </article>`).join("")}</div>
           </section>` : ""}
+          ${data.practice.sampleTexts ? `<section class="b1-review-examples">
+            <h3 class="font-bold text-sky-200">1. Inspiruj se ukázkovými recenzemi</h3>
+            <p class="mt-1 text-sm text-slate-400">Dva různé produkty, dvě zkušenosti. Všimni si, jak je recenze uspořádaná.</p>
+            <div class="b1-review-example-grid">${data.practice.sampleTexts.map(sample => `<article class="b1-review-example">
+              <header class="b1-review-example-header">
+                <span class="b1-review-example-icon" aria-hidden="true"><i class="fa-solid ${esc(sample.icon)}"></i></span>
+                <div><p class="b1-review-example-category">${genderText(sample.category)}</p><h4>${genderText(sample.title)}</h4></div>
+              </header>
+              <p class="b1-review-example-rating"><span aria-hidden="true">${"★".repeat(sample.rating)}${"☆".repeat(5 - sample.rating)}</span> <span>${esc(sample.rating)} z 5 hvězdiček</span></p>
+              <div class="b1-review-example-body">${sample.paragraphs.map(paragraph => `<p>${genderText(paragraph)}</p>`).join("")}</div>
+            </article>`).join("")}</div>
+          </section>` : ""}
           ${data.practice.sort ? `
           <div class="rounded-xl border border-slate-700 bg-slate-900/60 p-4${data.practice.sort.menuStyle ? " b1-menu-sort" : ""}">
             <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold text-sky-200">${esc(data.practice.sort.title || "Roztřiď bubliny do kategorií")}</h3><span id="structuredSortProgress" class="text-sm text-slate-400" aria-live="polite"></span></div>
@@ -1364,9 +1390,9 @@ window.B1Quiz = (() => {
             <h3 class="b1-menu-heading">${esc(data.practice.menu.title)}</h3>
             <p class="b1-menu-intro">${esc(data.practice.menu.instructions)}</p>
             <label class="b1-menu-name">${esc(data.practice.menu.nameLabel || "Název restaurace")}<input type="text" data-menu-field="name" placeholder="${esc(data.practice.menu.namePlaceholder || "Např. U dobrého oběda")}"></label>
-            <div class="b1-menu-sections">${data.practice.menu.sections.map(section => `<div class="b1-menu-section">
+            <div class="b1-menu-sections">${data.practice.menu.sections.map((section, index, sections) => `${section.group && (!index || section.group !== sections[index - 1].group) ? `<h4 class="b1-menu-group">${esc(section.group)}</h4>` : ""}<div class="b1-menu-section">
               <h4>${esc(section.label)}</h4><div class="b1-menu-fields">
-                <label><span class="sr-only">${esc(section.label)}</span><input type="text" data-menu-field="${esc(`${section.id}:dish`)}" placeholder="${esc(section.placeholder || "Napiš název")}"></label>
+                <label><span class="sr-only">${esc(section.label)}</span>${section.multiline ? `<textarea rows="2" data-menu-field="${esc(`${section.id}:dish`)}" placeholder="${esc(section.placeholder || "Napiš odpověď…")}"></textarea>` : `<input type="${section.type === "date" ? "date" : "text"}" data-menu-field="${esc(`${section.id}:dish`)}" placeholder="${esc(section.placeholder || "Napiš název")}">`}</label>
                 ${data.practice.menu.showPrices === false ? "" : `<label>Cena<span class="sr-only"> – ${esc(section.label)}</span><input type="text" inputmode="decimal" data-menu-field="${esc(`${section.id}:price`)}" placeholder="např. 120 Kč"></label>`}
               </div></div>`).join("")}</div>
             <p id="structuredMenuStatus" class="text-sm text-slate-400" aria-live="polite">${esc(data.practice.menu.initialMessage || "Menu se ukládá jen v tomto prohlížeči.")}</p>
@@ -1389,7 +1415,7 @@ window.B1Quiz = (() => {
           ${!essaySections && !data.homework.promptBubbles && (data.homework.phrases || []).length ? `<div><h3 class="font-bold text-sky-200">Užitečné fráze</h3><ul class="mt-2 list-inside list-disc space-y-1 text-slate-300">${data.homework.phrases.map(item => `<li>${genderText(item)}</li>`).join("")}</ul></div>` : ""}
           ${data.homework.links ? `<div class="flex flex-col gap-2">${data.homework.links.map(link => `<a class="text-sky-300 underline" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>` : ""}
           ${data.homework.submission ? `<p class="rounded-lg border border-amber-500/20 bg-amber-950/20 p-3 text-amber-100">${genderText(data.homework.submission)}</p>` : ""}
-          ${essaySections ? `<div id="structuredEssayReview"></div>` : `<div class="flex flex-wrap items-center justify-between gap-2">${data.homework.sentenceCount ? `<span class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</span>` : `<label for="structuredHomeworkText" class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</label>`}<span id="structuredHomeworkWords" class="font-mono text-amber-300" aria-live="polite"></span></div>
+          ${essaySections ? `<div id="structuredEssayReview"></div>` : data.homework.menuOnly ? `<div hidden><span id="structuredHomeworkWords"></span><textarea id="structuredHomeworkText" aria-label="Domácí úkol"></textarea></div>` : `<div class="flex flex-wrap items-center justify-between gap-2">${data.homework.sentenceCount ? `<span class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</span>` : `<label for="structuredHomeworkText" class="font-semibold">${esc(data.homework.editorLabel || "Zde napiš svůj text")}</label>`}<span id="structuredHomeworkWords" class="font-mono text-amber-300" aria-live="polite"></span></div>
           ${perItem ? questionFields : data.homework.sentenceCount ? `<div class="space-y-2">${Array.from({ length: data.homework.sentenceCount }, (_, index) => `
             <div class="flex items-start gap-3"><label for="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="w-7 shrink-0 pt-3 text-right font-semibold text-sky-300"><span class="sr-only">Věta </span>${index + 1}.</label><textarea id="${index ? `structuredHomeworkSentence${index + 1}` : "structuredHomeworkText"}" class="structured-homework-sentence min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 p-3 leading-6" rows="2" placeholder="${esc(data.homework.placeholder || "Napiš jednu větu…")}"></textarea></div>`).join("")}</div>`
           : `<textarea id="structuredHomeworkText" rows="12" class="w-full rounded-xl border border-slate-700 bg-slate-950 p-4 leading-7" placeholder="${esc(data.homework.placeholder || "Napiš svůj text…")}"></textarea>`}`}
@@ -1681,7 +1707,19 @@ window.B1Quiz = (() => {
       get("clearStructuredPractice").addEventListener("click", () => { practice.value = ""; updatePracticeCount(); });
     }
     const practiceHomeworkButton = get("structuredPracticeHomework");
-    if (practiceHomeworkButton) practiceHomeworkButton.addEventListener("click", () => window.switchTab("tab-homework"));
+    if (practiceHomeworkButton) practiceHomeworkButton.addEventListener("click", () => {
+      if (data.practice.transferToHomework) {
+        const text = get("structuredPracticeText").value.trim();
+        const homework = get("structuredHomeworkText");
+        const existing = homework.value.trim();
+        if (text && existing !== text && !existing.endsWith(`\n\n${text}`)) {
+          if (existing && !window.confirm("V domácím úkolu už máš text. Chceš k němu připojit poznámky z karty 4?")) return;
+          homework.value = existing ? `${existing}\n\n${text}` : text;
+          homework.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }
+      window.switchTab("tab-homework");
+    });
     if (essaySections) {
       mountEssay(data.homework, app, { continueToHomework: true });
       return;
@@ -1767,11 +1805,17 @@ window.B1Quiz = (() => {
       }
     };
     (homeworkSentences.length ? homeworkSentences : [homework]).forEach(field => field.addEventListener("input", saveHomework));
-    const copyHomework = () => copyText(homeworkText());
+    const homeworkWithWordCount = () => {
+      const text = homeworkText();
+      if (!data.homework.includeWordCount || !text.trim()) return text;
+      const count = text.trim().split(/\s+/).length;
+      return `Počet slov: ${count}${data.homework.wordCount ? ` / ${data.homework.wordCount} slov` : " slov"}\n\n${text}`;
+    };
+    const copyHomework = () => copyText(data.homework.menuOnly ? getMenuReport() : homeworkWithWordCount());
     setupHomeworkPrompts(app, data.homework, homework);
     get("copyStructuredHomework").addEventListener("click", async () => {
       homeworkStatus.className = "text-sm text-slate-400";
-      homeworkStatus.textContent = !homeworkText().trim() ? "Nejdřív napiš text."
+      homeworkStatus.textContent = !(data.homework.menuOnly ? getMenuReport() : homeworkText()).trim() ? (data.homework.menuOnly ? "Nejdřív vyplň dotazník." : "Nejdřív napiš text.")
         : await copyHomework() ? "Text je zkopírovaný do schránky." : "Kopírování se nezdařilo – označ text a zkopíruj ho ručně.";
     });
     const canSubmitHomework = () => {
@@ -1779,6 +1823,14 @@ window.B1Quiz = (() => {
       if (!hasValidPassageTest()) {
         requirePassageTest(homeworkStatus, "tab-practice");
         return false;
+      }
+      if (data.homework.menuOnly) {
+        if (!getMenuReport().trim()) {
+          homeworkStatus.textContent = "Nejdřív odpověz na otázky v dotazníku na kartě 4.";
+          homeworkStatus.className = "text-sm text-red-300";
+          return false;
+        }
+        return true;
       }
       if (!homeworkText().trim()) {
         homeworkStatus.textContent = "Nejdřív napiš domácí úkol.";
@@ -1790,10 +1842,12 @@ window.B1Quiz = (() => {
     const homeworkSubmission = () => {
       const result = getPassageTestReport();
       const menu = getMenuReport();
-      return [result, menu, result || menu ? `DOMÁCÍ ÚKOL\n${homeworkText()}` : homeworkText()].filter(Boolean).join("\n\n");
+      if (data.homework.menuOnly) return [result, menu].filter(Boolean).join("\n\n");
+      const text = homeworkWithWordCount();
+      return [result, menu, result || menu ? `DOMÁCÍ ÚKOL\n${text}` : text].filter(Boolean).join("\n\n");
     };
     setupHomeworkCorrection(get("mailStructuredHomework"), homeworkSubmission, homeworkStatus,
-      homeworkTaskText(data.homework), data.practice.test ? canSubmitHomework : null);
+      homeworkTaskText(data.homework), data.practice.test || data.homework.menuOnly ? canSubmitHomework : null);
     updateHomeworkCount();
   };
 
